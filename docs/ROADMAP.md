@@ -1,0 +1,102 @@
+# Qualification roadmap
+
+The next goal is to turn the tested collection slice into a qualified device collector, then extend its platform and operational coverage. A broader command list alone does not establish compatibility. Each addition needs a grounded command contract, captured output, clear failure behavior and reproducible tests.
+
+Version 0.1.0 provides original executable code, synthetic replay, an optional SSH transport, durable collection state, bounded LLDP expansion, evidence artifacts and an offline inspector. It does not provide full proprietary-engine parity or a packaged Windows executable. The current boundary is defined by the [README](../README.md), [architecture](ARCHITECTURE.md), and [capability registry](../atlas_collector/profiles.py).
+
+## Priority 1 — Qualify the existing IOS XE path on hardware
+
+Start with an explicitly authorized lab and a small model/release matrix. The present 16.x/17.x filter is an implementation restriction, not a vendor-wide support claim.
+
+| Work | Evidence required before qualification |
+|---|---|
+| Device identity | Record model, software release, SSH behavior, privilege level and exact `show version` output. Confirm the expected family and preserve ambiguity when markers conflict. |
+| Host trust and authentication | Exercise verified host keys, changed/unknown keys, the supported password/key methods, authorization denial and disconnects. Confirm that failures do not trigger credential guessing. |
+| Shell framing | Capture prompt changes, echoed and non-echoed commands, delayed output, paging, ANSI/control sequences, and unsolicited messages. Verify byte preservation and command boundaries. |
+| Existing commands | Run ARP, both MAC alternatives where applicable, and LLDP. Compare parsed rows with independently reviewed device output, including empty, malformed, partial and large results. |
+| Limits and failure | Exercise idle, command and device deadlines; output/page limits; loss of connectivity; cancellation; restart; and stale-attempt publication. |
+| Discovery | Confirm LLDP management-field interpretation, scope rejection, duplicate paths, loop handling, depth relaxation and device budgets. Record devices that do not advertise useful management addresses. |
+
+Keep lab evidence outside source control unless it is reviewed and sanitized for distribution. Turn retained captures into replay fixtures with documented provenance. Add a model/release/output-form qualification record. A failure must narrow the support declaration or be repaired before the affected case is marked qualified.
+
+The exit gate is a reproducible run for every listed qualified case, with matching raw evidence, reviewed parsed results and passing negative tests. This establishes the listed cases only. Existing regression and local SSH tests remain required; see [VALIDATION.md](VALIDATION.md).
+
+## Priority 2 — Extend IOS XE observations and context safely
+
+Add features according to useful workflows: inventory, interfaces, VLANs, VRFs and routing can follow the current address and neighbor slice. Before implementing any one feature:
+
+1. Obtain the exact command selection and relevant platform/release conditions from permitted project evidence or an approved authoritative source.
+2. Capture both successful and unsuccessful output forms in the lab.
+3. Define fields, namespaces, unknown values, row provenance and completeness rules.
+4. Define prerequisite observations and validate the dependency graph.
+5. Add fixtures and failure tests before expanding the declared support matrix.
+
+`show inventory` and `show interfaces` are not current collection commands. Do not add their syntax or claim their support solely from familiarity with Cisco devices.
+
+VRF work needs explicit context in keys and evidence. An address in one VRF must not silently join a fact from another. Add profile, parser and schema identities to artifacts and resume checks so a changed build cannot silently continue an old snapshot under different interpretation rules. The current resume fence checks configuration and mode only.
+
+## Priority 3 — Add IOS XR, then NX-OS profiles
+
+The current recognizers are starting points; they do not qualify collection. Keep separate platform plans and parsers when behavior differs.
+
+| Platform | Prerequisites | Exit gate |
+|---|---|---|
+| IOS XR | Exact command/profile evidence; representative prompts and release banners; lab outputs for the first feature set; explicit privilege and context rules. | An XR-specific qualification matrix and end-to-end fixtures showing correct identity, command selection, parsing, evidence and failures. |
+| NX-OS | Exact command/profile evidence; model/release coverage; documented VRF/VDC or other context boundaries that are actually supported; lab output variants. | An NX-OS-specific qualification matrix, namespace isolation tests and verified fallback behavior. |
+
+Do not reuse IOS XE grammars merely because command names look similar. Preserve a recognized-but-unqualified outcome while each new platform is incomplete. Expand by explicit supported cases rather than by a universal vendor claim.
+
+## Priority 4 — Add credential and device-context orchestration
+
+The present application uses one configured credential set and one address-based task identity. A broader engine needs additional contracts before adding automatic attempts:
+
+- Separate credential references from secrets. Define which authentication failures permit another credential and which failures stop.
+- Bound attempts and add per-target cooldown and audit history. Do not rotate credentials after a successful login followed by a command failure.
+- Qualify privilege elevation as an explicit platform operation, including refusal and cleanup behavior.
+- Add device-context identity for supported virtual systems, partitions or VDCs. Keep context scope separate from the IP address and physical chassis.
+- Correlate multiple management addresses to a chassis only when supported identity evidence is sufficient. Preserve conflicting identity claims.
+
+Use adversarial tests for lockout-prone retry sequences, secret leakage, cross-context cache reuse and stale context completion. These capabilities are not implemented in 0.1.0.
+
+## Priority 5 — Introduce one controller/API adapter
+
+There is no vendor API collector in this release. Select one concrete controller and version for the first adapter. Establish its real authentication flow, certificate trust, read-only endpoints, pagination, rate behavior and response schemas before writing requests.
+
+The adapter should return evidence through the same durable result boundary as SSH, with protocol-specific metadata. HTTP success must remain separate from complete pagination and valid parsing. Test token expiry, rate limiting, retries, partial pages, schema drift, duplicate records and cancellation. Retain permitted response evidence without embedding tokens in artifacts.
+
+Add further controller families only after the first adapter has a verified contract and independent fixtures. ACI, FMC/FTD and other controller workflows are not implied by basic Cisco CLI recognition.
+
+## Priority 6 — Qualify scale, backpressure and distributed operation
+
+The current queue runs locally on SQLite. Multiple-connection claim tests do not establish distributed orchestration. Before increasing deployment scope:
+
+| Boundary | Required work |
+|---|---|
+| Work admission | Add measured queue and session budgets for large inventories; document per-target and per-subnet policies. |
+| Output capacity | Add disk quotas, low-space handling, artifact retention, bounded report construction and explicit backpressure. Per-command byte limits do not bound total run storage. |
+| Durable events | Define transactional result/event publication, idempotent consumers and retryable finalization. Do not equate send settlement with successful downstream application. |
+| Distributed claims | Choose an authority and lease model for several hosts; prove ownership fencing, clock assumptions, failover and stale-result handling under fault injection. |
+| Operational recovery | Qualify restart, storage failure, backup/restore, schema migration, partial manifests and version-aware resume. |
+| Performance | Measure device and collector load using an approved scale lab. State the observed workload and limits; do not extrapolate an untested capacity claim. |
+
+Raw data integrity is currently hash-based, not signed authenticity. If deployment requirements need stronger integrity or confidentiality, add explicit key management, signing/encryption and access controls, with recovery tests. These are separate features from collecting a command successfully.
+
+## Parallel delivery track — Windows application packaging
+
+The repository can run as a Python application. `Start-Demo.cmd` is a launcher; it does not include Python. No standalone Windows executable or installer is delivered by this release.
+
+A portable or installable Windows build requires:
+
+1. Choose a packaging method and include the intended Python runtime and optional SSH dependencies.
+2. Build on supported Windows environments and record dependency/license versions.
+3. Test the full collector, known-host storage, configuration paths, cancellation, artifact writes and offline inspector on Windows.
+4. Test installation and portable operation without Internet access or a preinstalled Python environment.
+5. Define update, rollback and data-preservation behavior. Validate signing and distribution according to the selected release process.
+
+Configured Windows CI jobs are not proof of a passing Windows build. Promote a packaged artifact only after its actual installation and offline tests pass. Keep device qualification separate: a working executable does not prove a platform command profile.
+
+## Evidence and release gates
+
+Use [REA-BEHAVIOR-CONTRACT.md](REA-BEHAVIOR-CONTRACT.md), [rea-run-receipts.json](rea-run-receipts.json), and [source-id-map.json](source-id-map.json) as the sanitized evidence references. They document retained source observations and new REA runs; they do not establish live device behavior or complete product parity.
+
+For each release, publish the implemented boundary, executed validation, repaired findings and unresolved gaps. Keep recovered vendor source, appliance packages, full private REA records and customer captures outside the repository. Keep the code and fixtures independently written. Add a capability only when its evidence and tests justify the exact claim being made.

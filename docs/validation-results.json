@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-10",
+  "python": "3.12.16",
+  "platform": "Linux",
+  "tests_run": 114,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "suites": {
+    "terminal": 22,
+    "transport": 10,
+    "core_adversarial": 50,
+    "engine_integration": 12,
+    "inspector": 15,
+    "delivery": 5
+  },
+  "demo": {
+    "complete": 2,
+    "unsupported": 1,
+    "snapshot_status": "partial",
+    "exit_code": 2,
+    "verified_files": 26
+  },
+  "hardware_tested": false,
+  "windows_tested": false,
+  "interactive_browser_tested": false,
+  "github_ci_run": false
+}

@@ -1,0 +1,322 @@
+{
+  "source_report_sha256": "ac6b89d1050598d6bf12defaf3c7389d5eb3e6aeabdbd408a1d2373ac2b42c26",
+  "entries": {
+    "SRC-C04": {
+      "evidence_class": "retained-source-static",
+      "report_file": "IPFabric-Pipeline-Reconstruction.html",
+      "report_anchor": "C04",
+      "logical_path": "packages/discovery-shared/src/tasker/tasks/entities/discovery-task.ts",
+      "source_sha256": "034476804f68c7352c822c6b43bf639eb8f6e3998610b1c91f7b8311a4747123",
+      "lines": [
+        27,
+        91
+      ],
+      "summary": "A generated task starts at attemptCount zero. Inclusion exclusion produce notInIncludeList/inExcludeList/ready. Previously discovered contextless tasks receive priority15; other generated seeds priority0.",
+      "full_source_hash_rechecked": true
+    },
+    "SRC-C05": {
+      "evidence_class": "retained-source-static",
+      "report_file": "IPFabric-Pipeline-Reconstruction.html",
+      "report_anchor": "C05",
+      "logical_path": "packages/postgres/src/lib/dataProviders/tasker/postgresTaskerDataProvider.ts",
+      "source_sha256": "74c0536d9d3750f8ccae015bcf3c8cb25d0729e0c2a11459ceb06a65806468f1",
+      "lines": [
+        896,
+        990
+      ],
+      "summary": "getCliTasks excludes API jobs and IPs already running, counts primary run+ready CLI tasks for the >15 gate, and selects one candidate per IP. filtered_tasks orders primary/status/priority and applies the round-or-free-session limit before per-net numbering. Only that selected subset is then interleaved by per-net index and IP, followed by the final round cap. IPv4 net uses the first three address components; IPv6 net is empty.",
+      "full_source_hash_rechecked": true
+    },
+    "SRC-C06": {
+      "evidence_class": "retained-source-static",
+      "report_file": "IPFabric-Pipeline-Reconstruction.html",
+      "report_anchor": "C06",
+      "logical_path": "packages/discovery-shared/src/tasker/app.js",
+      "source_sha256": "b47a9588faac8fa64852820a9a9f7552f7208c75eb9006cad3b92bfd5e0894c2",
+      "lines": [
+        1811,
+        1873
+      ],
+      "summary": "Tasker requests at most MAX_IP_PER_ROUND=250 from getCliTasks, applies inclusion/exclusion again, and publishes allowed tasks. The session limit is supplied only when enabled.",
+      "full_source_hash_rechecked": true
+    },
+    "SRC-C07": {
+      "evidence_class": "retained-source-static",
+      "report_file": "IPFabric-Pipeline-Reconstruction.html",
+      "report_anchor": "C07",
+      "logical_path": "packages/discovery-shared/src/tasker/app.js",
+      "source_sha256": "b47a9588faac8fa64852820a9a9f7552f7208c75eb9006cad3b92bfd5e0894c2",
+      "lines": [
+        1930,
+        1986
+      ],
+      "summary": "Tasker validates a worker message with attemptCount=json.attemptCount+1, attempts a conditional ready-to-run update, emits a run event with the original json.attemptCount, then publishes a persistent Rabbit job. It does not inspect the update result or affected-row count before emission/publication.",
+      "full_source_hash_rechecked": true
+    },
+    "SRC-C08": {
+      "evidence_class": "retained-source-static",
+      "report_file": "IPFabric-Pipeline-Reconstruction.html",
+      "report_anchor": "C08",
+      "logical_path": "packages/discovery-shared/src/lib/cliCredentialSelection.ts",
+      "source_sha256": "807004668d43b016eda5d93162f6f216f92e197959fcc7ef0d26660063e71764",
+      "lines": [
+        120,
+        201
+      ],
+      "summary": "Credential selection is an iterator whose previous result must be reported before the next attempt. Protocol order honors preference and Telnet enablement. Private-key credentials skip Telnet. Authentication errors can advance credentials; connection errors can advance protocol; success or post-login failures stop.",
+      "full_source_hash_rechecked": true
+    },
+    "SRC-C12": {
+      "evidence_class": "retained-source-static",
+      "report_file": "IPFabric-Pipeline-Reconstruction.html",
+      "report_anchor": "C12",
+      "logical_path": "packages/ssh-telnet-clients/src/sshClient/client.ts",
+      "source_sha256": "05ffb67167d62f85f7f154fbacd2b46cf675f657f0410462b0eaf9eb247f755c",
+      "lines": [
+        260,
+        340
+      ],
+      "summary": "SshClient.sendCommand accepts a string or array; iterates in order and returns the first successful command response. TimeoutError disconnects and raises connection failure; ABCommandTimeout is rethrown without trying another alternative. Other Error instances remember the first error while trying later commands.",
+      "full_source_hash_rechecked": true
+    },
+    "SRC-C13": {
+      "evidence_class": "retained-source-static",
+      "report_file": "IPFabric-Pipeline-Reconstruction.html",
+      "report_anchor": "C13",
+      "logical_path": "packages/ssh-telnet-clients/src/sshClient/states/sshShellOpened.ts",
+      "source_sha256": "2c7d7c438c6d71cb3a18bcc1c16f1a6b80ef32995122f5d1d010f05ad0987e70",
+      "lines": [
+        273,
+        324
+      ],
+      "summary": "SshShellOpened records each Buffer using data.toString(), concatenates responseRaw, and passes decoded text to receiveData. It writes backspace+command+enterKey to the SSH shell channel.",
+      "full_source_hash_rechecked": true
+    },
+    "SRC-C14": {
+      "evidence_class": "retained-source-static",
+      "report_file": "IPFabric-Pipeline-Reconstruction.html",
+      "report_anchor": "C14",
+      "logical_path": "packages/ssh-telnet-clients/src/sshClient/states/sshShellOpened.ts",
+      "source_sha256": "2c7d7c438c6d71cb3a18bcc1c16f1a6b80ef32995122f5d1d010f05ad0987e70",
+      "lines": [
+        462,
+        605
+      ],
+      "summary": "receiveData debounces parsing by150ms. parseData applies command-specific clearOutput and globalClear, detects standard/custom/paging prompts, replies to paging prompts, handles command errors, strips echoed command and final prompt, and emits responseready with newline-joined cleaned lines.",
+      "full_source_hash_rechecked": true
+    },
+    "SRC-C16": {
+      "evidence_class": "retained-source-static",
+      "report_file": "IPFabric-Pipeline-Reconstruction.html",
+      "report_anchor": "C16",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/tasks/_init/osVersion/index.js",
+      "source_sha256": "15793f68a2ab914b4fb3f142a21a65cf48fe6cf9a1940fcf4996c73b9797f368",
+      "lines": [
+        129,
+        210
+      ],
+      "summary": "getOsVersion tries ordered command descriptors with Bluebird.mapSeries. showVersion is deliberately first; vendor probes follow. It stops after a parsed version, aborts unsupported-device/connection/command-timeout errors, tolerates other probe failures, and throws ABNoConfig if none identifies the device.",
+      "full_source_hash_rechecked": true
+    },
+    "SRC-C17": {
+      "evidence_class": "retained-source-static",
+      "report_file": "IPFabric-Pipeline-Reconstruction.html",
+      "report_anchor": "C17",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/index.js",
+      "source_sha256": "1b74484ac40e77369d80e2d831c21c46a60e1cb846c3381b88a617153d3a9291",
+      "lines": [
+        130,
+        181
+      ],
+      "summary": "The init configuration explicitly orders monitor disabling, Comware CLI enablement, enable mode, FortiGate global-scope checks, pagination disabling, context switch, pipe capability, terminal width, version extension and platform-specific setup. SN is first in alwaysConfig; base discovery collects contexts, ARP, device info, L2/L3 interfaces, MACs, neighbors, routes, STP and ND.",
+      "full_source_hash_rechecked": true
+    },
+    "SRC-C18": {
+      "evidence_class": "retained-source-static",
+      "report_file": "IPFabric-Pipeline-Reconstruction.html",
+      "report_anchor": "C18",
+      "logical_path": "packages/discovery-shared/src/worker/app.js",
+      "source_sha256": "e9dbc21821f47c35393e9408d66c735e6f1ba32df24891f4db981a633b0c544f",
+      "lines": [
+        1838,
+        2057
+      ],
+      "summary": "cliConnect constructs SshClient/Telnet, logs/masks secrets, creates IpfCache and dependency context, connects, loads OS version, reduces initialization tasks in order, gets serial number, creates vendor task configuration, and reduces feature tasks in order. It aborts duplicate serial-number processing and disconnects.",
+      "full_source_hash_rechecked": true
+    },
+    "SRC-C19": {
+      "evidence_class": "retained-source-static",
+      "report_file": "IPFabric-Pipeline-Reconstruction.html",
+      "report_anchor": "C19",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/loadDependencies.ts",
+      "source_sha256": "80e4814e5b125ef74c368194431ba8201aaa0f07eef0559eb06e7cf8fb631c2f",
+      "lines": [
+        27,
+        118
+      ],
+      "summary": "loadDependencies checks each descriptor key/promise/isFatal/defaultReturn; excludes configured tasks; asks IpfCache to load; preserves dependency values under dependencies.commands. CLI dependencies are serial; API parallelism is explicit opt-in. Nonfatal failures become cloneDeep(defaultReturn); fatal or ABCommandTimeout errors propagate.",
+      "full_source_hash_rechecked": true
+    },
+    "SRC-C20": {
+      "evidence_class": "retained-source-static",
+      "report_file": "IPFabric-Pipeline-Reconstruction.html",
+      "report_anchor": "C20",
+      "logical_path": "packages/discovery-shared/src/lib/IpfCache.ts",
+      "source_sha256": "9c21e46ba99cb3cd5d46e52858ee8e7b2df9417cb7e4bee10461db90a33f4b59",
+      "lines": [
+        120,
+        278
+      ],
+      "summary": "IpfCache supports local and explicit API-scoped global caching, a preventCaching bypass, and exception rehydration. Successful fetch and cache set are awaited inside lock.withLock. An eligible exception is cached by an unawaited cache.set in the outer catch, after the lock wrapper has released its lock.",
+      "full_source_hash_rechecked": true
+    },
+    "SRC-C29": {
+      "evidence_class": "retained-source-static",
+      "report_file": "IPFabric-Pipeline-Reconstruction.html",
+      "report_anchor": "C29",
+      "logical_path": "packages/discovery-shared/src/lib/infrastructure/storage/saveMsgIntoSnapshot.ts",
+      "source_sha256": "4812d3cda7ab1082d88e158d29e5e22b79561063c46211164390832561a8ad03",
+      "lines": [
+        1,
+        91
+      ],
+      "summary": "saveMsgIntoSnapshot selects devices/cloud/aim folder, uses FsObjectStorage.create/writeJson, clones the artifact, and adds legacy vCollect/vTask reference prefixes. Comments explicitly retain older on-disk format and flag full-object/string memory cost.",
+      "full_source_hash_rechecked": true
+    },
+    "SRC-C30": {
+      "evidence_class": "retained-source-static",
+      "report_file": "IPFabric-Pipeline-Reconstruction.html",
+      "report_anchor": "C30",
+      "logical_path": "packages/discovery-shared/src/tasker/app.js",
+      "source_sha256": "b47a9588faac8fa64852820a9a9f7552f7208c75eb9006cad3b92bfd5e0894c2",
+      "lines": [
+        928,
+        1063
+      ],
+      "summary": "Tasker reads successful on-prem artifactURI; saves expanded tasks, updates prefixes, calculates next hops, and saves new prefixes. It updates task status and finally confirms delivery in cache. Cloud/aim skip this branch.",
+      "full_source_hash_rechecked": true
+    },
+    "SRC-C31": {
+      "evidence_class": "retained-source-static",
+      "report_file": "IPFabric-Pipeline-Reconstruction.html",
+      "report_anchor": "C31",
+      "logical_path": "packages/discovery-shared/src/tasker/messages/tasks/saveTasks.ts",
+      "source_sha256": "1f3ad14aa2e120c2dbe5bf8b9399d2e1777ee694aef77993c1c5a0dca7932344",
+      "lines": [
+        143,
+        308
+      ],
+      "summary": "saveTasks deduplicates candidate login IPs within an artifact, excludes its own interface IPs and0.0.0.0, honors source enablement, inserts xDP network-device neighbors, ARP/ND records only when ouiEnabled, CEF next-hop IPs, /32-/128 non-HMM route targets, and selected OUI-matching ACI endpoints. Virtual contexts become separate primary tasks.",
+      "full_source_hash_rechecked": true
+    },
+    "SRC-C32": {
+      "evidence_class": "retained-source-static",
+      "report_file": "IPFabric-Pipeline-Reconstruction.html",
+      "report_anchor": "C32",
+      "logical_path": "packages/discovery-shared/src/lib/workerTaskRecord.ts",
+      "source_sha256": "80af4c6e4f4ea312597e2d6bf23b2c0830ca854fd1fe33c5b4a733b27bfb0896",
+      "lines": [
+        1,
+        58
+      ],
+      "summary": "Redelivery decision table: absent record or falsy status -> process; defined stored attempt greater than incoming -> ack; defined stored attempt less -> process; equal or uncomparable attempts with a status -> processed means ack, otherwise reject. compareAttempts returns zero if either attempt count is undefined. Confirmation protection from newer records therefore requires comparable defined counts.",
+      "full_source_hash_rechecked": true
+    },
+    "SRC-C38": {
+      "evidence_class": "retained-source-static",
+      "report_file": "IPFabric-Pipeline-Reconstruction.html",
+      "report_anchor": "C38",
+      "logical_path": "packages/discovery-shared/src/lib/events/publisher.ts",
+      "source_sha256": "076f229c9170dd0fab51867506eb8449801116494c307c8ceaa01468e8e7bb4e",
+      "lines": [
+        104,
+        223
+      ],
+      "summary": "RunEventPublisher closes a topic to new sends by adding it to #completed, waits for in-flight sends to settle through Promise.allSettled, then attempts an ipf.run.completed event. Late publishes are dropped with a warning. A rejected earlier send does not itself prevent a default done barrier. If the barrier send rejects, this instance retains #completed, so a later complete call filters the topic out instead of retrying it.",
+      "full_source_hash_rechecked": true
+    },
+    "SRC-C47": {
+      "evidence_class": "retained-source-static",
+      "report_file": "IPFabric-Pipeline-Reconstruction.html",
+      "report_anchor": "C47",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/helpers.js",
+      "source_sha256": "84b50f0165587a8223d2c0089746354818e2140ef5e4ab15a3f3e4d9deb76dac",
+      "lines": [
+        12,
+        25
+      ],
+      "summary": "getPipeForCmd returns empty string when pipe capability is disabled; IOS/IOS-XE with capability enabled gets the exact suffix space-pipe-space-e-space-#^$. Other families get empty string.",
+      "full_source_hash_rechecked": true
+    },
+    "SRC-CMD02": {
+      "evidence_class": "retained-source-static",
+      "report_file": "IPFabric-Pipeline-Reconstruction.html",
+      "report_anchor": "cmd-CMD02",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/arpTable/index.js",
+      "source_sha256": "f0d031a0b70ab50b7705acae5e5330af1a054edce5fe550263c2ecae5aaa1fc4",
+      "lines": [
+        12,
+        34
+      ],
+      "commands": [
+        "show ip arp ${getPipeForCmd(ver, !!isPipeEnabled)}"
+      ],
+      "semantics": "source template",
+      "full_source_hash_rechecked": false
+    },
+    "SRC-CMD07": {
+      "evidence_class": "retained-source-static",
+      "report_file": "IPFabric-Pipeline-Reconstruction.html",
+      "report_anchor": "cmd-CMD07",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/mac/index.js",
+      "source_sha256": "42f62f4061d1df2884710a9ea7e67ce81d260330f679da7c3e31e630f012cb27",
+      "lines": [
+        11,
+        36
+      ],
+      "commands": [
+        "show mac-address${getPipeForCmd(ver, !!isPipeEnabled)}",
+        "show mac address-table${getPipeForCmd(ver, !!isPipeEnabled)}"
+      ],
+      "semantics": "ordered alternatives",
+      "full_source_hash_rechecked": false
+    },
+    "SRC-CMD10": {
+      "evidence_class": "retained-source-static",
+      "report_file": "IPFabric-Pipeline-Reconstruction.html",
+      "report_anchor": "cmd-CMD10",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/lldp/lldpNeiDetail/index.js",
+      "source_sha256": "54a6b53937b58d9b627c088c2392ba6fdd8a48c1d659431d209f614caa4eb3c2",
+      "lines": [
+        10,
+        28
+      ],
+      "commands": [
+        "show lldp neighbors detail${getPipeForCmd(ver, !!isPipeEnabled)}"
+      ],
+      "semantics": "source template",
+      "full_source_hash_rechecked": false
+    },
+    "SRC-showVersion": {
+      "evidence_class": "retained-source-static",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/_downloadCmd/showVersion/index.js",
+      "source_sha256": "d430be2cf82e8abce44dfb866fe4a273f1aa1eba4228957163e0067effe9f9c7",
+      "lines": [
+        157,
+        165
+      ],
+      "command": "show version",
+      "carrier_sha256": "3c975a02e91fe4a9a3a48a2d95c3814a4a917b5241c87adf41b950d88dd7a5c5",
+      "map_sha256": "7be23d3700bf80d70a076cc81de1546769891da2dd31cca8d0bef8a54b001464",
+      "source_index": 3991,
+      "full_source_hash_rechecked": true,
+      "limitation": "Retained recovered source and prior source-map provenance were inspected; original full carrier unavailable for fresh rehash."
+    },
+    "REA-identification": {
+      "evidence_class": "new-REA-static-analysis",
+      "parent_evidence_id": "ev_25ca114d10b7b18cf3ad1a333f2f0b4a32d6c5b6db6761aebc12fb91a09623f1",
+      "receipt": "rea-run-receipts-sanitized.json",
+      "limitation": "5 selected sources, partial full-application and semantic coverage; no target execution."
+    }
+  }
+}

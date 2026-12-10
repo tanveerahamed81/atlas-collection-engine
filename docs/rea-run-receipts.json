@@ -1,0 +1,303 @@
+{
+  "date": "2026-12-10",
+  "source_report_sha256": "ac6b89d1050598d6bf12defaf3c7389d5eb3e6aeabdbd408a1d2373ac2b42c26",
+  "runs": [
+    {
+      "pass": "identification-session",
+      "parent_evidence_id": "ev_25ca114d10b7b18cf3ad1a333f2f0b4a32d6c5b6db6761aebc12fb91a09623f1",
+      "summary_evidence_id": "ev_6eb5d1a5cf98661ab379075d9023195f96439237d8810d5884453249c2cfedca",
+      "tool": "rea-agents",
+      "tool_version": "6.10.1",
+      "operation": "analyze_javascript_application",
+      "artifact_sha256": "3973152c3ead7c4af294c19299cf0480505f5bd700971017bf39413dec6dbe6e",
+      "selected_source_count": 5,
+      "statistics": {
+        "relevant_files": 730,
+        "nested_asar_containers": 0,
+        "text_bytes_read": 57381,
+        "invalid_utf8_files": 0,
+        "parsed_javascript_files": 5,
+        "skipped_javascript_files": 0,
+        "visited_ast_nodes": 6053,
+        "findings": 218,
+        "modules": 0,
+        "parse_failures": 0
+      },
+      "source_coverage": {
+        "sources": 730,
+        "unmeasured_sources": 0,
+        "syntax": {
+          "complete": 5,
+          "recovered": 0,
+          "failed": 0,
+          "not-examined": 725
+        },
+        "semantics": {
+          "unknown_sources": 1,
+          "unexamined_sources": 725
+        },
+        "examination": {
+          "complete": 5,
+          "limited": 0,
+          "not-examined": 725
+        },
+        "electron_applicability": {
+          "observed": 0,
+          "unknown": 730
+        }
+      },
+      "application_coverage": {
+        "status": "partial",
+        "truncated": false,
+        "omitted_count": null,
+        "limits": []
+      },
+      "semantic_coverage_status": "partial",
+      "full_evidence_sha256": "436fd844d71f83bc95108c4e4a27227e4e7966cd6305e2da22299ba0a9ff08d0",
+      "full_evidence_bytes": 21193651,
+      "source_files": [
+        {
+          "path": "packages/discovery-shared/src/lib/cliCredentialSelection.ts",
+          "sha256": "807004668d43b016eda5d93162f6f216f92e197959fcc7ef0d26660063e71764",
+          "bytes": 6143,
+          "report_claims": [
+            "C08"
+          ]
+        },
+        {
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/osVersion/index.js",
+          "sha256": "15793f68a2ab914b4fb3f142a21a65cf48fe6cf9a1940fcf4996c73b9797f368",
+          "bytes": 12782,
+          "report_claims": [
+            "C16"
+          ]
+        },
+        {
+          "path": "packages/discovery-shared/src/worker/configuration/commands/_downloadCmd/showVersion/index.js",
+          "sha256": "d430be2cf82e8abce44dfb866fe4a273f1aa1eba4228957163e0067effe9f9c7",
+          "bytes": 5473,
+          "report_claims": []
+        },
+        {
+          "path": "packages/discovery-shared/src/worker/configuration/commands/_osVersions/showVersion/cisco/ios-xe/parse.js",
+          "sha256": "d670d30584a4bc184154550562174dce287705d31a2bd89dd23e7055dc1e62a1",
+          "bytes": 4670,
+          "report_claims": []
+        },
+        {
+          "path": "packages/ssh-telnet-clients/src/sshClient/states/sshShellOpened.ts",
+          "sha256": "2c7d7c438c6d71cb3a18bcc1c16f1a6b80ef32995122f5d1d010f05ad0987e70",
+          "bytes": 28313,
+          "report_claims": [
+            "C13",
+            "C14",
+            "C15"
+          ]
+        }
+      ],
+      "limitations": [
+        "Selected source syntax was statically parsed, not executed.",
+        "Application and semantic coverage are partial; unselected dependencies remain unknown.",
+        "Full evidence is retained outside the implementation repository because it may include recovered source text."
+      ]
+    },
+    {
+      "pass": "commands-dependencies",
+      "parent_evidence_id": "ev_6c4130c48a40483177af32dd54079a42c26ac6bd90d33a7937657708394398f5",
+      "summary_evidence_id": "ev_a83e08d63ef5d66807fa2f9b708c2fcac21bbd85406285743ebd43421dcf999a",
+      "tool": "rea-agents",
+      "tool_version": "6.10.1",
+      "operation": "analyze_javascript_application",
+      "artifact_sha256": "3973152c3ead7c4af294c19299cf0480505f5bd700971017bf39413dec6dbe6e",
+      "selected_source_count": 6,
+      "statistics": {
+        "relevant_files": 730,
+        "nested_asar_containers": 0,
+        "text_bytes_read": 43545,
+        "invalid_utf8_files": 0,
+        "parsed_javascript_files": 6,
+        "skipped_javascript_files": 0,
+        "visited_ast_nodes": 4538,
+        "findings": 136,
+        "modules": 0,
+        "parse_failures": 0
+      },
+      "source_coverage": {
+        "sources": 730,
+        "unmeasured_sources": 0,
+        "syntax": {
+          "complete": 6,
+          "recovered": 0,
+          "failed": 0,
+          "not-examined": 724
+        },
+        "semantics": {
+          "unknown_sources": 0,
+          "unexamined_sources": 724
+        },
+        "examination": {
+          "complete": 6,
+          "limited": 0,
+          "not-examined": 724
+        },
+        "electron_applicability": {
+          "observed": 0,
+          "unknown": 730
+        }
+      },
+      "application_coverage": {
+        "status": "partial",
+        "truncated": false,
+        "omitted_count": null,
+        "limits": []
+      },
+      "semantic_coverage_status": "partial",
+      "full_evidence_sha256": "e844fa6f10d970389dbdbb5e21f5ff9a47b2165df1f74aaa71d217f4f6d78e46",
+      "full_evidence_bytes": 19394284,
+      "source_files": [
+        {
+          "path": "packages/ssh-telnet-clients/src/sshClient/client.ts",
+          "sha256": "05ffb67167d62f85f7f154fbacd2b46cf675f657f0410462b0eaf9eb247f755c",
+          "bytes": 12218,
+          "report_claims": [
+            "C12"
+          ]
+        },
+        {
+          "path": "packages/discovery-shared/src/worker/configuration/commands/loadDependencies.ts",
+          "sha256": "80e4814e5b125ef74c368194431ba8201aaa0f07eef0559eb06e7cf8fb631c2f",
+          "bytes": 4453,
+          "report_claims": [
+            "C19"
+          ]
+        },
+        {
+          "path": "packages/discovery-shared/src/lib/IpfCache.ts",
+          "sha256": "9c21e46ba99cb3cd5d46e52858ee8e7b2df9417cb7e4bee10461db90a33f4b59",
+          "bytes": 8209,
+          "report_claims": [
+            "C20"
+          ]
+        },
+        {
+          "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/arpTable/index.js",
+          "sha256": "f0d031a0b70ab50b7705acae5e5330af1a054edce5fe550263c2ecae5aaa1fc4",
+          "bytes": 2260,
+          "report_claims": []
+        },
+        {
+          "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/helpers.js",
+          "sha256": "84b50f0165587a8223d2c0089746354818e2140ef5e4ab15a3f3e4d9deb76dac",
+          "bytes": 15539,
+          "report_claims": [
+            "C47"
+          ]
+        },
+        {
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/disableTerminalPaging/cisco/getCommand.js",
+          "sha256": "17e81f63525809a9b62a5d32e80cdb93aaa01c338016b33cf1a727c0dad1042c",
+          "bytes": 866,
+          "report_claims": []
+        }
+      ],
+      "limitations": [
+        "Selected source syntax was statically parsed, not executed.",
+        "Application and semantic coverage are partial; unselected dependencies remain unknown.",
+        "Full evidence is retained outside the implementation repository because it may include recovered source text."
+      ]
+    },
+    {
+      "pass": "queue-expansion-completion",
+      "parent_evidence_id": "ev_b4a735c9f5bf79cc19795846cd149af8c8e340071f6f74d47a2e66e19b570796",
+      "summary_evidence_id": "ev_c9b8cdacdbca2a1eb4f1da2db41e3ee94171d949336140a4bd82c42994b5abb1",
+      "tool": "rea-agents",
+      "tool_version": "6.10.1",
+      "operation": "analyze_javascript_application",
+      "artifact_sha256": "281e45bbe991a0557fb778de136c3ecbdc266c0d4e2e5f2f513dc99552ea65ff",
+      "selected_source_count": 4,
+      "statistics": {
+        "relevant_files": 2590,
+        "nested_asar_containers": 0,
+        "text_bytes_read": 20353,
+        "invalid_utf8_files": 0,
+        "parsed_javascript_files": 4,
+        "skipped_javascript_files": 0,
+        "visited_ast_nodes": 2771,
+        "findings": 59,
+        "modules": 0,
+        "parse_failures": 0
+      },
+      "source_coverage": {
+        "sources": 2590,
+        "unmeasured_sources": 0,
+        "syntax": {
+          "complete": 4,
+          "recovered": 0,
+          "failed": 0,
+          "not-examined": 2586
+        },
+        "semantics": {
+          "unknown_sources": 2,
+          "unexamined_sources": 2586
+        },
+        "examination": {
+          "complete": 4,
+          "limited": 0,
+          "not-examined": 2586
+        },
+        "electron_applicability": {
+          "observed": 0,
+          "unknown": 2590
+        }
+      },
+      "application_coverage": {
+        "status": "partial",
+        "truncated": false,
+        "omitted_count": null,
+        "limits": []
+      },
+      "semantic_coverage_status": "partial",
+      "full_evidence_sha256": "1e4377651a62ce29a7260c9aefb28e991453166a447d2b156625e8c5af055d5c",
+      "full_evidence_bytes": 50504329,
+      "source_files": [
+        {
+          "path": "packages/discovery-shared/src/lib/workerTaskRecord.ts",
+          "sha256": "80af4c6e4f4ea312597e2d6bf23b2c0830ca854fd1fe33c5b4a733b27bfb0896",
+          "bytes": 1955,
+          "report_claims": [
+            "C32"
+          ]
+        },
+        {
+          "path": "packages/discovery-shared/src/tasker/tasks/entities/discovery-task.ts",
+          "sha256": "034476804f68c7352c822c6b43bf639eb8f6e3998610b1c91f7b8311a4747123",
+          "bytes": 2528,
+          "report_claims": [
+            "C04"
+          ]
+        },
+        {
+          "path": "packages/discovery-shared/src/tasker/messages/tasks/saveTasks.ts",
+          "sha256": "1f3ad14aa2e120c2dbe5bf8b9399d2e1777ee694aef77993c1c5a0dca7932344",
+          "bytes": 9396,
+          "report_claims": [
+            "C31"
+          ]
+        },
+        {
+          "path": "packages/discovery-shared/src/lib/events/publisher.ts",
+          "sha256": "076f229c9170dd0fab51867506eb8449801116494c307c8ceaa01468e8e7bb4e",
+          "bytes": 6474,
+          "report_claims": [
+            "C38"
+          ]
+        }
+      ],
+      "limitations": [
+        "Selected source syntax was statically parsed, not executed.",
+        "Application and semantic coverage are partial; unselected dependencies remain unknown.",
+        "Full evidence is retained outside the implementation repository because it may include recovered source text."
+      ]
+    }
+  ]
+}

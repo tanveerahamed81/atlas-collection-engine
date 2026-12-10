@@ -1,0 +1,155 @@
+# Architecture and lifecycle
+
+Atlas Collection Engine 0.1.0 implements a working collection path: permitted address → trusted session → device identification → command plan → captured evidence → parsed observations → neighbor candidates → saved snapshot. The offline demo uses this path with synthetic device responses. Live mode substitutes an SSH transport.
+
+The implemented collection profile covers a small Cisco IOS XE output subset. It is an engineering preview. Recognizing IOS, IOS XR or NX-OS does not enable collection for those families. The exact operator commands and installation requirements are in the [README](../README.md).
+
+## 1. Understand the main objects
+
+| Object | Meaning in this application |
+|---|---|
+| Snapshot | One collection run with an identity, configuration digest, mode and outcome. One output directory belongs to one snapshot. |
+| Task | Work for one canonical IP address in that snapshot. It records discovery depth, attempts and state. |
+| Lease | Temporary permission for a worker to process a task. A random token identifies the current owner. |
+| Command attempt | One issued command and its result, raw channel bytes, decoded text, byte count and hash. A fallback creates another command attempt. |
+| Device artifact | An immutable document describing one collection attempt. The queue accepts it only while its lease is valid. |
+| Neighbor candidate | A management address parsed from LLDP, with the source address and command recorded. It must pass scope and work limits. |
+| Manifest | An inventory of saved artifact files and the report, with hashes and sizes. It detects changes relative to those recorded values. |
+
+Task identity currently uses the IP address. It is not a physical chassis identity. Two management addresses can therefore refer to the same physical device and still produce two tasks. Virtual contexts and serial-number correlation are not implemented. See [state.py](../atlas_collector/state.py) and [contracts.py](../atlas_collector/contracts.py).
+
+## 2. Follow the collection flow
+
+```mermaid
+flowchart TD
+    A["Configuration and seeds"] --> B["Scope and durable queue"]
+    B --> C["Claim task and open session"]
+    C --> D{"Qualified identity?"}
+    D -->|Yes| E["Run ordered command plan"]
+    D -->|No| F["Record unsupported outcome"]
+    E --> G["Save command and device evidence"]
+    F --> G
+    G --> H{"Current lease still owns task?"}
+    H -->|Yes| I["Commit result and neighbor candidates"]
+    H -->|No| J["Keep unaccepted attempt evidence"]
+    I --> B
+    B -->|"No queued or leased work"| K["Build report and seal manifest"]
+    K --> L["Write offline inspector"]
+```
+
+### Step 1 — Validate the requested work
+
+The configuration supplies seed IP addresses, allowed networks, exclusions and limits. Exclusions take precedence. Addresses are canonicalized, including IPv4-mapped IPv6 forms, so alternate spellings do not bypass deduplication or exclusions. There is no implicit DNS lookup or subnet sweep.
+
+`plan` validates these settings without opening a connection. `collect` additionally requires `--live`, a username, an existing known-hosts file, and a password environment variable or explicit key files. File paths in the JSON are resolved relative to the configuration file. See [config.py](../atlas_collector/config.py), [scope.py](../atlas_collector/scope.py), and [cli.py](../atlas_collector/cli.py).
+
+### Step 2 — Claim one durable task
+
+SQLite stores the queue, events and neighbor origins. A `BEGIN IMMEDIATE` transaction selects a ready task, increments its attempt number, and assigns a lease token and expiry. The transaction ends before network work starts. Several workers can run, but each interactive shell executes one command at a time.
+
+The current process renews each active lease at one third of its configured duration. Expired work can be reclaimed until the attempt limit is reached. A previous worker cannot publish with its old token. This is retryable execution with fenced acceptance; it does not guarantee that a device command runs exactly once. See [state.py](../atlas_collector/state.py) and [engine.py](../atlas_collector/engine.py).
+
+### Step 3 — Open the session and identify the device
+
+The scope check runs again immediately before opening the session. Live SSH uses AsyncSSH with mandatory known-host verification. Ambient SSH configuration, agent use and automatic key discovery are disabled. Unknown or changed host keys are not accepted automatically. One configured credential set is used; credential rotation and automatic enable-mode entry are absent.
+
+The terminal reader learns a prompt, then the engine sends `show version`. A positive family signature supplies a candidate identity. Conflicting family signatures produce an ambiguous result. An unrecognized or unqualified result stops feature collection.
+
+Only the IOS XE profile with the accepted 16.x/17.x version syntax proceeds. This restriction is our conservative implementation policy, not proof that every device in either major release is compatible. See [transport.py](../atlas_collector/transport.py), [terminal.py](../atlas_collector/terminal.py), and [profiles.py](../atlas_collector/profiles.py).
+
+### Step 4 — Execute the supported plan
+
+The plan contains three feature collectors after identification:
+
+| Feature | Commands in order | Result treatment |
+|---|---|---|
+| ARP | `show ip arp` | Parse recognized address/MAC/interface rows; preserve incomplete and unparsed observations. |
+| MAC | `show mac-address`, then `show mac address-table` | Try the second command only when the first reports unsupported syntax. |
+| LLDP | `show lldp neighbors detail` | Parse the supported neighbor record form and management address fields. |
+
+The planner checks duplicate keys, missing dependencies, cycles and unsafe command text. Its current common prerequisite is the identity result. This release has a small static plan; it does not implement the reference engine's full dependency catalog, shared distributed cache, or dynamic VRF command expansion.
+
+A timeout, lost connection, output limit, cancellation or desynchronized shell prevents further commands on that session. An authorization denial does not trigger syntax fallback. Unknown parser output remains `parse_unknown`; partial parsing retains rows and marks the device partial. A recognized empty table remains distinct from collection failure. See [profiles.py](../atlas_collector/profiles.py), [parsers.py](../atlas_collector/parsers.py), and [engine.py](../atlas_collector/engine.py).
+
+### Step 5 — Preserve the received evidence
+
+The terminal reader retains application channel bytes separately from rendered text. It decodes UTF-8 incrementally and handles the qualified control characters and pager patterns. Completion requires the learned prompt and a quiet interval. A prompt is still a heuristic boundary: output that convincingly impersonates the prompt can remain ambiguous.
+
+The captured bytes include command echo, pager and prompt data where received. They are bytes after SSH decryption, not encrypted packets. Output limits bound retained bytes; a limited capture is explicitly incomplete. Connect, idle, command and device deadlines bound execution. See [terminal.py](../atlas_collector/terminal.py) and [config.py](../atlas_collector/config.py).
+
+## 3. Why write order matters
+
+A completed command is persisted before its parser result can contribute to an accepted device artifact. The order in [evidence.py](../atlas_collector/evidence.py), [engine.py](../atlas_collector/engine.py), and [state.py](../atlas_collector/state.py) is:
+
+1. Write the command's raw `.bin` file and flush it.
+2. Write its metadata, including SHA-256, length, outcome and attempt identity.
+3. After collection and transport cleanup, write the immutable device document. Its filename includes the document hash.
+4. Begin a SQLite transaction. Check that the snapshot is still running, the task is leased, the token matches, and the lease has not expired.
+5. In that same transaction, accept the device artifact, retain its neighbor observations, and enqueue permitted new candidates. A failure rolls back these database changes together.
+6. Continue collection until no queued or leased work remains. Compute the snapshot outcome.
+7. Read accepted artifacts and verify their document identities and raw hashes. Build and write `report.json`.
+8. Write `manifest.json`, including the report and artifact file hashes. Generate `index.html` from the report afterward.
+
+The filesystem and SQLite are separate durability boundaries. There is no distributed transaction between them. Writing the artifact first means a crash can leave an unaccepted artifact, but a successful queue commit does not intentionally point to an artifact that has not yet been written.
+
+| Interruption point | Expected recovery behavior |
+|---|---|
+| Before a device document is accepted | Existing command files can remain. The lease expires and a bounded new attempt may run. |
+| After the device document is written, before queue acceptance | The document remains unaccepted. A stale attempt cannot replace the current result. |
+| After queue acceptance, before report/manifest creation | The accepted result and neighbor insertions remain in SQLite. A restart resumes pending work or rebuilds the final presentation. |
+| During cancellation | The snapshot becomes cancelled and active ownership is cleared. Captured evidence may remain; late results cannot become accepted success. |
+
+Writes flush file contents. On POSIX, the implementation also flushes the containing directory. The non-replacement path refuses an unsafe fallback when a POSIX filesystem cannot provide exclusive hard-link publication. Windows behavior still requires its own qualification; this is not a claim of crash durability on every filesystem.
+
+The manifest covers artifact files and `report.json`. It does not cover the database, `run.json`, or generated HTML as immutable source evidence. It is not signed. An attacker who can replace both evidence and manifest can replace the recorded hashes too.
+
+## 4. How recursive discovery terminates
+
+Only parsed LLDP management fields feed the present expansion path. ARP observations do not start an automatic endpoint sweep. A candidate retains its source address, protocol and command key. Scope, maximum device count and maximum depth apply before admission.
+
+An existing address is not collected again merely because another neighbor reports it. If a shorter path is discovered, its stored depth is reduced. An in-flight completion uses that current depth. For a completed device, retained accepted neighbor observations are re-expanded at the better depth without opening another session. Depth only improves, so cycles do not continually increase work. The device budget still applies; this is bounded exploration, not a claim that every reachable device is discovered. See [state.py](../atlas_collector/state.py) and the depth regressions in [test_core_adversarial.py](../tests/test_core_adversarial.py).
+
+## 5. Trace one offline demo
+
+Run:
+
+```bash
+python -m atlas_collector demo --output runs/demo
+```
+
+The fixtures are authored examples in [demo.py](../atlas_collector/demo.py). Replay uses the same terminal reader as live SSH, including echo and prompt handling. No device socket opens. The following is the logical journey; concurrent events can interleave.
+
+| Stage | What happens | What to inspect |
+|---|---|---|
+| Seed admission | `192.0.2.1` and `192.0.2.3` enter the allowed scope at depth 0. | Queue events and origins. |
+| Identification | `.1` supplies a synthetic IOS XE 17.09.04a banner. | Identity command, decoded text, raw bytes and fingerprint. |
+| Feature collection | `.1` returns two ARP rows. Its first MAC command reports unsupported syntax; the alternative returns two rows. | Both MAC attempts, their separate hashes and final parsed rows. |
+| Expansion | `.1` reports `.2` in an LLDP management field. `.2` enters at depth 1. | `.2` origin: source `.1`, protocol `lldp`, command `lldp`. |
+| Cycle handling | `.2` reports `.1`. The queue records the repeated observation and keeps the existing seed task. | `candidate_duplicate` event; one collection attempt per successful demo device. |
+| Unknown device | `.3` supplies a deliberately unsupported banner. It receives no feature commands. | `unsupported` outcome and identification evidence. |
+| Publication | Two devices complete and one is unsupported. The snapshot is `partial`; CLI exit code is 2. | Snapshot counters, manifest and offline inspector. |
+
+A partial demo result is intentional. It shows that the application does not claim complete coverage when an address cannot be identified.
+
+## 6. How the reconstruction uses REA
+
+The authoritative sanitized records are [REA-BEHAVIOR-CONTRACT.md](REA-BEHAVIOR-CONTRACT.md), [rea-run-receipts.json](rea-run-receipts.json), and [source-id-map.json](source-id-map.json). The source-ID map links code labels to exact report anchors, logical source paths and digests. Those records distinguish retained source observations from design choices.
+
+| Retained source observation | Choice in this independent engine |
+|---|---|
+| A larger ordered identification probe catalog exists. | One evidence-backed bootstrap probe; unsupported devices stop explicitly. |
+| CLI work and dependencies are sequential. | Sequential shell commands and a small validated dependency plan. |
+| Ordered command alternatives exist. | Fallback is restricted to explicit unsupported syntax. |
+| The inspected collector accumulates decoded buffers. | Preserve bounded raw channel bytes separately from decoded text. |
+| Scope filtering, recursive candidates and attempt-aware redelivery exist. | Explicit scope plus atomic SQLite claims, lease tokens and minimum-depth relaxation. |
+| Nonfatal defaults and completion barriers can obscure failure distinctions. | Preserve partial/unknown results and distinguish accepted artifacts from final presentation. |
+
+The retained report names an `ipf-discovery_8.2.0+329_amd64` carrier. The three new REA runs analyzed 15 selected recovered files with partial application/semantic coverage. This is not a fresh audit of an entire 8.2.6 appliance. Recovered proprietary source and full private REA records are not part of this repository.
+
+## 7. Operational boundary
+
+Use one collector process per output directory. Atomic claims were tested across independent database connections, but the whole application is not a distributed service. Resume checks the configuration digest and execution mode; it does not yet bind the snapshot to parser/profile code digests. Resume with the same application build.
+
+Only the implemented output forms are parsed. There is no complete VRF model, controller API client, credential rotation, virtual-context scheduler, chassis deduplication, topology graph, packet-path engine, or Windows executable bundle. There is no global disk quota, encrypted evidence store, or production-scale performance qualification. The inspector limits inline raw/text content; retained original files remain available when that display budget is exceeded.
+
+Read [VALIDATION.md](VALIDATION.md) for the exact executed checks and [ROADMAP.md](ROADMAP.md) for qualification gates.
