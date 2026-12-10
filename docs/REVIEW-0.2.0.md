@@ -47,3 +47,28 @@ The following hashes identify the parser files after the reported corrections. L
 |---|---|
 | `atlas_collector/interfaces.py` | `a584b784a9c3aca72097b27f205a01012fc7ec11ef9b0c0dcba49e9217b7debd` |
 | `atlas_collector/cdp.py` | `c5a7ea925b5f1433ed3e272d7c30314b675a07fafd5db307db2e16cb28975c5f` |
+
+---
+
+# Independent build identity closure review
+
+## Result
+
+Both original active-run identity failures are closed in the independently replayed cases. Reviewed engine SHA-256: `2472fb5389838b31a2c8eb4973860745165ae7b17a185f81bf2a20cf61ee53f4`.
+
+The reviewed guard checks source continuity before sessions, after received bytes are persisted and before parsing, around device artifact acceptance, and before publication. Metadata and SQLite binding are checked at session, acceptance, and publication boundaries. A detected failure remains sticky and cancels the snapshot.
+
+## Replayed original cases
+
+| Independent scenario | Observed result |
+|---|---|
+| Replace the actual temporary package's `interfaces.py` during synthetic `show version`, before its lazy import | Raised `implementation_changed_during_collection_use_new_directory`. The changed module was never imported. |
+| Replace `run.json` configuration hash during synthetic `show version` | Raised `run_metadata_changed_during_collection_use_new_directory`. The metadata substitution was confirmed to have occurred. |
+
+Both scenarios executed only `show version`, closed the session, cancelled the snapshot and its task, and retained the received raw response. Each retained one raw file. Neither scenario accepted a device artifact, emitted a `device_finished` event, wrote a device artifact file, or published `report.json` or `manifest.json`.
+
+## Method and limits
+
+The original failure stimuli were rerun against separate temporary copies of the current implementation. The source replacement was an actual on-disk Python module replacement, not a mocked digest; the metadata case actually rewrote the temporary run's metadata file. Every reported outcome was checked with explicit assertions. Only the new independent collector and synthetic responses were executed. No vendor code or production device was used, and no repository implementation file was changed by these closure replays.
+
+This closes the two reported reproduction cases. It does not attest arbitrary in-memory code changes, Python, dependencies, or all possible concurrent filesystem mutations. The separately reported first-report/first-manifest crash limitation was not changed or re-audited in this focused closure.

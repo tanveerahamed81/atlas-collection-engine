@@ -53,15 +53,85 @@
     "third_party_dependencies_installed": false
   },
   "hosted_ci": {
-    "status": "not_yet_observed",
-    "matrix": [
-      "ubuntu-latest",
-      "windows-latest"
+    "run_id": 48606851743,
+    "url": "https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48606851743",
+    "commit_sha": "93d692090de805b68c29307b7664a66ce0c35ad2",
+    "status": "completed",
+    "conclusion": "success",
+    "results": [
+      {
+        "job": "tests (ubuntu-latest, 3.11)",
+        "job_id": 149368077500,
+        "conclusion": "success",
+        "tests_run": 203,
+        "passed": 203,
+        "skipped": 0,
+        "seconds": 9.879,
+        "guard_ok": true,
+        "skip_reasons": []
+      },
+      {
+        "job": "tests (ubuntu-latest, 3.12)",
+        "job_id": 149368077914,
+        "conclusion": "success",
+        "tests_run": 203,
+        "passed": 203,
+        "skipped": 0,
+        "seconds": 10.589,
+        "guard_ok": true,
+        "skip_reasons": []
+      },
+      {
+        "job": "tests (ubuntu-latest, 3.13)",
+        "job_id": 149368077949,
+        "conclusion": "success",
+        "tests_run": 203,
+        "passed": 203,
+        "skipped": 0,
+        "seconds": 15.681,
+        "guard_ok": true,
+        "skip_reasons": []
+      },
+      {
+        "job": "tests (windows-latest, 3.13)",
+        "job_id": 149368077969,
+        "conclusion": "success",
+        "tests_run": 203,
+        "passed": 202,
+        "skipped": 1,
+        "seconds": 47.903,
+        "guard_ok": true,
+        "skip_reasons": [
+          "2026-12-10T17:40:16.1543756Z test_no_overwrite_race_in_non_link_atomic_fallback (test_core_adversarial.EvidenceTests.test_no_overwrite_race_in_non_link_atomic_fallback) ... skipped 'models POSIX rename replacement semantics'\r"
+        ]
+      },
+      {
+        "job": "tests (windows-latest, 3.11)",
+        "job_id": 149368077995,
+        "conclusion": "success",
+        "tests_run": 203,
+        "passed": 202,
+        "skipped": 1,
+        "seconds": 41.761,
+        "guard_ok": true,
+        "skip_reasons": [
+          "2026-12-10T17:40:10.0201589Z test_no_overwrite_race_in_non_link_atomic_fallback (test_core_adversarial.EvidenceTests.test_no_overwrite_race_in_non_link_atomic_fallback) ... skipped 'models POSIX rename replacement semantics'\r"
+        ]
+      },
+      {
+        "job": "tests (windows-latest, 3.12)",
+        "job_id": 149368078075,
+        "conclusion": "success",
+        "tests_run": 203,
+        "passed": 202,
+        "skipped": 1,
+        "seconds": 51.457,
+        "guard_ok": true,
+        "skip_reasons": [
+          "2026-12-10T17:40:11.8650899Z test_no_overwrite_race_in_non_link_atomic_fallback (test_core_adversarial.EvidenceTests.test_no_overwrite_race_in_non_link_atomic_fallback) ... skipped 'models POSIX rename replacement semantics'\r"
+        ]
+      }
     ],
-    "python": [
-      "3.11",
-      "3.12",
-      "3.13"
-    ]
+    "scope": "Executed logs from all six jobs; Windows skips only the POSIX rename test."
   }
 }

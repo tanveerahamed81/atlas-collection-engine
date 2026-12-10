@@ -1,3 +1,5 @@
+> Initial 0.1.0 evidence pass. The current release adds the [interface and CDP contracts](REA-INTERFACES-CDP.md) and [0.2.0 validation](VALIDATION-0.2.0.md).
+
 # Collection engine behavior contract from REA
 
 ## Evidence boundary

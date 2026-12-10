@@ -30,7 +30,18 @@ Without the optional SSH dependency, SSH-specific tests skip. The reported 203-t
 
 ## Hosted CI
 
-The existing workflow runs Ubuntu and Windows with Python 3.11, 3.12 and 3.13. This release's hosted result has not yet been observed in this record. The earlier 118-test results must not be used to imply that the new 203-test build has already passed that matrix.
+[GitHub Actions run 48606851743](https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48606851743) completed successfully for code/test commit `93d692090de805b68c29307b7664a66ce0c35ad2`. Every job's result and actual log were read.
+
+| Platform | Python | Passed | Skipped | Test duration | Release guard |
+|---|---|---:|---:|---:|---|
+| Ubuntu | 3.11 | 203 | 0 | 9.879 s | Passed |
+| Ubuntu | 3.12 | 203 | 0 | 10.589 s | Passed |
+| Ubuntu | 3.13 | 203 | 0 | 15.681 s | Passed |
+| Windows | 3.11 | 202 | 1 | 41.761 s | Passed |
+| Windows | 3.12 | 202 | 1 | 51.457 s | Passed |
+| Windows | 3.13 | 202 | 1 | 47.903 s | Passed |
+
+All six jobs discovered 203 tests with zero failures or errors. Windows intentionally skips `test_no_overwrite_race_in_non_link_atomic_fallback`, which models POSIX replacement semantics. All SSH tests ran on both platforms. The release guard checked 49 intended Git files with zero findings in every job. Documentation-only updates after the recorded commit do not change the tested implementation or tests.
 
 ## Actual demo and package
 
