@@ -1,0 +1,24 @@
+{
+  "seeds": ["192.0.2.1"],
+  "scope": {
+    "include": ["192.0.2.0/24"],
+    "exclude": ["192.0.2.254/32"],
+    "max_devices": 32,
+    "max_depth": 3
+  },
+  "concurrency": 2,
+  "max_attempts": 2,
+  "lease_seconds": 60,
+  "command_timeout": 30,
+  "idle_timeout": 10,
+  "connect_timeout": 10,
+  "device_timeout": 180,
+  "max_bytes": 2000000,
+  "max_pages": 100,
+  "port": 22,
+  "username": "read-only-collector",
+  "known_hosts": "known_hosts",
+  "password_env": "ATLAS_SSH_PASSWORD",
+  "client_keys": [],
+  "expand_neighbors": true
+}
