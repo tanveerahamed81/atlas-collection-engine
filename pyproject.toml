@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "atlas-collection-engine"
+version = "0.1.0"
+description = "Independent evidence-led network collection with durable discovery, trusted SSH, and an offline inspector"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+ssh = ["asyncssh==2.24.2"]
+
+[project.scripts]
+atlas-collect = "atlas_collector.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["atlas_collector*"]

@@ -1,0 +1,7 @@
+# Exact optional SSH dependency set exercised in this build (Python 3.12 / Linux).
+# Install on the target system; wheel compatibility differs by OS and architecture.
+asyncssh==2.24.2
+cryptography==51.0.1
+typing_extensions==4.16.0
+cffi==2.1.1
+pycparser==3.12
