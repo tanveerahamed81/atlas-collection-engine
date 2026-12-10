@@ -1,0 +1,1234 @@
+{
+  "schema": "atlas.rea.vlan-contract.v1",
+  "release": "0.4.0",
+  "review_date": "2026-12-10",
+  "tool": {
+    "package": "rea-agents",
+    "version": "6.10.1",
+    "entry_sha256": "029dbe9918c9af46f724915f255c94712b53afb8707a829fea35527a4d6a5576",
+    "mode": "static CLI analysis of inert JavaScript/TypeScript; no vendor code or device commands executed"
+  },
+  "provenance": {
+    "archive_sha256": "ed668874d5463ee158de4c19c810e14faff6ef7a4e1c8ce583ef02d20bbf1763",
+    "source_index_sha256": "175473dd40cadb219e683459bed3abcd9e085e6e1df5b511d70e60ec6f7b9a04",
+    "source_index_records": 16913,
+    "source_files": [
+      {
+        "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/vlanBrief/index.js",
+        "source_sha256": "c0e3bdcfc381d479941c6389d1fcc486be8b6bc2a759498bd54a9bf1ebcd7839",
+        "source_bytes": 1905,
+        "source_index": [
+          10493
+        ],
+        "evidence_id": "SRC-VLAN01",
+        "role": "command-dispatch",
+        "relevant_source_lines": {
+          "start_line": 10,
+          "end_line": 29
+        },
+        "verified_against_source_index": true
+      },
+      {
+        "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/vlanBrief/parse.js",
+        "source_sha256": "3e9918c397eb5da5a7e00841a7d6c5585cfec2793dc14bfb4468172775c57721",
+        "source_bytes": 2748,
+        "source_index": [
+          10492
+        ],
+        "evidence_id": "SRC-VLAN02",
+        "role": "table-parser",
+        "relevant_source_lines": {
+          "start_line": 6,
+          "end_line": 82
+        },
+        "verified_against_source_index": true
+      },
+      {
+        "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/vlanBrief/validate.ts",
+        "source_sha256": "8a6b3a3fa1bebf86fd02bfcaa6262e4644c2a860836345904c720fa4da426268",
+        "source_bytes": 682,
+        "source_index": [
+          10491
+        ],
+        "evidence_id": "SRC-VLAN03",
+        "role": "result-schema",
+        "relevant_source_lines": {
+          "start_line": 1,
+          "end_line": 24
+        },
+        "verified_against_source_index": true
+      },
+      {
+        "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/helpers.js",
+        "source_sha256": "84b50f0165587a8223d2c0089746354818e2140ef5e4ab15a3f3e4d9deb76dac",
+        "source_bytes": 15539,
+        "source_index": [
+          3402
+        ],
+        "evidence_id": "SRC-VLAN04",
+        "role": "command-pipe-helper",
+        "relevant_source_lines": {
+          "start_line": 12,
+          "end_line": 23
+        },
+        "verified_against_source_index": true
+      },
+      {
+        "path": "packages/discovery-shared/src/lib/helpers/general.ts",
+        "source_sha256": "8fde8ea9042e6b8a7ba241cbcaefeae3334a073b77290ff530ba700ecee5eb00",
+        "source_bytes": 62769,
+        "source_index": [
+          0
+        ],
+        "evidence_id": "SRC-VLAN05",
+        "role": "status-normalizer",
+        "relevant_source_lines": {
+          "start_line": 217,
+          "end_line": 241
+        },
+        "verified_against_source_index": true
+      },
+      {
+        "path": "packages/discovery-shared/src/lib/zodSchemasV4.ts",
+        "source_sha256": "7386e41d35381cbab2d780638a88d0b068862af1f8c1093a4fd64e1c8d5f76e9",
+        "source_bytes": 11457,
+        "source_index": [
+          2652
+        ],
+        "evidence_id": "SRC-VLAN06",
+        "role": "vlan-range-schema",
+        "relevant_source_lines": {
+          "start_line": 30,
+          "end_line": 31
+        },
+        "verified_against_source_index": true
+      },
+      {
+        "path": "packages/discovery-shared/src/worker/configuration/commandProps.js",
+        "source_sha256": "6f8e3f6631198b47fee595ad107a7ba10cba0440f112f72463f11f05c961ac3e",
+        "source_bytes": 24379,
+        "source_index": [
+          0
+        ],
+        "evidence_id": "SRC-VLAN07",
+        "role": "command-properties",
+        "relevant_source_lines": {
+          "start_line": 440,
+          "end_line": 451
+        },
+        "verified_against_source_index": true
+      },
+      {
+        "path": "packages/discovery-shared/src/lib/helpers/transform/index.ts",
+        "source_sha256": "6fc406d7cd2c5e1ed760d9744ec6be83ab3b50f3bf076da71779951b1443e7f6",
+        "source_bytes": 31639,
+        "source_index": [
+          2708
+        ],
+        "evidence_id": "SRC-VLAN08",
+        "role": "named-regex-transform",
+        "relevant_source_lines": {
+          "start_line": 863,
+          "end_line": 911
+        },
+        "verified_against_source_index": true
+      },
+      {
+        "path": "packages/discovery-shared/src/worker/configuration/commands/zodValidation.ts",
+        "source_sha256": "a0f0bc5b03510179e0cda440d1e793cb64ce67bcb53d0ea48f368d25d31b6250",
+        "source_bytes": 575,
+        "source_index": [
+          2655
+        ],
+        "evidence_id": "SRC-VLAN09",
+        "role": "validation-wrapper",
+        "relevant_source_lines": {
+          "start_line": 1,
+          "end_line": 22
+        },
+        "verified_against_source_index": true
+      },
+      {
+        "path": "packages/discovery-shared/src/lib/helpers/consts.ts",
+        "source_sha256": "4c5728e7dc3773cf5fe8e679da03800109b9553ee3011ebe106564d6e1fddbab",
+        "source_bytes": 29618,
+        "source_index": [
+          0
+        ],
+        "evidence_id": "SRC-VLAN10",
+        "role": "status-constants",
+        "relevant_source_lines": {
+          "start_line": 133,
+          "end_line": 161
+        },
+        "verified_against_source_index": true
+      }
+    ]
+  },
+  "rea_runs": [
+    {
+      "scope": "selected-command-and-direct-helpers",
+      "operation": "analyze_javascript_application",
+      "parent_evidence_id": "ev_61338302ec4e56b049baa965991d9894293e4656ba92e4eaf1ef6222482bac8f",
+      "summary_evidence_id": "ev_0567a12e1f3c0b775fb23024c1bdc691d364d2a79aba8a945d2af20e22322c98",
+      "analysis_artifact_sha256": "43b789ed6bc0f1e1f1cbcc3103781cc1964930b6fbd063787567acb50af713ce",
+      "bundle_sha256": "0a07f4ccfa75e9ebe60629624cb31271609df3dbc7d2256774113aec1844cb86",
+      "selected_paths": [
+        "packages/discovery-shared/src/worker/configuration/commands/cisco/vlanBrief/index.js",
+        "packages/discovery-shared/src/worker/configuration/commands/cisco/vlanBrief/parse.js",
+        "packages/discovery-shared/src/worker/configuration/commands/cisco/vlanBrief/validate.ts",
+        "packages/discovery-shared/src/worker/configuration/commands/cisco/helpers.js",
+        "packages/discovery-shared/src/lib/helpers/general.ts",
+        "packages/discovery-shared/src/lib/zodSchemasV4.ts",
+        "packages/discovery-shared/src/worker/configuration/commandProps.js",
+        "packages/discovery-shared/src/lib/helpers/transform/index.ts",
+        "packages/discovery-shared/src/worker/configuration/commands/zodValidation.ts"
+      ],
+      "statistics": {
+        "relevant_files": 9,
+        "nested_asar_containers": 0,
+        "text_bytes_read": 151693,
+        "invalid_utf8_files": 0,
+        "parsed_javascript_files": 9,
+        "skipped_javascript_files": 0,
+        "visited_ast_nodes": 14760,
+        "findings": 328,
+        "modules": 0,
+        "parse_failures": 0
+      },
+      "coverage": {
+        "static_sources": {
+          "sources": 9,
+          "unmeasured_sources": 0,
+          "syntax": {
+            "complete": 9,
+            "recovered": 0,
+            "failed": 0,
+            "not-examined": 0
+          },
+          "semantics": {
+            "unknown_sources": 1,
+            "unexamined_sources": 0
+          },
+          "examination": {
+            "complete": 9,
+            "limited": 0,
+            "not-examined": 0
+          },
+          "electron_applicability": {
+            "observed": 0,
+            "unknown": 9
+          }
+        },
+        "application": {
+          "status": "partial",
+          "truncated": false,
+          "omitted_count": null,
+          "limits": []
+        },
+        "semantic": {
+          "status": "unknown",
+          "truncated": false,
+          "omitted_nodes": 0,
+          "omitted_relations": 0,
+          "limits": [],
+          "families": [
+            {
+              "family": "boundary",
+              "status": "partial",
+              "retained_relations": 67,
+              "omitted_relations": 0,
+              "unknown_count": 2
+            },
+            {
+              "family": "call-flow",
+              "status": "partial",
+              "retained_relations": 276,
+              "omitted_relations": 0,
+              "unknown_count": 868
+            },
+            {
+              "family": "child-process",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "closure",
+              "status": "partial",
+              "retained_relations": 477,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "configuration",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "data-flow",
+              "status": "partial",
+              "retained_relations": 6698,
+              "omitted_relations": 0,
+              "unknown_count": 3660
+            },
+            {
+              "family": "event",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "object-flow",
+              "status": "partial",
+              "retained_relations": 1086,
+              "omitted_relations": 0,
+              "unknown_count": 1193
+            },
+            {
+              "family": "promise-ownership",
+              "status": "partial",
+              "retained_relations": 5,
+              "omitted_relations": 0,
+              "unknown_count": 5
+            },
+            {
+              "family": "request",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "resource-lifecycle",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "timer",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            }
+          ]
+        },
+        "application_unknowns": 0,
+        "semantic_unknowns": 5728
+      },
+      "limitations": [
+        "Boundary extraction covers unshadowed JSON/global coercions plus parse and validation method candidates.",
+        "Child-process extraction covers asynchronous node:child_process creation, literal argv/env/stdio options, exit/error listeners, and kill signals.",
+        "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+        "Configuration extraction covers process.env, process.argv, node:fs reads, and direct logical defaults.",
+        "Event extraction covers EventEmitter-style literal registrations, removals, and dispatch candidates; dynamic names remain unknown.",
+        "Function fingerprints are static candidates; equal digests can remain ambiguous and do not prove behavioral equivalence.",
+        "Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.",
+        "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+        "Local data flow does not claim control-flow-sensitive reaching definitions or arbitrary dynamic property resolution.",
+        "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+        "Request extraction covers fetch, WebSocket, node:http/node:https construction, direct option fields, and exact local response consumers.",
+        "Resource extraction covers built-in filesystem/network acquisition and exact local close/destroy/end handles.",
+        "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+        "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+        "The semantic graph contains static syntax observations and conservative relationship candidates; it does not claim runtime execution.",
+        "Timer extraction covers global or node:timers scheduling and exact local-handle cancellation.",
+        "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code."
+      ],
+      "unknowns": [
+        "5728 semantic graph unknowns remain in the parent Evidence.",
+        "Boundary extraction covers unshadowed JSON/global coercions plus parse and validation method candidates.",
+        "Child-process extraction covers asynchronous node:child_process creation, literal argv/env/stdio options, exit/error listeners, and kill signals.",
+        "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+        "Configuration extraction covers process.env, process.argv, node:fs reads, and direct logical defaults.",
+        "Event extraction covers EventEmitter-style literal registrations, removals, and dispatch candidates; dynamic names remain unknown.",
+        "Function fingerprints are static candidates; equal digests can remain ambiguous and do not prove behavioral equivalence.",
+        "Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.",
+        "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+        "Local data flow does not claim control-flow-sensitive reaching definitions or arbitrary dynamic property resolution.",
+        "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+        "Request extraction covers fetch, WebSocket, node:http/node:https construction, direct option fields, and exact local response consumers.",
+        "Resource extraction covers built-in filesystem/network acquisition and exact local close/destroy/end handles.",
+        "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+        "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+        "The semantic graph contains static syntax observations and conservative relationship candidates; it does not claim runtime execution.",
+        "Timer extraction covers global or node:timers scheduling and exact local-handle cancellation.",
+        "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code.",
+        "graph.coverage.status is partial",
+        "semantic_graph.coverage.status is unknown"
+      ]
+    },
+    {
+      "scope": "additional-status-constants-dependency",
+      "operation": "analyze_javascript_application",
+      "parent_evidence_id": "ev_3a6c091a303560c6ec7bfdbef08e999d7ff79a685a7ed3002dddbd7501910bc6",
+      "summary_evidence_id": "ev_55b3ffee177efbfbd4ee38bb9974c45605ad92913ae72bed30314b67e6e577cd",
+      "analysis_artifact_sha256": "37a7283549f59290a0d7bce3347f8a3c1a8681d0937aec3b3214bdeed30a7f38",
+      "bundle_sha256": "2160a1e7bdb6fd3a270c7cf5804ec7cff6db3ff8a17d225045dc526433088799",
+      "selected_paths": [
+        "packages/discovery-shared/src/lib/helpers/consts.ts"
+      ],
+      "statistics": {
+        "relevant_files": 1,
+        "nested_asar_containers": 0,
+        "text_bytes_read": 29618,
+        "invalid_utf8_files": 0,
+        "parsed_javascript_files": 1,
+        "skipped_javascript_files": 0,
+        "visited_ast_nodes": 3289,
+        "findings": 28,
+        "modules": 0,
+        "parse_failures": 0
+      },
+      "coverage": {
+        "static_sources": {
+          "sources": 1,
+          "unmeasured_sources": 0,
+          "syntax": {
+            "complete": 1,
+            "recovered": 0,
+            "failed": 0,
+            "not-examined": 0
+          },
+          "semantics": {
+            "unknown_sources": 0,
+            "unexamined_sources": 0
+          },
+          "examination": {
+            "complete": 0,
+            "limited": 1,
+            "not-examined": 0
+          },
+          "electron_applicability": {
+            "observed": 0,
+            "unknown": 1
+          }
+        },
+        "application": {
+          "status": "partial",
+          "truncated": false,
+          "omitted_count": null,
+          "limits": []
+        },
+        "semantic": {
+          "status": "unknown",
+          "truncated": false,
+          "omitted_nodes": 0,
+          "omitted_relations": 0,
+          "limits": [],
+          "controls": [
+            {
+              "control_kind": "parameter",
+              "parameter": "semantic_precision.alias_selections",
+              "effective_value": 512,
+              "unit": "count",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default_value": 512,
+              "applies_at": "next_call"
+            }
+          ],
+          "families": [
+            {
+              "family": "boundary",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "call-flow",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 105
+            },
+            {
+              "family": "child-process",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "closure",
+              "status": "partial",
+              "retained_relations": 1,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "configuration",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "data-flow",
+              "status": "partial",
+              "retained_relations": 1071,
+              "omitted_relations": 0,
+              "unknown_count": 395
+            },
+            {
+              "family": "event",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "object-flow",
+              "status": "partial",
+              "retained_relations": 1770,
+              "omitted_relations": 0,
+              "unknown_count": 10
+            },
+            {
+              "family": "promise-ownership",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "request",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "resource-lifecycle",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "timer",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            }
+          ]
+        },
+        "application_unknowns": 0,
+        "semantic_unknowns": 510
+      },
+      "limitations": [
+        "Boundary extraction covers unshadowed JSON/global coercions plus parse and validation method candidates.",
+        "Child-process extraction covers asynchronous node:child_process creation, literal argv/env/stdio options, exit/error listeners, and kill signals.",
+        "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+        "Configuration extraction covers process.env, process.argv, node:fs reads, and direct logical defaults.",
+        "Event extraction covers EventEmitter-style literal registrations, removals, and dispatch candidates; dynamic names remain unknown.",
+        "Function fingerprints are static candidates; equal digests can remain ambiguous and do not prove behavioral equivalence.",
+        "Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.",
+        "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+        "Local data flow does not claim control-flow-sensitive reaching definitions or arbitrary dynamic property resolution.",
+        "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+        "Request extraction covers fetch, WebSocket, node:http/node:https construction, direct option fields, and exact local response consumers.",
+        "Resource extraction covers built-in filesystem/network acquisition and exact local close/destroy/end handles.",
+        "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+        "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+        "The semantic graph contains static syntax observations and conservative relationship candidates; it does not claim runtime execution.",
+        "Timer extraction covers global or node:timers scheduling and exact local-handle cancellation.",
+        "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code."
+      ],
+      "unknowns": [
+        "510 semantic graph unknowns remain in the parent Evidence.",
+        "Boundary extraction covers unshadowed JSON/global coercions plus parse and validation method candidates.",
+        "Child-process extraction covers asynchronous node:child_process creation, literal argv/env/stdio options, exit/error listeners, and kill signals.",
+        "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+        "Configuration extraction covers process.env, process.argv, node:fs reads, and direct logical defaults.",
+        "Event extraction covers EventEmitter-style literal registrations, removals, and dispatch candidates; dynamic names remain unknown.",
+        "Function fingerprints are static candidates; equal digests can remain ambiguous and do not prove behavioral equivalence.",
+        "Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.",
+        "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+        "Local data flow does not claim control-flow-sensitive reaching definitions or arbitrary dynamic property resolution.",
+        "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+        "Request extraction covers fetch, WebSocket, node:http/node:https construction, direct option fields, and exact local response consumers.",
+        "Resource extraction covers built-in filesystem/network acquisition and exact local close/destroy/end handles.",
+        "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+        "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+        "The semantic graph contains static syntax observations and conservative relationship candidates; it does not claim runtime execution.",
+        "Timer extraction covers global or node:timers scheduling and exact local-handle cancellation.",
+        "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code.",
+        "graph.coverage.status is partial",
+        "semantic_graph.coverage.status is unknown"
+      ]
+    }
+  ],
+  "retained_views": [
+    {
+      "label": "modules",
+      "operation": "inspect_analysis_view",
+      "evidence_id": "ev_30fc670be34fb3fcecf386c800e0f4f06ecdfee8001fae74d9961c80f59b87c2",
+      "parent_evidence_id": "ev_61338302ec4e56b049baa965991d9894293e4656ba92e4eaf1ef6222482bac8f",
+      "view": {
+        "kind": "page",
+        "collection": "modules",
+        "offset": 0,
+        "limit": 48
+      },
+      "coverage": {
+        "status": "page",
+        "examined": 48,
+        "total": 126,
+        "next_offset": 48,
+        "exhausted": false
+      }
+    },
+    {
+      "label": "command",
+      "operation": "inspect_analysis_view",
+      "evidence_id": "ev_86ac19c16959d0edd424eb07bc4fb2f18cf9d51dd36406979a9e26cdeabbf8c9",
+      "parent_evidence_id": "ev_61338302ec4e56b049baa965991d9894293e4656ba92e4eaf1ef6222482bac8f",
+      "view": {
+        "kind": "item",
+        "collection": "modules",
+        "selector": {
+          "node_id": "jag_node_21345a9f207d9f35afdfb8a7629f45323dcde64813f5104a238d95fa557acbf0"
+        }
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "item": {
+        "node_id": "jag_node_21345a9f207d9f35afdfb8a7629f45323dcde64813f5104a238d95fa557acbf0",
+        "kind": "javascript-asset",
+        "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/vlanBrief/index.js",
+        "identity": {
+          "sha256": "c0e3bdcfc381d479941c6389d1fcc486be8b6bc2a759498bd54a9bf1ebcd7839",
+          "stability": "global-exact",
+          "strategy": "content-digest"
+        },
+        "exports": [],
+        "source_ranges": []
+      }
+    },
+    {
+      "label": "parser",
+      "operation": "inspect_analysis_view",
+      "evidence_id": "ev_45c386d81ed9951b99b7f39a0047ed0d37b6dead891d21548cd5271b13d09f3b",
+      "parent_evidence_id": "ev_61338302ec4e56b049baa965991d9894293e4656ba92e4eaf1ef6222482bac8f",
+      "view": {
+        "kind": "item",
+        "collection": "modules",
+        "selector": {
+          "node_id": "jag_node_10b4bee0e0ad5aee500ca3b8bf052e37c8b17bd6517cc43a2cf5ae0fa11d28f5"
+        }
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "item": {
+        "node_id": "jag_node_10b4bee0e0ad5aee500ca3b8bf052e37c8b17bd6517cc43a2cf5ae0fa11d28f5",
+        "kind": "javascript-asset",
+        "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/vlanBrief/parse.js",
+        "identity": {
+          "sha256": "3e9918c397eb5da5a7e00841a7d6c5585cfec2793dc14bfb4468172775c57721",
+          "stability": "global-exact",
+          "strategy": "content-digest"
+        },
+        "exports": [],
+        "source_ranges": []
+      }
+    },
+    {
+      "label": "schema",
+      "operation": "inspect_analysis_view",
+      "evidence_id": "ev_6ee417bf588088c897b91f3edad126b8e710c512161cc91630697829bf503613",
+      "parent_evidence_id": "ev_61338302ec4e56b049baa965991d9894293e4656ba92e4eaf1ef6222482bac8f",
+      "view": {
+        "kind": "item",
+        "collection": "modules",
+        "selector": {
+          "node_id": "jag_node_2e6f73925574497bb2c363c45f655fe8c73fe016bf8bfaf416cee4fcea06d10d"
+        }
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "item": {
+        "node_id": "jag_node_2e6f73925574497bb2c363c45f655fe8c73fe016bf8bfaf416cee4fcea06d10d",
+        "kind": "javascript-module",
+        "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/vlanBrief/validate.ts",
+        "identity": {
+          "artifact_sha256": "8a6b3a3fa1bebf86fd02bfcaa6262e4644c2a860836345904c720fa4da426268",
+          "key": "external:~/src/lib/zodSchemasV4",
+          "namespace": "unresolved-semantic-module",
+          "stability": "artifact-version",
+          "strategy": "artifact-local-key"
+        },
+        "exports": [],
+        "source_ranges": [
+          {
+            "end": {
+              "column": 21,
+              "line": 2
+            },
+            "kind": "source-range",
+            "source": "packages/discovery-shared/src/worker/configuration/commands/cisco/vlanBrief/validate.ts",
+            "start": {
+              "column": 9,
+              "line": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "label": "dependency.modules",
+      "operation": "inspect_analysis_view",
+      "evidence_id": "ev_2b8b38660bf96a04969001da48713079e6b6bb0f866e5a23314bc53330b37ac7",
+      "parent_evidence_id": "ev_3a6c091a303560c6ec7bfdbef08e999d7ff79a685a7ed3002dddbd7501910bc6",
+      "view": {
+        "kind": "page",
+        "collection": "modules",
+        "offset": 0,
+        "limit": 48
+      },
+      "coverage": {
+        "status": "page",
+        "examined": 10,
+        "total": 10,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "label": "command.source",
+      "operation": "inspect_analysis_view",
+      "evidence_id": "ev_585e19e564cac2bfd4d7820944ff2d9418e98728d4a1c9cba8b3f7309f3bd79c",
+      "parent_evidence_id": "ev_61338302ec4e56b049baa965991d9894293e4656ba92e4eaf1ef6222482bac8f",
+      "view": {
+        "kind": "item",
+        "collection": "modules",
+        "selector": {
+          "node_id": "jag_node_703d9daba474217440f96a3500fdb61163a9e8e5fb06be99f80942e6e05db26e"
+        }
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "item": {
+        "node_id": "jag_node_703d9daba474217440f96a3500fdb61163a9e8e5fb06be99f80942e6e05db26e",
+        "kind": "javascript-module",
+        "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/vlanBrief/index.js",
+        "identity": {
+          "artifact_sha256": "c0e3bdcfc381d479941c6389d1fcc486be8b6bc2a759498bd54a9bf1ebcd7839",
+          "key": "43b789ed6bc0f1e1f1cbcc3103781cc1964930b6fbd063787567acb50af713ce:packages/discovery-shared/src/worker/configuration/commands/cisco/vlanBrief/index.js",
+          "namespace": "source-module",
+          "stability": "artifact-version",
+          "strategy": "artifact-local-key"
+        },
+        "exports": [
+          "cmdKey",
+          "default",
+          "parseText"
+        ],
+        "source_ranges": [
+          {
+            "end": {
+              "column": 0,
+              "line": 61
+            },
+            "kind": "source-range",
+            "source": "packages/discovery-shared/src/worker/configuration/commands/cisco/vlanBrief/index.js",
+            "start": {
+              "column": 0,
+              "line": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "label": "parser.source",
+      "operation": "inspect_analysis_view",
+      "evidence_id": "ev_d7bb2ec624aca1c1a6f572ca6b8bb3766c6388a033fa35e6b2c18d48ffd81e20",
+      "parent_evidence_id": "ev_61338302ec4e56b049baa965991d9894293e4656ba92e4eaf1ef6222482bac8f",
+      "view": {
+        "kind": "item",
+        "collection": "modules",
+        "selector": {
+          "node_id": "jag_node_eb5ead6381f0f3c00bdb49132866394eeec5a2fcb9f8e718a4014e558faa0642"
+        }
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "item": {
+        "node_id": "jag_node_eb5ead6381f0f3c00bdb49132866394eeec5a2fcb9f8e718a4014e558faa0642",
+        "kind": "javascript-module",
+        "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/vlanBrief/parse.js",
+        "identity": {
+          "artifact_sha256": "3e9918c397eb5da5a7e00841a7d6c5585cfec2793dc14bfb4468172775c57721",
+          "key": "43b789ed6bc0f1e1f1cbcc3103781cc1964930b6fbd063787567acb50af713ce:packages/discovery-shared/src/worker/configuration/commands/cisco/vlanBrief/parse.js",
+          "namespace": "source-module",
+          "stability": "artifact-version",
+          "strategy": "artifact-local-key"
+        },
+        "exports": [
+          "parseVlanBrief"
+        ],
+        "source_ranges": [
+          {
+            "end": {
+              "column": 0,
+              "line": 83
+            },
+            "kind": "source-range",
+            "source": "packages/discovery-shared/src/worker/configuration/commands/cisco/vlanBrief/parse.js",
+            "start": {
+              "column": 0,
+              "line": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "label": "schema.source",
+      "operation": "inspect_analysis_view",
+      "evidence_id": "ev_19ec8ad41e6db9dedff4b4cb05e87e3c0936f767c01d1f06ade80c15467ec265",
+      "parent_evidence_id": "ev_61338302ec4e56b049baa965991d9894293e4656ba92e4eaf1ef6222482bac8f",
+      "view": {
+        "kind": "item",
+        "collection": "modules",
+        "selector": {
+          "node_id": "jag_node_31b4bad2b0d9baa2742309173d8f12a027ff9d84fabdbbe2670ea5e4eafede25"
+        }
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "item": {
+        "node_id": "jag_node_31b4bad2b0d9baa2742309173d8f12a027ff9d84fabdbbe2670ea5e4eafede25",
+        "kind": "javascript-module",
+        "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/vlanBrief/validate.ts",
+        "identity": {
+          "artifact_sha256": "8a6b3a3fa1bebf86fd02bfcaa6262e4644c2a860836345904c720fa4da426268",
+          "key": "43b789ed6bc0f1e1f1cbcc3103781cc1964930b6fbd063787567acb50af713ce:packages/discovery-shared/src/worker/configuration/commands/cisco/vlanBrief/validate.ts",
+          "namespace": "source-module",
+          "stability": "artifact-version",
+          "strategy": "artifact-local-key"
+        },
+        "exports": [
+          "validateResult",
+          "validateVlan"
+        ],
+        "source_ranges": [
+          {
+            "end": {
+              "column": 0,
+              "line": 25
+            },
+            "kind": "source-range",
+            "source": "packages/discovery-shared/src/worker/configuration/commands/cisco/vlanBrief/validate.ts",
+            "start": {
+              "column": 0,
+              "line": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "label": "helper.source",
+      "operation": "inspect_analysis_view",
+      "evidence_id": "ev_72460073f8567b1deaec063130d5e2c3e08e65a3d9d446d7c4b7b04c9a354497",
+      "parent_evidence_id": "ev_61338302ec4e56b049baa965991d9894293e4656ba92e4eaf1ef6222482bac8f",
+      "view": {
+        "kind": "item",
+        "collection": "modules",
+        "selector": {
+          "node_id": "jag_node_82c6eaddaa7f4f5fcfc0e7f4ec6684fbf4c23d67e990df5fcb712abbc77399a1"
+        }
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "item": {
+        "node_id": "jag_node_82c6eaddaa7f4f5fcfc0e7f4ec6684fbf4c23d67e990df5fcb712abbc77399a1",
+        "kind": "javascript-module",
+        "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/helpers.js",
+        "identity": {
+          "artifact_sha256": "84b50f0165587a8223d2c0089746354818e2140ef5e4ab15a3f3e4d9deb76dac",
+          "key": "43b789ed6bc0f1e1f1cbcc3103781cc1964930b6fbd063787567acb50af713ce:packages/discovery-shared/src/worker/configuration/commands/cisco/helpers.js",
+          "namespace": "source-module",
+          "stability": "artifact-version",
+          "strategy": "artifact-local-key"
+        },
+        "exports": [
+          "ageToSeconds",
+          "duplexToStandardFormat",
+          "getAsaAddrFamilies",
+          "getLabelStack",
+          "getNonNativeVrfNameList",
+          "getPipeForCmd",
+          "getVrfDetailForAdminVdc",
+          "intStateToStandardFormat",
+          "isCiscoFamily",
+          "isFilteredBgpCommunities",
+          "isStpInMstMode",
+          "metricPrefix",
+          "ospfv3InstanceIdToAf",
+          "timeStringToSec",
+          "wordSpeedToStandardFormat"
+        ],
+        "source_ranges": [
+          {
+            "end": {
+              "column": 0,
+              "line": 512
+            },
+            "kind": "source-range",
+            "source": "packages/discovery-shared/src/worker/configuration/commands/cisco/helpers.js",
+            "start": {
+              "column": 0,
+              "line": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "label": "normalizer.source",
+      "operation": "inspect_analysis_view",
+      "evidence_id": "ev_c73a9c76db30b925472eef8acceb40ee275e912e9d0b5c5fb1cb500e4769333c",
+      "parent_evidence_id": "ev_61338302ec4e56b049baa965991d9894293e4656ba92e4eaf1ef6222482bac8f",
+      "view": {
+        "kind": "item",
+        "collection": "modules",
+        "selector": {
+          "node_id": "jag_node_de518424365f3881ee8d0008bf78afc46e81084e25092db601317e8db2763368"
+        }
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "item": {
+        "node_id": "jag_node_de518424365f3881ee8d0008bf78afc46e81084e25092db601317e8db2763368",
+        "kind": "javascript-module",
+        "path": "packages/discovery-shared/src/lib/helpers/general.ts",
+        "identity": {
+          "artifact_sha256": "8fde8ea9042e6b8a7ba241cbcaefeae3334a073b77290ff530ba700ecee5eb00",
+          "key": "43b789ed6bc0f1e1f1cbcc3103781cc1964930b6fbd063787567acb50af713ce:packages/discovery-shared/src/lib/helpers/general.ts",
+          "namespace": "source-module",
+          "stability": "artifact-version",
+          "strategy": "artifact-local-key"
+        },
+        "exports": [
+          "actualDate",
+          "asn4ByteToNumber",
+          "compareVlans",
+          "convertToBaseRateUnit",
+          "convertToMilliseconds",
+          "duplexToStandardFormat",
+          "expandInterfaceList",
+          "expandInterfaceRange",
+          "getCommandOutputs",
+          "getDeviceRouteSpecifier",
+          "getDnsType",
+          "getHeaderAtIndex",
+          "getHeaderColumnCoordinates",
+          "getHeaderType",
+          "getMacOuiVer",
+          "getNativeVrfName",
+          "getNonTrivialSectionRows",
+          "getOutputSectionsAndRows",
+          "getStandardizedTunnelProtocol",
+          "getStdIntNameAndType",
+          "getStdVlanStatus",
+          "getSwitchportStdMode",
+          "getVrfAndVrfStd",
+          "getWirelessFrequency",
+          "intNameToStandardFormat",
+          "isMsgPresent",
+          "isVersionSupported",
+          "isVlanInList",
+          "isWlc",
+          "logFacilityToStandardFormat",
+          "mac2Oui",
+          "macToStandardFormat",
+          "mergeJsons",
+          "mgmtVrfName",
+          "normalizeHostname",
+          "parseTextPropsList",
+          "parseVlanIds",
+          "pushSection",
+          "routeSourceToStandardFormat",
+          "secondsBetweenTimeStamps",
+          "shouldStandardizeInterface",
+          "suspendError",
+          "timeStringToSec",
+          "toBitsPerSec",
+          "toBytes",
+          "toPktsPerSec",
+          "vlanIdListToIdAndRangeList",
+          "vlanListToString",
+          "vlanRangeListToIdList",
+          "vlanRangeStringToIdList",
+          "vlanStringToStdFormat"
+        ],
+        "source_ranges": [
+          {
+            "end": {
+              "column": 0,
+              "line": 1897
+            },
+            "kind": "source-range",
+            "source": "packages/discovery-shared/src/lib/helpers/general.ts",
+            "start": {
+              "column": 0,
+              "line": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "label": "constants.source",
+      "operation": "inspect_analysis_view",
+      "evidence_id": "ev_0f4cae727ab1be9f7cb23c3a16a7e1e062abc70f84f96c39f1fa2b9694fa481e",
+      "parent_evidence_id": "ev_3a6c091a303560c6ec7bfdbef08e999d7ff79a685a7ed3002dddbd7501910bc6",
+      "view": {
+        "kind": "item",
+        "collection": "modules",
+        "selector": {
+          "node_id": "jag_node_560c98ab20cc5582e8b427e4f04879557c1b6fe11b3a51f4bfa788bf3f2d6bba"
+        }
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "item": {
+        "node_id": "jag_node_560c98ab20cc5582e8b427e4f04879557c1b6fe11b3a51f4bfa788bf3f2d6bba",
+        "kind": "javascript-module",
+        "path": "packages/discovery-shared/src/lib/helpers/consts.ts",
+        "identity": {
+          "artifact_sha256": "4c5728e7dc3773cf5fe8e679da03800109b9553ee3011ebe106564d6e1fddbab",
+          "key": "37a7283549f59290a0d7bce3347f8a3c1a8681d0937aec3b3214bdeed30a7f38:packages/discovery-shared/src/lib/helpers/consts.ts",
+          "namespace": "source-module",
+          "stability": "artifact-version",
+          "strategy": "artifact-local-key"
+        },
+        "exports": [
+          "ciscoStandardIntNameList",
+          "dhcpRegex",
+          "frequencyTable",
+          "hpComwareStandardIntNameList",
+          "internalRegex",
+          "ipv4AddressOrMaskRegex",
+          "nativeVrfNameList",
+          "noStandardizeIntVendors",
+          "primaryRegex",
+          "protocolList",
+          "routeSourceList",
+          "secondaryRegex",
+          "slashRegex",
+          "standardIntNameList",
+          "standardIntNameVendorList",
+          "switchportModeRegexList",
+          "verToMacOuiList",
+          "vlanStatusRegexList",
+          "vlanStatusWordList"
+        ],
+        "source_ranges": [
+          {
+            "end": {
+              "column": 0,
+              "line": 997
+            },
+            "kind": "source-range",
+            "source": "packages/discovery-shared/src/lib/helpers/consts.ts",
+            "start": {
+              "column": 0,
+              "line": 1
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "source_observations": [
+    {
+      "claim": "IOS and IOS XE branches declare two ordered command strings with a shared optional pipe suffix. NX-OS has only the first bare command.",
+      "source_ids": [
+        "SRC-VLAN01",
+        "SRC-VLAN04"
+      ],
+      "command_candidates": [
+        "show vlan brief",
+        "show vlan-switch brief"
+      ],
+      "pipe_if_enabled": " | e #^$",
+      "pipe_if_disabled": ""
+    },
+    {
+      "claim": "The selected command and pipe helper gate on family; no numeric IOS XE release condition is declared in those paths. The initialization flag default and complete transport fallback semantics are outside this selected source scope.",
+      "source_ids": [
+        "SRC-VLAN01",
+        "SRC-VLAN04",
+        "SRC-VLAN07"
+      ]
+    },
+    {
+      "claim": "The source derives ID/name widths from a VLAN/Name/Status header, attempts fixed-column rows with name continuation and a second split name/status pattern, and produces ID/name/status/standardized status. Trailing port text is not emitted.",
+      "source_ids": [
+        "SRC-VLAN02",
+        "SRC-VLAN08"
+      ]
+    },
+    {
+      "claim": "The row schema admits ID, name, nonblank status, and standardized status active/inactive/unknown; shared VLAN range bounds are 1 and 4095.",
+      "source_ids": [
+        "SRC-VLAN03",
+        "SRC-VLAN06",
+        "SRC-VLAN09"
+      ]
+    },
+    {
+      "claim": "The status normalizer consults both exact words and regular expressions in a separate constants module. With no error callback it throws for unrecognized status; the VLAN parser invokes it without that callback.",
+      "source_ids": [
+        "SRC-VLAN02",
+        "SRC-VLAN05",
+        "SRC-VLAN10"
+      ]
+    }
+  ],
+  "atlas_contract": {
+    "parser": "parse_vlans",
+    "command_key": "vlans",
+    "command_candidates": [
+      "show vlan brief",
+      "show vlan-switch brief"
+    ],
+    "fallback_policy": "Advance only when a candidate is unsupported; do not hide timeout, authorization, or parse failures.",
+    "pipe_policy": "Use the directly observed disabled-flag branch, with no pipe suffix.",
+    "profile_policy": "IOS XE16.x and17.x are an Atlas bounded qualification policy, not a source-declared numeric version gate.",
+    "accepted_vlan_id_range": [
+      1,
+      4094
+    ],
+    "upstream_vlan_id_range": [
+      1,
+      4095
+    ],
+    "fields": {
+      "vlan_id": "integer1..4094",
+      "name": "observed string or null for explicitly blank name",
+      "status": "observed spelling of one bounded status token",
+      "status_normalized": "active|inactive|unknown",
+      "source_span": "inclusive one-based start_line/end_line"
+    },
+    "status_map": {
+      "active": "active",
+      "suspended": "inactive",
+      "act/lshut": "inactive",
+      "sus/lshut": "inactive",
+      "act/ishut": "inactive",
+      "sus/ishut": "inactive",
+      "act/unsup": "inactive",
+      "sus/unsup": "inactive"
+    },
+    "unknown_status": "Retain raw status, normalize to unknown, and emit a diagnostic; do not use upstream permissive regexes to guess a state.",
+    "empty_policy": "No rows means recognized=false, including header-only input; no explicit successful-empty grammar established.",
+    "duplicate_policy": "Retain all row observations; repeated IDs and conflicting known names/statuses produce diagnostics. Blank names are unknown, not conflicting values.",
+    "ports_policy": "No normalized port or membership fields. A header-labelled trailing column may be skipped, but full raw transcript remains the evidence. No empty/complete port-set claim.",
+    "boundary_policy": "Only a supported header starts a table. Auxiliary headings or unrelated text fence it. Malformed numeric rows fence the record. Split records require adjacent status. Name wrapping requires a filled prior name column and blank ID/status cells.",
+    "resource_policy": {
+      "maximum_line_characters": 4096,
+      "maximum_name_characters": 256,
+      "maximum_status_characters": 64,
+      "maximum_stored_diagnostics": 100,
+      "maximum_diagnostic_characters": 512,
+      "diagnostic_count": "complete",
+      "maximum_input_characters": 2000000,
+      "maximum_input_lines": 50000,
+      "maximum_accepted_rows": 4096,
+      "input_limit_handling": "Reject whole input with a counted diagnostic; do not emit clipped prefix records.",
+      "record_limit_handling": "Stop before next numeric record after4096 complete rows; diagnose omitted remaining input.",
+      "rejected_continuation_handling": "Invalidate a potentially continued full-column name when an aligned continuation line is rejected for length or control characters."
+    },
+    "status_token_policy": "Preserve the complete token beginning at the Status column even if it overruns the trailing Ports heading position; never clip it to a column fragment. More than64 characters is malformed, not a partial observed status."
+  },
+  "limitations": [
+    "Source-index hashes and byte lengths of10 recovered originals verified. Original carrier/source-map bytes are not revalidated; their index declarations do not prove complete appliance or version provenance.",
+    "Two fresh selected-source analyses cover10 files only. Unselected application modules and dynamic behavior remain outside scope. All imports are not resolved by REA, especially alias and extensionless TypeScript imports.",
+    "REA application coverage is partial and semantic coverage unknown. The first analysis retains5728 semantic unknowns; the constants follow-up retains510 and reports limited examination with an alias-selection parameter budget.",
+    "Static inspection and synthetic tests establish the bounded reconstruction contract, not device execution, full parser parity, complete VLAN membership, or hardware qualification.",
+    "Atlas tightens record boundaries, accepted VLAN range, status mapping, and resource bounds, and represents blank names as null; these are deliberate reconstruction policies."
+  ],
+  "verification": {
+    "focused_parser_tests": 33,
+    "focused_parser_result": "pass",
+    "demo_vlan_ids": [
+      1,
+      10,
+      20,
+      30
+    ],
+    "demo_diagnostic_count": 0,
+    "independent_critic_status": "pass:25 independent VLAN probes including final status-token clipping regression;59 combined VLAN/switchport probes",
+    "implementation_files": [
+      {
+        "path": "atlas_collector/vlans.py",
+        "sha256": "a6be3874e4077eac5660a3117e1614be357e94d5830254f8de3675e6264aec78"
+      },
+      {
+        "path": "tests/test_vlans.py",
+        "sha256": "be7ae9a84b18be6d125b76607a07a2c5621d056dc1892b20793e63c62f24ca2f"
+      }
+    ],
+    "independent_vlan_probe_count": 25,
+    "independent_combined_probe_count": 59,
+    "integration_review": "Profiles/dispatcher/observation tables match the narrowed contract. Rejected-parse diagnostic loss was reported and root corrected persistence and display; final-attempt diagnostic attribution was also reported for correction."
+  }
+}

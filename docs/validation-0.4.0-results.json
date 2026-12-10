@@ -1,0 +1,114 @@
+{
+  "release": "0.4.0",
+  "date": "2026-12-10",
+  "local": {
+    "release": "0.4.0",
+    "date": "2026-12-10",
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "tests_run": 336,
+    "failures": 0,
+    "errors": 0,
+    "skipped": [],
+    "duration_seconds": 12.244,
+    "suite_counts": {
+      "test_cdp": 31,
+      "test_core_adversarial": 50,
+      "test_delivery": 5,
+      "test_engine_integration": 25,
+      "test_inspector": 18,
+      "test_interfaces": 24,
+      "test_inventory": 32,
+      "test_preparation": 12,
+      "test_resume_identity": 25,
+      "test_switchport": 42,
+      "test_terminal": 26,
+      "test_transport": 13,
+      "test_vlans": 33
+    },
+    "package_unchanged_during_tests": true,
+    "package_files": {
+      "atlas_collector/__init__.py": "5439bbc766a5cafe3c59dd0110d9a4a0c54351262e49e05e57967a3f4b42f8fd",
+      "atlas_collector/__main__.py": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4",
+      "atlas_collector/build_identity.py": "1fabe8c48b2390d373c910a18897a1a649f943b6eb5d0fbec47ef28123f97c61",
+      "atlas_collector/cdp.py": "c5a7ea925b5f1433ed3e272d7c30314b675a07fafd5db307db2e16cb28975c5f",
+      "atlas_collector/cli.py": "aa0a8c73ddeb812b07a5de16174ff5adfe3fc214781f691a876e850e67b141c5",
+      "atlas_collector/config.py": "16f36a66d0e9b3473f8c183dd5c1470eabfe3c5e03a0c4366719ab3b0a1a9ca9",
+      "atlas_collector/contracts.py": "f0d0f42dce4212f8626605466a5a03376874d86432e5d17de949fa4d1f3d7370",
+      "atlas_collector/demo.py": "366d8c75a7ab3c10e4d2bb97fb0e7e49925a18c77b5d16e455b9bd51a4a02e5a",
+      "atlas_collector/engine.py": "77a951f74bd1c1d28e4def6bb9ce1da297c0d0bd2d9a37998ec69f2f96822101",
+      "atlas_collector/evidence.py": "d74690b2bf1281259c3b7df97abc8cb0c1ef5947da7d6192c5fe2bf3acdb1b1a",
+      "atlas_collector/inspector.py": "819a72976c81a943ca682307115933d0bfd45087a3cab19cc2457b8ef183d8f5",
+      "atlas_collector/interfaces.py": "a584b784a9c3aca72097b27f205a01012fc7ec11ef9b0c0dcba49e9217b7debd",
+      "atlas_collector/inventory.py": "8e6f9c6fd5d5f2cb153abc11754bd6a26ff1c6e154c8c90b2900560caa5f604e",
+      "atlas_collector/parsers.py": "2a0ddced1a31d41eb7ffd60aaa55163a41424887d25d4f1e24d4befdf69016ef",
+      "atlas_collector/preparation.py": "69c65e1622f208e14850ed7d0e71bca5919495ebde171ba86862cba89a10b0c5",
+      "atlas_collector/profiles.py": "60ea1287a27408c3500712574534248e60c75dd417d4340a782ce8e5c98a7ee5",
+      "atlas_collector/scope.py": "462cf0c1a325d3e772a4d2588c5ce7e480a78cb056c1e34e2446cbe86e0e13ec",
+      "atlas_collector/state.py": "6fecfc5d68b78ab10b0c023568157f5319e36a63ab780e7effafc7856838a0ec",
+      "atlas_collector/switchport.py": "fab3d22f652ec2457bae0f6f61278f6df8485d84190712759516f7206c2bb52f",
+      "atlas_collector/terminal.py": "a6bd3101de826e08eb35560d041da347db3107c64e87016e1a1642b56c305215",
+      "atlas_collector/transport.py": "b937b7f92858e04cd206c82293be371e662955b3e9166322381ae222a0526c8c",
+      "atlas_collector/vlans.py": "a6be3874e4077eac5660a3117e1614be357e94d5830254f8de3675e6264aec78"
+    },
+    "successful": true
+  },
+  "demo": {
+    "snapshot_id": "6cb5dc2ccf8d4815b9359ad67a841fce",
+    "status": "partial",
+    "counts": {
+      "cancelled": 0,
+      "complete": 2,
+      "failed": 0,
+      "leased": 0,
+      "partial": 0,
+      "queued": 0,
+      "unsupported": 1
+    },
+    "command_records": 21,
+    "command_attempts": 23,
+    "manifest_files": 51,
+    "rows_by_device": {
+      "192.0.2.1": {
+        "arp": 2,
+        "cdp": 1,
+        "interfaces": 3,
+        "inventory": 3,
+        "lldp": 1,
+        "mac": 2,
+        "switchport": 2,
+        "vlans": 4
+      },
+      "192.0.2.2": {
+        "arp": 0,
+        "cdp": 1,
+        "interfaces": 3,
+        "inventory": 3,
+        "lldp": 1,
+        "mac": 2,
+        "switchport": 2,
+        "vlans": 4
+      },
+      "192.0.2.3": {}
+    },
+    "html_bytes": 98091,
+    "html_sha256": "a76fe81c3387e433b47c30c2098c259d1c1aa5be8f0e4975d75615f44f161603",
+    "expected_exit_code": 2,
+    "manifest_verified": true,
+    "verified_files": 51,
+    "javascript_syntax": "passed"
+  },
+  "independent_review": {
+    "parser_checks": 59,
+    "replay_and_attribution_checks": 17,
+    "all_passed": true
+  },
+  "hosted_ci": {
+    "status": "pending_publication"
+  },
+  "release_guard": {
+    "status": "passed",
+    "intended_files": 69,
+    "findings": 0
+  }
+}

@@ -1,6 +1,6 @@
 # Architecture and lifecycle
 
-Atlas Collection Engine 0.3.0 implements a working collection path: permitted address → trusted session → device identification → session preparation → command plan → captured evidence → parsed observations → neighbor candidates → saved snapshot. The offline demo uses this path with synthetic device responses. Live mode substitutes an SSH transport.
+Atlas Collection Engine 0.4.0 implements a working collection path: permitted address → trusted session → device identification → session preparation → command plan → captured evidence → parsed observations → neighbor candidates → saved snapshot. The offline demo uses this path with synthetic device responses. Live mode substitutes an SSH transport.
 
 The implemented collection profile covers a small Cisco IOS XE output subset. It is an engineering preview. Recognizing IOS, IOS XR or NX-OS does not enable collection for those families. The exact operator commands and installation requirements are in the [README](../README.md).
 
@@ -64,7 +64,7 @@ Both the observation plan and the session-preparation allowlist are validated be
 
 A framed empty response accepts the setup. Unsupported, denied, or nonempty responses keep the bounded pager path and make the outcome partial. An unsafe terminal outcome invalidates the session and skips subsequent observations. Success does not disable pager, byte, or time limits. Source dispatch, optional task metadata, and timeout propagation are documented in [REA-SESSION-INVENTORY.md](REA-SESSION-INVENTORY.md).
 
-The observation plan contains six feature collectors after identification and preparation:
+The observation plan contains eight feature collectors after identification and preparation:
 
 | Feature | Commands in order | Result treatment |
 |---|---|---|
@@ -74,6 +74,8 @@ The observation plan contains six feature collectors after identification and pr
 | Interfaces | `show interfaces` | Preserve explicit state and selected observed facts; no admin-up or output-drop-unit inference. |
 | CDP | `show cdp neighbors detail` | Require a complete neighbor record and preserve address roles; share the address queue with LLDP. |
 | Inventory | `show inventory` | Preserve complete component observations, unknown values and source spans; diagnose incomplete or conflicting records. |
+| Switchports | `show interface switchport` | Keep operational mode, encapsulation provenance and separate VLAN fields; reject incomplete allowed lists. |
+| VLANs | `show vlan brief`, then `show vlan-switch brief` | Unsupported syntax alone permits fallback; normalize ID/name/status without claiming port membership. |
 
 The planner checks duplicate keys, missing dependencies, cycles and unsafe command text. Its current common prerequisite is the identity result. This release has a small static plan; it does not implement the reference engine's full dependency catalog, shared distributed cache, or dynamic VRF command expansion.
 
@@ -123,7 +125,7 @@ An existing address is not collected again merely because another neighbor repor
 Run:
 
 ```bash
-python -m atlas_collector demo --output runs/demo-v030
+python -m atlas_collector demo --output runs/demo-v040
 ```
 
 The fixtures are authored examples in [demo.py](../atlas_collector/demo.py). Replay uses the same terminal reader as live SSH, including echo and prompt handling. No device socket opens. The following is the logical journey; concurrent events can interleave.
@@ -143,7 +145,7 @@ A partial demo result is intentional. It shows that the application does not cla
 
 ## 6. How the reconstruction uses REA
 
-The initial reconstruction is recorded in [REA-BEHAVIOR-CONTRACT.md](REA-BEHAVIOR-CONTRACT.md), [rea-run-receipts.json](rea-run-receipts.json), and [source-id-map.json](source-id-map.json). The 0.2.0 interface/CDP extension is recorded in [REA-INTERFACES-CDP.md](REA-INTERFACES-CDP.md). Current 0.3.0 preparation/inventory evidence is recorded in [REA-SESSION-INVENTORY.md](REA-SESSION-INVENTORY.md) and its linked receipts. These records link implementation labels to source anchors, paths, hashes, coverage limits and deliberate design choices.
+The initial reconstruction is recorded in [REA-BEHAVIOR-CONTRACT.md](REA-BEHAVIOR-CONTRACT.md), [rea-run-receipts.json](rea-run-receipts.json), and [source-id-map.json](source-id-map.json). The 0.2.0 interface/CDP extension is recorded in [REA-INTERFACES-CDP.md](REA-INTERFACES-CDP.md); 0.3.0 preparation/inventory is in [REA-SESSION-INVENTORY.md](REA-SESSION-INVENTORY.md). Current switchport/VLAN evidence is in [REA-SWITCHPORT-VLANS.md](REA-SWITCHPORT-VLANS.md) and its linked receipts. These records link implementation labels to source anchors, paths, hashes, coverage limits and deliberate design choices.
 
 | Retained source observation | Choice in this independent engine |
 |---|---|
@@ -154,7 +156,7 @@ The initial reconstruction is recorded in [REA-BEHAVIOR-CONTRACT.md](REA-BEHAVIO
 | Scope filtering, recursive candidates and attempt-aware redelivery exist. | Explicit scope plus atomic SQLite claims, lease tokens and minimum-depth relaxation. |
 | Nonfatal defaults and completion barriers can obscure failure distinctions. | Preserve partial/unknown results and distinguish accepted artifacts from final presentation. |
 
-The original 0.1.0 report names an `ipf-discovery_8.2.0+329_amd64` carrier; its three analyses examined 15 selected recovered files. That is historical evidence. The current 0.3.0 extension ran three fresh analyses over 13 distinct selected source files, including an expanded inventory dependency pass. Semantic status remains unknown, and original carrier/map bytes were absent from the recovery archive. None of these counts establishes a full 8.2.6 appliance audit. Recovered proprietary source and full private REA records are not part of this repository.
+The original 0.1.0 report names an `ipf-discovery_8.2.0+329_amd64` carrier; its three analyses examined 15 selected recovered files. The 0.3.0 extension ran three fresh analyses over 13 distinct selected source files, including an expanded inventory dependency pass. The 0.4.0 receipts separately identify their selected source scope. Semantic status remains unknown, and original carrier/map bytes were absent from the recovery archive. None of these counts establishes a full 8.2.6 appliance audit. Recovered proprietary source and full private REA records are not part of this repository.
 
 ## 7. Operational boundary
 
@@ -162,7 +164,7 @@ Use one collector process per output directory. Atomic claims were tested across
 
 Only the implemented output forms are parsed. There is no complete VRF model, controller API client, credential rotation, virtual-context scheduler, chassis deduplication, topology graph, packet-path engine, or Windows executable bundle. There is no global disk quota, encrypted evidence store, or production-scale performance qualification. The inspector limits inline raw/text content; retained original files remain available when that display budget is exceeded.
 
-Read [VALIDATION-0.3.0.md](VALIDATION-0.3.0.md) for the current executed checks and [ROADMAP.md](ROADMAP.md) for qualification gates.
+Read [VALIDATION-0.4.0.md](VALIDATION-0.4.0.md) for the current executed checks and [ROADMAP.md](ROADMAP.md) for qualification gates.
 
 ## 0.2.0 interface and CDP extension
 
@@ -171,3 +173,11 @@ See [REA-INTERFACES-CDP.md](REA-INTERFACES-CDP.md) for the two additional static
 ## 0.3.0 session preparation and inventory extension
 
 [REA-SESSION-INVENTORY.md](REA-SESSION-INVENTORY.md) records fresh selected-source analyses and the directly checked initialization/command/parser contracts. The exact session command stays separate from the show-command DAG. Framing success and preparation acceptance are separate states. Hardware inventory uses an independently written record parser with explicit unknown values and bounded diagnostics. The source parser's false-empty guard and subinterface-based deduplication are deliberately not reproduced. No inventory-derived chassis merging or health/availability inference is added.
+
+## 0.4.0 switchport and VLAN extension
+
+[REA-SWITCHPORT-VLANS.md](REA-SWITCHPORT-VLANS.md) defines two more independent observations. The original Layer 2 task requires interface data and treats switchport data as optional before joining them; Atlas retains the command outputs separately and does not claim to implement that complete join. Both new observation commands therefore require qualified identity, and neither creates a discovery candidate.
+
+The switchport parser records encapsulation provenance, unknown values, source spans and conflicts. It retains `all` symbolically and materializes only bounded explicit VLAN lists. Truncation, malformed ranges and contradictory observations remain visible. The VLAN parser uses observed column positions, adjacent continuation rules and explicit table barriers. It exposes names and status, not port membership. Both return the common parsed envelope, so the existing engine handles successful, partial and unknown parses through the same raw-evidence and fenced-acceptance boundaries.
+
+The offline inspector renders these observations as tables. Each table links to its source command, and each row carries decoded-body line references. Incomplete lists and unknown fields remain visible. The original parsed JSON, diagnostics, command bytes and hashes are available in the same view.

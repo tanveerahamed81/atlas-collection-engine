@@ -1,0 +1,969 @@
+{
+  "schema": "atlas.rea.switchport-reconstruction.v1",
+  "date": "2026-12-10",
+  "release": "0.4.0",
+  "scope": "Selected recovered Cisco IOS/IOS XE switchport source and direct helper/task/schema dependencies; static analysis only.",
+  "input_archive": {
+    "filename": "IP_Fabric_Appliance_Recovery_v20.zip",
+    "sha256": "ed668874d5463ee158de4c19c810e14faff6ef7a4e1c8ce583ef02d20bbf1763"
+  },
+  "source_index": {
+    "member": "baseline_v9/v9/recovered/source-index.json",
+    "sha256": "175473dd40cadb219e683459bed3abcd9e085e6e1df5b511d70e60ec6f7b9a04",
+    "comparison": "Each selected original source member SHA256 and byte length matches its unique recovered index record."
+  },
+  "provenance_limits": [
+    "Carrier and source-map hashes are declarations in the supplied recovered index; original carrier/map bytes are unavailable for re-derivation.",
+    "Recovered code and complete REA Evidence remain private; this receipt contains identities and paraphrases only.",
+    "No original vendor code, appliance, SSH endpoint or external network was executed or contacted.",
+    "Selected source evidence does not establish a new appliance release number, whole-product coverage, live hardware qualification or runtime equivalence."
+  ],
+  "rea": {
+    "package": "rea-agents",
+    "package_version": "6.10.1",
+    "skill_metadata_version": "63",
+    "entrypoint": "scripts/rea.mjs",
+    "entrypoint_sha256": "029dbe9918c9af46f724915f255c94712b53afb8707a829fea35527a4d6a5576",
+    "workflow": "Fresh selected-source summary analysis with complete private bundles, then retained reference, item, coverage and asset views. No identical producer analysis was repeated."
+  },
+  "sources": [
+    {
+      "id": "SRC-SWP01",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/switchport/index.js",
+      "bytes": 4427,
+      "sha256": "124833f39451e262b353efdfe3d8f3fd722077b8b58bb56fc1bf6e79fd0d6226",
+      "source_index": 6877,
+      "source_index_verified": true,
+      "map_sha256_declared": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256_declared": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "map_occurrence": 1851,
+      "carrier_path_declared": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "anchors": [
+        {
+          "start_line": 33,
+          "end_line": 60,
+          "contract": "Cisco family command selection; IOS and IOS XE use the shared pipe helper."
+        },
+        {
+          "start_line": 62,
+          "end_line": 85,
+          "contract": "IOS and IOS XE select the IOS parser."
+        },
+        {
+          "start_line": 87,
+          "end_line": 104,
+          "contract": "Only the SG branch adds interfaceStatus dependency."
+        },
+        {
+          "start_line": 123,
+          "end_line": 150,
+          "contract": "Command execution obtains isPipeEnabled from initialization dependencies."
+        }
+      ],
+      "source_line_count": 150
+    },
+    {
+      "id": "SRC-SWP02",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/switchport/parse/ios/index.js",
+      "bytes": 1435,
+      "sha256": "14cb23e100b3bc1a8bbb027da34599280cf6551684af1bb58cd5ed043c71d0ec",
+      "source_index": 6871,
+      "source_index_verified": true,
+      "map_sha256_declared": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256_declared": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "map_occurrence": 1851,
+      "carrier_path_declared": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "anchors": [
+        {
+          "start_line": 7,
+          "end_line": 47,
+          "contract": "Name sections form record boundaries; empty fact objects are not emitted; relevant unmatched output is reported."
+        }
+      ],
+      "source_line_count": 47
+    },
+    {
+      "id": "SRC-SWP03",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/switchport/parse/ios/parse.js",
+      "bytes": 3545,
+      "sha256": "7e73beb8d48b5c146f06cfc9d2b47b315f55997dbbc60e5d4d85e03b29db6c37",
+      "source_index": 6870,
+      "source_index_verified": true,
+      "map_sha256_declared": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256_declared": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "map_occurrence": 1851,
+      "carrier_path_declared": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "anchors": [
+        {
+          "start_line": 10,
+          "end_line": 106,
+          "contract": "Operational mode, administrative and operational encapsulation, access/native/voice VLAN and trunk-list labels are parsed; trunk continuation lines are consumed."
+        }
+      ],
+      "source_line_count": 106
+    },
+    {
+      "id": "SRC-SWP04",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/switchport/validate.ts",
+      "bytes": 2059,
+      "sha256": "57d5976ad4c5fc08d2b8c71a21a78b1b5c296e05788c7638e4370017498e82a5",
+      "source_index": 6869,
+      "source_index_verified": true,
+      "map_sha256_declared": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256_declared": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "map_occurrence": 1851,
+      "carrier_path_declared": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "anchors": [
+        {
+          "start_line": 9,
+          "end_line": 47,
+          "contract": "Switchport shape, mode-dependent required VLAN fields and paired trunk representations are validated."
+        }
+      ],
+      "source_line_count": 64
+    },
+    {
+      "id": "SRC-SWP05",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/helpers.js",
+      "bytes": 15539,
+      "sha256": "84b50f0165587a8223d2c0089746354818e2140ef5e4ab15a3f3e4d9deb76dac",
+      "source_index": 3402,
+      "source_index_verified": true,
+      "map_sha256_declared": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256_declared": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "map_occurrence": 1851,
+      "carrier_path_declared": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "anchors": [
+        {
+          "start_line": 12,
+          "end_line": 24,
+          "contract": "Explicitly disabled pipe mode yields an empty suffix; enabled IOS and IOS XE add a filter."
+        }
+      ],
+      "source_line_count": 511
+    },
+    {
+      "id": "SRC-SWP06",
+      "logical_path": "packages/discovery-shared/src/lib/helpers/general.ts",
+      "bytes": 62769,
+      "sha256": "8fde8ea9042e6b8a7ba241cbcaefeae3334a073b77290ff530ba700ecee5eb00",
+      "source_index": 0,
+      "source_index_verified": true,
+      "map_sha256_declared": "16e8adfae36a53ee56fc3da994290c376ade41159c6f93bb5f180d264e50aa90",
+      "carrier_sha256_declared": "3a9f2cbdd22cdd9fa5b146f192f7ada6429d84844215cbbcbee7db32c2bf991b",
+      "map_occurrence": 4039,
+      "carrier_path_declared": "./opt/ipf-migrate/lib/standalone.js",
+      "anchors": [
+        {
+          "start_line": 56,
+          "end_line": 77,
+          "contract": "Mode normalization uses the ordered shared mode mapping, otherwise reports unknown."
+        },
+        {
+          "start_line": 1386,
+          "end_line": 1419,
+          "contract": "None normalizes to an empty trunk representation; Cisco except ACI ALL normalizes to1..4094."
+        },
+        {
+          "start_line": 1443,
+          "end_line": 1495,
+          "contract": "VLAN IDs/ranges are extracted; reversed original ranges are reordered."
+        }
+      ],
+      "source_line_count": 1896
+    },
+    {
+      "id": "SRC-SWP07",
+      "logical_path": "packages/discovery-shared/src/lib/helpers/consts.ts",
+      "bytes": 29618,
+      "sha256": "4c5728e7dc3773cf5fe8e679da03800109b9553ee3011ebe106564d6e1fddbab",
+      "source_index": 0,
+      "source_index_verified": true,
+      "map_sha256_declared": "ba62d2c935bd9df8db3f409ab55e8eced668a409d64c2e4e27dc1341dc94d496",
+      "carrier_sha256_declared": "3a9f2cbdd22cdd9fa5b146f192f7ada6429d84844215cbbcbee7db32c2bf991b",
+      "map_occurrence": 4038,
+      "carrier_path_declared": "./opt/ipf-migrate/lib/standalone.js",
+      "anchors": [
+        {
+          "start_line": 9,
+          "end_line": 19,
+          "contract": "Ordinary access/trunk rules exclude private, tunnel, fabric, FEX, VNTag and down modes."
+        },
+        {
+          "start_line": 36,
+          "end_line": 59,
+          "contract": "Ordered mode categories preserve specialized switchport modes."
+        }
+      ],
+      "source_line_count": 996
+    },
+    {
+      "id": "SRC-SWP08",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/tasks/l2Interfaces/cisco/index.js",
+      "bytes": 3288,
+      "sha256": "ebe78ccc7ac57e623efd98ff435c81f17564eadc8e915272eb4f67f1d370ea07",
+      "source_index": 6953,
+      "source_index_verified": true,
+      "map_sha256_declared": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256_declared": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "map_occurrence": 1851,
+      "carrier_path_declared": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "anchors": [
+        {
+          "start_line": 48,
+          "end_line": 58,
+          "contract": "Cisco IOS and IOS XE use the IOS result mapping."
+        },
+        {
+          "start_line": 84,
+          "end_line": 97,
+          "contract": "Cisco IOS and IOS XE use the IOS dependency collector."
+        }
+      ],
+      "source_line_count": 117
+    },
+    {
+      "id": "SRC-SWP09",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/tasks/l2Interfaces/cisco/ios/index.js",
+      "bytes": 64,
+      "sha256": "993efc215cb4f65720354156c95963f628fa8ddd4af2fbf66fd825e2af967eb2",
+      "source_index": 6905,
+      "source_index_verified": true,
+      "map_sha256_declared": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256_declared": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "map_occurrence": 1851,
+      "carrier_path_declared": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "anchors": [
+        {
+          "start_line": 1,
+          "end_line": 2,
+          "contract": "IOS task module exports dependency selection and result mapping."
+        }
+      ],
+      "source_line_count": 2
+    },
+    {
+      "id": "SRC-SWP10",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/tasks/l2Interfaces/cisco/ios/getDependencies.js",
+      "bytes": 437,
+      "sha256": "dff1c68ec3dbb17ff32388d699063069a457507e6752dbee7a503c5d9c39fcf8",
+      "source_index": 6903,
+      "source_index_verified": true,
+      "map_sha256_declared": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256_declared": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "map_occurrence": 1851,
+      "carrier_path_declared": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "anchors": [
+        {
+          "start_line": 1,
+          "end_line": 13,
+          "contract": "IOS task requests showInterfaces as fatal and switchport as a nonfatal dependency."
+        }
+      ],
+      "source_line_count": 13
+    },
+    {
+      "id": "SRC-SWP11",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/tasks/l2Interfaces/cisco/ios/mapResult.js",
+      "bytes": 884,
+      "sha256": "42770942ed03d1d60ff982f95afb6f2b8e72f1a100f7da2c8e9ba83f6f372f91",
+      "source_index": 6904,
+      "source_index_verified": true,
+      "map_sha256_declared": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256_declared": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "map_occurrence": 1851,
+      "carrier_path_declared": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "anchors": [
+        {
+          "start_line": 5,
+          "end_line": 25,
+          "contract": "Switchport observations join interface observations by standardized name; WLC CAPWAP interfaces are filtered in this upstream task."
+        }
+      ],
+      "source_line_count": 25
+    },
+    {
+      "id": "SRC-SWP12",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/tasks/l2Interfaces/validate.js",
+      "bytes": 8040,
+      "sha256": "de4e1b31fc9a38c2ab5a17eea62638db55115fd0b7bcadc275fbf7f6330890e7",
+      "source_index": 3587,
+      "source_index_verified": true,
+      "map_sha256_declared": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256_declared": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "map_occurrence": 1851,
+      "carrier_path_declared": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "anchors": [
+        {
+          "start_line": 52,
+          "end_line": 71,
+          "contract": "Published task mode enumeration and stringified VLAN representation."
+        }
+      ],
+      "source_line_count": 224
+    },
+    {
+      "id": "SRC-SWP13",
+      "logical_path": "packages/discovery-shared/src/lib/zodSchemasV4.ts",
+      "bytes": 11457,
+      "sha256": "7386e41d35381cbab2d780638a88d0b068862af1f8c1093a4fd64e1c8d5f76e9",
+      "source_index": 2652,
+      "source_index_verified": true,
+      "map_sha256_declared": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256_declared": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "map_occurrence": 1851,
+      "carrier_path_declared": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "anchors": [
+        {
+          "start_line": 20,
+          "end_line": 33,
+          "contract": "Shared VLAN schema permits zero through4095; the original switchport schema uses this permissive schema."
+        }
+      ],
+      "source_line_count": 337
+    }
+  ],
+  "analysis_runs": [
+    {
+      "label": "rea-switchport",
+      "operation": "analyze_javascript_application",
+      "authority": "shipped-artifact",
+      "parent_evidence_id": "ev_53587e28aff964feddcda852dfb319e25a2ab1a83e30bb4969d0e56983f0f6f4",
+      "summary_evidence_id": "ev_32520462d5b5cdc1939e539232eecb5b8f947a8da9e1a3e86c0a6a5b9fa696e1",
+      "tree_sha256": "8e4a57ec5577a82b3b53eadfef3bdb314a5c560bcbf011d337c66bc2d593d1dc",
+      "selected_source_ids": [
+        "SRC-SWP01",
+        "SRC-SWP02",
+        "SRC-SWP03",
+        "SRC-SWP04",
+        "SRC-SWP05",
+        "SRC-SWP06",
+        "SRC-SWP07",
+        "SRC-SWP08",
+        "SRC-SWP09",
+        "SRC-SWP10",
+        "SRC-SWP11",
+        "SRC-SWP12"
+      ],
+      "statistics": {
+        "relevant_files": 13,
+        "nested_asar_containers": 0,
+        "text_bytes_read": 132105,
+        "invalid_utf8_files": 0,
+        "parsed_javascript_files": 12,
+        "skipped_javascript_files": 0,
+        "visited_ast_nodes": 14150,
+        "findings": 298,
+        "modules": 0,
+        "parse_failures": 0
+      },
+      "coverage": {
+        "static_sources": {
+          "sources": 13,
+          "unmeasured_sources": 0,
+          "syntax": {
+            "complete": 12,
+            "recovered": 0,
+            "failed": 0,
+            "not-examined": 1
+          },
+          "semantics": {
+            "unknown_sources": 1,
+            "unexamined_sources": 1
+          },
+          "examination": {
+            "complete": 11,
+            "limited": 1,
+            "not-examined": 1
+          },
+          "electron_applicability": {
+            "observed": 0,
+            "unknown": 13
+          }
+        },
+        "application": {
+          "status": "partial",
+          "truncated": false,
+          "omitted_count": null,
+          "limits": []
+        },
+        "semantic": {
+          "status": "partial",
+          "truncated": false,
+          "omitted_nodes": null,
+          "omitted_relations": null,
+          "limits": [],
+          "controls": [
+            {
+              "control_kind": "parameter",
+              "parameter": "semantic_precision.alias_selections",
+              "effective_value": 512,
+              "unit": "count",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "default_value": 512,
+              "applies_at": "next_call"
+            }
+          ],
+          "families": [
+            {
+              "family": "boundary",
+              "status": "partial",
+              "retained_relations": 65,
+              "omitted_relations": null,
+              "unknown_count": 1
+            },
+            {
+              "family": "call-flow",
+              "status": "partial",
+              "retained_relations": 208,
+              "omitted_relations": null,
+              "unknown_count": 961
+            },
+            {
+              "family": "child-process",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": null,
+              "unknown_count": 1
+            },
+            {
+              "family": "closure",
+              "status": "partial",
+              "retained_relations": 486,
+              "omitted_relations": null,
+              "unknown_count": 1
+            },
+            {
+              "family": "configuration",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": null,
+              "unknown_count": 1
+            },
+            {
+              "family": "data-flow",
+              "status": "partial",
+              "retained_relations": 6481,
+              "omitted_relations": null,
+              "unknown_count": 3142
+            },
+            {
+              "family": "event",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": null,
+              "unknown_count": 1
+            },
+            {
+              "family": "object-flow",
+              "status": "partial",
+              "retained_relations": 2489,
+              "omitted_relations": null,
+              "unknown_count": 967
+            },
+            {
+              "family": "promise-ownership",
+              "status": "partial",
+              "retained_relations": 10,
+              "omitted_relations": null,
+              "unknown_count": 9
+            },
+            {
+              "family": "request",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": null,
+              "unknown_count": 1
+            },
+            {
+              "family": "resource-lifecycle",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": null,
+              "unknown_count": 1
+            },
+            {
+              "family": "timer",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": null,
+              "unknown_count": 1
+            }
+          ]
+        },
+        "application_unknowns": 1,
+        "semantic_unknowns": 5087
+      },
+      "private_bundle": {
+        "filename": "rea-switchport.evidence.json",
+        "sha256": "bc0f812077e198d75d06afd3ff69cd671846e34c045703858ab6c6413ed7e0f7",
+        "bytes": 22681232,
+        "contains_recovered_source": true
+      },
+      "limitations": [
+        "Boundary extraction covers unshadowed JSON/global coercions plus parse and validation method candidates.",
+        "Caller-selected source analysis leaves 1 inventoried files outside analysis scope. Inventory identity covers the complete artifact; relationships through unselected sources remain unknown.",
+        "Child-process extraction covers asynchronous node:child_process creation, literal argv/env/stdio options, exit/error listeners, and kill signals.",
+        "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+        "Configuration extraction covers process.env, process.argv, node:fs reads, and direct logical defaults.",
+        "Event extraction covers EventEmitter-style literal registrations, removals, and dispatch candidates; dynamic names remain unknown.",
+        "Function fingerprints are static candidates; equal digests can remain ambiguous and do not prove behavioral equivalence.",
+        "Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.",
+        "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+        "Local data flow does not claim control-flow-sensitive reaching definitions or arbitrary dynamic property resolution.",
+        "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+        "Request extraction covers fetch, WebSocket, node:http/node:https construction, direct option fields, and exact local response consumers.",
+        "Resource extraction covers built-in filesystem/network acquisition and exact local close/destroy/end handles.",
+        "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+        "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+        "The semantic graph contains static syntax observations and conservative relationship candidates; it does not claim runtime execution.",
+        "Timer extraction covers global or node:timers scheduling and exact local-handle cancellation.",
+        "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code."
+      ]
+    },
+    {
+      "label": "rea-switchport-schema",
+      "operation": "analyze_javascript_application",
+      "authority": "shipped-artifact",
+      "parent_evidence_id": "ev_0ddec6371186ef944c01e10483250c27bc87b25fabc907c1f1225a9b7a6eeb6c",
+      "summary_evidence_id": "ev_73f13f0db9d892dd38b6d09c54a37e318c69174aae5840d5ba2a72322467adf0",
+      "tree_sha256": "a8d244109927f29b92f4676f2bb6f4e78ad5a545c11cb6cba7b1cac7fb1d84f3",
+      "selected_source_ids": [
+        "SRC-SWP13"
+      ],
+      "statistics": {
+        "relevant_files": 1,
+        "nested_asar_containers": 0,
+        "text_bytes_read": 11457,
+        "invalid_utf8_files": 0,
+        "parsed_javascript_files": 1,
+        "skipped_javascript_files": 0,
+        "visited_ast_nodes": 1428,
+        "findings": 77,
+        "modules": 0,
+        "parse_failures": 0
+      },
+      "coverage": {
+        "static_sources": {
+          "sources": 1,
+          "unmeasured_sources": 0,
+          "syntax": {
+            "complete": 1,
+            "recovered": 0,
+            "failed": 0,
+            "not-examined": 0
+          },
+          "semantics": {
+            "unknown_sources": 0,
+            "unexamined_sources": 0
+          },
+          "examination": {
+            "complete": 1,
+            "limited": 0,
+            "not-examined": 0
+          },
+          "electron_applicability": {
+            "observed": 0,
+            "unknown": 1
+          }
+        },
+        "application": {
+          "status": "complete",
+          "truncated": false,
+          "omitted_count": 0,
+          "limits": []
+        },
+        "semantic": {
+          "status": "unknown",
+          "truncated": false,
+          "omitted_nodes": 0,
+          "omitted_relations": 0,
+          "limits": [],
+          "families": [
+            {
+              "family": "boundary",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "call-flow",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 112
+            },
+            {
+              "family": "child-process",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "closure",
+              "status": "partial",
+              "retained_relations": 18,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "configuration",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "data-flow",
+              "status": "partial",
+              "retained_relations": 481,
+              "omitted_relations": 0,
+              "unknown_count": 243
+            },
+            {
+              "family": "event",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "object-flow",
+              "status": "partial",
+              "retained_relations": 86,
+              "omitted_relations": 0,
+              "unknown_count": 126
+            },
+            {
+              "family": "promise-ownership",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "request",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "resource-lifecycle",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "timer",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            }
+          ]
+        },
+        "application_unknowns": 0,
+        "semantic_unknowns": 481
+      },
+      "private_bundle": {
+        "filename": "rea-switchport-schema.evidence.json",
+        "sha256": "51674766abcc2c13529ff5313253391909ac79bd2d524cf33549ad51fb80ff28",
+        "bytes": 1919075,
+        "contains_recovered_source": true
+      },
+      "limitations": [
+        "Boundary extraction covers unshadowed JSON/global coercions plus parse and validation method candidates.",
+        "Child-process extraction covers asynchronous node:child_process creation, literal argv/env/stdio options, exit/error listeners, and kill signals.",
+        "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+        "Configuration extraction covers process.env, process.argv, node:fs reads, and direct logical defaults.",
+        "Event extraction covers EventEmitter-style literal registrations, removals, and dispatch candidates; dynamic names remain unknown.",
+        "Function fingerprints are static candidates; equal digests can remain ambiguous and do not prove behavioral equivalence.",
+        "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+        "Local data flow does not claim control-flow-sensitive reaching definitions or arbitrary dynamic property resolution.",
+        "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+        "Request extraction covers fetch, WebSocket, node:http/node:https construction, direct option fields, and exact local response consumers.",
+        "Resource extraction covers built-in filesystem/network acquisition and exact local close/destroy/end handles.",
+        "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+        "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+        "The semantic graph contains static syntax observations and conservative relationship candidates; it does not claim runtime execution.",
+        "Timer extraction covers global or node:timers scheduling and exact local-handle cancellation.",
+        "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code."
+      ]
+    }
+  ],
+  "retained_views": [
+    {
+      "filename": "view-all-assets.result.json",
+      "evidence_id": "ev_ac58a28dc89797cbd7baf87f8b6ab450ab66f36203e16c538abebfd9db2b95a6",
+      "parent_evidence_id": "ev_53587e28aff964feddcda852dfb319e25a2ab1a83e30bb4969d0e56983f0f6f4",
+      "kind": "javascript",
+      "coverage": {
+        "status": "page",
+        "examined": 13,
+        "total": 13,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "sha256": "3d970eea53496b3add439f5f6b3cd9c1964b5253a74c2c0b36272128715c0572",
+      "private": true
+    },
+    {
+      "filename": "view-command-item.result.json",
+      "evidence_id": "ev_6ac44a8b77682641be600fbe9de27af00162f74c6ef078f3a2ec485a4b16cda0",
+      "parent_evidence_id": "ev_53587e28aff964feddcda852dfb319e25a2ab1a83e30bb4969d0e56983f0f6f4",
+      "kind": "item",
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "sha256": "f263bbd2fb444718d09628cdbb1797f5bd15c678c40a5d31d85ab54fc74da317",
+      "private": true
+    },
+    {
+      "filename": "view-command-refs.result.json",
+      "evidence_id": "ev_3c48597775fb44146e872c71e5b89ba6ea7625572ad197568e745be80ddac776",
+      "parent_evidence_id": "ev_53587e28aff964feddcda852dfb319e25a2ab1a83e30bb4969d0e56983f0f6f4",
+      "kind": "javascript",
+      "coverage": {
+        "status": "page",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "sha256": "e110736a1c70584cc2d9642f931e8aaa46309b652eb7c567d5b8f4c0d58ae732",
+      "private": true
+    },
+    {
+      "filename": "view-coverage.result.json",
+      "evidence_id": "ev_cad3e4d060d7cb445f5855bda94e6ffefebfd8b42a591d278fddce894777f78e",
+      "parent_evidence_id": "ev_53587e28aff964feddcda852dfb319e25a2ab1a83e30bb4969d0e56983f0f6f4",
+      "kind": "javascript-facts",
+      "coverage": {
+        "status": "page",
+        "examined": 32,
+        "total": 395,
+        "next_offset": 32,
+        "exhausted": false
+      },
+      "sha256": "1ef752d6db9f8ce7bee62774df759ac60801ca7144894dc501a1001ea4b0ae5b",
+      "private": true
+    },
+    {
+      "filename": "view-helpers-item.result.json",
+      "evidence_id": "ev_0a515dc900c83d610b3b3da23679019b32b45459e4e997f2e6ce62c2808b4c4f",
+      "parent_evidence_id": "ev_53587e28aff964feddcda852dfb319e25a2ab1a83e30bb4969d0e56983f0f6f4",
+      "kind": "item",
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "sha256": "89c1917b59c2a2f2c373c58e83eeaaf4dd54ca4509d0da20f5456297ce258238",
+      "private": true
+    },
+    {
+      "filename": "view-helpers-refs.result.json",
+      "evidence_id": "ev_1a01c4a2d15a9ade0957a22b3bda89b4f74e4044c4fa3af1e0c26f1d202fd407",
+      "parent_evidence_id": "ev_53587e28aff964feddcda852dfb319e25a2ab1a83e30bb4969d0e56983f0f6f4",
+      "kind": "javascript",
+      "coverage": {
+        "status": "page",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "sha256": "3487dc41f4beff85dcd16f9ae56f9a92e04f7a63a15ffed7509d5fada8cdc1aa",
+      "private": true
+    },
+    {
+      "filename": "view-limited-consts.result.json",
+      "evidence_id": "ev_7303a61e379843eca80ad2ac84ff73571e841d2399d32e9203e171c9ea94b860",
+      "parent_evidence_id": "ev_53587e28aff964feddcda852dfb319e25a2ab1a83e30bb4969d0e56983f0f6f4",
+      "kind": "item",
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "sha256": "5880c7d105e4c35e134b5269c1df07a64bd7540de3ff46e68dbcf7fd77cbc2b6",
+      "private": true
+    },
+    {
+      "filename": "view-modules.result.json",
+      "evidence_id": "ev_32ed622422b172ecd0e5f6c3c16378531761614aaee8b0365b2b34df376d6769",
+      "parent_evidence_id": "ev_53587e28aff964feddcda852dfb319e25a2ab1a83e30bb4969d0e56983f0f6f4",
+      "kind": "page",
+      "coverage": {
+        "status": "page",
+        "examined": 32,
+        "total": 171,
+        "next_offset": 32,
+        "exhausted": false
+      },
+      "sha256": "5825f44ccbb1d7b7e97f2d46f190c92919efcb2241d20e47771c45a95e86c555",
+      "private": true
+    },
+    {
+      "filename": "view-parser-item.result.json",
+      "evidence_id": "ev_b26c19928f09acbcf86d3e6a412cd31c9eebf6b338de2fd0e364537e2d585ec4",
+      "parent_evidence_id": "ev_53587e28aff964feddcda852dfb319e25a2ab1a83e30bb4969d0e56983f0f6f4",
+      "kind": "item",
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "sha256": "f757411aa092ba286fe304f3c987f49d581ee8dc9c4223d104ce7546643e3bed",
+      "private": true
+    },
+    {
+      "filename": "view-parser-refs.result.json",
+      "evidence_id": "ev_7383a7b30b3746f3004b3ac7ea5163b88d4586500ef3283478b4524ce3523104",
+      "parent_evidence_id": "ev_53587e28aff964feddcda852dfb319e25a2ab1a83e30bb4969d0e56983f0f6f4",
+      "kind": "javascript",
+      "coverage": {
+        "status": "page",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "sha256": "7e14dfc88850c4af21c64eeecf3d9d4d9df0ab6441954760fb3439fc980618bc",
+      "private": true
+    }
+  ],
+  "coverage_interpretation": {
+    "main_selected_sources": 12,
+    "main_inventoried_sources": 13,
+    "main_unselected_source": "packages/discovery-shared/src/worker/configuration/tasks/l2Interfaces/index.js",
+    "limited_source": "SRC-SWP07",
+    "limited_source_reason": "Complete syntax; semantic alias-selection budget512 limits consts.ts examination. Shared mapping statements were manually inspected directly, without claiming complete semantic graph coverage.",
+    "helper_source": "SRC-SWP06",
+    "helper_unknowns": [
+      "dynamic-findings",
+      "returned-reference-widening"
+    ],
+    "remaining_import_limits": [
+      "Missing external packages and unreconstructed tilde aliases remain unresolved static relationships.",
+      "Task loader, transport, third-party validation runtime and non-IOS branches were not reconstructed or executed in this scope."
+    ],
+    "schema_dependency": "SRC-SWP13 received one separate fresh analysis after an explicit validation-bound gap was identified."
+  },
+  "command_contract": {
+    "key": "switchport",
+    "command": "show interface switchport",
+    "source_ids": [
+      "SRC-SWP01",
+      "SRC-SWP05"
+    ],
+    "condition": "Cisco IOS/IOS XE with pipe option explicitly false. Atlas applies its existing IOS XE16/17 profile qualification as independent product policy.",
+    "ios_command_dependencies": "No extra command-level collection dependency; SG interfaceStatus branch is outside scope.",
+    "upstream_task_dependency_contract": "IOS l2Interfaces requests fatal showInterfaces plus nonfatal switchport and joins by standardized interface name. Atlas emits separate command-scoped observations."
+  },
+  "implemented_contract": {
+    "module": "atlas_collector/switchport.py",
+    "entrypoint": "parse_switchport(text)",
+    "envelope": [
+      "rows",
+      "recognized",
+      "unparsed_lines",
+      "unparsed_count"
+    ],
+    "row_fields": [
+      "interface",
+      "operational_mode",
+      "operational_mode_raw",
+      "administrative_encapsulation_raw",
+      "operational_encapsulation_raw",
+      "encapsulation",
+      "encapsulation_source",
+      "access_vlan",
+      "access_vlan_raw",
+      "native_vlan",
+      "native_vlan_raw",
+      "voice_vlan",
+      "voice_vlan_raw",
+      "trunk_allowed_vlans",
+      "source_span",
+      "conflicting_fields"
+    ],
+    "framing": "Valid Name plus at least one supported observation; Name-only, blank and unestablished empty output do not succeed. Malformed Name or unlabelled non-list text fences fields.",
+    "encapsulation": "Operational label wins whenever observed, including explicit unknown. Administrative fallback is labelled administrative and never claimed to be operational.",
+    "trunk_states": {
+      "unobserved": {
+        "ids": null,
+        "complete": false
+      },
+      "explicit": "Sorted unique validated IDs1..4094, complete true.",
+      "all": {
+        "domain_min": 1,
+        "domain_max": 4094,
+        "ids": null,
+        "complete": true
+      },
+      "none": {
+        "ids": [],
+        "complete": true
+      },
+      "unknown": {
+        "ids": null,
+        "complete": false
+      }
+    },
+    "trunk_null_interpretation": "Interpret state and complete together. Symbolic all has no materialized list; unknown and unobserved are not an empty list.",
+    "provenance": "Inclusive one-based source_span and bounded raw field values; the engine retains the entire raw command transcript and command provenance.",
+    "conflicts": "Contradictory repeated fields become unknown. Contradictory separate interface observations remain separate and carry conflict diagnostics, including canonical aliases."
+  },
+  "deliberate_atlas_policies": [
+    "No Administrative Mode or Switchport enabled normalization: literal IOS parser support was not established in the selected recovered evidence.",
+    "VLANs1..4094 only, narrower than shared original0..4095 schema.",
+    "No inferred admin mode, enabled state, VLAN existence, active forwarding or end-to-end permitted-path claim.",
+    "Specialized modes are exact selected strings; unsupported variants remain raw and unknown rather than accepting a loose substring.",
+    "Reversed ranges, malformed suffixes, oversized integers, invalid continuation fragments and unfinished trailing commas make the entire trunk set unknown. No usable prefix is returned as a complete list.",
+    "ALL remains a symbolic complete domain; explicit overlapping intervals are merged before bounded expansion.",
+    "Voice VLAN none and other unestablished nonnumeric variants are explicitly unparsed.",
+    "Unknown field labels remain diagnostics; successful synthetic fixtures cover only the declared source-supported subset.",
+    "Missing optional facts remain null, rather than invented zero or empty collections."
+  ],
+  "limits": {
+    "input_characters": 2000000,
+    "input_lines": 50000,
+    "rows": 4096,
+    "line_characters": 4096,
+    "interface_characters": 128,
+    "raw_field_characters": 512,
+    "trunk_lines": 64,
+    "trunk_characters": 16384,
+    "materialized_explicit_vlan_ids_per_command": 1048576,
+    "diagnostic_strings": 100,
+    "diagnostic_characters_each": 512,
+    "diagnostic_count": "Counts every detected diagnostic even when strings are capped."
+  },
+  "validation": {
+    "focused_command": "python -m unittest discover -s tests -p test_switchport.py -q",
+    "focused_tests_passed": 42,
+    "focused_failures": 0,
+    "test_module": "tests/test_switchport.py",
+    "implementation_sha256": "fab3d22f652ec2457bae0f6f61278f6df8485d84190712759516f7206c2bb52f",
+    "test_sha256": "182ee6b775fa069b15d011f4fd95813b0d7d7788651b512f9b9c18e451a00f0a",
+    "fixtures": "Authored synthetic transcripts only.",
+    "independent_review": "rea_040_review reported 34 switchport probes passing, and the redundant-range 50-record probe improving 2.135 seconds to 0.109 seconds after interval merging. Parent retains independent review records.",
+    "full_suite": "Owned by parent after package freeze; not run by this worker."
+  }
+}
