@@ -33,6 +33,19 @@ class InspectorTests(unittest.TestCase):
         ]}]
         self.assertEqual(self.embedded_data(build_html(report)), report)
 
+    def test_large_counters_display_exact_decimal_without_mutating_report(self):
+        large = 18446744073709551614
+        report = self.report()
+        report['devices'][0]['facts'] = {'interfaces': {'rows': [
+            {'counters': {'input_bytes': large, 'output_packets': 123}, 'present': True}
+        ]}}
+        embedded = self.embedded_data(build_html(report))
+        row = embedded['devices'][0]['facts']['interfaces']['rows'][0]
+        self.assertEqual(row['counters']['input_bytes'], str(large))
+        self.assertEqual(row['counters']['output_packets'], 123)
+        self.assertIs(row['present'], True)
+        self.assertEqual(report['devices'][0]['facts']['interfaces']['rows'][0]['counters']['input_bytes'], large)
+
     def test_script_closing_and_html_metacharacters_are_inert(self):
         report = self.report()
         payload = '</script><img src=x onerror="alert(1)">&\u2028\u2029<!--'

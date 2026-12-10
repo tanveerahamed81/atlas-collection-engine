@@ -19,7 +19,7 @@ import unittest
 
 from atlas_collector.config import Config
 from atlas_collector.contracts import CollectionError
-from atlas_collector.demo import ARP, MAC, VERSION, demo_config, fixtures, lldp
+from atlas_collector.demo import ARP, MAC, VERSION, INTERFACES, cdp, demo_config, fixtures, lldp
 from atlas_collector.engine import Collector
 from atlas_collector.evidence import EvidenceStore
 from atlas_collector.scope import Scope
@@ -106,6 +106,47 @@ class ReplayIntegrationTests(unittest.IsolatedAsyncioTestCase):
         duplicates = [e for e in report['events'] if e['kind'] == 'candidate_duplicate']
         self.assertTrue(any(e['address'] == '192.0.2.1' for e in duplicates))
         self.assertTrue(all(v['state'] not in ('queued', 'leased') for v in report['devices']))
+
+    async def test_lldp_and_cdp_keep_both_origins_with_one_connection(self):
+        report = await self.collector().run()
+        remote = self.device(report, '192.0.2.2')
+        protocols = {origin['protocol'] for origin in remote['origins'] if origin['source'] == '192.0.2.1'}
+        self.assertEqual(protocols, {'lldp', 'cdp'})
+        self.assertEqual(len(self.sessions['192.0.2.2']), 1)
+        row = self.device(report)['facts']['interfaces']['rows'][0]
+        self.assertEqual(row['output_drops'], {'value': 7, 'unit': 'unknown'})
+        self.assertEqual(row['counters']['input_crc_errors'], 1)
+        self.assertTrue(self.device(report)['facts']['cdp']['rows'])
+
+    async def test_cdp_only_neighbor_can_expand_with_provenance(self):
+        data = fixtures()
+        data['192.0.2.1']['show lldp neighbors detail'] = 'Total entries displayed: 0\n'
+        cfg = replace(demo_config(), seeds=('192.0.2.1',))
+        report = await self.collector(cfg, self.factory(data)).run()
+        self.assertEqual(set(self.sessions), {'192.0.2.1', '192.0.2.2'})
+        origins = self.device(report, '192.0.2.2')['origins']
+        self.assertTrue(any(origin['protocol'] == 'cdp' and origin['source'] == '192.0.2.1' for origin in origins))
+
+    async def test_cdp_addresses_cannot_bypass_scope(self):
+        data = fixtures()
+        data['192.0.2.1']['show lldp neighbors detail'] = 'Total entries displayed: 0\n'
+        data['192.0.2.1']['show cdp neighbors detail'] = cdp('198.51.100.8')
+        cfg = replace(demo_config(), seeds=('192.0.2.1',))
+        report = await self.collector(cfg, self.factory(data)).run()
+        self.assertEqual(set(self.sessions), {'192.0.2.1'})
+        self.assertEqual(report['snapshot']['status'], 'complete')
+        self.assertTrue(any(event['address'] == '198.51.100.8' and event['kind'] == 'candidate_rejected'
+                            for event in report['events']))
+
+    async def test_incomplete_interface_does_not_make_other_collectors_disappear(self):
+        data = fixtures()
+        data['192.0.2.1']['show interfaces'] = INTERFACES + 'Malformed interface is up, line protocol\n'
+        report = await self.collector(one_device_config(), self.factory(data)).run()
+        device = self.device(report)
+        self.assertEqual(self.command(device, 'interfaces')['status'], 'partial_parse')
+        self.assertEqual(self.command(device, 'cdp')['status'], 'success')
+        self.assertEqual(report['snapshot']['status'], 'partial')
+        self.assertEqual(len(device['facts']['interfaces']['rows']), 3)
 
     async def test_unsupported_primary_command_uses_ordered_fallback(self):
         report = await self.collector(one_device_config()).run()
@@ -246,7 +287,9 @@ class SSHCollectorIntegrationTests(unittest.IsolatedAsyncioTestCase):
         replies = {'show version': VERSION, 'show ip arp': ARP,
                    'show mac-address': "% Invalid input detected at '^' marker.",
                    'show mac address-table': MAC,
-                   'show lldp neighbors detail': 'Total entries displayed: 0\n'}
+                   'show lldp neighbors detail': 'Total entries displayed: 0\n',
+                   'show interfaces': INTERFACES,
+                   'show cdp neighbors detail': 'Total cdp entries displayed : 0\n'}
         async def process(shell):
             owner.processes.append(shell)
             shell.stdout.write(b'Isolated synthetic collector integration server\r\nLAB#')
@@ -304,7 +347,8 @@ class SSHCollectorIntegrationTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(report['snapshot']['status'], 'complete')
         self.assertEqual(report['snapshot']['counts']['complete'], 1)
         self.assertEqual(self.commands, ['show version', 'show ip arp', 'show mac-address',
-                                         'show mac address-table', 'show lldp neighbors detail'])
+                                         'show mac address-table', 'show lldp neighbors detail',
+                                         'show interfaces', 'show cdp neighbors detail'])
         device = report['devices'][0]
         self.assertEqual(device['fingerprint']['os'], 'iosxe')
         self.assertEqual(device['fingerprint']['model'], 'C9300-24T')

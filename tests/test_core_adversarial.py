@@ -20,6 +20,7 @@ from atlas_collector.contracts import CollectionError, CommandResult, CommandSpe
 from atlas_collector.engine import Collector
 from atlas_collector.evidence import EvidenceStore, atomic_write, digest, safe_path
 from atlas_collector.parsers import parse_arp, parse_mac, parse_lldp, neighbors_from_lldp
+from atlas_collector.demo import INTERFACES
 from atlas_collector.profiles import fingerprint, order_plan, resolve_plan
 from atlas_collector.scope import Scope, canonical_address
 from atlas_collector.state import StateStore
@@ -391,7 +392,9 @@ class FakeSession:
                 raise item
             return item
         values = {'show version': VERSION, 'show ip arp': ARP,
-                  'show mac address-table': MAC, 'show lldp neighbors detail': LLDP_EMPTY}
+                  'show mac address-table': MAC, 'show lldp neighbors detail': LLDP_EMPTY,
+                  'show interfaces': INTERFACES,
+                  'show cdp neighbors detail': 'Total cdp entries displayed : 0\n'}
         return result(command, values.get(command, ''), 'success' if command in values else 'unsupported')
 
     async def close(self):
@@ -422,7 +425,8 @@ class EngineTests(unittest.IsolatedAsyncioTestCase):
         report = await collector.run()
         self.assertEqual(report['snapshot']['status'], 'complete')
         self.assertEqual(session.commands, ['show version', 'show ip arp', 'show mac-address',
-                                            'show mac address-table', 'show lldp neighbors detail'])
+                                            'show mac address-table', 'show lldp neighbors detail',
+                                            'show interfaces', 'show cdp neighbors detail'])
         mac = next(c for c in report['devices'][0]['commands'] if c['key'] == 'mac')
         self.assertEqual([a['status'] for a in mac['attempts']], ['unsupported', 'success'])
         self.assertTrue(collector.evidence.verify()['ok'])
