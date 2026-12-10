@@ -283,11 +283,11 @@ class SSHCollectorIntegrationTests(unittest.IsolatedAsyncioTestCase):
                       concurrency=1, expand_neighbors=False, port=self.port,
                       username='collector', known_hosts=str(self.hosts), **kwargs)
 
-    def factory(self, *, password='synthetic-only', port=None):
+    def factory(self, *, password='synthetic-only', port=None, connect_timeout=1):
         def create(address):
             result = SSHSession(address, 'collector', self.hosts, password=password,
                                 port=self.port if port is None else port, settle_time=.005,
-                                connect_timeout=1, command_timeout=1, idle_timeout=.5)
+                                connect_timeout=connect_timeout, command_timeout=1, idle_timeout=.5)
             self.sessions.append(result)
             return result
         return create
@@ -342,8 +342,12 @@ class SSHCollectorIntegrationTests(unittest.IsolatedAsyncioTestCase):
         reservation.bind(('127.0.0.1', 0))
         self.addCleanup(reservation.close)
         port = reservation.getsockname()[1]
-        collector = self.collector(self.config(max_attempts=2), self.factory(port=port))
-        report = await asyncio.wait_for(collector.run(), 5)
+        # Windows can deliver the local refusal after the former 1s budget.
+        # Keep the exact refusal classification while giving the OS the normal
+        # 10s connect budget. Two attempts plus 1s backoff remain bounded.
+        collector = self.collector(self.config(max_attempts=2, connect_timeout=10),
+                                   self.factory(port=port, connect_timeout=10))
+        report = await asyncio.wait_for(collector.run(), 25)
         self.assertEqual(report['snapshot']['status'], 'partial')
         self.assertEqual(report['snapshot']['counts']['failed'], 1)
         self.assertEqual(report['devices'][0]['attempt'], 2)

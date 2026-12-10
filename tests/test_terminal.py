@@ -28,7 +28,7 @@ class ScreenTests(unittest.TestCase):
 
 class TerminalTests(unittest.IsolatedAsyncioTestCase):
     async def session(self, fixtures, **kwargs):
-        obj = ReplaySession(fixtures, settle_time=.005, **kwargs)
+        obj = ReplaySession(fixtures, settle_time=kwargs.pop('settle_time', .005), **kwargs)
         await obj.open()
         self.addAsyncCleanup(obj.close)
         return obj
@@ -48,11 +48,15 @@ class TerminalTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn('OTHER#\nlast', result.text)
 
     async def test_provisional_prompt_drains_arriving_bytes(self):
+        # Leave a margin above Windows' coarse timer tick. The fixture must
+        # arrive within the quiet window; a 1ms/5ms race does not establish it.
         obj = await self.session({'show version': ReplayReply(
-            (b'body\r\nATLAS#', b'\r\nmore data'), delays=(0, .001))})
+            (b'body\r\nATLAS#', b'\r\nmore data'), delays=(0, .01))},
+            settle_time=.1)
         result = await obj.execute('show version')
         self.assertEqual(result.status, 'success')
-        self.assertIn('ATLAS#\nmore data', result.text)
+        self.assertEqual(result.text, 'body\nATLAS#\nmore data')
+        self.assertIn(b'ATLAS#\r\nmore data\r\nATLAS#', result.raw)
 
     async def test_split_pager_sends_one_space_per_page(self):
         obj = await self.session({'show ip arp': [b'first\r\n--Mo', b're--', b'\r\nsecond\r\n--More--', b'\r\nlast']})
