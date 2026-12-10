@@ -25,7 +25,20 @@ The normal command is `python -m unittest discover -s tests -v`; install `.[ssh]
 
 ## Hosted matrix
 
-The release is prepared for the repository's Windows/Ubuntu Python 3.11, 3.12 and 3.13 matrix. The exact run URL, tested commit, job outcomes and counts will be recorded after execution. The prior verified matrix remains in [VALIDATION-0.2.0.md](VALIDATION-0.2.0.md); it is not substituted for this release's result.
+**All six jobs passed.** [Verified GitHub Actions run](https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48618914201), run `48618914201`, tested commit `920155e23e8a1d2c63adfdb272d794941db42554`.
+
+| Platform | Python | Passed | Skipped | Test duration | Release guard |
+|---|---|---:|---:|---:|---|
+| Ubuntu | 3.11 | 253 | 0 | 11.705 s | Passed |
+| Ubuntu | 3.12 | 253 | 0 | 13.284 s | Passed |
+| Ubuntu | 3.13 | 253 | 0 | 15.785 s | Passed |
+| Windows | 3.11 | 252 | 1 | 45.477 s | Passed |
+| Windows | 3.12 | 252 | 1 | 44.798 s | Passed |
+| Windows | 3.13 | 252 | 1 | 51.350 s | Passed |
+
+All jobs discovered 253 tests. Each Windows job skipped only `test_no_overwrite_race_in_non_link_atomic_fallback`, which models POSIX rename replacement semantics. All SSH tests ran. Every job checked 59 intended Git files with zero release-guard findings. No job failed or was cancelled.
+
+The tested commit's complete 59-file tree was fetched and compared byte for byte with the reviewed local build: zero mismatches. The subsequent verification-record changes modify documentation only; runtime code, fixtures, tests and workflow remain at the tested contents. The prior matrix remains separately preserved in [VALIDATION-0.2.0.md](VALIDATION-0.2.0.md).
 
 ## Demo and artifact verification
 

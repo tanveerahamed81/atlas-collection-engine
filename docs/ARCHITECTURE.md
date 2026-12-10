@@ -143,7 +143,7 @@ A partial demo result is intentional. It shows that the application does not cla
 
 ## 6. How the reconstruction uses REA
 
-The authoritative sanitized records are [REA-BEHAVIOR-CONTRACT.md](REA-BEHAVIOR-CONTRACT.md), [rea-run-receipts.json](rea-run-receipts.json), and [source-id-map.json](source-id-map.json). The source-ID map links code labels to exact report anchors, logical source paths and digests. Those records distinguish retained source observations from design choices.
+The initial reconstruction is recorded in [REA-BEHAVIOR-CONTRACT.md](REA-BEHAVIOR-CONTRACT.md), [rea-run-receipts.json](rea-run-receipts.json), and [source-id-map.json](source-id-map.json). The 0.2.0 interface/CDP extension is recorded in [REA-INTERFACES-CDP.md](REA-INTERFACES-CDP.md). Current 0.3.0 preparation/inventory evidence is recorded in [REA-SESSION-INVENTORY.md](REA-SESSION-INVENTORY.md) and its linked receipts. These records link implementation labels to source anchors, paths, hashes, coverage limits and deliberate design choices.
 
 | Retained source observation | Choice in this independent engine |
 |---|---|
@@ -154,7 +154,7 @@ The authoritative sanitized records are [REA-BEHAVIOR-CONTRACT.md](REA-BEHAVIOR-
 | Scope filtering, recursive candidates and attempt-aware redelivery exist. | Explicit scope plus atomic SQLite claims, lease tokens and minimum-depth relaxation. |
 | Nonfatal defaults and completion barriers can obscure failure distinctions. | Preserve partial/unknown results and distinguish accepted artifacts from final presentation. |
 
-The retained report names an `ipf-discovery_8.2.0+329_amd64` carrier. The three new REA runs analyzed 15 selected recovered files with partial application/semantic coverage. This is not a fresh audit of an entire 8.2.6 appliance. Recovered proprietary source and full private REA records are not part of this repository.
+The original 0.1.0 report names an `ipf-discovery_8.2.0+329_amd64` carrier; its three analyses examined 15 selected recovered files. That is historical evidence. The current 0.3.0 extension ran three fresh analyses over 13 distinct selected source files, including an expanded inventory dependency pass. Semantic status remains unknown, and original carrier/map bytes were absent from the recovery archive. None of these counts establishes a full 8.2.6 appliance audit. Recovered proprietary source and full private REA records are not part of this repository.
 
 ## 7. Operational boundary
 

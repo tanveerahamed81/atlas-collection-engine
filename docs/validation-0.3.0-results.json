@@ -26,7 +26,91 @@
     "command": "PYTHONPATH=<isolated optional dependencies> python -m unittest discover -s tests -v"
   },
   "hosted": {
-    "status": "pending"
+    "run_id": 48618914201,
+    "url": "https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48618914201",
+    "tested_commit": "920155e23e8a1d2c63adfdb272d794941db42554",
+    "status": "completed",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 149411487319,
+        "name": "tests (ubuntu-latest, 3.11)",
+        "conclusion": "success",
+        "tests": 253,
+        "seconds": 11.705,
+        "skipped": 0,
+        "guard_files": 59,
+        "guard_findings": 0,
+        "skip_lines": [],
+        "passed": 253
+      },
+      {
+        "id": 149411487699,
+        "name": "tests (ubuntu-latest, 3.12)",
+        "conclusion": "success",
+        "tests": 253,
+        "seconds": 13.284,
+        "skipped": 0,
+        "guard_files": 59,
+        "guard_findings": 0,
+        "skip_lines": [],
+        "passed": 253
+      },
+      {
+        "id": 149411487958,
+        "name": "tests (ubuntu-latest, 3.13)",
+        "conclusion": "success",
+        "tests": 253,
+        "seconds": 15.785,
+        "skipped": 0,
+        "guard_files": 59,
+        "guard_findings": 0,
+        "skip_lines": [],
+        "passed": 253
+      },
+      {
+        "id": 149411487853,
+        "name": "tests (windows-latest, 3.11)",
+        "conclusion": "success",
+        "tests": 253,
+        "seconds": 45.477,
+        "skipped": 1,
+        "guard_files": 59,
+        "guard_findings": 0,
+        "skip_lines": [
+          "test_no_overwrite_race_in_non_link_atomic_fallback (test_core_adversarial.EvidenceTests.test_no_overwrite_race_in_non_link_atomic_fallback) ... skipped 'models POSIX rename replacement semantics'\r"
+        ],
+        "passed": 252
+      },
+      {
+        "id": 149411488137,
+        "name": "tests (windows-latest, 3.12)",
+        "conclusion": "success",
+        "tests": 253,
+        "seconds": 44.798,
+        "skipped": 1,
+        "guard_files": 59,
+        "guard_findings": 0,
+        "skip_lines": [
+          "test_no_overwrite_race_in_non_link_atomic_fallback (test_core_adversarial.EvidenceTests.test_no_overwrite_race_in_non_link_atomic_fallback) ... skipped 'models POSIX rename replacement semantics'\r"
+        ],
+        "passed": 252
+      },
+      {
+        "id": 149411487844,
+        "name": "tests (windows-latest, 3.13)",
+        "conclusion": "success",
+        "tests": 253,
+        "seconds": 51.35,
+        "skipped": 1,
+        "guard_files": 59,
+        "guard_findings": 0,
+        "skip_lines": [
+          "test_no_overwrite_race_in_non_link_atomic_fallback (test_core_adversarial.EvidenceTests.test_no_overwrite_race_in_non_link_atomic_fallback) ... skipped 'models POSIX rename replacement semantics'\r"
+        ],
+        "passed": 252
+      }
+    ]
   },
   "scope": "Synthetic fixtures and isolated loopback SSH; no hardware qualification.",
   "demo": {
@@ -44,5 +128,14 @@
     "manifest_files": 43,
     "inventory_rows_per_supported_device": 3,
     "unknown_serial_preserved": true
+  },
+  "release_guard": {
+    "intended_git_files": 59,
+    "findings": 0
+  },
+  "published_content_verification": {
+    "commit": "920155e23e8a1d2c63adfdb272d794941db42554",
+    "files_compared_byte_for_byte": 59,
+    "mismatches": 0
   }
 }

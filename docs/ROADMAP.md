@@ -93,10 +93,10 @@ A portable or installable Windows build requires:
 4. Test installation and portable operation without Internet access or a preinstalled Python environment.
 5. Define update, rollback and data-preservation behavior. Validate signing and distribution according to the selected release process.
 
-The Windows Python 3.11–3.13 test matrix has passed; see the [prior verified matrix](VALIDATION-0.2.0.md) and [current validation](VALIDATION-0.3.0.md). These tests do not qualify a packaged application. Promote a packaged artifact only after its actual installation and offline tests pass. Keep device qualification separate: a working executable does not prove a platform command profile.
+The 0.3.0 Windows Python 3.11–3.13 test matrix has passed; see [current validation](VALIDATION-0.3.0.md). These tests do not qualify a packaged application. Promote a packaged artifact only after its actual installation and offline tests pass. Keep device qualification separate: a working executable does not prove a platform command profile.
 
 ## Evidence and release gates
 
-Use [REA-BEHAVIOR-CONTRACT.md](REA-BEHAVIOR-CONTRACT.md), [rea-run-receipts.json](rea-run-receipts.json), and [source-id-map.json](source-id-map.json) as the sanitized evidence references. They document retained source observations and new REA runs; they do not establish live device behavior or complete product parity.
+Use [REA-SESSION-INVENTORY.md](REA-SESSION-INVENTORY.md), [the current session receipt](rea-0.3.0-session-receipt.json), and [the current inventory receipt](rea-0.3.0-inventory-receipt.json) for the 0.3.0 extension. [REA-INTERFACES-CDP.md](REA-INTERFACES-CDP.md) covers 0.2.0, while [REA-BEHAVIOR-CONTRACT.md](REA-BEHAVIOR-CONTRACT.md), [rea-run-receipts.json](rea-run-receipts.json), and [source-id-map.json](source-id-map.json) preserve the initial reconstruction. These records document selected source observations and REA runs; they do not establish live device behavior or complete product parity.
 
 For each release, publish the implemented boundary, executed validation, repaired findings and unresolved gaps. Keep recovered vendor source, appliance packages, full private REA records and customer captures outside the repository. Keep the code and fixtures independently written. Add a capability only when its evidence and tests justify the exact claim being made.
