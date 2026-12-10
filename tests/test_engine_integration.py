@@ -19,7 +19,7 @@ import unittest
 
 from atlas_collector.config import Config
 from atlas_collector.contracts import CollectionError
-from atlas_collector.demo import ARP, MAC, VERSION, INTERFACES, INVENTORY, SWITCHPORT, VLANS, cdp, demo_config, fixtures, lldp
+from atlas_collector.demo import ARP, MAC, VERSION, INTERFACES, INVENTORY, SWITCHPORT, VLANS, VRFS, ROUTES, cdp, demo_config, fixtures, lldp
 from atlas_collector.engine import Collector
 from atlas_collector.evidence import EvidenceStore
 from atlas_collector.scope import Scope
@@ -295,6 +295,121 @@ class ReplayIntegrationTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(report['snapshot']['status'], 'complete')
         self.assertEqual(len(self.device(report)['facts']['mac']['rows']), 2)
 
+    async def test_route_and_vrf_observations_keep_context_and_independent_raw_evidence(self):
+        collector = self.collector(one_device_config())
+        report = await collector.run()
+        device = self.device(report)
+        routes = device['facts']['routes']['rows']
+        vrfs = device['facts']['vrfs']['rows']
+        self.assertEqual(report['snapshot']['status'], 'complete')
+        self.assertEqual(len(routes), 5)
+        self.assertTrue(all(row['address_family'] == 'ipv4' and row['routing_table'] == 'default'
+                            and row['vrf'] is None for row in routes))
+        multipath = next(row for row in routes if row['prefix'] == '198.51.100.0/24')
+        self.assertEqual([hop['address'] for hop in multipath['next_hops']], ['192.0.2.2', '192.0.2.3'])
+        self.assertTrue(all(hop['administrative_distance'] == 110 and hop['metric'] == 20
+                            for hop in multipath['next_hops']))
+        self.assertEqual([row['name'] for row in vrfs], ['BLUE', 'GREEN'])
+        families = {af['family']: af for af in vrfs[0]['address_families']}
+        self.assertEqual(families['ipv4']['export_targets']['values'], ['RT:64512:111'])
+        self.assertEqual(families['ipv6']['import_targets']['values'], ['RT:64512:610'])
+        self.assertEqual(families['ipv6']['export_targets']['state'], 'unobserved')
+        self.assertIsNone(families['ipv6']['export_targets']['values'])
+        for key, marker in (('routes', b'198.51.100.0/24'), ('vrfs', b'VRF BLUE')):
+            command = self.command(device, key)
+            self.assertEqual(command['status'], 'success')
+            self.assertEqual(command['parse_diagnostics']['attempt_index'], 0)
+            attempt = command['attempts'][0]
+            raw = (self.output / attempt['raw_path']).read_bytes()
+            self.assertIn(marker, raw)
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), attempt['sha256'])
+        self.assertTrue(collector.evidence.verify()['ok'])
+
+    async def test_vrf_fallback_is_ordered_and_diagnostics_belong_to_successful_attempt(self):
+        data = fixtures()
+        data['192.0.2.1']['show vrf detail'] = "% Invalid input detected at '^' marker.\n"
+        data['192.0.2.1']['show ip vrf detail'] = VRFS
+        report = await self.collector(one_device_config(), self.factory(data)).run()
+        device = self.device(report)
+        command = self.command(device, 'vrfs')
+        self.assertEqual([attempt['command'] for attempt in command['attempts']],
+                         ['show vrf detail', 'show ip vrf detail'])
+        self.assertEqual([attempt['status'] for attempt in command['attempts']], ['unsupported', 'success'])
+        self.assertEqual(command['parse_diagnostics']['attempt_index'], 1)
+        self.assertEqual(len(device['facts']['vrfs']['rows']), 2)
+        self.assertEqual(self.command(device, 'routes')['status'], 'success')
+
+    async def test_vrf_denial_never_tries_an_alternative(self):
+        data = fixtures()
+        data['192.0.2.1']['show vrf detail'] = '% Authorization failed.\n'
+        data['192.0.2.1']['show ip vrf detail'] = VRFS
+        report = await self.collector(one_device_config(), self.factory(data)).run()
+        device = self.device(report)
+        self.assertEqual(self.command(device, 'vrfs')['status'], 'denied')
+        self.assertNotIn('show ip vrf detail', self.sessions['192.0.2.1'][0].executed)
+        self.assertNotIn('vrfs', device['facts'])
+        self.assertEqual(self.command(device, 'routes')['status'], 'success')
+        self.assertEqual(report['snapshot']['status'], 'partial')
+
+    async def test_blank_vrf_output_remains_unknown_without_fallback(self):
+        data = fixtures()
+        data['192.0.2.1']['show vrf detail'] = ''
+        report = await self.collector(one_device_config(), self.factory(data)).run()
+        device = self.device(report)
+        self.assertEqual(self.command(device, 'vrfs')['status'], 'parse_unknown')
+        self.assertNotIn('vrfs', device['facts'])
+        self.assertNotIn('show ip vrf detail', self.sessions['192.0.2.1'][0].executed)
+        self.assertEqual(len(device['facts']['routes']['rows']), 5)
+
+    async def test_named_route_table_fences_subsequent_rows_in_default_command(self):
+        data = fixtures()
+        data['192.0.2.1']['show ip route'] = (
+            'C 192.0.2.0/24 is directly connected, GigabitEthernet0/0\n'
+            'Routing Table: BLUE\n'
+            'S 203.0.113.0/24 [1/0] via 192.0.2.254\n'
+            'Routing Table: default\n'
+            'S 198.51.100.0/24 [1/0] via 192.0.2.253\n')
+        collector = self.collector(one_device_config(), self.factory(data))
+        report = await collector.run()
+        device = self.device(report)
+        rows = device['facts']['routes']['rows']
+        self.assertEqual([row['prefix'] for row in rows], ['192.0.2.0/24'])
+        command = self.command(device, 'routes')
+        self.assertEqual(command['status'], 'partial_parse')
+        self.assertGreater(command['parse_diagnostics']['unparsed_count'], 0)
+        self.assertEqual(command['parse_diagnostics']['attempt_index'], 0)
+        raw = (self.output / command['attempts'][0]['raw_path']).read_bytes()
+        self.assertIn(b'Routing Table: BLUE', raw)
+        self.assertIn(b'198.51.100.0/24', raw)
+        self.assertTrue(collector.evidence.verify()['ok'])
+
+    async def test_route_next_hops_and_vrf_names_do_not_expand_discovery_or_commands(self):
+        data = fixtures()
+        data['192.0.2.1']['show lldp neighbors detail'] = 'Total entries displayed: 0\n'
+        data['192.0.2.1']['show cdp neighbors detail'] = 'Total cdp entries displayed : 0\n'
+        data['192.0.2.1']['show ip route'] = ROUTES.replace('192.0.2.4', '192.0.2.254')
+        data['192.0.2.1']['show vrf detail'] = VRFS.replace('VRF BLUE', 'VRF 192.0.2.253')
+        cfg = replace(demo_config(), seeds=('192.0.2.1',), concurrency=1)
+        report = await self.collector(cfg, self.factory(data)).run()
+        self.assertEqual([device['address'] for device in report['devices']], ['192.0.2.1'])
+        self.assertEqual(set(self.sessions), {'192.0.2.1'})
+        self.assertEqual(report['snapshot']['status'], 'complete')
+        executed = self.sessions['192.0.2.1'][0].executed
+        self.assertIn('show ip route', executed)
+        self.assertFalse(any(command.startswith('show ip route vrf') for command in executed))
+        self.assertFalse(any('192.0.2.25' in command for command in executed))
+        self.assertEqual(self.device(report)['neighbors'], [])
+
+    async def test_blank_routes_do_not_claim_an_empty_default_rib(self):
+        data = fixtures()
+        data['192.0.2.1']['show ip route'] = ''
+        report = await self.collector(one_device_config(), self.factory(data)).run()
+        device = self.device(report)
+        self.assertEqual(self.command(device, 'routes')['status'], 'parse_unknown')
+        self.assertNotIn('routes', device['facts'])
+        self.assertEqual(len(device['facts']['vrfs']['rows']), 2)
+        self.assertEqual(report['snapshot']['status'], 'partial')
+
     async def test_denied_primary_command_does_not_try_an_alternative(self):
         data = fixtures()
         data['192.0.2.1']['show mac-address'] = '% Authorization failed.'
@@ -428,7 +543,8 @@ class SSHCollectorIntegrationTests(unittest.IsolatedAsyncioTestCase):
                    'show interfaces': INTERFACES,
                    'show cdp neighbors detail': 'Total cdp entries displayed : 0\n',
                    'show inventory': INVENTORY,
-                   'show interface switchport': SWITCHPORT, 'show vlan brief': VLANS}
+                   'show interface switchport': SWITCHPORT, 'show vlan brief': VLANS,
+                   'show vrf detail': VRFS, 'show ip route': ROUTES}
         async def process(shell):
             owner.processes.append(shell)
             shell.stdout.write(b'Isolated synthetic collector integration server\r\nLAB#')
@@ -488,7 +604,8 @@ class SSHCollectorIntegrationTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.commands, ['show version', 'terminal length 0', 'show ip arp', 'show mac-address',
                                          'show mac address-table', 'show lldp neighbors detail',
                                          'show interfaces', 'show cdp neighbors detail', 'show inventory',
-                                         'show interface switchport', 'show vlan brief'])
+                                         'show interface switchport', 'show vlan brief',
+                                         'show vrf detail', 'show ip route'])
         device = report['devices'][0]
         self.assertEqual(device['fingerprint']['os'], 'iosxe')
         self.assertEqual(device['fingerprint']['model'], 'C9300-24T')

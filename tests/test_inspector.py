@@ -221,6 +221,53 @@ assert.equal(vlan[3],'unknown');
         self.assertEqual(compact['ui_limits']['inline_attempts_omitted'], 1)
         self.assertEqual(report['devices'][0]['commands'][0]['attempts'][0]['raw_b64'], 'A' * 12000)
 
+    @unittest.skipUnless(shutil.which('node'), 'Node is optional; routing display contract check skipped')
+    def test_route_and_vrf_display_preserves_context_path_attribution_and_unknown_values(self):
+        page = build_html(self.report())
+        helpers = page.split('// Observation display helpers', 1)[1].split('// End observation display helpers.', 1)[0]
+        helpers = helpers[helpers.index('\n'):]
+        common = '\n'.join(line for line in page.splitlines()
+                           if any(marker in line for marker in ('const object = ', 'const asArray = ', 'const str = ')))
+        checks = r'''
+const assert=require('node:assert/strict');
+const route={address_family:'ipv4',routing_table:'default',vrf:null,prefix:'0.0.0.0/0',protocol_code:'S',candidate_default:true,complete:false,next_hops:[{kind:'via',address:'192.0.2.1',interface:'GigabitEthernet1/0/1',administrative_distance:1,metric:0},{kind:'via',address:'192.0.2.2',administrative_distance:110,metric:20,next_hop_vrf:'BLUE'}]};
+const cells=routeCells(route);
+assert.equal(cells[0],'Default · IPv4');
+assert.equal(cells[4],'Incomplete / unknown');
+const paths=cells[3].split('\n');
+assert.ok(paths[0].includes('192.0.2.1')&&paths[0].includes('AD: 1 · Metric: 0'));
+assert.ok(paths[1].includes('192.0.2.2')&&paths[1].includes('AD: 110 · Metric: 20'));
+assert.ok(paths[1].includes('Interface: Not observed')&&paths[1].includes('Next-hop VRF: BLUE'));
+assert.ok(routeContext({...route,vrf:'BLUE'}).startsWith('Unqualified context'));
+assert.ok(routeContext({...route,address_family:'ipv6'}).startsWith('Unqualified context'));
+assert.ok(routeContext({...route,routing_table:'BLUE'}).startsWith('Unqualified context'));
+assert.equal(observedScalar(0),'0');
+assert.equal(routePaths(Array.from({length:10},()=>({}))).split('\n').at(-1),'2 additional paths in the full report');
+const notSeen={state:'unobserved',values:null,complete:false};
+const observed={state:'observed',values:['64512:10'],complete:true};
+assert.equal(observedCollection({state:'observed',values:['RT:64512:10'],complete:true}),'RT:64512:10');
+assert.equal(observedCollection(notSeen),'Not observed');
+assert.equal(observedCollection({state:'observed',values:[],complete:true}),'Unknown / incomplete');
+assert.equal(observedCollection({state:'unknown',values:['64512:10'],observed_count:1,complete:false}),'Unknown / incomplete (1 token observations)');
+assert.equal(observedCollection({state:'explicit_none',values:[],complete:true}),'None (explicit)');
+const vrf=vrfCells({name:'<script>literal</script>',interfaces:notSeen,address_families:[{family:'ipv4',import_targets:observed,export_targets:notSeen},{family:'ipv6',import_targets:notSeen,export_targets:observed}],conflicting_fields:['route_distinguisher']});
+assert.equal(vrf[0],'<script>literal</script>');
+assert.equal(vrf[1],'Not observed');
+assert.equal(vrf[3],'Not observed');
+assert.equal(vrf[4].split('\n')[0],'IPv4 · Import: 64512:10 · Export: Not observed');
+assert.equal(vrf[4].split('\n')[1],'IPv6 · Import: Not observed · Export: 64512:10');
+assert.equal(vrf[5],'Conflict: route_distinguisher');
+assert.equal(filterObservationRows([route],routeCells,' BLUE ').length,1);
+assert.equal(filterObservationRows([route],routeCells,'192.0.2.254').length,0);
+assert.equal(filterObservationRows([route],routeCells,'').length,1);
+assert.equal(route.next_hops.length,2);
+'''
+        result = subprocess.run(['node', '-e', common + helpers + checks],
+                                capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('Filter displayed values', page)
+        self.assertIn('Use report.json for all collected rows.', page)
+
     def test_compaction_refuses_unbounded_non_preview_fields(self):
         with patch('atlas_collector.inspector.MAX_REPORT_BYTES', 4096):
             with self.assertRaisesRegex(ValueError, 'after preview compaction'):
