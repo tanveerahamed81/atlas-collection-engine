@@ -46,15 +46,18 @@ class DeliveryTests(unittest.TestCase):
 class AsyncDeliveryTests(unittest.IsolatedAsyncioTestCase):
     async def test_device_deadline_retains_partial_and_stops_plan(self):
         with tempfile.TemporaryDirectory() as output:
-            config = replace(demo_config(), seeds=('192.0.2.1',), concurrency=1, device_timeout=.16)
+            # This tests the whole-device deadline, including durable identity
+            # writes. Give hosted filesystems time to reach the partial ARP
+            # response; command/idle deadlines remain much later.
+            config = replace(demo_config(), seeds=('192.0.2.1',), concurrency=1, device_timeout=2)
             fixture = fixtures()['192.0.2.1']
             fixture['show ip arp'] = ReplayReply((b'partial arp evidence',), append_prompt=False)
-            session = ReplaySession(fixture, command_timeout=3, idle_timeout=2)
+            session = ReplaySession(fixture, command_timeout=20, idle_timeout=10)
             collector = Collector(config, Path(output), lambda _: session)
             start = time.monotonic()
             try:
                 report = await collector.run()
-                self.assertLess(time.monotonic() - start, 1)
+                self.assertLess(time.monotonic() - start, 5)
                 self.assertEqual(session.executed, ['show version', 'show ip arp'])
                 self.assertEqual(report['devices'][0]['outcome'], 'partial')
                 self.assertIn('device_deadline', report['devices'][0]['reasons'])

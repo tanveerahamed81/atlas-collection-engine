@@ -109,7 +109,9 @@ class InspectorTests(unittest.TestCase):
         result = subprocess.run(['node', '-e', helper + "\n"
             "if(shortDate(1700000000)!==shortDate('2023-11-14T22:13:20Z'))process.exit(1);"
             "if(shortDate(null)!=='Time not recorded')process.exit(2);"],
-            capture_output=True, text=True, timeout=10)
+            # Hosted Windows can spend over 10s starting Node/locale data.
+            # This is a correctness check, not a process-startup benchmark.
+            capture_output=True, text=True, timeout=30)
         self.assertEqual(result.returncode, 0, result.stderr)
 
     @unittest.skipUnless(shutil.which('node'), 'Node is optional; runtime JS helper check skipped')
@@ -119,7 +121,7 @@ class InspectorTests(unittest.TestCase):
         code = "const object=v=>v&&typeof v==='object'?v:{};\n" + helper
         code += "\nif(rawBytes({raw_b64:'',inline_omitted:true})!==null)process.exit(1);"
         code += "if(rawBytes({raw_b64:''}).length!==0)process.exit(2);"
-        result = subprocess.run(['node', '-e', code], capture_output=True, text=True, timeout=10)
+        result = subprocess.run(['node', '-e', code], capture_output=True, text=True, timeout=30)
         self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_compact_report_bounds_counts_and_preserves_original(self):
