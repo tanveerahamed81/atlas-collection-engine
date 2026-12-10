@@ -46,7 +46,20 @@ The saved example is [examples/demo-inspector.html](../examples/demo-inspector.h
 
 ## Hosted CI
 
-The existing workflow runs Python 3.11, 3.12 and 3.13 on Ubuntu and Windows with the optional SSH dependency installed. Hosted results for this release are pending publication and must be recorded before claiming they passed. The previous release's results do not qualify this code.
+**All six jobs passed** in [workflow run 48626223455](https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48626223455). The run API and every checkout log identify the tested commit as `21acf5269056b11983fda922bf2285e162ad0f45`.
+
+| Platform | Python | Passed | Skipped | Test duration | Job ID |
+|---|---|---:|---:|---:|---:|
+| Ubuntu | 3.11 | 336 | 0 | 14.637 s | 149437552268 |
+| Ubuntu | 3.12 | 336 | 0 | 19.673 s | 149437552227 |
+| Ubuntu | 3.13 | 336 | 0 | 16.019 s | 149437551585 |
+| Windows | 3.11 | 335 | 1 | 61.774 s | 149437552323 |
+| Windows | 3.12 | 335 | 1 | 51.347 s | 149437552412 |
+| Windows | 3.13 | 335 | 1 | 51.531 s | 149437552371 |
+
+Each job ran 336 tests. The only Windows skip was `test_no_overwrite_race_in_non_link_atomic_fallback`, with the recorded reason `models POSIX rename replacement semantics`. All SSH-dependent tests ran. Optional dependency installation, tests and the release guard succeeded in every job. Each release guard checked **69 intended Git files with zero findings**.
+
+All 69 files fetched from the published code commit matched the tested local files byte for byte. Later delivery changes update README and validation records only; package, test and workflow bytes remain those of the tested commit. The machine-readable record preserves job IDs, exact results and decoded-log hashes. This is the current release's executed matrix, not an inference from the preceding version.
 
 ## Reproduce the checks
 

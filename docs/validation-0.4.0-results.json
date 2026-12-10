@@ -104,11 +104,427 @@
     "all_passed": true
   },
   "hosted_ci": {
-    "status": "pending_publication"
+    "release": "0.4.0",
+    "repository": "tanveerahamed81/atlas-collection-engine",
+    "event": "push",
+    "run_id": 48626223455,
+    "run_number": 10,
+    "run_url": "https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48626223455",
+    "tested_commit": "21acf5269056b11983fda922bf2285e162ad0f45",
+    "status": "completed",
+    "conclusion": "success",
+    "jobs_count": 6,
+    "all_six_jobs_passed": true,
+    "jobs": [
+      {
+        "job_id": 149437552268,
+        "name": "tests (ubuntu-latest, 3.11)",
+        "status": "completed",
+        "conclusion": "success",
+        "tests_run": 336,
+        "tests_passed": 336,
+        "skipped": 0,
+        "duration_seconds": 14.637,
+        "skip_records": [],
+        "release_guard": {
+          "intended_files": 69,
+          "findings": 0
+        },
+        "checkout_sha_verified_in_log": true,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python -m pip install -e '.[ssh]'",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python -m unittest discover -s tests -v",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python tools/check_repository.py",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "saved_log_sha256": "18de074571a9bf1941891b425fb37f7cda172de9bd140fed231610b1c873d0bc",
+        "saved_log_bytes": 82638
+      },
+      {
+        "job_id": 149437552227,
+        "name": "tests (ubuntu-latest, 3.12)",
+        "status": "completed",
+        "conclusion": "success",
+        "tests_run": 336,
+        "tests_passed": 336,
+        "skipped": 0,
+        "duration_seconds": 19.673,
+        "skip_records": [],
+        "release_guard": {
+          "intended_files": 69,
+          "findings": 0
+        },
+        "checkout_sha_verified_in_log": true,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python -m pip install -e '.[ssh]'",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python -m unittest discover -s tests -v",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python tools/check_repository.py",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "saved_log_sha256": "8adcc3d6dac446b53d1da37f50f7dfdd23af8fd63a3870887d269c4f155c14ca",
+        "saved_log_bytes": 84930
+      },
+      {
+        "job_id": 149437551585,
+        "name": "tests (ubuntu-latest, 3.13)",
+        "status": "completed",
+        "conclusion": "success",
+        "tests_run": 336,
+        "tests_passed": 336,
+        "skipped": 0,
+        "duration_seconds": 16.019,
+        "skip_records": [],
+        "release_guard": {
+          "intended_files": 69,
+          "findings": 0
+        },
+        "checkout_sha_verified_in_log": true,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python -m pip install -e '.[ssh]'",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python -m unittest discover -s tests -v",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python tools/check_repository.py",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "saved_log_sha256": "5a55a16caa96886ae50a77157bed36133902937e507190eaa08179eb745f891e",
+        "saved_log_bytes": 82516
+      },
+      {
+        "job_id": 149437552323,
+        "name": "tests (windows-latest, 3.11)",
+        "status": "completed",
+        "conclusion": "success",
+        "tests_run": 336,
+        "tests_passed": 335,
+        "skipped": 1,
+        "duration_seconds": 61.774,
+        "skip_records": [
+          "2026-12-10T19:17:26.1483862Z test_no_overwrite_race_in_non_link_atomic_fallback (test_core_adversarial.EvidenceTests.test_no_overwrite_race_in_non_link_atomic_fallback) ... skipped 'models POSIX rename replacement semantics'"
+        ],
+        "release_guard": {
+          "intended_files": 69,
+          "findings": 0
+        },
+        "checkout_sha_verified_in_log": true,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python -m pip install -e '.[ssh]'",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python -m unittest discover -s tests -v",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python tools/check_repository.py",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "saved_log_sha256": "1064fdd4e0333a8421da78182cb67a501ad12dc5e8b015bab5190ef93dd24ab4",
+        "saved_log_bytes": 114393
+      },
+      {
+        "job_id": 149437552412,
+        "name": "tests (windows-latest, 3.12)",
+        "status": "completed",
+        "conclusion": "success",
+        "tests_run": 336,
+        "tests_passed": 335,
+        "skipped": 1,
+        "duration_seconds": 51.347,
+        "skip_records": [
+          "2026-12-10T19:17:19.9483595Z test_no_overwrite_race_in_non_link_atomic_fallback (test_core_adversarial.EvidenceTests.test_no_overwrite_race_in_non_link_atomic_fallback) ... skipped 'models POSIX rename replacement semantics'"
+        ],
+        "release_guard": {
+          "intended_files": 69,
+          "findings": 0
+        },
+        "checkout_sha_verified_in_log": true,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python -m pip install -e '.[ssh]'",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python -m unittest discover -s tests -v",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python tools/check_repository.py",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "saved_log_sha256": "ca587ed74891a3d0f63486371ead50f4e65c86e334e2d0e2963fe13732d09ff2",
+        "saved_log_bytes": 98049
+      },
+      {
+        "job_id": 149437552371,
+        "name": "tests (windows-latest, 3.13)",
+        "status": "completed",
+        "conclusion": "success",
+        "tests_run": 336,
+        "tests_passed": 335,
+        "skipped": 1,
+        "duration_seconds": 51.531,
+        "skip_records": [
+          "2026-12-10T19:17:25.7731515Z test_no_overwrite_race_in_non_link_atomic_fallback (test_core_adversarial.EvidenceTests.test_no_overwrite_race_in_non_link_atomic_fallback) ... skipped 'models POSIX rename replacement semantics'"
+        ],
+        "release_guard": {
+          "intended_files": 69,
+          "findings": 0
+        },
+        "checkout_sha_verified_in_log": true,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python -m pip install -e '.[ssh]'",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python -m unittest discover -s tests -v",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python tools/check_repository.py",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "saved_log_sha256": "4712a3f66c9e47a7d58a0aecc9f683070e520a7b03e468597cda41aef96ab38b",
+        "saved_log_bytes": 99675
+      }
+    ]
   },
   "release_guard": {
     "status": "passed",
     "intended_files": 69,
     "findings": 0
-  }
+  },
+  "published_code_verification": {
+    "published_code_commit": "21acf5269056b11983fda922bf2285e162ad0f45",
+    "repo": "tanveerahamed81/atlas-collection-engine",
+    "file_count": 69,
+    "all_remote_bytes_match_local": true,
+    "tested_package_hashes_match": true
+  },
+  "post_ci_delivery_changes": "README and validation records only; runtime, tests and workflow bytes unchanged."
 }
