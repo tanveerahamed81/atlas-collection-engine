@@ -2,22 +2,22 @@
 
 An independent implementation of an evidence-led network collection engine, built for the **IP-FABRIC-DECONSTRUCT** project. It discovers permitted devices, identifies a supported platform, resolves a command plan, collects over a trusted SSH session, preserves raw channel bytes, parses a small feature set, and publishes a durable snapshot with an offline browser inspector.
 
-**Current release: 0.2.0, engineering preview.** The core pipeline runs. Initial collection support is Cisco IOS XE 16.x/17.x within the explicit version syntax and output subset described below. Tests use authored synthetic inputs and local SSH emulators. Hardware qualification and full proprietary-engine parity are not established.
+**Current release: 0.3.0, engineering preview.** The core pipeline runs. Initial collection support is Cisco IOS XE 16.x/17.x within the explicit version syntax and output subset described below. Tests use authored synthetic inputs and local SSH emulators. Hardware qualification and full proprietary-engine parity are not established.
 
 ## Start with the offline demo
 
 Requires **Python 3.11 or newer**. The demo and inspector need no third-party Python package, Internet connection, device credentials, PuTTY, or SecureCRT.
 
 ```bash
-python -m atlas_collector demo --output runs/demo-v020
+python -m atlas_collector demo --output runs/demo-v030
 ```
 
 The demo intentionally exits **2**: two devices complete, and one deliberately unknown device remains unsupported. The snapshot is correctly `partial`. This is the expected result.
 
-Open `runs/demo-v020/index.html` directly in your browser, or run:
+Open `runs/demo-v030/index.html` directly in your browser, or run:
 
 ```bash
-python -m atlas_collector inspect --output runs/demo-v020 --port 8765
+python -m atlas_collector inspect --output runs/demo-v030 --port 8765
 ```
 
 Then open **http://127.0.0.1:8765** on the same computer. The listener serves only the saved inspector. It has no network-action endpoint. On Windows, double-click **Start-Demo.cmd** after installing Python 3.11 or newer. This is a Python application, not yet a packaged Windows executable.
@@ -28,8 +28,8 @@ A saved synthetic example is included at [examples/demo-inspector.html](examples
 
 1. Seeds `192.0.2.1` and `192.0.2.3` enter an explicit documentation-address scope.
 2. The first device returns a positive IOS XE identity.
-3. Its ARP command succeeds. The first MAC command reports unsupported syntax, so the engine tries the second defined alternative.
-4. LLDP and CDP both report `192.0.2.2`. The engine retains both origins and opens one session for the address. Interface records expose states, explicit counters and output drops with an unknown unit.
+3. Paging setup sends `terminal length 0` and accepts a framed empty response. Its ARP command succeeds. The first MAC command reports unsupported syntax, so the engine tries the second defined alternative.
+4. LLDP and CDP both report `192.0.2.2`. The engine retains both origins and opens one session for the address. Interface records expose states, explicit counters and output drops with an unknown unit. Hardware inventory keeps chassis, power-supply and transceiver observations; a missing serial stays unknown.
 5. The second device reports the first device as a neighbor. The queue suppresses that loop.
 6. The unknown device stops after identification and remains unsupported.
 7. Every accepted command capture is written with a byte length and SHA-256. The inspector exposes decoded text, raw stream, hex, fallback attempts, parsed facts, and queue events.
@@ -43,6 +43,8 @@ A saved synthetic example is included at [examples/demo-inspector.html](examples
 | Restart | Durable task state; expired work can be reclaimed; identical completed runs open no new session; changed configuration or package-file identity cannot silently resume |
 | Discovery | LLDP management and CDP entry/management addresses with provenance; duplicate/cycle handling; shortest-known-depth relaxation and accepted-observation re-expansion |
 | Identification | Positive family signatures; unknown/conflicting identity remains explicit; recognition is separate from collection qualification |
+| Session preparation | Separate exact command allowlist after qualified identity; empty-body acceptance; visible partial fallback to bounded paging; invalid sessions stop |
+| Hardware inventory | Complete NAME/DESCR and PID/VID/SN records; unknown values retained; malformed and conflicting observations diagnosed |
 | Command plan | Dependency validation, stable ordering, shared prerequisite identity, one active command per shell, ordered syntax fallback |
 | SSH | Optional AsyncSSH; mandatory known-host verification; ambient SSH configuration, agent, and key discovery disabled |
 | Terminal | Incremental UTF-8, common ANSI/backspace/carriage-return handling, exact learned prompt plus quiet period, split pager handling |
@@ -60,15 +62,17 @@ After a positive Cisco IOS XE identity with a qualified 16.x/17.x version string
 | Feature | Ordered command alternatives |
 |---|---|
 | Identity | `show version` |
+| Session preparation | `terminal length 0` |
 | ARP | `show ip arp` |
 | MAC | `show mac-address` → `show mac address-table` |
 | LLDP | `show lldp neighbors detail` |
 | Interfaces | `show interfaces` |
 | CDP | `show cdp neighbors detail` |
+| Hardware inventory | `show inventory` |
 
 Only an **unsupported-syntax** result permits the next command alternative. Authorization denial, timeout, disconnection, cancellation, or truncation does not. A failed or desynchronized shell stops further commands on that session.
 
-`terminal length 0` is verified in the project evidence but is not sent by this release; the session reader handles the qualified pager patterns. Automatic enable-mode entry, context switching, and persistent configuration changes are not implemented.
+Session preparation has its own exact allowlist and evidence record. A framed, empty response accepts paging setup. Unsupported syntax, authorization denial, or an unexpected response body makes the device partial while allowing collection through the bounded pager handler. A timeout, disconnect, output/page limit, cancellation, or desynchronized shell stops later commands. The pager and byte limits remain active even after successful setup. Terminal-width changes, automatic enable-mode entry, context switching, and persistent configuration changes are outside this release.
 
 IOS, IOS XR, and NX-OS have basic identity recognition only. **They do not have collection profiles.** ACI, FTD, controller APIs, Telnet, credential rotation, full VRF collection, complete topology/graph analysis, and broad vendor support are future work. `python -m atlas_collector capabilities` prints the exact boundary.
 
@@ -98,7 +102,7 @@ python -m atlas_collector verify --output runs/lab-001
 python -m atlas_collector inspect --output runs/lab-001
 ```
 
-On a restart, invoke the same command and output directory with the identical configuration and package files. A changed parser, profile, code file or package asset requires a new output directory. Existing 0.1.0 snapshots remain readable with `verify` and `inspect`, but lack the implementation identity required for 0.2.0 collection/resume. Expired attempts are eligible for bounded retry. A cancelled snapshot is terminal; use a new output directory for a new run. Run one collector process per output directory. The queue's claim transactions are independently tested across multiple database connections, but the entire application is not a distributed service.
+On a restart, invoke the same command and output directory with the identical configuration and package files. A changed parser, profile, code file or package asset requires a new output directory. Existing 0.1.0/0.2.0 snapshots remain readable with `verify` and `inspect`. A new 0.3.0 collection needs a new output directory: legacy snapshots lack the required identity, and 0.2.0 package hashes differ. Expired attempts are eligible for bounded retry. A cancelled snapshot is terminal; use a new output directory for a new run. Run one collector process per output directory. The queue's claim transactions are independently tested across multiple database connections, but the entire application is not a distributed service.
 
 **Exit codes:** `0` = complete/valid; `2` = completed with partial/unsupported/failed device coverage or cancellation; `1` = input/operational error or integrity failure; `130` = terminal interrupt outside managed collection handling.
 
@@ -124,11 +128,17 @@ python -m unittest discover -s tests -v
 python tools/check_repository.py
 ```
 
-Without AsyncSSH, the SSH-dependent tests are explicitly skipped. Install `.[ssh]` to run them. **All six hosted jobs passed on Windows and Ubuntu with Python 3.11–3.13.** Each Ubuntu job passed all 203 tests; each Windows job passed 202 and skipped one POSIX-only filesystem test. The complete local SSH-enabled run passed all 203 with no skips. See the [verified CI run](https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48606851743) and [docs/VALIDATION-0.2.0.md](docs/VALIDATION-0.2.0.md) for exact executed results and review closures. The previous release's six-platform CI record remains in [docs/VALIDATION.md](docs/VALIDATION.md).
+Without AsyncSSH, the SSH-dependent tests are explicitly skipped. Install `.[ssh]` to run them. Current executed results are recorded in [docs/VALIDATION-0.3.0.md](docs/VALIDATION-0.3.0.md). The prior release passed its six-job Windows/Ubuntu Python 3.11–3.13 matrix; that historical result is preserved in [docs/VALIDATION-0.2.0.md](docs/VALIDATION-0.2.0.md).
 
-REA was executed again for this continuation: **two fresh static analyses over 10 selected recovered JavaScript files (56,500 bytes), plus focused module views**, with zero syntax parse failures. Application and semantic coverage remain partial. The sources and their provenance are identified in [docs/REA-INTERFACES-CDP.md](docs/REA-INTERFACES-CDP.md), [docs/rea-0.2.0-receipts.json](docs/rea-0.2.0-receipts.json), and [docs/source-ledger-0.2.0.json](docs/source-ledger-0.2.0.json). The original release's three analyses and 15 selected files remain separately documented; file counts across the two passes are not claimed to be disjoint.
+REA was used again to trace session initialization, the exact paging command and response contract, hardware inventory dispatch, its parser and schema, and the optional pipe helper. Selected recovered source bytes were matched to the archived source index before static analysis. See [docs/REA-SESSION-INVENTORY.md](docs/REA-SESSION-INVENTORY.md) and its companion receipts for source hashes, analysis coverage, uncertainty, and the distinction between observed behavior and Atlas design. Full analysis outputs remain outside this repository because they can embed recovered source.
 
-Retained CDP provenance names `ipf-discovery_8.2.0+329_amd64`; some interface-source carrier metadata remains unknown. This is not a fresh complete audit of an 8.2.6 appliance.
+The recovered archive and index establish the selected source bytes. Original carrier and source-map bytes were absent from this archive, so their index-declared provenance was not independently rederived. These analyses do not establish a complete 8.2.6 appliance audit or proprietary-engine equivalence. Prior passes remain in [docs/REA-INTERFACES-CDP.md](docs/REA-INTERFACES-CDP.md) and [docs/REA-BEHAVIOR-CONTRACT.md](docs/REA-BEHAVIOR-CONTRACT.md).
+
+### Inventory interpretation
+
+Each accepted inventory row has a nonblank name and an observed NAME/DESCR plus PID/VID/SN record frame. SN can be on the same line or a separate following line. Explicit blank description, product, version, or serial values become JSON `null`; they do not erase a complete named component. Source spans identify the original lines. A missing field label, malformed record, conflicting known product/version for the same name and serial, or unsupported text produces diagnostics. Valid sibling observations remain available.
+
+Blank or arbitrary inventory output is `parse_unknown`, never a verified empty inventory. There is no established empty-success grammar for this command. Component names remain as observed; interface subnames are not collapsed. An inventory record does not replace the device fingerprint, merge devices by serial, establish module health, or prove redundancy.
 
 ### Interface and neighbor interpretation
 
@@ -142,6 +152,7 @@ All implementation and fixtures in this repository are independently written. Re
 
 - [Architecture and lifecycle](docs/ARCHITECTURE.md)
 - [Behavior contracts and REA limitations](docs/REA-BEHAVIOR-CONTRACT.md)
-- [Current validation and repaired findings](docs/VALIDATION-0.2.0.md)
+- [Current validation and repaired findings](docs/VALIDATION-0.3.0.md)
+- [Session preparation and inventory evidence](docs/REA-SESSION-INVENTORY.md)
 - [Interface and CDP evidence contracts](docs/REA-INTERFACES-CDP.md)
 - [Qualification roadmap](docs/ROADMAP.md)
