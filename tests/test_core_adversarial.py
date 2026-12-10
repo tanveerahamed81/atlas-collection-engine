@@ -405,8 +405,11 @@ class EngineTests(unittest.IsolatedAsyncioTestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.output = Path(self.tmp.name) / 'run'
+        # These tests exercise orchestration, not wall-clock lease expiry. Use
+        # the production lease: hosted durable writes can block the event loop
+        # longer than 0.3 seconds. StateTests cover expiry with an injected clock.
         self.config = Config(('192.0.2.1',), Scope(('192.0.2.0/24',), max_devices=10), concurrency=2,
-                             lease_seconds=0.3, max_attempts=2)
+                             max_attempts=2)
 
     def collector(self, factory, **kwargs):
         collector = Collector(kwargs.pop('config', self.config), self.output, factory, **kwargs)
@@ -498,7 +501,9 @@ class EngineTests(unittest.IsolatedAsyncioTestCase):
                 raise RuntimeError('private-internal-detail')
         collector = self.collector(lambda _: BrokenAdapter(), config=replace(self.config, lease_seconds=60))
         try:
-            report = await asyncio.wait_for(collector.run(), 0.3)
+            # Allow hosted filesystem scheduling jitter, while still failing
+            # well before the explicit 60-second lease could expire.
+            report = await asyncio.wait_for(collector.run(), 5)
         except CollectionError as exc:
             self.assertEqual(exc.reason, 'worker_internal_failure')
         else:
