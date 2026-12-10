@@ -42,7 +42,21 @@ The saved [demo inspector](../examples/demo-inspector.html) is **123,413 bytes**
 
 ## Hosted release matrix
 
-The six Ubuntu/Windows Python 3.11–3.13 jobs are **pending publication** at this local validation checkpoint. Results will be recorded here after the exact published code commit completes. The previous release's completed matrix remains in [VALIDATION-0.4.0.md](VALIDATION-0.4.0.md); it is not evidence for this changed build.
+**All six jobs passed** for code commit `4d1e851c52438b0ad7b8eb31cb0be84dc3f9b170`. [Verified CI run #11](https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48635049670) completed successfully on 2026-12-10. All job head SHAs match that exact published code commit.
+
+| Platform | Python | Passed | Skipped | Test duration | Job result |
+|---|---|---:|---:|---:|---|
+| Ubuntu | 3.11 | 425 | 0 | 24.381 s | [Success](https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48635049670/job/149469014063) |
+| Ubuntu | 3.12 | 425 | 0 | 19.255 s | [Success](https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48635049670/job/149469014050) |
+| Ubuntu | 3.13 | 425 | 0 | 38.327 s | [Success](https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48635049670/job/149469013947) |
+| Windows | 3.11 | 424 | 1 | 81.146 s | [Success](https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48635049670/job/149469014086) |
+| Windows | 3.12 | 424 | 1 | 72.052 s | [Success](https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48635049670/job/149469014077) |
+| Windows | 3.13 | 424 | 1 | 62.256 s | [Success](https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48635049670/job/149469013341) |
+
+Each job ran 425 tests. All SSH tests ran. The sole Windows skip is `test_core_adversarial.EvidenceTests.test_no_overwrite_race_in_non_link_atomic_fallback`, with reason `models POSIX rename replacement semantics`. No other skips or test failures occurred. Every hosted release guard checked **79 intended Git files with zero findings**. The machine-readable record retains each job ID, duration, conclusion, exact skip detail and log hash.
+
+After publication, all 79 remote Git paths and their bytes were compared with the reviewed local files and matched. The post-CI update changes only this validation record, its JSON companion and the README. The package, tests, dependencies, workflow and demo remain identical to the tested code commit. Previous-release evidence remains in [VALIDATION-0.4.0.md](VALIDATION-0.4.0.md).
+
 
 ## Qualification limits
 
