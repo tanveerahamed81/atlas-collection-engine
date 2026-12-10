@@ -1,0 +1,330 @@
+"""Generate a self-contained, offline collection evidence inspector.
+
+The report is data, never HTML. All dynamic content is inserted with textContent.
+The sole embedded JSON block escapes HTML-sensitive characters before insertion.
+"""
+from __future__ import annotations
+
+import json
+import os
+import tempfile
+from pathlib import Path
+
+MAX_REPORT_BYTES = 32 * 1024 * 1024
+
+
+def compact_report(report: dict) -> dict:
+    """Copy and bound the HTML preview without changing the complete report.
+
+    Retain at most 512 device records, 5,000 events and 100 rows per fact table.
+    If necessary, remove inline raw/text payloads from the largest attempts.
+    Every removal is declared in ``ui_limits`` and on the affected record.
+    Original ``report.json`` and the artifact files are outside this function.
+    String payloads are shared until removed; no full JSON copy is made.
+    """
+    if not isinstance(report, dict):
+        raise TypeError("report must be a dictionary")
+    result = dict(report)
+    devices = report.get("devices", [])
+    events = report.get("events", [])
+    devices = devices if isinstance(devices, list) else []
+    events = events if isinstance(events, list) else []
+    limits = {
+        "version": 1, "devices_total": len(devices), "devices_shown": min(len(devices), 512),
+        "events_total": len(events), "events_shown": min(len(events), 5000),
+        "fact_tables_trimmed": 0, "fact_rows_omitted": 0,
+        "inline_attempts_omitted": 0, "inline_payload_bytes_omitted": 0,
+        "full_evidence": "The complete report.json and artifact files retain the original evidence.",
+    }
+    result["ui_limits"] = limits
+    result["events"] = list(events[:5000])
+    result["devices"] = []
+    candidates = []
+    for original in devices[:512]:
+        if not isinstance(original, dict):
+            result["devices"].append(original)
+            continue
+        device = dict(original)
+        result["devices"].append(device)
+        facts = original.get("facts")
+        if isinstance(facts, dict):
+            device["facts"] = dict(facts)
+            for name, value in facts.items():
+                if isinstance(value, dict) and isinstance(value.get("rows"), list) and len(value["rows"]) > 100:
+                    table = dict(value)
+                    omitted = len(value["rows"]) - 100
+                    table["rows"] = value["rows"][:100]
+                    table["ui_rows_total"] = len(value["rows"])
+                    table["ui_rows_omitted"] = omitted
+                    table["ui_notice"] = "Fact rows limited to 100 in this HTML preview; full report.json retains every row."
+                    device["facts"][name] = table
+                    limits["fact_tables_trimmed"] += 1
+                    limits["fact_rows_omitted"] += omitted
+        commands = original.get("commands", [])
+        if isinstance(commands, list):
+            device["commands"] = []
+            for original_command in commands:
+                if not isinstance(original_command, dict):
+                    device["commands"].append(original_command)
+                    continue
+                command = dict(original_command)
+                device["commands"].append(command)
+                original_attempts = original_command.get("attempts", [])
+                if not isinstance(original_attempts, list):
+                    continue
+                command["attempts"] = []
+                for original_attempt in original_attempts:
+                    if not isinstance(original_attempt, dict):
+                        command["attempts"].append(original_attempt)
+                        continue
+                    attempt = dict(original_attempt)
+                    command["attempts"].append(attempt)
+                    raw = attempt.get("raw_b64", "")
+                    text = attempt.get("text", "")
+                    weight = sum(len(value.encode("utf-8")) for value in (raw, text) if isinstance(value, str))
+                    if weight:
+                        candidates.append((weight, attempt))
+    # A single serialization measures the already-trimmed preview. Subsequent
+    # removals use exact per-attempt deltas, then one final size verification.
+    def serialized_bytes(value):
+        return len(json.dumps(value, ensure_ascii=False, allow_nan=False, separators=(",", ":")).encode("utf-8"))
+    total = serialized_bytes(result)
+    budget = max(0, MAX_REPORT_BYTES - 4096)
+    if total > budget:
+        for weight, attempt in sorted(candidates, key=lambda item: item[0], reverse=True):
+            old_size = serialized_bytes(attempt)
+            replacement = dict(attempt)
+            replacement["raw_b64"] = ""
+            replacement["text"] = "[Inline output omitted from this HTML preview. Read raw_path or the complete report.json.]"
+            replacement["inline_omitted"] = True
+            replacement["ui_payload_omitted"] = True
+            new_size = serialized_bytes(replacement)
+            if new_size >= old_size:
+                continue
+            attempt.update(replacement)
+            total += new_size - old_size
+            limits["inline_attempts_omitted"] += 1
+            limits["inline_payload_bytes_omitted"] += weight
+            if total <= budget:
+                break
+    limits["active"] = bool(len(devices) > 512 or len(events) > 5000 or limits["fact_tables_trimmed"] or limits["inline_attempts_omitted"])
+    if serialized_bytes(result) > MAX_REPORT_BYTES:
+        raise ValueError("report exceeds inspector limit after preview compaction; full report remains available")
+    return result
+
+
+def build_html(report: dict) -> str:
+    """Return a self-contained inspection page for a JSON-compatible report.
+
+    Reject an oversized report instead of silently dropping evidence. This limit
+    bounds the complete serialized input, including base64 channel byte records.
+    The UI independently limits individual text previews, with raw downloads
+    retaining the complete channel record.
+    """
+    if not isinstance(report, dict):
+        raise TypeError("report must be a dictionary")
+    encoded = json.dumps(report, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+    if len(encoded.encode("utf-8")) > MAX_REPORT_BYTES:
+        raise ValueError(f"report exceeds {MAX_REPORT_BYTES} byte inspector limit")
+    safe_json = (encoded.replace("&", "\\u0026").replace("<", "\\u003c")
+                 .replace(">", "\\u003e").replace("\u2028", "\\u2028")
+                 .replace("\u2029", "\\u2029"))
+    return _PAGE.replace("__ATLAS_REPORT_JSON__", safe_json)
+
+
+def write_inspector(output: Path, report: dict) -> Path:
+    """Atomically write ``output/index.html`` and return its absolute path."""
+    html = build_html(compact_report(report))
+    output = Path(output)
+    output.mkdir(parents=True, exist_ok=True)
+    destination = output / "index.html"
+    fd, temporary = tempfile.mkstemp(prefix=".inspector-", suffix=".tmp", dir=output)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as stream:
+            stream.write(html)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, destination)
+    finally:
+        if os.path.exists(temporary):
+            os.unlink(temporary)
+    return destination.resolve()
+
+
+_PAGE = r'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Atlas Collection Engine · Evidence Inspector</title>
+<style>
+:root{--ink:#142b35;--muted:#63747b;--paper:#f4f3ee;--card:#fffefa;--line:#dce1dc;--nav:#102d36;--nav2:#193e46;--teal:#147668;--teal-soft:#e5f2e9;--amber:#97620b;--amber-soft:#fff0d1;--red:#a33b38;--red-soft:#fbe7e2;--blue:#3e648c;--blue-soft:#e6eef7;--code:#10262f;--white:#f5f5ee;--radius:14px;--shadow:0 6px 24px #183c4810}
+*{box-sizing:border-box}html{font-family:Inter,Segoe UI,system-ui,-apple-system,BlinkMacSystemFont,sans-serif;background:var(--paper);color:var(--ink);font-size:14px}body{margin:0}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e7ae45;outline-offset:3px}button:disabled{opacity:.5;cursor:not-allowed}.skip{position:fixed;top:-70px;left:12px;padding:12px;background:#fff;z-index:50}.skip:focus{top:12px}.app{display:grid;grid-template-columns:216px minmax(0,1fr);min-height:100vh}.sidebar{background:var(--nav);color:#d5e3df;padding:26px 20px;display:flex;flex-direction:column;gap:30px;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:12px;color:#fff}.brandmark{display:grid;place-items:center;background:#e4bd6a;color:var(--nav);width:35px;height:35px;border-radius:10px;font-weight:850;font-size:21px}.brandname{font-weight:760;letter-spacing:.05em;font-size:17px}.brandsub{font-size:10px;color:#a9c2bc;margin-top:3px;letter-spacing:.1em;text-transform:uppercase}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.15em;font-weight:750;color:var(--muted)}.sidebar .eyebrow{color:#7fa39c}.nav{display:grid;gap:6px}.nav button{border:0;border-radius:9px;padding:12px 13px;background:transparent;color:#bbd1cb;text-align:left;display:flex;align-items:center;gap:11px;font-size:13px;font-weight:600}.nav button[aria-pressed=true]{color:#fff;background:var(--nav2);box-shadow:inset 3px 0 #e4bd6a}.nav button:hover{background:#21434a}.nav svg{width:17px;height:17px;flex:none}.nav-note{border-top:1px solid #345159;padding-top:20px;font-size:12px;line-height:1.6;color:#93b1aa;margin-top:auto}.offline{display:flex;align-items:center;gap:8px;font-weight:650;color:#cce8d8;margin-bottom:8px}.dot{width:6px;height:6px;background:#84c6a3;border-radius:50%;display:inline-block}.nav-foot{font-size:10px;letter-spacing:.04em;color:#789a92;margin-top:14px}.workspace{min-width:0}.topbar{min-height:74px;border-bottom:1px solid var(--line);padding:18px 34px;background:var(--card);display:flex;align-items:center;justify-content:space-between;gap:15px}.breadcrumb{font-size:12px;color:var(--muted)}.breadcrumb b{font-weight:650;color:var(--ink)}.slash{padding:0 9px;color:#a0ada8}.mode{font-size:11px;background:var(--nav);color:#d9e9e3;border-radius:20px;padding:8px 12px;letter-spacing:.02em}.content{padding:29px 34px 40px;max-width:1800px;margin:auto}.page-title{display:flex;align-items:flex-start;justify-content:space-between;gap:25px;margin-bottom:20px}h1{font-size:29px;letter-spacing:-.035em;line-height:1.15;margin:8px 0 9px}h2,h3,p{margin:0}h2{font-size:17px;letter-spacing:-.02em}h3{font-size:13px}.subtitle{font-size:12px;color:var(--muted);line-height:1.65;max-width:750px}.snapshot-info{text-align:right;flex:none;max-width:40%;padding-top:5px}.snapshot-id{font-family:Consolas,ui-monospace,monospace;font-size:11px;color:var(--muted);margin-top:9px;overflow-wrap:anywhere}.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border-radius:6px;font-size:10px;font-weight:750;line-height:1.1;white-space:nowrap}.badge::before{content:'';width:5px;height:5px;display:inline-block;border-radius:50%;background:currentColor}.good{color:var(--teal);background:var(--teal-soft)}.warn{color:var(--amber);background:var(--amber-soft)}.bad{color:var(--red);background:var(--red-soft)}.info{color:var(--blue);background:var(--blue-soft)}.neutral{color:#66737b;background:#edf0ec}.provenance{padding:12px 15px;border:1px solid #d5e2db;border-radius:9px;background:#eaf1e9;display:flex;gap:10px;font-size:12px;color:#415f54;line-height:1.5;margin-bottom:22px}.provenance strong{color:#2b5142;white-space:nowrap}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:24px}.metric{border:1px solid var(--line);background:var(--card);border-radius:var(--radius);padding:17px 19px;box-shadow:var(--shadow)}.metric-label{font-size:11px;font-weight:600;color:var(--muted);display:flex;justify-content:space-between;gap:8px}.metric-value{font-size:31px;font-weight:730;letter-spacing:-.04em;margin:9px 0 4px;line-height:1.1}.metric-foot{font-size:10px;color:var(--muted)}.metric.attention .metric-value{color:var(--amber)}.metric.complete .metric-value{color:var(--teal)}.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:19px 20px;border-bottom:1px solid var(--line)}.panel-caption{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.5}.collection-layout{display:grid;grid-template-columns:255px minmax(0,1fr);gap:18px;align-items:start}.fleet-panel{overflow:hidden}.fleet-heading{padding:18px 17px 13px;display:flex;align-items:center;justify-content:space-between}.count-pill{font-size:11px;background:#e9ede7;border-radius:12px;padding:4px 8px;min-width:24px;text-align:center}.search-wrap{padding:0 13px 12px}.search{border:1px solid #d2dcd5;border-radius:8px;width:100%;padding:10px 11px;background:#fffefa;color:var(--ink);font-size:12px}.filters{display:flex;gap:5px;padding:0 13px 12px;flex-wrap:wrap}.filter{background:transparent;border:1px solid var(--line);border-radius:6px;padding:5px 7px;font-size:10px;color:var(--muted)}.filter[aria-pressed=true]{background:var(--nav);border-color:var(--nav);color:#fff}.device-list{border-top:1px solid var(--line);max-height:700px;overflow-y:auto;padding:5px}.device-row{border:0;border-bottom:1px solid #e8ece5;width:100%;background:transparent;border-radius:8px;text-align:left;padding:13px 11px;color:var(--ink);display:block}.device-row:last-child{border-bottom:0}.device-row:hover{background:#f0f3ed}.device-row[aria-pressed=true]{background:#e9f0e8;box-shadow:inset 3px 0 var(--teal)}.device-first{display:flex;align-items:center;justify-content:space-between;gap:5px}.device-address{font-family:Consolas,ui-monospace,monospace;font-size:12px;font-weight:750;overflow-wrap:anywhere}.device-row .badge{font-size:9px;padding:4px 5px}.device-sub{font-size:10px;color:var(--muted);margin-top:7px;line-height:1.5}.empty{padding:30px 20px;color:var(--muted);font-size:12px;line-height:1.65;text-align:center}.detail{display:grid;gap:18px;min-width:0}.identity{padding:21px}.identity-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}.identity h2{font-size:21px;font-family:Consolas,ui-monospace,monospace;overflow-wrap:anywhere}.identity-sub{color:var(--muted);font-size:11px;margin-top:7px}.identity-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;border-top:1px solid var(--line);margin-top:20px;padding-top:16px}.field-label{font-size:9px;font-weight:700;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}.field-value{font-size:12px;font-weight:600;margin-top:6px;overflow-wrap:anywhere;line-height:1.5}.small-note{margin-top:16px;font-size:11px;line-height:1.65;color:var(--muted)}.attention-box{margin-top:15px;padding:12px 13px;background:var(--amber-soft);border:1px solid #ead6aa;border-radius:8px;font-size:11px;color:#745118;line-height:1.65}.attention-box.bad{background:var(--red-soft);border-color:#ecc5bc;color:#8f3931}.command-panel{overflow:hidden}.command-layout{display:grid;grid-template-columns:206px minmax(0,1fr);min-height:350px}.command-list{padding:9px;border-right:1px solid var(--line);background:#f8f8f3;max-height:570px;overflow-y:auto}.command-item{display:block;width:100%;padding:10px;border:1px solid transparent;border-radius:8px;background:transparent;text-align:left;color:var(--ink);margin-bottom:4px}.command-item:hover{background:#edf1e9}.command-item[aria-pressed=true]{background:#fffefa;border-color:#cddbd0;box-shadow:0 2px 7px #163a4710}.command-key{font-size:11px;font-weight:700;line-height:1.5;overflow-wrap:anywhere}.command-count{font-size:9px;color:var(--muted);margin-top:5px;display:flex;align-items:center;gap:7px}.command-count .badge{font-size:9px;padding:3px 5px}.command-detail{padding:18px;min-width:0}.command-top{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}.command-title{font-family:Consolas,ui-monospace,monospace;font-size:12px;font-weight:650;overflow-wrap:anywhere;line-height:1.6}.attempt-select{padding:7px 9px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;font-size:10px;max-width:100%}.evidence-meta{display:flex;flex-wrap:wrap;gap:10px;font-size:10px;color:var(--muted);margin-bottom:12px}.evidence-meta span+span{padding-left:10px;border-left:1px solid var(--line)}.code-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#193741;color:#e4eee8;border-radius:9px 9px 0 0;padding:9px}.view-tabs{display:flex;gap:4px}.view-tab{border:0;background:transparent;color:#8fb0a8;font-size:10px;border-radius:5px;padding:6px 9px}.view-tab[aria-pressed=true]{background:#31545a;color:#fff}.download{background:transparent;color:#d7e7df;border:1px solid #52716e;padding:6px 8px;font-size:10px;border-radius:5px}.code-output{margin:0;background:var(--code);color:#cfe6d6;border-radius:0 0 9px 9px;padding:17px;min-height:210px;max-height:370px;overflow:auto;font-family:Consolas,ui-monospace,monospace;font-size:11px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4}.hash{font-family:Consolas,ui-monospace,monospace;font-size:9px;color:var(--muted);overflow-wrap:anywhere;margin-top:11px;line-height:1.6}.preview-note{font-size:10px;color:var(--amber);margin-top:8px;line-height:1.5}.facts-panel{overflow:hidden}.facts-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}.facts-column{padding:17px 20px;min-width:0}.facts-column+.facts-column{border-left:1px solid var(--line)}.json-output{font-family:Consolas,ui-monospace,monospace;font-size:10px;line-height:1.65;white-space:pre-wrap;word-break:break-word;margin:12px 0 0;max-height:240px;overflow:auto;color:#45635a}.event-panel{overflow:hidden}.event-controls{display:flex;align-items:center;gap:10px}.event-controls .search{max-width:240px}.timeline{padding:9px 20px 15px;max-height:520px;overflow:auto}.event{display:grid;grid-template-columns:28px minmax(0,1fr) 140px;gap:10px;padding:12px 0;border-bottom:1px solid #e6ebe3;font-size:11px}.event:last-child{border-bottom:0}.event-seq{font-family:Consolas,ui-monospace,monospace;font-size:9px;background:#edf0e9;border-radius:5px;align-self:start;text-align:center;padding:5px 2px;color:var(--muted)}.event-kind{font-size:11px;font-weight:700}.event-detail{font-size:10px;color:var(--muted);line-height:1.6;margin-top:5px;overflow-wrap:anywhere;white-space:pre-wrap}.event-address{font-family:Consolas,ui-monospace,monospace;font-size:10px;color:var(--teal);margin-left:8px}.event-time{text-align:right;color:var(--muted);font-size:9px;line-height:1.5;overflow-wrap:anywhere}.page-foot{color:#849087;font-size:10px;margin-top:25px;display:flex;justify-content:space-between;gap:15px;line-height:1.6}.notice{background:var(--amber-soft);border:1px solid #e6d2a7;color:#714e13;border-radius:8px;padding:13px;margin-bottom:20px;font-size:12px;line-height:1.6}.hidden{display:none!important}.screen-reader{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(min-width:1500px){.collection-layout{grid-template-columns:290px minmax(0,1fr)}.command-layout{grid-template-columns:230px minmax(0,1fr)}.content{padding:34px 42px}.topbar{padding-left:42px;padding-right:42px}}
+@media(max-width:1150px){.app{grid-template-columns:175px minmax(0,1fr)}.sidebar{padding:24px 13px}.topbar{padding:18px 22px}.content{padding:25px 22px}.collection-layout{grid-template-columns:222px minmax(0,1fr)}.command-layout{grid-template-columns:1fr}.command-list{border-right:0;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;max-height:140px}.command-item{min-width:135px;width:auto;margin:0}.identity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{padding:14px}.metric-value{font-size:28px}.facts-grid{grid-template-columns:1fr}.facts-column+.facts-column{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:850px){.app{grid-template-columns:1fr}.sidebar{height:auto;position:static;display:grid;grid-template-columns:1fr auto;align-items:center;padding:14px 20px;gap:15px}.nav{display:flex;gap:6px}.nav button{padding:9px}.nav button span{display:none}.nav-note,.sidebar>.eyebrow{display:none}.brandsub{font-size:9px}.topbar{min-height:55px;padding:13px 20px}.content{padding:23px 20px}.collection-layout{grid-template-columns:210px minmax(0,1fr)}.metrics{gap:9px}.metric-label{font-size:10px}.metric-foot{font-size:9px}.metric-value{font-size:25px}.metric{padding:13px}.identity{padding:17px}.identity h2{font-size:17px}.panel-head{padding:16px}.command-detail{padding:13px}.snapshot-info{max-width:40%}h1{font-size:25px}}
+@media(max-width:620px){.content{padding:21px 13px}.topbar{padding:12px 14px}.mode{font-size:9px;padding:6px 9px}.breadcrumb{font-size:10px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metric-value{font-size:28px}.page-title{gap:12px}.snapshot-info{max-width:35%}.snapshot-id{font-size:9px}.page-title .subtitle{font-size:11px}h1{font-size:24px}.provenance{display:block;padding:11px 13px;font-size:11px}.provenance strong{display:block;margin-bottom:3px}.collection-layout{grid-template-columns:1fr}.fleet-heading{padding-bottom:10px}.device-list{display:flex;max-height:150px;overflow:auto;gap:6px}.device-row{min-width:210px;max-width:240px;border:1px solid var(--line);flex:0 0 auto}.filters{padding-bottom:9px}.search-wrap{padding-bottom:9px}.identity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.command-list{max-height:110px}.event{grid-template-columns:25px minmax(0,1fr)}.event-time{grid-column:2;text-align:left}.event-controls .search{width:140px}.page-foot{display:block}.page-foot span{display:block}.code-output{font-size:10px}.identity-head{gap:8px}}
+@media(prefers-reduced-motion:no-preference){.device-row,.command-item,.nav button{transition:background .15s ease,box-shadow .15s ease}.panel{animation:appear .25s ease-out}@keyframes appear{from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}}
+@media print{.sidebar,.topbar,.search-wrap,.filters,.download,.nav{display:none}.app{display:block}.content{padding:0}.collection-layout{grid-template-columns:220px 1fr}.panel{box-shadow:none}.device-list,.code-output,.timeline{max-height:none}.code-output{background:#f0f1ed;color:#142b35}.page-foot{margin-top:15px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to collection evidence</a>
+<div class="app">
+<aside class="sidebar" aria-label="Application navigation">
+ <div class="brand"><div class="brandmark" aria-hidden="true">A</div><div><div class="brandname">ATLAS</div><div class="brandsub">Collection engine</div></div></div>
+ <div class="eyebrow">Inspection workspace</div>
+ <nav class="nav" aria-label="Views">
+  <button type="button" data-route="collection" aria-pressed="true" aria-label="Collection overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Collection</span></button>
+  <button type="button" data-route="evidence" aria-pressed="false" aria-label="Command evidence"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9l-6-6H8Z"/><path d="M14 3v7h7M7 14h10M7 17h7"/></svg><span>Evidence</span></button>
+  <button type="button" data-route="events" aria-pressed="false" aria-label="Event trace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 3v18M10 6h10M10 12h7M10 18h10"/><circle cx="5" cy="6" r="2" fill="currentColor"/><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="5" cy="18" r="2" fill="currentColor"/></svg><span>Event trace</span></button>
+ </nav>
+ <div class="nav-note"><div class="offline"><span class="dot" aria-hidden="true"></span>Offline inspector</div>One saved snapshot.<br>Every command has a trace.<br>No external requests.<div class="nav-foot">EVIDENCE BEFORE ASSUMPTIONS</div></div>
+</aside>
+<div class="workspace">
+ <header class="topbar"><div class="breadcrumb">Workspace<span class="slash">/</span><b id="breadcrumb-view">Collection</b></div><span class="mode" id="mode-badge">Saved evidence</span></header>
+ <main id="main" class="content" tabindex="-1">
+  <div class="page-title"><div><div class="eyebrow">Snapshot inspection</div><h1 id="page-heading">Collection, in focus.</h1><p class="subtitle" id="page-subtitle">Follow a device from identification to command output. Inspect every recorded attempt and its evidence.</p></div><div class="snapshot-info"><span id="snapshot-status"></span><div class="snapshot-id" id="snapshot-id"></div><div class="snapshot-id" id="snapshot-date"></div></div></div>
+  <div class="provenance" id="provenance"><strong id="provenance-title"></strong><span id="provenance-text"></span></div>
+  <div id="preview-limits" class="notice hidden" role="note"></div>
+  <noscript><div class="notice">Enable JavaScript to inspect this saved report. This page works offline and makes no network requests.</div></noscript>
+  <div id="status-message" class="screen-reader" aria-live="polite" role="status"></div>
+  <section class="metrics" aria-label="Snapshot totals">
+   <div class="metric"><div class="metric-label">Devices in snapshot<span aria-hidden="true">◈</span></div><div class="metric-value" id="metric-devices">—</div><div class="metric-foot" id="metric-devices-note"></div></div>
+   <div class="metric complete"><div class="metric-label">Complete<span aria-hidden="true">✓</span></div><div class="metric-value" id="metric-complete">—</div><div class="metric-foot" id="metric-complete-note"></div></div>
+   <div class="metric attention"><div class="metric-label">Needs attention<span aria-hidden="true">!</span></div><div class="metric-value" id="metric-attention">—</div><div class="metric-foot" id="metric-attention-note"></div></div>
+   <div class="metric"><div class="metric-label">Captured channel bytes<span aria-hidden="true">↳</span></div><div class="metric-value" id="metric-bytes">—</div><div class="metric-foot" id="metric-bytes-note"></div></div>
+  </section>
+  <section id="collection-view" class="collection-layout" aria-label="Devices and command evidence">
+   <div class="panel fleet-panel"><div class="fleet-heading"><h2>Devices</h2><span class="count-pill" id="device-count"></span></div><div class="search-wrap"><label for="device-search" class="screen-reader">Search devices by address, vendor, operating system, or model</label><input type="search" class="search" id="device-search" placeholder="Search devices…" autocomplete="off"></div><div class="filters" aria-label="Filter devices"><button type="button" class="filter" data-filter="all" aria-pressed="true">All</button><button type="button" class="filter" data-filter="attention" aria-pressed="false">Needs attention</button><button type="button" class="filter" data-filter="complete" aria-pressed="false">Complete</button></div><div class="device-list" id="device-list" aria-label="Choose a device"></div></div>
+   <div class="detail" id="device-detail"></div>
+  </section>
+  <section id="events-view" class="panel event-panel hidden" aria-label="Snapshot event trace"><div class="panel-head"><div><h2>Event trace</h2><p class="panel-caption">Recorded order, preserved from the collection engine.</p></div><div class="event-controls"><label for="event-search" class="screen-reader">Filter events by kind, address, or detail</label><input type="search" class="search" id="event-search" placeholder="Filter events…" autocomplete="off"><span class="count-pill" id="event-count"></span></div></div><div class="timeline" id="event-list"></div></section>
+  <footer class="page-foot"><span>Atlas Collection Engine · Independent implementation · Offline evidence viewer</span><span>Channel bytes preserve the SSH application stream, not a packet capture.</span></footer>
+ </main>
+</div>
+</div>
+<script id="atlas-report" type="application/json">__ATLAS_REPORT_JSON__</script>
+<script>
+'use strict';
+(() => {
+ const report = JSON.parse(document.getElementById('atlas-report').textContent);
+ const asArray = value => Array.isArray(value) ? value : [];
+ const object = value => value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+ const str = value => value === null || value === undefined ? '' : String(value);
+ const data = object(report), snapshot = object(data.snapshot), devices = asArray(data.devices), events = asArray(data.events);
+ const $ = id => document.getElementById(id);
+ const el = (tag, cls, text) => { const n=document.createElement(tag); if(cls)n.className=cls; if(text!==undefined)n.textContent=str(text); return n; };
+ const button = (cls,text,handler) => { const b=el('button',cls,text); b.type='button'; b.addEventListener('click',handler); return b; };
+ const number = value => typeof value==='number' && Number.isFinite(value) ? value : 0;
+ const pretty = value => { try { return JSON.stringify(value === undefined ? null : value,null,2); } catch (_) { return 'Unavailable'; } };
+ const good = new Set(['complete','completed','success','ok']);
+ const warn = new Set(['partial','unsupported','skipped','expired','timeout','cancelled','canceled','retry','rejected']);
+ const bad = new Set(['failed','error','denied','authentication_failed','host_key_rejected']);
+ const statusClass = value => good.has(str(value).toLowerCase())?'good':warn.has(str(value).toLowerCase())?'warn':bad.has(str(value).toLowerCase())?'bad':['queued','leased','running'].includes(str(value).toLowerCase())?'info':'neutral';
+ const badge = value => el('span','badge '+statusClass(value),str(value||'unknown').replaceAll('_',' '));
+ const stateOf = device => str(object(device).state || object(device).outcome || 'unknown').toLowerCase();
+ const attention = device => !good.has(stateOf(device)) && !['queued','leased','running'].includes(stateOf(device));
+ const shortDate = value => { if(value===null||value===undefined||value==='')return 'Time not recorded';const d = new Date(typeof value==='number'?value*1000:value); return Number.isNaN(d.getTime()) ? str(value||'Time not recorded') : d.toLocaleString(undefined,{dateStyle:'medium',timeStyle:'medium'}); };
+ const size = value => { const n=number(value); return n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(1)+' MB'; };
+ const previewLimit = 180000;
+ let selected=devices.length?0:-1,commandSelected=0,attemptSelected=-1,displayMode='decoded',filter='all',route='collection';
+ let currentRaw=null,currentCommand='';
+ const announce = text => {$('status-message').textContent=text;};
+ $('snapshot-status').append(badge(snapshot.status));
+ $('snapshot-id').textContent=str(snapshot.id||'Snapshot identifier not recorded');
+ $('snapshot-date').textContent=shortDate(snapshot.started_at);
+ const mode=str(data.mode||'saved').toLowerCase();
+ const isReplay=mode.includes('replay')||mode.includes('synthetic')||mode.includes('demo');
+ const isLive=mode==='live'||mode==='ssh';
+ $('mode-badge').textContent=isReplay?'Synthetic replay · offline':isLive?'Saved SSH collection':'Saved collection evidence';
+ $('provenance-title').textContent=isReplay?'Synthetic replay evidence.':isLive?'Recorded SSH collection.':'Saved evidence.';
+ $('provenance-text').textContent=isReplay?'This snapshot uses controlled fixtures. Device identities and outputs are examples, not observations from your production network.':isLive?'This inspector reads the recorded snapshot only. It does not connect to devices or start another collection.':'Provenance depends on the report producer. This inspector does not infer live collection from saved data.';
+ const limits=object(data.ui_limits),limitMessages=[];
+ if(number(limits.devices_total)>number(limits.devices_shown))limitMessages.push('Showing '+limits.devices_shown+' of '+limits.devices_total+' device records.');
+ if(number(limits.events_total)>number(limits.events_shown))limitMessages.push('Showing '+limits.events_shown+' of '+limits.events_total+' events.');
+ if(number(limits.fact_rows_omitted))limitMessages.push(limits.fact_rows_omitted+' fact rows omitted from '+limits.fact_tables_trimmed+' tables (100 rows per table).');
+ if(number(limits.inline_attempts_omitted))limitMessages.push('Inline output omitted from '+limits.inline_attempts_omitted+' attempts to keep this page within its size limit.');
+ if(number(data.omitted_inline_bytes))limitMessages.push('Some raw/text payloads were omitted by the report export budget.');
+ if(limitMessages.length){$('preview-limits').classList.remove('hidden');$('preview-limits').textContent='Bounded preview. '+limitMessages.join(' ')+' Metrics describe the displayed device subset. The complete report.json and artifact files retain the original evidence.';}
+ const complete=devices.filter(d=>good.has(stateOf(d))).length,needs=devices.filter(attention).length;
+ let bytes=0,attempts=0,commands=0;
+ for(const d of devices) for(const c of asArray(object(d).commands)) { commands++; for(const a of asArray(object(c).attempts)){ attempts++; bytes+=number(object(a).bytes); } }
+ const counts=object(snapshot.counts);
+ $('metric-devices').textContent=devices.length.toLocaleString();
+ $('metric-devices-note').textContent=number(counts.queued)+' queued · '+number(counts.leased)+' leased';
+ $('metric-complete').textContent=complete.toLocaleString();
+ $('metric-complete-note').textContent=devices.length?Math.round(complete/devices.length*100)+'% of saved device records':'No device records';
+ $('metric-attention').textContent=needs.toLocaleString();
+ const partial=devices.filter(d=>stateOf(d)==='partial').length,unsupported=devices.filter(d=>stateOf(d)==='unsupported').length;
+ $('metric-attention-note').textContent=partial+' partial · '+unsupported+' unsupported';
+ $('metric-bytes').textContent=size(bytes);
+ $('metric-bytes-note').textContent=commands+' commands · '+attempts+' recorded attempts';
+ function listDevices(){
+  const list=$('device-list'); list.replaceChildren();
+  const q=$('device-search').value.toLowerCase().trim(); let shown=0;
+  devices.forEach((value,i)=>{const d=object(value),f=object(d.fingerprint); const hay=[d.address,f.vendor,f.os,f.version,f.model,d.state].map(str).join(' ').toLowerCase();
+   if(q&&!hay.includes(q))return; if(filter==='attention'&&!attention(d))return;if(filter==='complete'&&!good.has(stateOf(d)))return;
+   shown++;const b=button('device-row','',()=>{selected=i;commandSelected=0;attemptSelected=-1;listDevices();showDevice();announce('Selected device '+str(d.address));});b.setAttribute('aria-pressed',String(selected===i));b.setAttribute('aria-label',str(d.address)+' — '+stateOf(d));
+   const first=el('div','device-first');first.append(el('span','device-address',d.address||'Address unavailable'),badge(stateOf(d)));b.append(first,el('div','device-sub',[f.vendor,f.os].filter(Boolean).join(' · ')||'Identity not established'));list.append(b);
+  });
+  $('device-count').textContent=shown+' / '+devices.length;
+  if(!shown)list.append(el('div','empty',devices.length?'No devices match these filters.':'This snapshot contains no device records.'));
+ }
+ function field(label,value){const n=el('div');n.append(el('div','field-label',label),el('div','field-value',value||'Not established'));return n;}
+ function showDevice(){
+  const host=$('device-detail');host.replaceChildren();currentRaw=null;currentCommand='';
+  if(selected<0){host.append(el('div','panel empty','No device evidence is available in this snapshot.'));return;}
+  const d=object(devices[selected]),f=object(d.fingerprint),cs=asArray(d.commands);
+  const identity=el('section','panel identity');identity.setAttribute('aria-label','Device identification');
+  const ih=el('div','identity-head'),title=el('div');title.append(el('h2','',d.address||'Unknown address'),el('p','identity-sub','Attempt '+str(d.attempt??'—')+' · Discovery depth '+str(d.depth??'—')));ih.append(title,badge(stateOf(d)));identity.append(ih);
+  const grid=el('div','identity-grid');grid.append(field('Vendor',f.vendor),field('Operating system',f.os),field('Software version',f.version),field('Platform / model',f.model));identity.append(grid);
+  let confidence=typeof f.confidence==='number'?(f.confidence<=1?Math.round(f.confidence*100):f.confidence)+'%':str(f.confidence||'Not recorded');
+  identity.append(el('div','small-note','Identification confidence: '+confidence+'. '+(f.evidence?'Evidence: '+(Array.isArray(f.evidence)?f.evidence.map(str).join(' · '):typeof f.evidence==='object'?pretty(f.evidence):str(f.evidence)):'No identification evidence reference was recorded.')));
+  const reasons=asArray(d.reasons).map(r=>typeof r==='object'?pretty(r):str(r));
+  if(attention(d)||reasons.length){let explanation=reasons.length?reasons.join('\n'):stateOf(d)==='unsupported'?'Collection stopped because no qualified device profile was selected.':stateOf(d)==='partial'?'Some collection stages did not complete. Inspect each command and the event trace.':'Inspect the recorded outcome and event trace for this device.';const box=el('div','attention-box '+(bad.has(stateOf(d))?'bad':''),explanation);identity.append(box);}
+  host.append(identity);
+  const cp=el('section','panel command-panel');cp.id='command-evidence';cp.setAttribute('aria-label','Command evidence');const ph=el('div','panel-head'),ht=el('div');ht.append(el('h2','','Command evidence'),el('p','panel-caption','Each fallback attempt keeps its own output and integrity hash.'));ph.append(ht,el('span','count-pill',cs.length+' commands'));cp.append(ph);
+  if(!cs.length){cp.append(el('div','empty','No command records. Review the device status and event trace.'));host.append(cp);}else{
+   commandSelected=Math.min(commandSelected,cs.length-1);const cl=el('div','command-layout'),menu=el('div','command-list');menu.setAttribute('aria-label','Choose a command');
+   cs.forEach((v,i)=>{const c=object(v);const b=button('command-item','',()=>{commandSelected=i;attemptSelected=-1;showDevice();announce('Selected command '+str(c.key));});b.setAttribute('aria-pressed',String(i===commandSelected));b.append(el('div','command-key',c.key||'Unnamed command'));const sub=el('div','command-count');sub.append(badge(c.status),el('span','',asArray(c.attempts).length+' attempts'));b.append(sub);menu.append(b);});
+   const detail=el('div','command-detail');cl.append(menu,detail);cp.append(cl);host.append(cp);showCommand(detail,object(cs[commandSelected]));
+  }
+  const fp=el('section','panel facts-panel');fp.setAttribute('aria-label','Parsed collection facts');const fh=el('div','panel-head'),ft=el('div');ft.append(el('h2','','Facts & neighbor candidates'),el('p','panel-caption','Collector output. A candidate is not proof of a physical link.'));fh.append(ft);fp.append(fh);const fg=el('div','facts-grid');
+  for(const [label,value] of [['Collected facts',d.facts??{}],['Neighbor candidates',d.neighbors??[]]]){const col=el('div','facts-column');col.append(el('div','field-label',label),el('pre','json-output',pretty(value).slice(0,previewLimit)));fg.append(col);}fp.append(fg);host.append(fp);
+  const ownEvents=events.filter(e=>str(object(e).address)===str(d.address));const ep=el('section','panel event-panel');ep.setAttribute('aria-label','Device events');const eh=el('div','panel-head');eh.append(el('h2','','Device trace'),el('span','count-pill',ownEvents.length));ep.append(eh);const tl=el('div','timeline');renderEvents(tl,ownEvents);ep.append(tl);host.append(ep);
+ }
+ function rawBytes(attempt){if(object(attempt).inline_omitted)return null;const raw=object(attempt).raw_b64;if(typeof raw!=='string')return null;try{const s=atob(raw);const b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b;}catch(_){return null;}}
+ function hex(bytes){if(!bytes)return 'No valid raw byte record was supplied.';let lines=[];const limit=Math.min(bytes.length,65536);for(let i=0;i<limit;i+=16){const part=bytes.slice(i,i+16),h=Array.from(part,b=>b.toString(16).padStart(2,'0')).join(' ').padEnd(47,' '),a=Array.from(part,b=>b>=32&&b<127?String.fromCharCode(b):'.').join('');lines.push(i.toString(16).padStart(8,'0')+'  '+h+'  '+a);}if(bytes.length>limit)lines.push('\nHex preview is limited to 64 KiB. Download raw bytes for the full record.');return lines.join('\n');}
+ function downloadRaw(){if(!currentRaw)return;const blob=new Blob([currentRaw],{type:'application/octet-stream'}),url=URL.createObjectURL(blob),link=el('a');const d=object(devices[selected]);link.href=url;link.download=(str(d.address)+'-'+currentCommand).replace(/[^a-zA-Z0-9_.-]/g,'_').slice(0,120)+'.bin';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);announce('Raw channel bytes downloaded.');}
+ function showCommand(host,c){
+  host.replaceChildren();const aa=asArray(c.attempts);if(!aa.length){host.append(el('div','empty','This command has no execution attempt. Its status is '+str(c.status||'unknown')+'.'));return;}
+  if(attemptSelected<0||attemptSelected>=aa.length)attemptSelected=aa.length-1;
+  const a=object(aa[attemptSelected]);currentRaw=rawBytes(a);currentCommand=str(a.command||c.key);
+  const top=el('div','command-top');top.append(el('div','command-title',a.command||c.key||'Command not recorded'));
+  const select=el('select','attempt-select');select.setAttribute('aria-label','Choose command attempt');aa.forEach((value,i)=>{const v=object(value),o=el('option','','Attempt '+(i+1)+' · '+str(v.status||'unknown'));o.value=String(i);o.selected=i===attemptSelected;select.append(o);});select.addEventListener('change',()=>{attemptSelected=Number(select.value);showCommand(host,c);announce('Showing attempt '+(attemptSelected+1));});top.append(select);host.append(top);
+  const meta=el('div','evidence-meta');meta.append(badge(a.status),el('span','',size(a.bytes)),el('span','',number(a.duration_ms).toFixed(1)+' ms'),el('span','',number(a.pages)+' paging continuations'));host.append(meta);
+  const toolbar=el('div','code-toolbar'),tabs=el('div','view-tabs'),pre=el('pre','code-output');pre.tabIndex=0;pre.setAttribute('aria-label','Command output');
+  const note=el('div','preview-note');
+  function draw(){let output='';if(displayMode==='hex')output=hex(currentRaw);else if(displayMode==='raw')output=currentRaw?new TextDecoder('utf-8',{fatal:false}).decode(currentRaw):'No valid raw byte record was supplied.';else output=str(a.text??'No decoded output was supplied.');const truncated=output.length>previewLimit;pre.textContent=output.slice(0,previewLimit);note.textContent=truncated?'Text preview limited to '+previewLimit.toLocaleString()+' characters. Download raw bytes for the full record.':displayMode==='raw'?'Raw channel bytes are displayed as UTF-8 with replacement for invalid sequences. Hex and download preserve byte values.':displayMode==='decoded'?'Decoded output is supplied by the collector. Raw bytes remain available separately.':'';for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.mode===displayMode));}
+  for(const [key,label] of [['decoded','Decoded'],['raw','Raw stream'],['hex','Hex']]){const b=button('view-tab',label,()=>{displayMode=key;draw();announce(label+' output view');});b.dataset.mode=key;b.setAttribute('aria-pressed',String(key===displayMode));tabs.append(b);}
+  const dl=button('download','↓ Raw bytes',downloadRaw);dl.disabled=currentRaw===null;dl.setAttribute('aria-label','Download exact raw channel bytes');toolbar.append(tabs,dl);host.append(toolbar,pre,note,el('div','hash','SHA-256  '+str(a.sha256||'Not recorded')));
+  if(a.inline_omitted)host.append(el('div','attention-box','This output exceeds the inline evidence budget. The complete bytes remain in '+str(a.raw_path||'the snapshot artifact directory')+'. Raw download is disabled for this omitted record.'));
+  if(a.error)host.append(el('div','attention-box '+(bad.has(str(a.status))?'bad':''),'Recorded error: '+(typeof a.error==='object'?pretty(a.error):str(a.error))));draw();
+ }
+ function renderEvents(host,values){host.replaceChildren();if(!values.length){host.append(el('div','empty','No matching events were recorded.'));return;}
+  for(const value of values){const e=object(value),row=el('div','event'),mid=el('div'),head=el('div');head.append(el('span','event-kind',str(e.kind||'event').replaceAll('_',' ')));if(e.address)head.append(el('span','event-address',e.address));mid.append(head);if(e.detail!==undefined&&e.detail!==null&&str(e.detail)!=='')mid.append(el('div','event-detail',(typeof e.detail==='object'?pretty(e.detail):str(e.detail)).slice(0,12000)));row.append(el('div','event-seq',e.seq??'·'),mid,el('div','event-time',shortDate(e.at)));host.append(row);}
+ }
+ function showEvents(){const q=$('event-search').value.toLowerCase().trim(),shown=events.filter(v=>{const e=object(v);return !q||[e.kind,e.address,typeof e.detail==='object'?pretty(e.detail):e.detail].map(str).join(' ').toLowerCase().includes(q);});$('event-count').textContent=shown.length+' / '+events.length;renderEvents($('event-list'),shown);}
+ function navigate(next){route=next;for(const b of document.querySelectorAll('[data-route]'))b.setAttribute('aria-pressed',String(b.dataset.route===route));$('collection-view').classList.toggle('hidden',route==='events');$('events-view').classList.toggle('hidden',route!=='events');$('breadcrumb-view').textContent=route==='events'?'Event trace':route==='evidence'?'Command evidence':'Collection';$('page-heading').textContent=route==='events'?'Follow every decision.':route==='evidence'?'Evidence, byte by byte.':'Collection, in focus.';$('page-subtitle').textContent=route==='events'?'Trace recorded state changes, command outcomes, and discovery decisions in their original order.':route==='evidence'?'Choose a device and command. Compare fallback attempts, decode the stream, or inspect the original byte values.':'Follow a device from identification to command output. Inspect every recorded attempt and its evidence.';if(route==='events')showEvents();if(route==='evidence'&&$('command-evidence'))$('command-evidence').scrollIntoView({block:'nearest'});announce($('breadcrumb-view').textContent+' view');}
+ $('device-search').addEventListener('input',listDevices);$('event-search').addEventListener('input',showEvents);
+ for(const b of document.querySelectorAll('[data-filter]'))b.addEventListener('click',()=>{filter=b.dataset.filter;for(const x of document.querySelectorAll('[data-filter]'))x.setAttribute('aria-pressed',String(x.dataset.filter===filter));listDevices();});
+ for(const b of document.querySelectorAll('[data-route]'))b.addEventListener('click',()=>navigate(b.dataset.route));
+ listDevices();showDevice();showEvents();
+})();
+</script>
+</body>
+</html>'''

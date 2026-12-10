@@ -1,0 +1,92 @@
+"""Evidence-linked platform detection and conservative collection plans.
+
+This registry is original code. Recognizing a device is separate from qualifying
+its commands. Probe order is bounded; an unrecognized output stops collection.
+"""
+from __future__ import annotations
+import re
+from .contracts import CollectionError, CommandSpec, Fingerprint
+
+FINGERPRINT_EVIDENCE = ('SRC-C16', 'SRC-showVersion', 'REA-identification')
+
+
+def fingerprint(text: str) -> Fingerprint:
+    signatures = [
+        ('iosxe', r'Cisco IOS XE Software,\s*Version\s+([^\s,]+)'),
+        ('iosxr', r'Cisco IOS XR Software,\s*Version\s+([^\s,]+)'),
+        ('nxos', r'(?:NXOS|NX-OS)(?:\s+software)?\s*(?::\s*)?(?:version|Version)\s+([^\s,]+)'),
+        ('ios', r'Cisco IOS Software[^\n]*?Version\s+([^\s,]+)'),
+    ]
+    detected = []
+    for os_name, pattern in signatures:
+        match = re.search(pattern, text, re.I)
+        if match:
+            detected.append((os_name, match.group(1)))
+    # IOS XE output often includes a secondary IOSd version banner.
+    if any(v[0] == 'iosxe' for v in detected):
+        detected = [v for v in detected if v[0] != 'ios']
+    if len(detected) != 1:
+        return Fingerprint(confidence='ambiguous' if detected else 'unknown', evidence=FINGERPRINT_EVIDENCE)
+    os_name, version = detected[0]
+    if os_name == 'nxos' and not re.search(r'Cisco|Nexus', text, re.I):
+        return Fingerprint(confidence='unknown', evidence=FINGERPRINT_EVIDENCE)
+    model_match = re.search(r'(?im)^\s*(?:Model [Nn]umber\s*:\s*|[Cc]isco\s+)(C\d[A-Za-z0-9/+_-]*|N\d[A-Za-z0-9/+_-]*|ASR[A-Za-z0-9/+_-]*|ISR[A-Za-z0-9/+_-]*)', text)
+    return Fingerprint('cisco', os_name, version,
+                       model_match.group(1) if model_match else None,
+                       'signature', FINGERPRINT_EVIDENCE)
+
+
+IOSXE = (
+    CommandSpec('arp', ('show ip arp',), ('identity',), 'arp', evidence=('SRC-CMD02', 'SRC-C47')),
+    CommandSpec('mac', ('show mac-address', 'show mac address-table'), ('identity',), 'mac', evidence=('SRC-CMD07', 'SRC-C12', 'SRC-C47')),
+    CommandSpec('lldp', ('show lldp neighbors detail',), ('identity',), 'lldp', evidence=('SRC-CMD10', 'SRC-C47')),
+)
+
+
+def resolve_plan(identity: Fingerprint) -> tuple[CommandSpec, ...]:
+    if identity.vendor != 'cisco' or identity.os != 'iosxe' or not identity.version:
+        raise CollectionError('platform_not_qualified')
+    # Intentional conservative implementation boundary, not inferred vendor support.
+    major = re.fullmatch(r'(\d+)\.\d+\.\d+(?:[a-z]\d*)?(?:[._+-][A-Za-z0-9]+)*', identity.version)
+    if not major or int(major.group(1)) not in (16, 17):
+        raise CollectionError('version_not_qualified')
+    return IOSXE
+
+
+def order_plan(specs: tuple[CommandSpec, ...], *, satisfied=('identity',)) -> tuple[CommandSpec, ...]:
+    """Stable topological order; fail before issuing any command for invalid DAGs."""
+    keys = [s.key for s in specs]
+    if len(set(keys)) != len(keys) or set(keys).intersection(satisfied):
+        raise CollectionError('duplicate_command_key')
+    available, result, remaining = set(satisfied), [], list(specs)
+    all_keys = set(keys) | available
+    if any(set(s.requires) - all_keys for s in specs):
+        raise CollectionError('missing_dependency')
+    while remaining:
+        ready = [s for s in remaining if set(s.requires) <= available]
+        if not ready:
+            raise CollectionError('dependency_cycle')
+        for spec in ready:
+            if not spec.alternatives:
+                raise CollectionError('empty_command_alternatives')
+            for command in spec.alternatives:
+                # Profiles are code-reviewed literals; forbid interactive/control input.
+                if not command.startswith('show ') or any(ord(c) < 32 for c in command) or any(c in command for c in ';|&`'):
+                    raise CollectionError('unsafe_profile_command')
+            result.append(spec)
+            available.add(spec.key)
+            remaining.remove(spec)
+    return tuple(result)
+
+
+def capabilities() -> dict:
+    return {
+        'iosxe': {'vendor': 'cisco', 'versions': '16.x and 17.x (conservative policy)',
+                  'qualification': 'synthetic replay and local SSH emulator; device lab pending',
+                  'commands': ['show version'] + [c for s in IOSXE for c in s.alternatives]},
+        'ios': {'qualification': 'fingerprint only; no collection profile'},
+        'iosxr': {'qualification': 'fingerprint only; no collection profile'},
+        'nxos': {'qualification': 'fingerprint only; no collection profile'},
+        'aci': {'qualification': 'not implemented'},
+        'ftd': {'qualification': 'not implemented'},
+    }
