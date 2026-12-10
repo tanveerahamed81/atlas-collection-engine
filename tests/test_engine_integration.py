@@ -19,7 +19,7 @@ import unittest
 
 from atlas_collector.config import Config
 from atlas_collector.contracts import CollectionError
-from atlas_collector.demo import ARP, MAC, VERSION, INTERFACES, cdp, demo_config, fixtures, lldp
+from atlas_collector.demo import ARP, MAC, VERSION, INTERFACES, INVENTORY, cdp, demo_config, fixtures, lldp
 from atlas_collector.engine import Collector
 from atlas_collector.evidence import EvidenceStore
 from atlas_collector.scope import Scope
@@ -148,6 +148,44 @@ class ReplayIntegrationTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(report['snapshot']['status'], 'partial')
         self.assertEqual(len(device['facts']['interfaces']['rows']), 3)
 
+    async def test_inventory_keeps_unknown_serial_and_its_raw_evidence(self):
+        collector = self.collector(one_device_config())
+        report = await collector.run()
+        device = self.device(report)
+        rows = device['facts']['inventory']['rows']
+        self.assertEqual(len(rows), 3)
+        self.assertEqual(rows[0]['product_id'], 'C9300-24T')
+        self.assertEqual(rows[0]['serial_number'], 'SYNTHETIC-CHASSIS-01')
+        self.assertIsNone(rows[2]['serial_number'])
+        self.assertEqual(self.command(device, 'inventory')['status'], 'success')
+        prep = self.command(device, 'session_paging')
+        self.assertEqual(prep['phase'], 'session_preparation')
+        self.assertTrue(prep['applied'])
+        self.assertNotIn('session_paging', device['facts'])
+        attempt = self.command(device, 'inventory')['attempts'][0]
+        self.assertIn(b'SYNTHETIC-CHASSIS-01', (self.output / attempt['raw_path']).read_bytes())
+        self.assertTrue(collector.evidence.verify()['ok'])
+
+    async def test_blank_inventory_is_unknown_without_erasing_collected_facts(self):
+        data = fixtures()
+        data['192.0.2.1']['show inventory'] = ''
+        report = await self.collector(one_device_config(), self.factory(data)).run()
+        device = self.device(report)
+        self.assertEqual(self.command(device, 'inventory')['status'], 'parse_unknown')
+        self.assertIn('inventory_parse_unknown', device['reasons'])
+        self.assertEqual(report['snapshot']['status'], 'partial')
+        self.assertEqual(len(device['facts']['arp']['rows']), 2)
+        self.assertTrue(device['facts']['interfaces']['rows'])
+
+    async def test_incomplete_inventory_sibling_preserves_accepted_rows_with_partial_outcome(self):
+        data = fixtures()
+        data['192.0.2.1']['show inventory'] += '\nNAME: "Incomplete module", DESCR: "No identity line"\n'
+        report = await self.collector(one_device_config(), self.factory(data)).run()
+        device = self.device(report)
+        self.assertEqual(self.command(device, 'inventory')['status'], 'partial_parse')
+        self.assertEqual(len(device['facts']['inventory']['rows']), 3)
+        self.assertEqual(report['snapshot']['status'], 'partial')
+
     async def test_unsupported_primary_command_uses_ordered_fallback(self):
         report = await self.collector(one_device_config()).run()
         mac = self.command(self.device(report), 'mac')
@@ -180,7 +218,7 @@ class ReplayIntegrationTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(mac['status'], 'timeout')
         self.assertEqual(self.command(device, 'lldp')['status'], 'skipped')
         self.assertEqual(self.sessions['192.0.2.1'][0].executed,
-                         ['show version', 'show ip arp', 'show mac-address'])
+                         ['show version', 'terminal length 0', 'show ip arp', 'show mac-address'])
         record = mac['attempts'][0]
         raw = (self.output / record['raw_path']).read_bytes()
         self.assertIn(b'partial MAC table bytes', raw)
@@ -284,12 +322,13 @@ class SSHCollectorIntegrationTests(unittest.IsolatedAsyncioTestCase):
                 owner.auth_requests += 1
                 return username == 'collector' and password == 'synthetic-only'
 
-        replies = {'show version': VERSION, 'show ip arp': ARP,
+        replies = {'show version': VERSION, 'terminal length 0': '', 'show ip arp': ARP,
                    'show mac-address': "% Invalid input detected at '^' marker.",
                    'show mac address-table': MAC,
                    'show lldp neighbors detail': 'Total entries displayed: 0\n',
                    'show interfaces': INTERFACES,
-                   'show cdp neighbors detail': 'Total cdp entries displayed : 0\n'}
+                   'show cdp neighbors detail': 'Total cdp entries displayed : 0\n',
+                   'show inventory': INVENTORY}
         async def process(shell):
             owner.processes.append(shell)
             shell.stdout.write(b'Isolated synthetic collector integration server\r\nLAB#')
@@ -346,13 +385,17 @@ class SSHCollectorIntegrationTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(report['mode'], 'ssh')
         self.assertEqual(report['snapshot']['status'], 'complete')
         self.assertEqual(report['snapshot']['counts']['complete'], 1)
-        self.assertEqual(self.commands, ['show version', 'show ip arp', 'show mac-address',
+        self.assertEqual(self.commands, ['show version', 'terminal length 0', 'show ip arp', 'show mac-address',
                                          'show mac address-table', 'show lldp neighbors detail',
-                                         'show interfaces', 'show cdp neighbors detail'])
+                                         'show interfaces', 'show cdp neighbors detail', 'show inventory'])
         device = report['devices'][0]
         self.assertEqual(device['fingerprint']['os'], 'iosxe')
         self.assertEqual(device['fingerprint']['model'], 'C9300-24T')
         self.assertEqual(len(device['facts']['arp']['rows']), 2)
+        self.assertEqual(len(device['facts']['inventory']['rows']), 3)
+        self.assertIsNone(device['facts']['inventory']['rows'][2]['serial_number'])
+        self.assertEqual(next(c for c in device['commands'] if c['key'] == 'session_paging')['phase'],
+                         'session_preparation')
         self.assertEqual(len(device['facts']['mac']['rows']), 2)
         manifest = json.loads((self.output / 'manifest.json').read_text())
         paths = {v['path'] for v in manifest['files']}

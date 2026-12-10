@@ -58,7 +58,7 @@ class AsyncDeliveryTests(unittest.IsolatedAsyncioTestCase):
             try:
                 report = await collector.run()
                 self.assertLess(time.monotonic() - start, 5)
-                self.assertEqual(session.executed, ['show version', 'show ip arp'])
+                self.assertEqual(session.executed, ['show version', 'terminal length 0', 'show ip arp'])
                 self.assertEqual(report['devices'][0]['outcome'], 'partial')
                 self.assertIn('device_deadline', report['devices'][0]['reasons'])
                 self.assertIn(b'partial arp evidence', b''.join(p.read_bytes() for p in Path(output).rglob('*.bin')))

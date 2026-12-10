@@ -6,7 +6,37 @@ import unittest
 from unittest.mock import patch
 
 from atlas_collector.contracts import CollectionError
-from atlas_collector.transport import SSHSession
+from atlas_collector.transport import ReplayReply, ReplaySession, SSHSession
+
+
+class ReplayEmptyResponseTests(unittest.IsolatedAsyncioTestCase):
+    async def test_empty_body_completes_at_the_learned_prompt(self):
+        session = ReplaySession({'terminal length 0': ''}, settle_time=.005)
+        self.addAsyncCleanup(session.close)
+        await session.open()
+        result = await session.execute('terminal length 0')
+        self.assertEqual(result.status, 'success')
+        self.assertEqual(result.text.strip(), '')
+        self.assertIn(b'terminal length 0', result.raw)
+        self.assertTrue(result.raw.endswith(b'ATLAS#'))
+
+    async def test_empty_fragments_do_not_truncate_a_following_body(self):
+        session = ReplaySession({'show example': ReplayReply((b'', b'record one\n', b'', b'record two\n'))},
+                                settle_time=.005)
+        self.addAsyncCleanup(session.close)
+        await session.open()
+        result = await session.execute('show example')
+        self.assertEqual(result.status, 'success')
+        self.assertIn('record one', result.text)
+        self.assertIn('record two', result.text)
+
+    async def test_explicit_eof_still_disconnects_without_a_prompt(self):
+        session = ReplaySession({'show example': ReplayReply((b'',), append_prompt=False, eof=True)},
+                                settle_time=.005)
+        self.addAsyncCleanup(session.close)
+        await session.open()
+        result = await session.execute('show example')
+        self.assertEqual(result.status, 'disconnected')
 
 
 class ConfigurationTests(unittest.IsolatedAsyncioTestCase):
