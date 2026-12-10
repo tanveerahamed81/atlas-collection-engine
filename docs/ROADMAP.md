@@ -1,10 +1,8 @@
-> Updated in 0.2.0: IOS XE interface and CDP subsets, package-file resume binding, and exact large-counter browser display are now implemented. Hardware and broader platform qualification remain open. See [REA-INTERFACES-CDP.md](REA-INTERFACES-CDP.md). The original 0.1.0 priorities below remain historical context where they describe these gaps.
-
 # Qualification roadmap
 
 The next goal is to turn the tested collection slice into a qualified device collector, then extend its platform and operational coverage. A broader command list alone does not establish compatibility. Each addition needs a grounded command contract, captured output, clear failure behavior and reproducible tests.
 
-Version 0.1.0 provides original executable code, synthetic replay, an optional SSH transport, durable collection state, bounded LLDP expansion, evidence artifacts and an offline inspector. It does not provide full proprietary-engine parity or a packaged Windows executable. The current boundary is defined by the [README](../README.md), [architecture](ARCHITECTURE.md), and [capability registry](../atlas_collector/profiles.py).
+Version 0.3.0 provides original executable code, synthetic replay, an optional SSH transport, durable collection state, bounded LLDP/CDP expansion, interface and hardware-inventory subsets, explicit session preparation, package-file resume guards, evidence artifacts and an offline inspector. It does not provide full proprietary-engine parity or a packaged Windows executable. The current boundary is defined by the [README](../README.md), [architecture](ARCHITECTURE.md), and [capability registry](../atlas_collector/profiles.py).
 
 ## Priority 1 — Qualify the existing IOS XE path on hardware
 
@@ -15,17 +13,17 @@ Start with an explicitly authorized lab and a small model/release matrix. The pr
 | Device identity | Record model, software release, SSH behavior, privilege level and exact `show version` output. Confirm the expected family and preserve ambiguity when markers conflict. |
 | Host trust and authentication | Exercise verified host keys, changed/unknown keys, the supported password/key methods, authorization denial and disconnects. Confirm that failures do not trigger credential guessing. |
 | Shell framing | Capture prompt changes, echoed and non-echoed commands, delayed output, paging, ANSI/control sequences, and unsolicited messages. Verify byte preservation and command boundaries. |
-| Existing commands | Run ARP, both MAC alternatives where applicable, and LLDP. Compare parsed rows with independently reviewed device output, including empty, malformed, partial and large results. |
+| Existing commands | Run session paging setup, ARP, both MAC alternatives where applicable, LLDP, interfaces, CDP, and hardware inventory. Compare parsed rows with independently reviewed device output, including empty, malformed, partial and large results. |
 | Limits and failure | Exercise idle, command and device deadlines; output/page limits; loss of connectivity; cancellation; restart; and stale-attempt publication. |
-| Discovery | Confirm LLDP management-field interpretation, scope rejection, duplicate paths, loop handling, depth relaxation and device budgets. Record devices that do not advertise useful management addresses. |
+| Discovery | Confirm LLDP management and CDP entry/management address interpretation, scope rejection, duplicate paths, loop handling, depth relaxation and device budgets. Record devices that do not advertise useful management addresses. |
 
 Keep lab evidence outside source control unless it is reviewed and sanitized for distribution. Turn retained captures into replay fixtures with documented provenance. Add a model/release/output-form qualification record. A failure must narrow the support declaration or be repaired before the affected case is marked qualified.
 
-The exit gate is a reproducible run for every listed qualified case, with matching raw evidence, reviewed parsed results and passing negative tests. This establishes the listed cases only. Existing regression and local SSH tests remain required; see [VALIDATION.md](VALIDATION.md).
+The exit gate is a reproducible run for every listed qualified case, with matching raw evidence, reviewed parsed results and passing negative tests. This establishes the listed cases only. Existing regression and local SSH tests remain required; see [VALIDATION-0.3.0.md](VALIDATION-0.3.0.md).
 
 ## Priority 2 — Extend IOS XE observations and context safely
 
-Add features according to useful workflows: inventory, interfaces, VLANs, VRFs and routing can follow the current address and neighbor slice. Before implementing any one feature:
+Extend the existing inventory and interface subsets only with grounded output forms. VLANs, VRFs, routing, switchport mode, and transceiver health remain candidates for the next useful workflows. Before implementing any one feature:
 
 1. Obtain the exact command selection and relevant platform/release conditions from permitted project evidence or an approved authoritative source.
 2. Capture both successful and unsuccessful output forms in the lab.
@@ -33,9 +31,9 @@ Add features according to useful workflows: inventory, interfaces, VLANs, VRFs a
 4. Define prerequisite observations and validate the dependency graph.
 5. Add fixtures and failure tests before expanding the declared support matrix.
 
-`show inventory` and `show interfaces` are not current collection commands. Do not add their syntax or claim their support solely from familiarity with Cisco devices.
+`show inventory` and `show interfaces` now have explicit, limited collection contracts. Their presence does not establish every output variant or a hardware qualification matrix. Follow [REA-SESSION-INVENTORY.md](REA-SESSION-INVENTORY.md) and [REA-INTERFACES-CDP.md](REA-INTERFACES-CDP.md).
 
-VRF work needs explicit context in keys and evidence. An address in one VRF must not silently join a fact from another. Add profile, parser and schema identities to artifacts and resume checks so a changed build cannot silently continue an old snapshot under different interpretation rules. The current resume fence checks configuration and mode only.
+VRF work needs explicit context in keys and evidence. An address in one VRF must not silently join a fact from another. The implemented package-file identity already prevents a changed parser, profile, or package asset from resuming an old snapshot. It also stops active collection after a change is detected at defined boundaries. Future dependency/runtime qualification is separate from this file-compatibility guard.
 
 ## Priority 3 — Add IOS XR, then NX-OS profiles
 
@@ -58,7 +56,7 @@ The present application uses one configured credential set and one address-based
 - Add device-context identity for supported virtual systems, partitions or VDCs. Keep context scope separate from the IP address and physical chassis.
 - Correlate multiple management addresses to a chassis only when supported identity evidence is sufficient. Preserve conflicting identity claims.
 
-Use adversarial tests for lockout-prone retry sequences, secret leakage, cross-context cache reuse and stale context completion. These capabilities are not implemented in 0.1.0.
+Use adversarial tests for lockout-prone retry sequences, secret leakage, cross-context cache reuse and stale context completion. These capabilities are not implemented in 0.3.0.
 
 ## Priority 5 — Introduce one controller/API adapter
 
@@ -95,7 +93,7 @@ A portable or installable Windows build requires:
 4. Test installation and portable operation without Internet access or a preinstalled Python environment.
 5. Define update, rollback and data-preservation behavior. Validate signing and distribution according to the selected release process.
 
-The Windows Python 3.11–3.13 test matrix has passed; see [validation](VALIDATION.md). These tests do not qualify a packaged application. Promote a packaged artifact only after its actual installation and offline tests pass. Keep device qualification separate: a working executable does not prove a platform command profile.
+The Windows Python 3.11–3.13 test matrix has passed; see the [prior verified matrix](VALIDATION-0.2.0.md) and [current validation](VALIDATION-0.3.0.md). These tests do not qualify a packaged application. Promote a packaged artifact only after its actual installation and offline tests pass. Keep device qualification separate: a working executable does not prove a platform command profile.
 
 ## Evidence and release gates
 

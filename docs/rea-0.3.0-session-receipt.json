@@ -1,0 +1,379 @@
+{
+  "schema": "atlas.rea.session-preparation-receipt.v1",
+  "review_date": "2026-12-10",
+  "analysis_type": "static-selected-source",
+  "target_execution": false,
+  "tool": {
+    "name": "rea-agents",
+    "version": "6.10.1",
+    "entrypoint_sha256": "029dbe9918c9af46f724915f255c94712b53afb8707a829fea35527a4d6a5576"
+  },
+  "archive": {
+    "name": "IP_Fabric_Appliance_Recovery_v20.zip",
+    "sha256": "ed668874d5463ee158de4c19c810e14faff6ef7a4e1c8ce583ef02d20bbf1763"
+  },
+  "source_index": {
+    "member": "baseline_v9/v9/recovered/source-index.json",
+    "sha256": "175473dd40cadb219e683459bed3abcd9e085e6e1df5b511d70e60ec6f7b9a04"
+  },
+  "parent_evidence_id": "ev_bbd4b3680fe4df987ad513f6231ea510fbcc64e2b7933b76fa4017c51637f5a5",
+  "summary_evidence_id": "ev_8468d36b0841de4faa0cf6ae28b44f945a6a18ff34fb9536aa04aeb33489e16f",
+  "analyzed_artifact_sha256": "68924136cc78ab032c8d645f26ec7f6a5e48d1d3ec381d6ccd4315ff692a7cee",
+  "evidence_bundle_sha256": "3a9dfed5aa3e859020ab755509856f08632837756ff5bda26e3c5ba3416a99ab",
+  "evidence_bundle_bytes": 16774184,
+  "statistics": {
+    "relevant_files": 9,
+    "nested_asar_containers": 0,
+    "text_bytes_read": 106138,
+    "invalid_utf8_files": 0,
+    "parsed_javascript_files": 9,
+    "skipped_javascript_files": 0,
+    "visited_ast_nodes": 11490,
+    "findings": 497,
+    "modules": 0,
+    "parse_failures": 0
+  },
+  "coverage": {
+    "static_sources": {
+      "sources": 9,
+      "unmeasured_sources": 0,
+      "syntax": {
+        "complete": 9,
+        "recovered": 0,
+        "failed": 0,
+        "not-examined": 0
+      },
+      "semantics": {
+        "unknown_sources": 0,
+        "unexamined_sources": 0
+      },
+      "examination": {
+        "complete": 9,
+        "limited": 0,
+        "not-examined": 0
+      },
+      "electron_applicability": {
+        "observed": 0,
+        "unknown": 9
+      }
+    },
+    "application": {
+      "status": "complete",
+      "truncated": false,
+      "omitted_count": 0,
+      "limits": []
+    },
+    "semantic": {
+      "status": "unknown",
+      "truncated": false,
+      "omitted_nodes": 0,
+      "omitted_relations": 0,
+      "limits": [],
+      "families": [
+        {
+          "family": "boundary",
+          "status": "partial",
+          "retained_relations": 16,
+          "omitted_relations": 0,
+          "unknown_count": 2
+        },
+        {
+          "family": "call-flow",
+          "status": "partial",
+          "retained_relations": 104,
+          "omitted_relations": 0,
+          "unknown_count": 766
+        },
+        {
+          "family": "child-process",
+          "status": "partial",
+          "retained_relations": 0,
+          "omitted_relations": 0,
+          "unknown_count": 0
+        },
+        {
+          "family": "closure",
+          "status": "partial",
+          "retained_relations": 565,
+          "omitted_relations": 0,
+          "unknown_count": 0
+        },
+        {
+          "family": "configuration",
+          "status": "partial",
+          "retained_relations": 0,
+          "omitted_relations": 0,
+          "unknown_count": 0
+        },
+        {
+          "family": "data-flow",
+          "status": "partial",
+          "retained_relations": 4847,
+          "omitted_relations": 0,
+          "unknown_count": 2223
+        },
+        {
+          "family": "event",
+          "status": "partial",
+          "retained_relations": 23,
+          "omitted_relations": 0,
+          "unknown_count": 14
+        },
+        {
+          "family": "object-flow",
+          "status": "partial",
+          "retained_relations": 627,
+          "omitted_relations": 0,
+          "unknown_count": 1045
+        },
+        {
+          "family": "promise-ownership",
+          "status": "partial",
+          "retained_relations": 181,
+          "omitted_relations": 0,
+          "unknown_count": 107
+        },
+        {
+          "family": "request",
+          "status": "partial",
+          "retained_relations": 0,
+          "omitted_relations": 0,
+          "unknown_count": 0
+        },
+        {
+          "family": "resource-lifecycle",
+          "status": "partial",
+          "retained_relations": 0,
+          "omitted_relations": 0,
+          "unknown_count": 0
+        },
+        {
+          "family": "timer",
+          "status": "partial",
+          "retained_relations": 5,
+          "omitted_relations": 0,
+          "unknown_count": 3
+        }
+      ]
+    },
+    "application_unknowns": 0,
+    "semantic_unknowns": 4160
+  },
+  "sources": [
+    {
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/disableTerminalPaging/index.js",
+      "source_sha256": "68f5a5a7ec2d4c62e066c92815a6c3e61c703bd5aaaf4425e8e0ea2862f9fc58",
+      "size": 7014,
+      "index": [
+        {
+          "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/worker/configuration/tasks/_init/disableTerminalPaging/index.js?9be6",
+          "source_index": 11511,
+          "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+          "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+          "map_occurrence": 1851,
+          "package": "ipf-discovery",
+          "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+          "occurrences": 3,
+          "packages": [
+            "ipf-discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/disableTerminalPaging/cisco/getCommand.js",
+      "source_sha256": "17e81f63525809a9b62a5d32e80cdb93aaa01c338016b33cf1a727c0dad1042c",
+      "size": 866,
+      "index": [
+        {
+          "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/worker/configuration/tasks/_init/disableTerminalPaging/cisco/getCommand.js?dcd2",
+          "source_index": 11476,
+          "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+          "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+          "map_occurrence": 1851,
+          "package": "ipf-discovery",
+          "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+          "occurrences": 3,
+          "packages": [
+            "ipf-discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/disableTerminalPaging/cisco/index.js",
+      "source_sha256": "40f8fa0520aceb7e74989cd564b09ed9c73a5237d190b737cd90b4ce7607de40",
+      "size": 111,
+      "index": [
+        {
+          "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/worker/configuration/tasks/_init/disableTerminalPaging/cisco/index.js?8d60",
+          "source_index": 11478,
+          "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+          "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+          "map_occurrence": 1851,
+          "package": "ipf-discovery",
+          "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+          "occurrences": 3,
+          "packages": [
+            "ipf-discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/disableTerminalPaging/cisco/parseText.js",
+      "source_sha256": "02ebf745ca6d86b59e6dbefef07c0699ebf9acc747a5ac774d3655b10f00320e",
+      "size": 520,
+      "index": [
+        {
+          "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/worker/configuration/tasks/_init/disableTerminalPaging/cisco/parseText.js?bd67",
+          "source_index": 11477,
+          "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+          "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+          "map_occurrence": 1851,
+          "package": "ipf-discovery",
+          "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+          "occurrences": 3,
+          "packages": [
+            "ipf-discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/setTerminalWidth/index.js",
+      "source_sha256": "16baaf2df8dbc408e906997de6dad95ea3f9b84e87efc49422b06af60220998e",
+      "size": 2727,
+      "index": [
+        {
+          "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/worker/configuration/tasks/_init/setTerminalWidth/index.js?515a",
+          "source_index": 15675,
+          "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+          "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+          "map_occurrence": 1851,
+          "package": "ipf-discovery",
+          "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+          "occurrences": 3,
+          "packages": [
+            "ipf-discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/setTerminalWidth/cisco/getCommand.js",
+      "source_sha256": "ac6cc600fdcc72806992f68bc0a141af808eb2758cc65eb43a2df1fd01cf1e7d",
+      "size": 336,
+      "index": [
+        {
+          "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/worker/configuration/tasks/_init/setTerminalWidth/cisco/getCommand.js?fa1d",
+          "source_index": 15667,
+          "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+          "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+          "map_occurrence": 1851,
+          "package": "ipf-discovery",
+          "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+          "occurrences": 3,
+          "packages": [
+            "ipf-discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/setTerminalWidth/cisco/parseText.js",
+      "source_sha256": "9663679656bc5e1fdec8c1588d36746d8cfa415f264b9d453989776ef3ab5e07",
+      "size": 398,
+      "index": [
+        {
+          "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/worker/configuration/tasks/_init/setTerminalWidth/cisco/parseText.js?b7fa",
+          "source_index": 15668,
+          "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+          "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+          "map_occurrence": 1851,
+          "package": "ipf-discovery",
+          "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+          "occurrences": 3,
+          "packages": [
+            "ipf-discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "packages/discovery-shared/src/worker/configuration/index.js",
+      "source_sha256": "1b74484ac40e77369d80e2d831c21c46a60e1cb846c3381b88a617153d3a9291",
+      "size": 13841,
+      "index": [
+        {
+          "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/worker/configuration/index.js?3bd9",
+          "source_index": 15685,
+          "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+          "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+          "map_occurrence": 1851,
+          "package": "ipf-discovery",
+          "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+          "occurrences": 2,
+          "packages": [
+            "ipf-discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "packages/discovery-shared/src/worker/app.js",
+      "source_sha256": "e9dbc21821f47c35393e9408d66c735e6f1ba32df24891f4db981a633b0c544f",
+      "size": 80325,
+      "index": [
+        {
+          "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/worker/app.js?9566",
+          "source_index": 16721,
+          "map_sha256": "7be23d3700bf80d70a076cc81de1546769891da2dd31cca8d0bef8a54b001464",
+          "carrier_sha256": "3c975a02e91fe4a9a3a48a2d95c3814a4a917b5241c87adf41b950d88dd7a5c5",
+          "map_occurrence": 2031,
+          "package": "ipf-discovery",
+          "carrier_path": "./opt/ipf-discovery/lib/discovery-worker.js",
+          "occurrences": 1,
+          "packages": [
+            "ipf-discovery"
+          ]
+        }
+      ]
+    }
+  ],
+  "claim_ids": {
+    "SRC-PREP01": "Cisco IOS XE exact paging command dispatch",
+    "SRC-PREP02": "Empty trimmed body indicates paging success",
+    "SRC-PREP03": "Optional task, timeout propagation and ordered initialization",
+    "SRC-PREP04": "Cisco IOS XE excluded from terminal-width task"
+  },
+  "limits": [
+    "Nine selected original-source files only; imports outside this selection are not independently covered.",
+    "All nine source byte hashes match the archived source-index record. Original carrier and source-map bytes are absent from this recovered archive, so referenced hashes were not independently rederived.",
+    "Syntax coverage is complete for the selection, while semantic coverage remains unknown with 4160 unknown observations.",
+    "Static analysis and manual source reading do not establish runtime equivalence or live network compatibility.",
+    "No original vendor module, bundle bootstrap, or live network command was executed.",
+    "Raw evidence and recovered source stay private. This receipt contains metadata and paraphrased behavioral claims only."
+  ],
+  "retained_evidence_identity_view": {
+    "evidence_id": "ev_7f71da19f48da9638c75fd3913975d2a3550a3f034168186f308b55d94add8b9",
+    "parent_evidence_id": "ev_bbd4b3680fe4df987ad513f6231ea510fbcc64e2b7933b76fa4017c51637f5a5",
+    "coverage": {
+      "status": "page",
+      "examined": 9,
+      "total": 9,
+      "next_offset": null,
+      "exhausted": true
+    },
+    "view": {
+      "kind": "javascript",
+      "collection": "modules",
+      "projection": "references",
+      "where": {
+        "kind": "javascript-asset"
+      },
+      "offset": 0,
+      "limit": 16
+    }
+  }
+}

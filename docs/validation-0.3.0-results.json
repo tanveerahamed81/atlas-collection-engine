@@ -1,0 +1,48 @@
+{
+  "schema": "atlas.validation.0.3.0.v1",
+  "date": "2026-12-10",
+  "local": {
+    "python": "3.12.16",
+    "platform": "Linux",
+    "tests": 253,
+    "seconds": 10.669,
+    "passed": 253,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": {
+      "test_cdp": 31,
+      "test_core_adversarial": 50,
+      "test_delivery": 5,
+      "test_engine_integration": 19,
+      "test_inspector": 16,
+      "test_interfaces": 24,
+      "test_inventory": 32,
+      "test_preparation": 12,
+      "test_resume_identity": 25,
+      "test_terminal": 26,
+      "test_transport": 13
+    },
+    "command": "PYTHONPATH=<isolated optional dependencies> python -m unittest discover -s tests -v"
+  },
+  "hosted": {
+    "status": "pending"
+  },
+  "scope": "Synthetic fixtures and isolated loopback SSH; no hardware qualification.",
+  "demo": {
+    "cli_exit_code": 2,
+    "snapshot_status": "partial",
+    "counts": {
+      "cancelled": 0,
+      "complete": 2,
+      "failed": 0,
+      "leased": 0,
+      "partial": 0,
+      "queued": 0,
+      "unsupported": 1
+    },
+    "manifest_files": 43,
+    "inventory_rows_per_supported_device": 3,
+    "unknown_serial_preserved": true
+  }
+}

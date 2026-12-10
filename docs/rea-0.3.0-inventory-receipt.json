@@ -1,0 +1,348 @@
+{
+  "schema_version": 1,
+  "scope": "Original Atlas IOS XE inventory parser backed by recovered shared Cisco command/parser/schema and pipe helper; no broader platform qualification",
+  "provenance": {
+    "recovery_archive": "IP_Fabric_Appliance_Recovery_v20.zip",
+    "archive_sha256": "ed668874d5463ee158de4c19c810e14faff6ef7a4e1c8ce583ef02d20bbf1763",
+    "archive_bytes": 35406091,
+    "archive_entries": 19031,
+    "source_index_member": "baseline_v9/v9/recovered/source-index.json",
+    "source_index_sha256": "175473dd40cadb219e683459bed3abcd9e085e6e1df5b511d70e60ec6f7b9a04",
+    "source_index_records": 16913,
+    "source_hashes_verified": true,
+    "version_claim": "Retained baseline_v9 provenance only; no new vendor-version provenance inferred"
+  },
+  "analysis_tool": {
+    "name": "REA",
+    "package_version": "6.10.1",
+    "cli_sha256": "029dbe9918c9af46f724915f255c94712b53afb8707a829fea35527a4d6a5576",
+    "method": "Static inert-text analysis; recovered vendor modules were not executed"
+  },
+  "sources": [
+    {
+      "source_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showInventory/index.js",
+      "source_sha256": "af6949f089334962836fb09ab75dac5f1ff0e66a2f6de1d27235fd239cf2b170",
+      "source_bytes": 2448,
+      "source_index": 3025,
+      "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/worker/configuration/commands/cisco/showInventory/index.js?1c5f",
+      "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "map_occurrence": 1851,
+      "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "package": "ipf-discovery",
+      "occurrences": 3,
+      "id": "SRC-INV01",
+      "line_anchors": {
+        "command": "10-35",
+        "family_dispatch": "38-59",
+        "execution_contract": "62-78"
+      }
+    },
+    {
+      "source_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showInventory/parsing/index.js",
+      "source_sha256": "780f2ac6411b96ca67143ee02223610515b8d1d79d5f8e97b12e68ba695211ee",
+      "source_bytes": 4995,
+      "source_index": 3023,
+      "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/worker/configuration/commands/cisco/showInventory/parsing/index.js?3645",
+      "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "map_occurrence": 1851,
+      "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "package": "ipf-discovery",
+      "occurrences": 3,
+      "id": "SRC-INV02",
+      "line_anchors": {
+        "chassis_labels": "12-24",
+        "record_grammar": "42-60",
+        "field_handling_and_deduplication": "66-163",
+        "empty_result_guard": "166-169"
+      }
+    },
+    {
+      "source_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showInventory/validateParsing.js",
+      "source_sha256": "c20dc03e1f8e817ce8ad1812bcdcb6d3324b21acc701bd69f9886318adfda048",
+      "source_bytes": 661,
+      "source_index": 3024,
+      "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/worker/configuration/commands/cisco/showInventory/validateParsing.js?751c",
+      "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "map_occurrence": 1851,
+      "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "package": "ipf-discovery",
+      "occurrences": 3,
+      "id": "SRC-INV03",
+      "line_anchors": {
+        "native_schema": "4-15"
+      }
+    },
+    {
+      "source_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/helpers.js",
+      "source_sha256": "84b50f0165587a8223d2c0089746354818e2140ef5e4ab15a3f3e4d9deb76dac",
+      "source_bytes": 15539,
+      "source_index": 3402,
+      "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/worker/configuration/commands/cisco/helpers.js?a85f",
+      "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "map_occurrence": 1851,
+      "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "package": "ipf-discovery",
+      "occurrences": 3,
+      "id": "SRC-INV04",
+      "line_anchors": {
+        "pipe_suffix_dependency": "12-23"
+      }
+    }
+  ],
+  "analysis_runs": [
+    {
+      "scope": "inventory-command-parser-schema",
+      "operation": "analyze_javascript_application",
+      "summary_evidence_id": "ev_f63db246491d5475abc9d84d57db66341ff62227e8e26e6f44c21a268007e578",
+      "parent_evidence_id": "ev_4557f750e3db28776b8e432c98e036ee9baa50401703314e676c55db7b2e7bb0",
+      "tree_sha256": "49abddf38aa36fb196a635629097e99716b026c5a714e0df8211e48ecd5d292e",
+      "selected_sources": [
+        "packages/discovery-shared/src/worker/configuration/commands/cisco/showInventory/index.js",
+        "packages/discovery-shared/src/worker/configuration/commands/cisco/showInventory/parsing/index.js",
+        "packages/discovery-shared/src/worker/configuration/commands/cisco/showInventory/validateParsing.js"
+      ],
+      "statistics": {
+        "relevant_files": 3,
+        "nested_asar_containers": 0,
+        "text_bytes_read": 8104,
+        "invalid_utf8_files": 0,
+        "parsed_javascript_files": 3,
+        "skipped_javascript_files": 0,
+        "visited_ast_nodes": 1038,
+        "findings": 25,
+        "modules": 0,
+        "parse_failures": 0
+      },
+      "static_source_coverage": {
+        "sources": 3,
+        "unmeasured_sources": 0,
+        "syntax": {
+          "complete": 3,
+          "recovered": 0,
+          "failed": 0,
+          "not-examined": 0
+        },
+        "semantics": {
+          "unknown_sources": 0,
+          "unexamined_sources": 0
+        },
+        "examination": {
+          "complete": 3,
+          "limited": 0,
+          "not-examined": 0
+        },
+        "electron_applicability": {
+          "observed": 0,
+          "unknown": 3
+        }
+      },
+      "application_graph_coverage": {
+        "status": "complete",
+        "truncated": false,
+        "omitted_count": 0,
+        "limits": []
+      },
+      "semantic_graph_status": "unknown",
+      "semantic_unknown_count": 399,
+      "evidence_bundle_sha256": "da6c2c9853055eb6b59656f65b98653e2136a9ec6b6e04e04e8379fe045a9d73",
+      "evidence_bundle_bytes": 1757815,
+      "bundle_publication": "private; source-bearing complete graph is excluded from repository"
+    },
+    {
+      "scope": "inventory-command-parser-schema-with-pipe-dependency",
+      "operation": "analyze_javascript_application",
+      "summary_evidence_id": "ev_7470613f8001862b5cad1fd40ad7621393e46af717191a7c0fd3cf1f1cbf1cc7",
+      "parent_evidence_id": "ev_752891705d5db340ad3b46572fbbe5ec2a6607707b1e8686a8a6ea28e2cd097c",
+      "tree_sha256": "ce8ba686bea3c7ae41f47585323ecc6a54af28f805bf82a2ede78579dea29ee7",
+      "selected_sources": [
+        "packages/discovery-shared/src/worker/configuration/commands/cisco/showInventory/index.js",
+        "packages/discovery-shared/src/worker/configuration/commands/cisco/showInventory/parsing/index.js",
+        "packages/discovery-shared/src/worker/configuration/commands/cisco/showInventory/validateParsing.js",
+        "packages/discovery-shared/src/worker/configuration/commands/cisco/helpers.js"
+      ],
+      "statistics": {
+        "relevant_files": 4,
+        "nested_asar_containers": 0,
+        "text_bytes_read": 23643,
+        "invalid_utf8_files": 0,
+        "parsed_javascript_files": 4,
+        "skipped_javascript_files": 0,
+        "visited_ast_nodes": 2580,
+        "findings": 52,
+        "modules": 0,
+        "parse_failures": 0
+      },
+      "static_source_coverage": {
+        "sources": 4,
+        "unmeasured_sources": 0,
+        "syntax": {
+          "complete": 4,
+          "recovered": 0,
+          "failed": 0,
+          "not-examined": 0
+        },
+        "semantics": {
+          "unknown_sources": 0,
+          "unexamined_sources": 0
+        },
+        "examination": {
+          "complete": 4,
+          "limited": 0,
+          "not-examined": 0
+        },
+        "electron_applicability": {
+          "observed": 0,
+          "unknown": 4
+        }
+      },
+      "application_graph_coverage": {
+        "status": "complete",
+        "truncated": false,
+        "omitted_count": 0,
+        "limits": []
+      },
+      "semantic_graph_status": "unknown",
+      "semantic_unknown_count": 990,
+      "evidence_bundle_sha256": "9772315f0e82a5a339d764d7a01af8e5f4ce46c6ff86a4ba469698e24b43c9f9",
+      "evidence_bundle_bytes": 4179925,
+      "bundle_publication": "private; source-bearing complete graph is excluded from repository"
+    }
+  ],
+  "retained_views": [
+    {
+      "operation": "inspect_analysis_view",
+      "evidence_id": "ev_195250b53a21e4495af2cb86118e6fad6fc72b57789de5a6474d95fddfbce898",
+      "parent_evidence_id": "ev_4557f750e3db28776b8e432c98e036ee9baa50401703314e676c55db7b2e7bb0",
+      "view": {
+        "kind": "page",
+        "collection": "modules",
+        "offset": 0,
+        "limit": 16
+      },
+      "coverage": {
+        "status": "page",
+        "examined": 16,
+        "total": 24,
+        "next_offset": 16,
+        "exhausted": false
+      }
+    },
+    {
+      "operation": "inspect_analysis_view",
+      "evidence_id": "ev_ebe19431127f2ec2073eaf86aa44dda5ab4bae13d3157ea4f36b6dc729f23bad",
+      "parent_evidence_id": "ev_4557f750e3db28776b8e432c98e036ee9baa50401703314e676c55db7b2e7bb0",
+      "view": {
+        "kind": "page",
+        "collection": "modules",
+        "offset": 16,
+        "limit": 16
+      },
+      "coverage": {
+        "status": "page",
+        "examined": 8,
+        "total": 24,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "operation": "inspect_analysis_view",
+      "evidence_id": "ev_825c3a42e5d22a85de120a8e2acec09aea5b1f4c86e0b78f756e9d55f3bf1c4d",
+      "parent_evidence_id": "ev_4557f750e3db28776b8e432c98e036ee9baa50401703314e676c55db7b2e7bb0",
+      "view": {
+        "kind": "item",
+        "collection": "modules",
+        "selector": {
+          "node_id": "jag_node_5c0399fc2e06612d44b1823108d4b185fbffc49a265b9cee6205b596f7e12167"
+        }
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      }
+    }
+  ],
+  "observed_contracts": [
+    {
+      "claim": "For Cisco IOS/IOS XE, showInventory calls the shared pipe helper with a boolean flag; false produces the literal base show inventory command. The helper produces a pipe suffix when enabled.",
+      "source_ids": [
+        "SRC-INV01",
+        "SRC-INV04"
+      ]
+    },
+    {
+      "claim": "The shared parser accepts a NAME/DESCR header followed by PID/VID/SN on one line, or PID/VID followed by SN on a separate line. It routes many Cisco families through this shared parser.",
+      "source_ids": [
+        "SRC-INV01",
+        "SRC-INV02"
+      ]
+    },
+    {
+      "claim": "Native validation requires description, product-id and serial keys but permits empty strings; name and version fields are optional. A nonnegative chassis index is optional.",
+      "source_ids": [
+        "SRC-INV03"
+      ]
+    },
+    {
+      "claim": "The observed relevance counter is assigned unary positive one instead of incremented. The later greater-than-one guard therefore cannot detect unparsed relevant output. Blank or arbitrary output can yield an empty array.",
+      "source_ids": [
+        "SRC-INV02"
+      ]
+    },
+    {
+      "claim": "Native duplicate suppression compares serial, name before the first dot, and description; two different interface-like names can be suppressed.",
+      "source_ids": [
+        "SRC-INV02"
+      ]
+    }
+  ],
+  "atlas_policy": [
+    "Only the existing independently qualified IOS XE 16.x/17.x collection profile receives the command; shared source dispatch is not evidence for additional Atlas profiles.",
+    "Use plain show inventory with no pipe probe or suffix. No new firmware support is inferred from shared source code.",
+    "Require a nonblank NAME and explicit DESCR, PID, VID and SN labels. A label with a blank optional value normalizes to null; missing labels remain incomplete.",
+    "No empty-success grammar is established. Blank, error, or unknown-only output has recognized=false.",
+    "Preserve separate observations, including interface-like names and identical repeated records. For the same full name and known serial, retain conflicting known product/version observations with diagnostics.",
+    "Every header or unsupported line is a record boundary. Malformed or repeated part fields invalidate the active record; incomplete siblings cannot donate fields.",
+    "Repeated structural labels in unquoted header fields or serial text are ambiguous and rejected. Quoted NAME/DESCR content remains literal. Opaque multiword serial strings remain literal.",
+    "Derive optional chassis index from explicit Switch-number or Chassis-number System labels, retaining all digits. Conflicting labels leave the index unknown and produce diagnostics.",
+    "Retain source spans and bounded diagnostics. Serial numbers are component observations and never replace device identity.",
+    "Public implementation and test transcripts are original; recovered sources and complete REA graphs remain private."
+  ],
+  "limitations": [
+    "Static source evidence does not establish runtime behavior on a live appliance or physical device.",
+    "The first tree contains exactly three selected inventory files; the expanded second tree adds the full helper file to resolve one concrete command dependency. Unrelated helper functions are outside the implemented capability.",
+    "External imports, validator implementation, live connection semantics and full application initialization are not reconstructed by this inventory slice.",
+    "REA semantic graph status is unknown with 399 initial and 990 expanded semantic unknowns; syntax/examination completeness describes only these selected trees.",
+    "Atlas strict framing, field bounds, conflict diagnostics, None normalization and profile gating are independent implementation policy, not claims of exact vendor equivalence."
+  ],
+  "implementation": {
+    "module": "atlas_collector/inventory.py",
+    "entrypoint": "parse_inventory",
+    "tests": "tests/test_inventory.py",
+    "tests_passed": 32,
+    "test_method": "python -m unittest discover -s tests -p test_inventory.py -v",
+    "fixtures": "authored synthetic transcripts",
+    "shared_envelope": [
+      "rows",
+      "recognized",
+      "unparsed_lines",
+      "unparsed_count"
+    ],
+    "row_fields": [
+      "name",
+      "description",
+      "product_id",
+      "version_id",
+      "serial_number",
+      "chassis_id",
+      "source_span"
+    ]
+  }
+}
