@@ -3,7 +3,7 @@ import unittest
 
 from atlas_collector.contracts import CollectionError
 from atlas_collector.terminal import TerminalScreen, TerminalSession
-from atlas_collector.transport import ReplayReply, ReplaySession
+from atlas_collector.transport import ReplayReply, ReplaySession, SSHSession, _SSHChannel
 
 
 class ScreenTests(unittest.TestCase):
@@ -32,6 +32,23 @@ class TerminalTests(unittest.IsolatedAsyncioTestCase):
         await obj.open()
         self.addAsyncCleanup(obj.close)
         return obj
+
+    def read_ready_after(self, obj, marker):
+        # Signal the next read only after the previous marked chunk has returned
+        # to the terminal reader. Cancellation then observes a definite phase.
+        waiting = asyncio.Event()
+        original_read = obj.channel.read
+        received = False
+        async def observed_read(size=4096):
+            nonlocal received
+            if received:
+                waiting.set()
+            chunk = await original_read(size)
+            if marker in chunk:
+                received = True
+            return chunk
+        obj.channel.read = observed_read
+        return waiting
 
     async def test_byte_capture_and_clean_presentation(self):
         obj = await self.session({'show version': [b'Cisco \x1b[32mIOS', b' XE\x1b[0m\r\nVersion 17.15.4']})
@@ -115,13 +132,16 @@ class TerminalTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_cancelled_command_returns_partial_and_closes(self):
         obj = await self.session({'show version': ReplayReply((b'partial',),append_prompt=False)},
-                                 idle_timeout=1,command_timeout=2)
+                                 idle_timeout=30,command_timeout=30)
+        waiting = self.read_ready_after(obj, b'partial')
         task=asyncio.create_task(obj.execute('show version'))
-        await asyncio.sleep(.02)
-        task.cancel()
+        async with asyncio.timeout(5):
+            await waiting.wait()
+        self.assertTrue(task.cancel())
         result=await task
         self.assertEqual(result.status,'cancelled')
         self.assertIn(b'partial',result.raw)
+        self.assertTrue(obj.channel._closed)
         self.assertEqual((await obj.execute('show version')).status,'disconnected')
 
     async def test_classifies_unsupported_and_denied_differently(self):
@@ -172,14 +192,100 @@ class TerminalTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(obj.executed,[])
 
     async def test_cancellation_during_initial_prompt_propagates(self):
-        obj=ReplaySession({},prompt='Password:',settle_time=.005,idle_timeout=1)
+        obj=ReplaySession({},prompt='Password:',settle_time=.005,
+                          idle_timeout=30,connect_timeout=30)
         self.addAsyncCleanup(obj.close)
+        waiting = self.read_ready_after(obj, b'Password:')
         task=asyncio.create_task(obj.open())
-        await asyncio.sleep(.01)
-        task.cancel()
+        async with asyncio.timeout(5):
+            await waiting.wait()
+        self.assertTrue(task.cancel())
         with self.assertRaises(asyncio.CancelledError):
             await task
+        self.assertTrue(obj.channel._closed)
+        self.assertFalse(obj._open)
         self.assertEqual(obj.executed,[])
+
+    async def test_cancel_racing_completed_banner_read_propagates(self):
+        # In Python 3.11, wait_for can swallow cancellation when its child read
+        # completes in the same turn. Cancel exactly before returning its bytes.
+        obj=ReplaySession({},prompt='Password:',settle_time=.005,idle_timeout=.1)
+        self.addAsyncCleanup(obj.close)
+        original_read = obj.channel.read
+        async def racing_read(size=4096):
+            chunk = await original_read(size)
+            if b'Password:' in chunk:
+                task.cancel()
+            return chunk
+        obj.channel.read = racing_read
+        task=asyncio.create_task(obj.open())
+        with self.assertRaises(asyncio.CancelledError):
+            await task
+        self.assertIn(b'Password:', obj.banner_raw)
+        self.assertTrue(obj.channel._closed)
+        self.assertEqual(obj.executed,[])
+
+    async def test_cancel_racing_completed_command_read_keeps_partial_bytes(self):
+        obj=await self.session({'show version': ReplayReply((b'partial',),append_prompt=False)},
+                               idle_timeout=.1)
+        original_read = obj.channel.read
+        async def racing_read(size=4096):
+            chunk = await original_read(size)
+            if b'partial' in chunk:
+                task.cancel()
+            return chunk
+        obj.channel.read = racing_read
+        task=asyncio.create_task(obj.execute('show version'))
+        result=await task
+        self.assertEqual(result.status,'cancelled')
+        self.assertIn(b'partial',result.raw)
+        self.assertTrue(obj.channel._closed)
+        self.assertEqual((await obj.execute('show version')).status,'disconnected')
+
+    async def test_cancel_during_process_cleanup_also_closes_connection(self):
+        waiting = asyncio.Event()
+        class Process:
+            closed = False
+            def close(self): self.closed = True
+            async def wait_closed(self):
+                waiting.set()
+                await asyncio.Event().wait()
+        class Connection:
+            closed = False
+            def close(self): self.closed = True
+            async def wait_closed(self): return None
+        process, connection = Process(), Connection()
+        obj=SSHSession('192.0.2.1','test','unused',password='synthetic')
+        obj.channel, obj._connection = _SSHChannel(process), connection
+        task=asyncio.create_task(obj.close())
+        async with asyncio.timeout(5):
+            await waiting.wait()
+        self.assertTrue(task.cancel())
+        with self.assertRaises(asyncio.CancelledError):
+            await task
+        self.assertTrue(process.closed)
+        self.assertTrue(connection.closed)
+        self.assertIsNone(obj._connection)
+
+    async def test_cancel_during_connection_cleanup_propagates(self):
+        waiting = asyncio.Event()
+        class Connection:
+            closed = False
+            def close(self): self.closed = True
+            async def wait_closed(self):
+                waiting.set()
+                await asyncio.Event().wait()
+        connection = Connection()
+        obj=SSHSession('192.0.2.1','test','unused',password='synthetic')
+        obj._connection = connection
+        task=asyncio.create_task(obj.close())
+        async with asyncio.timeout(5):
+            await waiting.wait()
+        self.assertTrue(task.cancel())
+        with self.assertRaises(asyncio.CancelledError):
+            await task
+        self.assertTrue(connection.closed)
+        self.assertIsNone(obj._connection)
 
 
 if __name__=='__main__':
