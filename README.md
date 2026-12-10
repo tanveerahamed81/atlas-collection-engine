@@ -2,22 +2,22 @@
 
 An independent implementation of an evidence-led network collection engine, built for the **IP-FABRIC-DECONSTRUCT** project. It discovers permitted devices, identifies a supported platform, resolves a command plan, collects over a trusted SSH session, preserves raw channel bytes, parses a small feature set, and publishes a durable snapshot with an offline browser inspector.
 
-**Current release: 0.3.0, engineering preview.** The core pipeline runs. Initial collection support is Cisco IOS XE 16.x/17.x within the explicit version syntax and output subset described below. Tests use authored synthetic inputs and local SSH emulators. Hardware qualification and full proprietary-engine parity are not established.
+**Current release: 0.4.0, engineering preview.** The core pipeline runs. Initial collection support is Cisco IOS XE 16.x/17.x within the explicit version syntax and output subset described below. Tests use authored synthetic inputs and local SSH emulators. Hardware qualification and full proprietary-engine parity are not established.
 
 ## Start with the offline demo
 
 Requires **Python 3.11 or newer**. The demo and inspector need no third-party Python package, Internet connection, device credentials, PuTTY, or SecureCRT.
 
 ```bash
-python -m atlas_collector demo --output runs/demo-v030
+python -m atlas_collector demo --output runs/demo-v040
 ```
 
 The demo intentionally exits **2**: two devices complete, and one deliberately unknown device remains unsupported. The snapshot is correctly `partial`. This is the expected result.
 
-Open `runs/demo-v030/index.html` directly in your browser, or run:
+Open `runs/demo-v040/index.html` directly in your browser, or run:
 
 ```bash
-python -m atlas_collector inspect --output runs/demo-v030 --port 8765
+python -m atlas_collector inspect --output runs/demo-v040 --port 8765
 ```
 
 Then open **http://127.0.0.1:8765** on the same computer. The listener serves only the saved inspector. It has no network-action endpoint. On Windows, double-click **Start-Demo.cmd** after installing Python 3.11 or newer. This is a Python application, not yet a packaged Windows executable.
@@ -32,7 +32,8 @@ A saved synthetic example is included at [examples/demo-inspector.html](examples
 4. LLDP and CDP both report `192.0.2.2`. The engine retains both origins and opens one session for the address. Interface records expose states, explicit counters and output drops with an unknown unit. Hardware inventory keeps chassis, power-supply and transceiver observations; a missing serial stays unknown.
 5. The second device reports the first device as a neighbor. The queue suppresses that loop.
 6. The unknown device stops after identification and remains unsupported.
-7. Every accepted command capture is written with a byte length and SHA-256. The inspector exposes decoded text, raw stream, hex, fallback attempts, parsed facts, and queue events.
+7. Switchport observations preserve operational mode, encapsulation, separate VLAN fields, and the allowed-list state. VLAN records preserve ID, name, and status. The inspector presents both as tables with a link to the source command.
+8. Every accepted command capture is written with a byte length and SHA-256. The inspector exposes decoded text, raw stream, hex, fallback attempts, parsed facts, and queue events.
 
 ## What is implemented
 
@@ -45,13 +46,15 @@ A saved synthetic example is included at [examples/demo-inspector.html](examples
 | Identification | Positive family signatures; unknown/conflicting identity remains explicit; recognition is separate from collection qualification |
 | Session preparation | Separate exact command allowlist after qualified identity; empty-body acceptance; visible partial fallback to bounded paging; invalid sessions stop |
 | Hardware inventory | Complete NAME/DESCR and PID/VID/SN records; unknown values retained; malformed and conflicting observations diagnosed |
+| Switchports | Observed operational mode and encapsulation; separate access/native/voice VLAN values; complete, unknown, all and none allowed-list states |
+| VLANs | IDs 1..4094, observed names and status; wrapped records and unsupported status diagnostics; no port-membership inference |
 | Command plan | Dependency validation, stable ordering, shared prerequisite identity, one active command per shell, ordered syntax fallback |
 | SSH | Optional AsyncSSH; mandatory known-host verification; ambient SSH configuration, agent, and key discovery disabled |
 | Terminal | Incremental UTF-8, common ANSI/backspace/carriage-return handling, exact learned prompt plus quiet period, split pager handling |
 | Limits | Connect, idle, command and device deadlines; output and pager limits; bounded retries |
 | Evidence | Byte-first capture; per-command durable writes, immutable attempt paths, content-derived device identity, frozen manifest and verification |
 | Outcomes | `complete`, `partial`, `unsupported`, `failed`, and `cancelled` remain distinct; failure is not an empty table |
-| Inspector | Fully offline HTML; search, status filters, raw/decoded/hex views, hashes, facts, neighbors and event history |
+| Inspector | Fully offline HTML; search, status filters, switchport/VLAN tables, raw/decoded/hex views, hashes, facts, neighbors and event history |
 
 ## Actual command scope
 
@@ -69,6 +72,8 @@ After a positive Cisco IOS XE identity with a qualified 16.x/17.x version string
 | Interfaces | `show interfaces` |
 | CDP | `show cdp neighbors detail` |
 | Hardware inventory | `show inventory` |
+| Switchports | `show interface switchport` |
+| VLANs | `show vlan brief` → `show vlan-switch brief` |
 
 Only an **unsupported-syntax** result permits the next command alternative. Authorization denial, timeout, disconnection, cancellation, or truncation does not. A failed or desynchronized shell stops further commands on that session.
 
@@ -102,7 +107,7 @@ python -m atlas_collector verify --output runs/lab-001
 python -m atlas_collector inspect --output runs/lab-001
 ```
 
-On a restart, invoke the same command and output directory with the identical configuration and package files. A changed parser, profile, code file or package asset requires a new output directory. Existing 0.1.0/0.2.0 snapshots remain readable with `verify` and `inspect`. A new 0.3.0 collection needs a new output directory: legacy snapshots lack the required identity, and 0.2.0 package hashes differ. Expired attempts are eligible for bounded retry. A cancelled snapshot is terminal; use a new output directory for a new run. Run one collector process per output directory. The queue's claim transactions are independently tested across multiple database connections, but the entire application is not a distributed service.
+On a restart, invoke the same command and output directory with the identical configuration and package files. A changed parser, profile, code file or package asset requires a new output directory. Existing snapshots remain readable with `verify` and `inspect`. A new 0.4.0 collection needs a new output directory because earlier releases have different package hashes or lack the required identity. Expired attempts are eligible for bounded retry. A cancelled snapshot is terminal; use a new output directory for a new run. Run one collector process per output directory. The queue's claim transactions are independently tested across multiple database connections, but the entire application is not a distributed service.
 
 **Exit codes:** `0` = complete/valid; `2` = completed with partial/unsupported/failed device coverage or cancellation; `1` = input/operational error or integrity failure; `130` = terminal interrupt outside managed collection handling.
 
@@ -128,11 +133,19 @@ python -m unittest discover -s tests -v
 python tools/check_repository.py
 ```
 
-Without AsyncSSH, the SSH-dependent tests are explicitly skipped. Install `.[ssh]` to run them. **All six Windows/Ubuntu Python 3.11–3.13 jobs passed for 0.3.0.** Each Ubuntu job passed 253 tests; each Windows job passed 252 and skipped one POSIX-only filesystem test. The complete local SSH-enabled run passed all 253 with no skips. Every hosted release guard checked 59 intended Git files with zero findings. See the [verified CI run](https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48618914201) and [docs/VALIDATION-0.3.0.md](docs/VALIDATION-0.3.0.md) for the exact tested commit, counts, durations, demo verification and limits. The previous result remains in [docs/VALIDATION-0.2.0.md](docs/VALIDATION-0.2.0.md).
+Without AsyncSSH, the SSH-dependent tests are explicitly skipped. Install `.[ssh]` to run them. Current executed checks are recorded in [docs/VALIDATION-0.4.0.md](docs/VALIDATION-0.4.0.md). The previous six-platform result remains in [docs/VALIDATION-0.3.0.md](docs/VALIDATION-0.3.0.md); it does not qualify changed 0.4.0 code.
 
-REA was used again to trace session initialization, the exact paging command and response contract, hardware inventory dispatch, its parser and schema, and the optional pipe helper. Selected recovered source bytes were matched to the archived source index before static analysis. See [docs/REA-SESSION-INVENTORY.md](docs/REA-SESSION-INVENTORY.md) and its companion receipts for source hashes, analysis coverage, uncertainty, and the distinction between observed behavior and Atlas design. Full analysis outputs remain outside this repository because they can embed recovered source.
+REA was used again to trace switchport and VLAN command selection, IOS/IOS XE dispatch, parser fields, schemas, helper dependencies, and caller-task boundaries. Selected recovered source bytes were matched to the archived source index before static analysis. See [docs/REA-SWITCHPORT-VLANS.md](docs/REA-SWITCHPORT-VLANS.md) and its companion receipts for source hashes, analysis coverage, uncertainty, and the distinction between observed behavior and Atlas design. Full analysis outputs remain outside this repository because they can embed recovered source.
 
 The recovered archive and index establish the selected source bytes. Original carrier and source-map bytes were absent from this archive, so their index-declared provenance was not independently rederived. These analyses do not establish a complete 8.2.6 appliance audit or proprietary-engine equivalence. Prior passes remain in [docs/REA-INTERFACES-CDP.md](docs/REA-INTERFACES-CDP.md) and [docs/REA-BEHAVIOR-CONTRACT.md](docs/REA-BEHAVIOR-CONTRACT.md).
+
+### Switchport and VLAN interpretation
+
+Switchport rows report operational mode separately from the raw operational and administrative encapsulation fields. Operational encapsulation takes precedence when it is present; an explicit unknown operational value cannot silently become an administrative value. Configured administrative mode and enabled/routed state are not reconstructed in this release. Access, native, and numeric voice VLANs remain distinct observations.
+
+The trunk allowed-list object has `state`, `ids`, `raw`, and `complete`. Explicit numeric lists materialize sorted IDs. `none` has an empty list. `all` is symbolic (`ids: null`, `complete: true`) for the domain 1..4094, avoiding thousands of duplicated integers per interface. Unobserved or malformed lists remain incomplete; a trailing comma, invalid range, unsupported token or conflict cannot become a complete subset. Read `state` and `complete` together; a null `ids` field alone does not mean failure.
+
+VLAN rows retain ID, name, original status and normalized status. The parser deliberately accepts 1..4094; the recovered source schema's upper bound of 4095 is documented as a difference. Unknown statuses and malformed sibling records produce diagnostics. Blank or header-only output does not prove an empty VLAN database. Port text in `show vlan brief` is outside this output contract, so this table does not establish VLAN-to-port membership.
 
 ### Inventory interpretation
 
@@ -152,7 +165,8 @@ All implementation and fixtures in this repository are independently written. Re
 
 - [Architecture and lifecycle](docs/ARCHITECTURE.md)
 - [Behavior contracts and REA limitations](docs/REA-BEHAVIOR-CONTRACT.md)
-- [Current validation and repaired findings](docs/VALIDATION-0.3.0.md)
+- [Current validation and repaired findings](docs/VALIDATION-0.4.0.md)
+- [Switchport and VLAN evidence contracts](docs/REA-SWITCHPORT-VLANS.md)
 - [Session preparation and inventory evidence](docs/REA-SESSION-INVENTORY.md)
 - [Interface and CDP evidence contracts](docs/REA-INTERFACES-CDP.md)
 - [Qualification roadmap](docs/ROADMAP.md)
