@@ -19,7 +19,7 @@ import unittest
 
 from atlas_collector.config import Config
 from atlas_collector.contracts import CollectionError
-from atlas_collector.demo import ARP, MAC, VERSION, INTERFACES, INVENTORY, cdp, demo_config, fixtures, lldp
+from atlas_collector.demo import ARP, MAC, VERSION, INTERFACES, INVENTORY, SWITCHPORT, VLANS, cdp, demo_config, fixtures, lldp
 from atlas_collector.engine import Collector
 from atlas_collector.evidence import EvidenceStore
 from atlas_collector.scope import Scope
@@ -186,6 +186,105 @@ class ReplayIntegrationTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(device['facts']['inventory']['rows']), 3)
         self.assertEqual(report['snapshot']['status'], 'partial')
 
+    async def test_switchport_and_vlan_rows_keep_separate_source_evidence(self):
+        collector = self.collector(one_device_config())
+        report = await collector.run()
+        device = self.device(report)
+        ports = device['facts']['switchport']['rows']
+        vlans = device['facts']['vlans']['rows']
+        self.assertEqual(report['snapshot']['status'], 'complete')
+        self.assertEqual(len(ports), 2)
+        self.assertEqual((ports[0]['access_vlan'], ports[0]['native_vlan'], ports[0]['voice_vlan']),
+                         (10, 1, 20))
+        self.assertEqual(ports[0]['trunk_allowed_vlans']['state'], 'all')
+        self.assertEqual(ports[1]['trunk_allowed_vlans']['ids'], [1, 10, 20, 30])
+        self.assertTrue(ports[1]['trunk_allowed_vlans']['complete'])
+        self.assertNotIn('administrative_mode', ports[0])
+        self.assertEqual([row['vlan_id'] for row in vlans], [1, 10, 20, 30])
+        self.assertTrue(all(row['status_normalized'] == 'active' for row in vlans))
+        self.assertTrue(all('ports' not in row for row in vlans))
+        for key, marker in (('switchport', b'Trunking VLANs Enabled:'), ('vlans', b'VLAN Name')):
+            record = self.command(device, key)
+            self.assertEqual(record['status'], 'success')
+            attempt = record['attempts'][0]
+            raw = (self.output / attempt['raw_path']).read_bytes()
+            self.assertIn(marker, raw)
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), attempt['sha256'])
+        self.assertTrue(collector.evidence.verify()['ok'])
+
+    async def test_vlan_unsupported_command_uses_only_the_declared_fallback(self):
+        data = fixtures()
+        data['192.0.2.1']['show vlan brief'] = "% Invalid input detected at '^' marker.\n"
+        data['192.0.2.1']['show vlan-switch brief'] = VLANS
+        report = await self.collector(one_device_config(), self.factory(data)).run()
+        command = self.command(self.device(report), 'vlans')
+        self.assertEqual([item['command'] for item in command['attempts']],
+                         ['show vlan brief', 'show vlan-switch brief'])
+        self.assertEqual([item['status'] for item in command['attempts']], ['unsupported', 'success'])
+        self.assertEqual(command['status'], 'success')
+        self.assertEqual(command['parse_diagnostics']['attempt_index'], 1)
+        self.assertEqual(len(self.device(report)['facts']['vlans']['rows']), 4)
+
+    async def test_vlan_denied_does_not_try_the_fallback(self):
+        data = fixtures()
+        data['192.0.2.1']['show vlan brief'] = '% Authorization failed.\n'
+        data['192.0.2.1']['show vlan-switch brief'] = VLANS
+        report = await self.collector(one_device_config(), self.factory(data)).run()
+        command = self.command(self.device(report), 'vlans')
+        self.assertEqual(command['status'], 'denied')
+        self.assertEqual(len(command['attempts']), 1)
+        self.assertNotIn('show vlan-switch brief', self.sessions['192.0.2.1'][0].executed)
+        self.assertEqual(self.command(self.device(report), 'switchport')['status'], 'success')
+        self.assertEqual(report['snapshot']['status'], 'partial')
+
+    async def test_blank_vlan_output_is_unknown_without_fallback(self):
+        data = fixtures()
+        data['192.0.2.1']['show vlan brief'] = ''
+        report = await self.collector(one_device_config(), self.factory(data)).run()
+        device = self.device(report)
+        self.assertEqual(self.command(device, 'vlans')['status'], 'parse_unknown')
+        self.assertNotIn('show vlan-switch brief', self.sessions['192.0.2.1'][0].executed)
+        self.assertEqual(len(device['facts']['switchport']['rows']), 2)
+        self.assertEqual(report['snapshot']['status'], 'partial')
+
+    async def test_rejected_vlan_keeps_parser_reason_without_admitting_facts(self):
+        data = fixtures()
+        data['192.0.2.1']['show vlan brief'] = (
+            'VLAN Name                             Status    Ports\n'
+            '---- -------------------------------- --------- -------------------------------\n'
+            f'{4095:<5}{"RESERVED":<33}{"active":<10}\n')
+        collector = self.collector(one_device_config(), self.factory(data))
+        report = await collector.run()
+        device = self.device(report)
+        command = self.command(device, 'vlans')
+        self.assertEqual(command['status'], 'parse_unknown')
+        self.assertNotIn('vlans', device['facts'])
+        diagnostic = command['parse_diagnostics']
+        self.assertFalse(diagnostic['recognized'])
+        self.assertEqual(diagnostic['parser'], 'vlans')
+        self.assertEqual(diagnostic['attempt_index'], 0)
+        self.assertGreater(diagnostic['unparsed_count'], 0)
+        self.assertTrue(any('1..4094' in line for line in diagnostic['unparsed_lines']))
+        self.assertNotIn('show vlan-switch brief', self.sessions['192.0.2.1'][0].executed)
+        raw = (self.output / command['attempts'][0]['raw_path']).read_bytes()
+        self.assertIn(b'4095', raw)
+        stored = json.loads((self.output / 'report.json').read_text())
+        self.assertEqual(self.command(self.device(stored), 'vlans')['parse_diagnostics'], diagnostic)
+        self.assertTrue(collector.evidence.verify()['ok'])
+
+    async def test_incomplete_allowed_vlan_list_stays_unknown_and_partial(self):
+        data = fixtures()
+        data['192.0.2.1']['show interface switchport'] = SWITCHPORT.replace('1,10,20,30', '1,10,20,')
+        report = await self.collector(one_device_config(), self.factory(data)).run()
+        device = self.device(report)
+        self.assertEqual(self.command(device, 'switchport')['status'], 'partial_parse')
+        trunk = device['facts']['switchport']['rows'][1]['trunk_allowed_vlans']
+        self.assertIsNone(trunk['ids'])
+        self.assertFalse(trunk['complete'])
+        self.assertEqual(self.command(device, 'vlans')['status'], 'success')
+        self.assertEqual(len(device['facts']['vlans']['rows']), 4)
+        self.assertEqual(report['snapshot']['status'], 'partial')
+
     async def test_unsupported_primary_command_uses_ordered_fallback(self):
         report = await self.collector(one_device_config()).run()
         mac = self.command(self.device(report), 'mac')
@@ -328,7 +427,8 @@ class SSHCollectorIntegrationTests(unittest.IsolatedAsyncioTestCase):
                    'show lldp neighbors detail': 'Total entries displayed: 0\n',
                    'show interfaces': INTERFACES,
                    'show cdp neighbors detail': 'Total cdp entries displayed : 0\n',
-                   'show inventory': INVENTORY}
+                   'show inventory': INVENTORY,
+                   'show interface switchport': SWITCHPORT, 'show vlan brief': VLANS}
         async def process(shell):
             owner.processes.append(shell)
             shell.stdout.write(b'Isolated synthetic collector integration server\r\nLAB#')
@@ -387,13 +487,16 @@ class SSHCollectorIntegrationTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(report['snapshot']['counts']['complete'], 1)
         self.assertEqual(self.commands, ['show version', 'terminal length 0', 'show ip arp', 'show mac-address',
                                          'show mac address-table', 'show lldp neighbors detail',
-                                         'show interfaces', 'show cdp neighbors detail', 'show inventory'])
+                                         'show interfaces', 'show cdp neighbors detail', 'show inventory',
+                                         'show interface switchport', 'show vlan brief'])
         device = report['devices'][0]
         self.assertEqual(device['fingerprint']['os'], 'iosxe')
         self.assertEqual(device['fingerprint']['model'], 'C9300-24T')
         self.assertEqual(len(device['facts']['arp']['rows']), 2)
         self.assertEqual(len(device['facts']['inventory']['rows']), 3)
         self.assertIsNone(device['facts']['inventory']['rows'][2]['serial_number'])
+        self.assertEqual(len(device['facts']['switchport']['rows']), 2)
+        self.assertEqual(len(device['facts']['vlans']['rows']), 4)
         self.assertEqual(next(c for c in device['commands'] if c['key'] == 'session_paging')['phase'],
                          'session_preparation')
         self.assertEqual(len(device['facts']['mac']['rows']), 2)

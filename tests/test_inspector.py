@@ -154,6 +154,55 @@ class InspectorTests(unittest.TestCase):
         self.assertEqual(len(report['devices'][0]['facts']['arp']['rows']), 140)
         self.assertNotIn('ui_limits', report)
 
+    @unittest.skipUnless(shutil.which('node'), 'Node is optional; diagnostic attribution check skipped')
+    def test_parser_diagnostics_are_bound_to_their_recorded_attempt(self):
+        page = build_html(self.report())
+        helper = next(line for line in page.splitlines() if 'function parseDiagnosticsForAttempt(' in line)
+        common = next(line for line in page.splitlines() if 'const object = ' in line)
+        code = common + helper + r'''
+const assert=require('node:assert/strict');
+const command={parse_diagnostics:{attempt_index:1,recognized:false,unparsed_count:1,unparsed_lines:['unsupported record']}};
+assert.equal(parseDiagnosticsForAttempt(command,0),null);
+assert.deepEqual(parseDiagnosticsForAttempt(command,1),command.parse_diagnostics);
+assert.equal(parseDiagnosticsForAttempt(command,2),null);
+assert.equal(parseDiagnosticsForAttempt({parse_diagnostics:{recognized:false}},0),null);
+assert.equal(parseDiagnosticsForAttempt({},0),null);
+'''
+        result = subprocess.run(['node', '-e', code], capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    @unittest.skipUnless(shutil.which('node'), 'Node is optional; display contract check skipped')
+    def test_observation_tables_keep_incomplete_unknown_and_conflicting_values_visible(self):
+        page = build_html(self.report())
+        helpers = page.split('// Observation display helpers', 1)[1].split('// End observation display helpers.', 1)[0]
+        helpers = helpers[helpers.index('\n'):]
+        common = '\n'.join(line for line in page.splitlines()
+                           if any(marker in line for marker in ('const object = ', 'const asArray = ', 'const str = ')))
+        checks = r'''
+const assert=require('node:assert/strict');
+assert.equal(allowedVlans({state:'explicit',ids:[10],complete:false}),'Unknown / incomplete');
+assert.equal(allowedVlans({state:'unknown',ids:[10],complete:true}),'Unknown / incomplete');
+assert.equal(allowedVlans({state:'none',ids:[],complete:true}),'None (explicit)');
+assert.equal(allowedVlans({state:'unobserved',ids:null,complete:false}),'Not observed');
+assert.equal(allowedVlans({state:'all',ids:[],complete:false}),'Unknown / incomplete');
+assert.equal(allowedVlans({state:'all',ids:null,complete:true}),'All VLANs (1–4094)');
+assert.equal(observedVlan(null,null),'Not observed');
+assert.equal(observedVlan(null,'none'),'none (no VLAN ID)');
+assert.equal(observedVlan(10,null),'10');
+const port=switchportCells({interface:'Gi1/0/1',operational_mode:'unknown',operational_mode_raw:'future-mode',conflicting_fields:['native_vlan'],source_span:{start_line:2,end_line:8}});
+assert.equal(port[1],'unknown · future-mode');
+assert.equal(port[2],'Not observed');
+assert.equal(port[6],'Unknown / incomplete');
+assert.equal(port[7],'Conflict: native_vlan');
+assert.equal(port[8],'2–8');
+const vlan=vlanCells({vlan_id:20,name:'<script>literal</script>',status:'future-status',status_normalized:'unknown'});
+assert.equal(vlan[1],'<script>literal</script>');
+assert.equal(vlan[3],'unknown');
+'''
+        result = subprocess.run(['node', '-e', common + helpers + checks],
+                                capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_compact_report_omits_largest_payload_and_keeps_evidence_metadata(self):
         report = self.report()
         report['devices'][0]['commands'] = [{'key': 'identity', 'attempts': [
