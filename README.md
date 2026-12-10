@@ -2,22 +2,22 @@
 
 An independent implementation of an evidence-led network collection engine, built for the **IP-FABRIC-DECONSTRUCT** project. It discovers permitted devices, identifies a supported platform, resolves a command plan, collects over a trusted SSH session, preserves raw channel bytes, parses a small feature set, and publishes a durable snapshot with an offline browser inspector.
 
-**Current release: 0.4.0, engineering preview.** The core pipeline runs. Initial collection support is Cisco IOS XE 16.x/17.x within the explicit version syntax and output subset described below. Tests use authored synthetic inputs and local SSH emulators. Hardware qualification and full proprietary-engine parity are not established.
+**Current release: 0.5.0, engineering preview.** The core pipeline runs. Initial collection support is Cisco IOS XE 16.x/17.x within the explicit version syntax and output subset described below. Tests use authored synthetic inputs and local SSH emulators. Hardware qualification and full proprietary-engine parity are not established.
 
 ## Start with the offline demo
 
 Requires **Python 3.11 or newer**. The demo and inspector need no third-party Python package, Internet connection, device credentials, PuTTY, or SecureCRT.
 
 ```bash
-python -m atlas_collector demo --output runs/demo-v040
+python -m atlas_collector demo --output runs/demo-v050
 ```
 
 The demo intentionally exits **2**: two devices complete, and one deliberately unknown device remains unsupported. The snapshot is correctly `partial`. This is the expected result.
 
-Open `runs/demo-v040/index.html` directly in your browser, or run:
+Open `runs/demo-v050/index.html` directly in your browser, or run:
 
 ```bash
-python -m atlas_collector inspect --output runs/demo-v040 --port 8765
+python -m atlas_collector inspect --output runs/demo-v050 --port 8765
 ```
 
 Then open **http://127.0.0.1:8765** on the same computer. The listener serves only the saved inspector. It has no network-action endpoint. On Windows, double-click **Start-Demo.cmd** after installing Python 3.11 or newer. This is a Python application, not yet a packaged Windows executable.
@@ -33,7 +33,8 @@ A saved synthetic example is included at [examples/demo-inspector.html](examples
 5. The second device reports the first device as a neighbor. The queue suppresses that loop.
 6. The unknown device stops after identification and remains unsupported.
 7. Switchport observations preserve operational mode, encapsulation, separate VLAN fields, and the allowed-list state. VLAN records preserve ID, name, and status. The inspector presents both as tables with a link to the source command.
-8. Every accepted command capture is written with a byte length and SHA-256. The inspector exposes decoded text, raw stream, hex, fallback attempts, parsed facts, and queue events.
+8. Default IPv4 routes include connected, local, static, OSPF and multipath examples. VRF inventory preserves names, IDs, route distinguishers, interfaces, and separate IPv4/IPv6 route-target observations. Missing target directions remain unobserved. VRF names and route next hops never create commands or discovery targets.
+9. Every accepted command capture is written with a byte length and SHA-256. The inspector exposes decoded text, raw stream, hex, fallback attempts, parsed facts, and queue events. Observation tables filter only their displayed values and state preview limits.
 
 ## What is implemented
 
@@ -48,13 +49,15 @@ A saved synthetic example is included at [examples/demo-inspector.html](examples
 | Hardware inventory | Complete NAME/DESCR and PID/VID/SN records; unknown values retained; malformed and conflicting observations diagnosed |
 | Switchports | Observed operational mode and encapsulation; separate access/native/voice VLAN values; complete, unknown, all and none allowed-list states |
 | VLANs | IDs 1..4094, observed names and status; wrapped records and unsupported status diagnostics; no port-membership inference |
+| Default IPv4 routes | Explicit default-table context, canonical prefixes, connected/local and supported protocol observations, separate next-hop distances/metrics/interfaces, wrapped/multipath records and line provenance |
+| VRF inventory | Case-sensitive names, optional IDs/RDs, interface lists and address-family-scoped import/export target lists; unknown or unobserved collections remain explicit |
 | Command plan | Dependency validation, stable ordering, shared prerequisite identity, one active command per shell, ordered syntax fallback |
 | SSH | Optional AsyncSSH; mandatory known-host verification; ambient SSH configuration, agent, and key discovery disabled |
 | Terminal | Incremental UTF-8, common ANSI/backspace/carriage-return handling, exact learned prompt plus quiet period, split pager handling |
 | Limits | Connect, idle, command and device deadlines; output and pager limits; bounded retries |
 | Evidence | Byte-first capture; per-command durable writes, immutable attempt paths, content-derived device identity, frozen manifest and verification |
 | Outcomes | `complete`, `partial`, `unsupported`, `failed`, and `cancelled` remain distinct; failure is not an empty table |
-| Inspector | Fully offline HTML; search, status filters, switchport/VLAN tables, raw/decoded/hex views, hashes, facts, neighbors and event history |
+| Inspector | Fully offline HTML; search, status filters, switchport/VLAN/route/VRF tables with displayed-value filters, raw/decoded/hex views, hashes, facts, neighbors and event history |
 
 ## Actual command scope
 
@@ -74,6 +77,8 @@ After a positive Cisco IOS XE identity with a qualified 16.x/17.x version string
 | Hardware inventory | `show inventory` |
 | Switchports | `show interface switchport` |
 | VLANs | `show vlan brief` → `show vlan-switch brief` |
+| VRF inventory | `show vrf detail` → `show ip vrf detail` |
+| Default IPv4 RIB | `show ip route` |
 
 Only an **unsupported-syntax** result permits the next command alternative. Authorization denial, timeout, disconnection, cancellation, or truncation does not. A failed or desynchronized shell stops further commands on that session.
 
@@ -107,7 +112,7 @@ python -m atlas_collector verify --output runs/lab-001
 python -m atlas_collector inspect --output runs/lab-001
 ```
 
-On a restart, invoke the same command and output directory with the identical configuration and package files. A changed parser, profile, code file or package asset requires a new output directory. Existing snapshots remain readable with `verify` and `inspect`. A new 0.4.0 collection needs a new output directory because earlier releases have different package hashes or lack the required identity. Expired attempts are eligible for bounded retry. A cancelled snapshot is terminal; use a new output directory for a new run. Run one collector process per output directory. The queue's claim transactions are independently tested across multiple database connections, but the entire application is not a distributed service.
+On a restart, invoke the same command and output directory with the identical configuration and package files. A changed parser, profile, code file or package asset requires a new output directory. Existing snapshots remain readable with `verify` and `inspect`. A new 0.5.0 collection needs a new output directory because earlier releases have different package hashes or lack the required identity. Expired attempts are eligible for bounded retry. A cancelled snapshot is terminal; use a new output directory for a new run. Run one collector process per output directory. The queue's claim transactions are independently tested across multiple database connections, but the entire application is not a distributed service.
 
 **Exit codes:** `0` = complete/valid; `2` = completed with partial/unsupported/failed device coverage or cancellation; `1` = input/operational error or integrity failure; `130` = terminal interrupt outside managed collection handling.
 
@@ -133,11 +138,21 @@ python -m unittest discover -s tests -v
 python tools/check_repository.py
 ```
 
-Without AsyncSSH, the SSH-dependent tests are explicitly skipped. Install `.[ssh]` to run them. **All six Windows/Ubuntu Python 3.11–3.13 jobs passed for 0.4.0.** Each Ubuntu job passed 336 tests; each Windows job passed 335 and skipped one POSIX-only filesystem test. All SSH tests ran. The local SSH-enabled run passed all 336 with no skips. Every hosted release guard checked 69 intended Git files with zero findings. See the [verified CI run](https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48626223455) and [docs/VALIDATION-0.4.0.md](docs/VALIDATION-0.4.0.md) for the exact tested commit, durations and limits. The historical result remains in [docs/VALIDATION-0.3.0.md](docs/VALIDATION-0.3.0.md).
+Without AsyncSSH, the SSH-dependent tests are explicitly skipped. Install `.[ssh]` to run them. **The local 0.5.0 suite passed all 425 tests with zero skips**, including SSH. Independent review passed 47 parser adversaries and eight replay invariants. The generated demo verifies all 59 manifest files. The published-code Ubuntu/Windows Python 3.11–3.13 matrix is pending at this checkpoint; see [docs/VALIDATION-0.5.0.md](docs/VALIDATION-0.5.0.md) for the release results and limits. The completed previous-release matrix remains in [docs/VALIDATION-0.4.0.md](docs/VALIDATION-0.4.0.md).
 
-REA was used again to trace switchport and VLAN command selection, IOS/IOS XE dispatch, parser fields, schemas, helper dependencies, and caller-task boundaries. Selected recovered source bytes were matched to the archived source index before static analysis. See [docs/REA-SWITCHPORT-VLANS.md](docs/REA-SWITCHPORT-VLANS.md) and its companion receipts for source hashes, analysis coverage, uncertainty, and the distinction between observed behavior and Atlas design. Full analysis outputs remain outside this repository because they can embed recovered source.
+REA was used again to trace default-route and per-VRF command construction, IOS parsing, prefix/mask handling, multipath continuations, VRF inventory, address-family boundaries, helper dependencies and loader prerequisites. Selected recovered source bytes were matched to the archived source index before static analysis. See [docs/REA-ROUTES-VRFS.md](docs/REA-ROUTES-VRFS.md) and its companion receipts for exact source hashes, analysis coverage, uncertainty and deliberate design differences. The earlier switchport/VLAN pass remains in [docs/REA-SWITCHPORT-VLANS.md](docs/REA-SWITCHPORT-VLANS.md). Full analysis outputs remain outside this repository because they can embed recovered source.
 
 The recovered archive and index establish the selected source bytes. Original carrier and source-map bytes were absent from this archive, so their index-declared provenance was not independently rederived. These analyses do not establish a complete 8.2.6 appliance audit or proprietary-engine equivalence. Prior passes remain in [docs/REA-INTERFACES-CDP.md](docs/REA-INTERFACES-CDP.md) and [docs/REA-BEHAVIOR-CONTRACT.md](docs/REA-BEHAVIOR-CONTRACT.md).
+
+### Route and VRF interpretation
+
+Route observations belong to the literal `show ip route` command, `address_family: "ipv4"`, `routing_table: "default"`, and `vrf: null`. Each row retains its prefix, original prefix token, prefix length, mask source, protocol/code/detail, candidate-default marker, source span and observed next hops. Each hop keeps its own address, interface, distance, metric, age text, optional next-hop VRF, raw lines and source span. Values never carry from one hop to another. A supported local `/32` remains an observation. A gateway summary stays separate metadata and does not create a route.
+
+Any routing-table, VRF or address-family heading fences the remaining output of this fixed default-table command, including a heading named `default`. Unreadable control or overlong lines also make scope uncertain. Later routes cannot silently inherit default context. Valid earlier rows remain available with a partial result. A slashless prefix requires a supported, non-variable subnet heading with a usable mask; a dotted mask must be contiguous. Unsupported protocols, bad paths, broken continuations and exceeded budgets remain diagnostics. Blank text, headings and gateway text alone never prove an empty RIB. These observations do not establish FIB state, next-hop resolution or packet reachability.
+
+VRF inventory preserves case-sensitive names, optional numeric IDs and route distinguishers, interface observations, and address-family-scoped import/export route targets. Names are opaque values. They never become commands, SSH targets or global identity keys. A route distinguisher is not treated as a unique VRF identifier. Unscoped target sections remain `unspecified`; unsupported families fence attribution. Each collection records `state`, `values`, bounded `raw`, `observed_count`, and `complete`. A fully consumed nonempty collection is `observed`. An absent section is `unobserved`; malformed, conflicting or over-budget sections are `unknown`, with `values: null`. `explicit_none` is reserved and is not emitted because the selected evidence did not establish an exact absence grammar.
+
+This release collects VRF inventory and the default IPv4 RIB separately. It does not collect named-VRF routes, switch context, generate `show ip route vrf <name>`, use an all-VRF wildcard, or implement the reference loader's summary/serial/protocol/BGP dependency behavior. Read [docs/REA-ROUTES-VRFS.md](docs/REA-ROUTES-VRFS.md) before extending these boundaries.
 
 ### Switchport and VLAN interpretation
 
@@ -165,7 +180,8 @@ All implementation and fixtures in this repository are independently written. Re
 
 - [Architecture and lifecycle](docs/ARCHITECTURE.md)
 - [Behavior contracts and REA limitations](docs/REA-BEHAVIOR-CONTRACT.md)
-- [Current validation and repaired findings](docs/VALIDATION-0.4.0.md)
+- [Current validation and repaired findings](docs/VALIDATION-0.5.0.md)
+- [Default-route and VRF evidence contracts](docs/REA-ROUTES-VRFS.md)
 - [Switchport and VLAN evidence contracts](docs/REA-SWITCHPORT-VLANS.md)
 - [Session preparation and inventory evidence](docs/REA-SESSION-INVENTORY.md)
 - [Interface and CDP evidence contracts](docs/REA-INTERFACES-CDP.md)
