@@ -196,7 +196,10 @@ class TerminalSession:
                 return CommandResult(command, 'disconnected', b'', '', error='session_unavailable')
             started_at = time.monotonic()
             try:
-                await asyncio.wait_for(self.channel.write(command.encode('utf-8') + b'\n'), self.command_timeout)
+                # Same-task timeouts avoid Python 3.11 wait_for swallowing an
+                # external cancellation when a child operation finishes at once.
+                async with asyncio.timeout(self.command_timeout):
+                    await self.channel.write(command.encode('utf-8') + b'\n')
             except asyncio.TimeoutError:
                 await self.close()
                 return CommandResult(command, 'timeout', b'', '',
@@ -248,7 +251,8 @@ class TerminalSession:
                 if candidate is not None and candidate_since is not None:
                     wait = min(wait, self.settle_time - (now - candidate_since))
                 try:
-                    chunk = await asyncio.wait_for(self.channel.read(4096), timeout=max(0.000001, wait))
+                    async with asyncio.timeout(max(0.000001, wait)):
+                        chunk = await self.channel.read(4096)
                 except asyncio.TimeoutError:
                     continue
                 if not chunk:
@@ -283,8 +287,8 @@ class TerminalSession:
                     pages += 1
                     acknowledged_marker = marker_id
                     pager_marks.append((len(screen.lines), marker.start(), marker.group(0)))
-                    await asyncio.wait_for(self.channel.write(b' '),
-                                           max(.000001, min(deadline - time.monotonic(), self.idle_timeout)))
+                    async with asyncio.timeout(max(.000001, min(deadline - time.monotonic(), self.idle_timeout))):
+                        await self.channel.write(b' ')
                 elif not marker:
                     acknowledged_marker = None
         except asyncio.TimeoutError:

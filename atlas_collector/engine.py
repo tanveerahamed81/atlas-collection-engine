@@ -135,7 +135,10 @@ class Collector:
             try:
                 started = time.monotonic()
                 try:
-                    result = await asyncio.wait_for(self._collect(lease), self.config.device_timeout)
+                    # Python 3.11 wait_for can lose an external cancellation
+                    # when its child completes concurrently (CPython #86296).
+                    async with asyncio.timeout(self.config.device_timeout):
+                        result = await self._collect(lease)
                 except asyncio.TimeoutError:
                     raise CollectionError('device_deadline') from None
                 if time.monotonic() - started >= self.config.device_timeout:

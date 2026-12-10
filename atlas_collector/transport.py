@@ -31,8 +31,9 @@ class _SSHChannel:
     async def close(self) -> None:
         self.process.close()
         try:
-            await asyncio.wait_for(self.process.wait_closed(), 2)
-        except (Exception, asyncio.CancelledError):
+            async with asyncio.timeout(2):
+                await self.process.wait_closed()
+        except Exception:
             pass
 
 
@@ -82,18 +83,20 @@ class SSHSession(TerminalSession):
         except ImportError as exc:
             raise CollectionError('ssh_dependency_missing') from exc
         try:
-            self._connection = await asyncio.wait_for(asyncssh.connect(
-                self.address, port=self.port, username=self.username,
-                password=self._password, client_keys=self._client_keys,
-                known_hosts=str(self.known_hosts), agent_path=None, config=None,
-                public_key_auth=bool(self._client_keys),
-                password_auth=self._password is not None,
-                kbdint_auth=False, encoding=None,
-                connect_timeout=self.connect_timeout, login_timeout=self.connect_timeout,
-            ), self.connect_timeout)
-            process = await asyncio.wait_for(self._connection.create_process(
-                term_type='vt100', term_size=(160, 48), encoding=None,
-            ), self.connect_timeout)
+            async with asyncio.timeout(self.connect_timeout):
+                self._connection = await asyncssh.connect(
+                    self.address, port=self.port, username=self.username,
+                    password=self._password, client_keys=self._client_keys,
+                    known_hosts=str(self.known_hosts), agent_path=None, config=None,
+                    public_key_auth=bool(self._client_keys),
+                    password_auth=self._password is not None,
+                    kbdint_auth=False, encoding=None,
+                    connect_timeout=self.connect_timeout, login_timeout=self.connect_timeout,
+                )
+            async with asyncio.timeout(self.connect_timeout):
+                process = await self._connection.create_process(
+                    term_type='vt100', term_size=(160, 48), encoding=None,
+                )
             self.channel = _SSHChannel(process)
             await super().open()
         except asyncio.CancelledError:
@@ -119,14 +122,19 @@ class SSHSession(TerminalSession):
             raise CollectionError('ssh_negotiation_failed') from None
 
     async def close(self) -> None:
-        await super().close()
-        if self._connection is not None:
-            self._connection.close()
-            try:
-                await asyncio.wait_for(self._connection.wait_closed(), 2)
-            except (Exception, asyncio.CancelledError):
-                pass
-            self._connection = None
+        connection, self._connection = self._connection, None
+        try:
+            await super().close()
+        finally:
+            # External cancellation during process cleanup must still initiate
+            # connection closure and propagate to the caller.
+            if connection is not None:
+                connection.close()
+                try:
+                    async with asyncio.timeout(2):
+                        await connection.wait_closed()
+                except Exception:
+                    pass
 
 
 @dataclass(frozen=True)
