@@ -157,7 +157,10 @@ def parse_lldp(text: str) -> dict:
 
 
 def parse(kind: str, text: str) -> dict:
-    return {'arp': parse_arp, 'mac': parse_mac, 'lldp': parse_lldp}[kind](text)
+    from .interfaces import parse_interfaces
+    from .cdp import parse_cdp
+    return {'arp': parse_arp, 'mac': parse_mac, 'lldp': parse_lldp,
+            'interfaces': parse_interfaces, 'cdp': parse_cdp}[kind](text)
 
 
 def neighbors_from_lldp(parsed: dict, *, limit=1000) -> list[Neighbor]:

@@ -13,6 +13,21 @@ from pathlib import Path
 MAX_REPORT_BYTES = 32 * 1024 * 1024
 
 
+def _browser_numbers(value):
+    """Preserve counters beyond JavaScript's exact integer range as decimals.
+
+    This changes only the embedded display copy. The complete report and raw
+    captures retain their original values and types.
+    """
+    if type(value) is int and abs(value) > 2 ** 53 - 1:
+        return str(value)
+    if isinstance(value, dict):
+        return {key: _browser_numbers(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_browser_numbers(item) for item in value]
+    return value
+
+
 def compact_report(report: dict) -> dict:
     """Copy and bound the HTML preview without changing the complete report.
 
@@ -123,7 +138,7 @@ def build_html(report: dict) -> str:
     """
     if not isinstance(report, dict):
         raise TypeError("report must be a dictionary")
-    encoded = json.dumps(report, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+    encoded = json.dumps(_browser_numbers(report), ensure_ascii=False, allow_nan=False, separators=(",", ":"))
     if len(encoded.encode("utf-8")) > MAX_REPORT_BYTES:
         raise ValueError(f"report exceeds {MAX_REPORT_BYTES} byte inspector limit")
     safe_json = (encoded.replace("&", "\\u0026").replace("<", "\\u003c")

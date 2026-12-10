@@ -160,6 +160,10 @@ class EvidenceStore:
                 relative = path.relative_to(self.root).as_posix()
                 data = safe_path(self.root, relative).read_bytes()
                 records.append({'path': relative, 'sha256': digest(data), 'bytes': len(data)})
+        run_path = self.root / 'run.json'
+        if run_path.exists():
+            run_data = safe_path(self.root, 'run.json').read_bytes()
+            records.append({'path': 'run.json', 'sha256': digest(run_data), 'bytes': len(run_data)})
         report_data = json_bytes(report)
         atomic_write(self.root / 'report.json', report_data, replace=True)
         records.append({'path': 'report.json', 'sha256': digest(report_data), 'bytes': len(report_data)})
@@ -167,6 +171,8 @@ class EvidenceStore:
                     'status': report['snapshot']['status'], 'mode': report['mode'],
                     'files': records,
                     'integrity_note': 'SHA-256 detects changes against this manifest; it is not a digital signature.'}
+        if 'implementation' in report:
+            manifest['implementation_sha256'] = report['implementation']['sha256']
         atomic_write(self.root / 'manifest.json', json_bytes(manifest), replace=True)
         return manifest
 

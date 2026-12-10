@@ -14,6 +14,7 @@ from .contracts import CollectionError
 from .engine import Collector
 from .evidence import EvidenceStore
 from .profiles import capabilities
+from . import __version__
 
 
 async def run_collector(config, output, factory, mode):
@@ -70,7 +71,7 @@ def serve(output: Path, port: int):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog='atlas-collect', description='Evidence-led network collection. Start with the offline demo.')
-    parser.add_argument('--version', action='version', version='0.1.0')
+    parser.add_argument('--version', action='version', version=__version__)
     commands = parser.add_subparsers(dest='command', required=True)
     demo = commands.add_parser('demo', help='Run authored synthetic devices through the real collection pipeline; no network')
     demo.add_argument('--output', type=Path, default=Path('runs/demo'))

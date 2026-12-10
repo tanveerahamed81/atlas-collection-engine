@@ -40,6 +40,8 @@ IOSXE = (
     CommandSpec('arp', ('show ip arp',), ('identity',), 'arp', evidence=('SRC-CMD02', 'SRC-C47')),
     CommandSpec('mac', ('show mac-address', 'show mac address-table'), ('identity',), 'mac', evidence=('SRC-CMD07', 'SRC-C12', 'SRC-C47')),
     CommandSpec('lldp', ('show lldp neighbors detail',), ('identity',), 'lldp', evidence=('SRC-CMD10', 'SRC-C47')),
+    CommandSpec('interfaces', ('show interfaces',), ('identity',), 'interfaces', evidence=('SRC-IF01', 'SRC-IF03', 'SRC-IF04')),
+    CommandSpec('cdp', ('show cdp neighbors detail',), ('identity',), 'cdp', evidence=('SRC-CDP01', 'SRC-CDP02', 'SRC-CDP03')),
 )
 
 
