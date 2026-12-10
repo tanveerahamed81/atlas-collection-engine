@@ -124,7 +124,7 @@ python -m unittest discover -s tests -v
 python tools/check_repository.py
 ```
 
-Without AsyncSSH, the SSH-dependent tests are explicitly skipped. Install `.[ssh]` to run them. See [docs/VALIDATION-0.2.0.md](docs/VALIDATION-0.2.0.md) for this release's exact executed results and review closures. The previous release's six-platform CI record remains in [docs/VALIDATION.md](docs/VALIDATION.md).
+Without AsyncSSH, the SSH-dependent tests are explicitly skipped. Install `.[ssh]` to run them. **All six hosted jobs passed on Windows and Ubuntu with Python 3.11–3.13.** Each Ubuntu job passed all 203 tests; each Windows job passed 202 and skipped one POSIX-only filesystem test. The complete local SSH-enabled run passed all 203 with no skips. See the [verified CI run](https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48606851743) and [docs/VALIDATION-0.2.0.md](docs/VALIDATION-0.2.0.md) for exact executed results and review closures. The previous release's six-platform CI record remains in [docs/VALIDATION.md](docs/VALIDATION.md).
 
 REA was executed again for this continuation: **two fresh static analyses over 10 selected recovered JavaScript files (56,500 bytes), plus focused module views**, with zero syntax parse failures. Application and semantic coverage remain partial. The sources and their provenance are identified in [docs/REA-INTERFACES-CDP.md](docs/REA-INTERFACES-CDP.md), [docs/rea-0.2.0-receipts.json](docs/rea-0.2.0-receipts.json), and [docs/source-ledger-0.2.0.json](docs/source-ledger-0.2.0.json). The original release's three analyses and 15 selected files remain separately documented; file counts across the two passes are not claimed to be disjoint.
 
