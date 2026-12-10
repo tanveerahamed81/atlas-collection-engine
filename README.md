@@ -128,7 +128,7 @@ python -m unittest discover -s tests -v
 python tools/check_repository.py
 ```
 
-Without AsyncSSH, the SSH-dependent tests are explicitly skipped. Install `.[ssh]` to run them. Current executed results are recorded in [docs/VALIDATION-0.3.0.md](docs/VALIDATION-0.3.0.md). The prior release passed its six-job Windows/Ubuntu Python 3.11–3.13 matrix; that historical result is preserved in [docs/VALIDATION-0.2.0.md](docs/VALIDATION-0.2.0.md).
+Without AsyncSSH, the SSH-dependent tests are explicitly skipped. Install `.[ssh]` to run them. **All six Windows/Ubuntu Python 3.11–3.13 jobs passed for 0.3.0.** Each Ubuntu job passed 253 tests; each Windows job passed 252 and skipped one POSIX-only filesystem test. The complete local SSH-enabled run passed all 253 with no skips. Every hosted release guard checked 59 intended Git files with zero findings. See the [verified CI run](https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48618914201) and [docs/VALIDATION-0.3.0.md](docs/VALIDATION-0.3.0.md) for the exact tested commit, counts, durations, demo verification and limits. The previous result remains in [docs/VALIDATION-0.2.0.md](docs/VALIDATION-0.2.0.md).
 
 REA was used again to trace session initialization, the exact paging command and response contract, hardware inventory dispatch, its parser and schema, and the optional pipe helper. Selected recovered source bytes were matched to the archived source index before static analysis. See [docs/REA-SESSION-INVENTORY.md](docs/REA-SESSION-INVENTORY.md) and its companion receipts for source hashes, analysis coverage, uncertainty, and the distinction between observed behavior and Atlas design. Full analysis outputs remain outside this repository because they can embed recovered source.
 
