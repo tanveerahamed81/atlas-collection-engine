@@ -133,7 +133,7 @@ python -m unittest discover -s tests -v
 python tools/check_repository.py
 ```
 
-Without AsyncSSH, the SSH-dependent tests are explicitly skipped. Install `.[ssh]` to run them. Current executed checks are recorded in [docs/VALIDATION-0.4.0.md](docs/VALIDATION-0.4.0.md). The previous six-platform result remains in [docs/VALIDATION-0.3.0.md](docs/VALIDATION-0.3.0.md); it does not qualify changed 0.4.0 code.
+Without AsyncSSH, the SSH-dependent tests are explicitly skipped. Install `.[ssh]` to run them. **All six Windows/Ubuntu Python 3.11–3.13 jobs passed for 0.4.0.** Each Ubuntu job passed 336 tests; each Windows job passed 335 and skipped one POSIX-only filesystem test. All SSH tests ran. The local SSH-enabled run passed all 336 with no skips. Every hosted release guard checked 69 intended Git files with zero findings. See the [verified CI run](https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48626223455) and [docs/VALIDATION-0.4.0.md](docs/VALIDATION-0.4.0.md) for the exact tested commit, durations and limits. The historical result remains in [docs/VALIDATION-0.3.0.md](docs/VALIDATION-0.3.0.md).
 
 REA was used again to trace switchport and VLAN command selection, IOS/IOS XE dispatch, parser fields, schemas, helper dependencies, and caller-task boundaries. Selected recovered source bytes were matched to the archived source index before static analysis. See [docs/REA-SWITCHPORT-VLANS.md](docs/REA-SWITCHPORT-VLANS.md) and its companion receipts for source hashes, analysis coverage, uncertainty, and the distinction between observed behavior and Atlas design. Full analysis outputs remain outside this repository because they can embed recovered source.
 
