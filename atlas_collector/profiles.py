@@ -45,6 +45,8 @@ IOSXE = (
     CommandSpec('inventory', ('show inventory',), ('identity',), 'inventory', evidence=('SRC-INV01', 'SRC-INV02', 'SRC-INV03', 'SRC-INV04')),
     CommandSpec('switchport', ('show interface switchport',), ('identity',), 'switchport', evidence=('SRC-SWP01', 'SRC-SWP02', 'SRC-SWP03', 'SRC-SWP04', 'SRC-SWP05')),
     CommandSpec('vlans', ('show vlan brief', 'show vlan-switch brief'), ('identity',), 'vlans', evidence=('SRC-VLAN01', 'SRC-VLAN02', 'SRC-VLAN03')),
+    CommandSpec('vrfs', ('show vrf detail', 'show ip vrf detail'), ('identity',), 'vrfs', evidence=('SRC-VRF01', 'SRC-VRF02', 'SRC-VRF03', 'SRC-VRF04')),
+    CommandSpec('routes', ('show ip route',), ('identity',), 'routes', evidence=('SRC-RTE01', 'SRC-RTE02', 'SRC-RTE03')),
 )
 
 
@@ -92,6 +94,8 @@ def capabilities() -> dict:
                   'preparation_policy': 'qualified identity first; exact command allowlist; framed empty body accepts paging setup',
                   'switchport_policy': 'separate observed operational mode and encapsulation; no configured-mode or port-membership inference',
                   'vlan_policy': 'IDs 1..4094; observed name/status only; no VLAN-to-port membership claim',
+                  'vrf_policy': 'inventory observations only; names never become generated commands or discovery targets',
+                  'route_policy': 'default IPv4 routing table only; source-scoped partial observations; no named-VRF collection or forwarding proof',
                   'commands': ['show version'] + [c for s in IOSXE for c in s.alternatives]},
         'ios': {'qualification': 'fingerprint only; no collection profile'},
         'iosxr': {'qualification': 'fingerprint only; no collection profile'},

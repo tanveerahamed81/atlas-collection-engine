@@ -76,6 +76,39 @@ VLANS = '''VLAN Name                             Status    Ports
 30   SERVERS                          active
 '''
 
+# Original authored routing observations; all addresses are documentation ranges.
+# The default RIB and the VRF inventory are separate command observations.
+ROUTES = '''Codes: L - local, C - connected, S - static, O - OSPF
+Gateway of last resort is 192.0.2.1 to network 0.0.0.0
+
+S* 0.0.0.0/0 [1/0] via 192.0.2.1
+C 192.0.2.0/24 is directly connected, GigabitEthernet0/0
+L 192.0.2.10/32 is directly connected, GigabitEthernet0/0
+O 198.51.100.0/24 [110/20] via 192.0.2.2, 00:03:12, GigabitEthernet0/0
+                     [110/20] via 192.0.2.3, 00:03:12, GigabitEthernet0/0
+O E2 203.0.113.0/24
+       [110/40] via 192.0.2.4, 00:01:02, GigabitEthernet0/0
+'''
+
+VRFS = '''VRF BLUE (VRF Id = 11); default RD 64512:11
+  Interfaces:
+    GigabitEthernet1/0/1 GigabitEthernet1/0/2.110
+Address family IPV4 Unicast (Table ID = 11):
+  Import VPN route-target communities
+    RT:64512:110
+  Export VPN route-target communities
+    RT:64512:111
+Address family IPV6 Unicast (Table ID = 12):
+  Import VPN route-target communities
+    RT:64512:610
+VRF GREEN (VRF Id = 12); default RD 64512:12
+  Interfaces:
+    Vlan120
+Address family IPV4 Unicast (Table ID = 13):
+  Export VPN route-target communities
+    RT:64512:120
+'''
+
 
 def cdp(address, name='ATLAS-LAB-B'):
     return f'''-------------------------
@@ -121,7 +154,9 @@ def fixtures():
                       'show cdp neighbors detail': cdp('192.0.2.2'),
                       'show inventory': INVENTORY,
                       'show interface switchport': SWITCHPORT,
-                      'show vlan brief': VLANS},
+                      'show vlan brief': VLANS,
+                      'show vrf detail': VRFS,
+                      'show ip route': ROUTES},
         '192.0.2.2': {'show version': VERSION, 'terminal length 0': '', 'show ip arp': ARP.splitlines()[0] + '\n',
                       'show mac-address': "% Invalid input detected at '^' marker.\n",
                       'show mac address-table': MAC,
@@ -131,7 +166,9 @@ def fixtures():
                       'show cdp neighbors detail': cdp('192.0.2.1', 'ATLAS-LAB-A'),
                       'show inventory': INVENTORY.replace('SYNTHETIC-CHASSIS-01', 'SYNTHETIC-CHASSIS-02').replace('SYNTHETIC-PSU-01', 'SYNTHETIC-PSU-02'),
                       'show interface switchport': SWITCHPORT,
-                      'show vlan brief': VLANS},
+                      'show vlan brief': VLANS,
+                      'show vrf detail': VRFS,
+                      'show ip route': ROUTES},
         '192.0.2.3': {'show version': 'ExampleOS release 3.1\nThis is a deliberately unsupported synthetic device.\n'},
     }
 
