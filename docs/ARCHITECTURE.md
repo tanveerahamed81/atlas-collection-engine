@@ -1,6 +1,6 @@
 # Architecture and lifecycle
 
-Atlas Collection Engine 0.1.0 implements a working collection path: permitted address → trusted session → device identification → command plan → captured evidence → parsed observations → neighbor candidates → saved snapshot. The offline demo uses this path with synthetic device responses. Live mode substitutes an SSH transport.
+Atlas Collection Engine 0.2.0 implements a working collection path: permitted address → trusted session → device identification → command plan → captured evidence → parsed observations → neighbor candidates → saved snapshot. The offline demo uses this path with synthetic device responses. Live mode substitutes an SSH transport.
 
 The implemented collection profile covers a small Cisco IOS XE output subset. It is an engineering preview. Recognizing IOS, IOS XR or NX-OS does not enable collection for those families. The exact operator commands and installation requirements are in the [README](../README.md).
 
@@ -8,12 +8,12 @@ The implemented collection profile covers a small Cisco IOS XE output subset. It
 
 | Object | Meaning in this application |
 |---|---|
-| Snapshot | One collection run with an identity, configuration digest, mode and outcome. One output directory belongs to one snapshot. |
+| Snapshot | One collection run with an identity, configuration digest, package-file identity, mode and outcome. One output directory belongs to one snapshot. |
 | Task | Work for one canonical IP address in that snapshot. It records discovery depth, attempts and state. |
 | Lease | Temporary permission for a worker to process a task. A random token identifies the current owner. |
 | Command attempt | One issued command and its result, raw channel bytes, decoded text, byte count and hash. A fallback creates another command attempt. |
 | Device artifact | An immutable document describing one collection attempt. The queue accepts it only while its lease is valid. |
-| Neighbor candidate | A management address parsed from LLDP, with the source address and command recorded. It must pass scope and work limits. |
+| Neighbor candidate | An explicit LLDP management or CDP entry/management address, with the source address, protocol and command recorded. It must pass scope and work limits. |
 | Manifest | An inventory of saved artifact files and the report, with hashes and sizes. It detects changes relative to those recorded values. |
 
 Task identity currently uses the IP address. It is not a physical chassis identity. Two management addresses can therefore refer to the same physical device and still produce two tasks. Virtual contexts and serial-number correlation are not implemented. See [state.py](../atlas_collector/state.py) and [contracts.py](../atlas_collector/contracts.py).
@@ -66,6 +66,8 @@ The plan contains three feature collectors after identification:
 | ARP | `show ip arp` | Parse recognized address/MAC/interface rows; preserve incomplete and unparsed observations. |
 | MAC | `show mac-address`, then `show mac address-table` | Try the second command only when the first reports unsupported syntax. |
 | LLDP | `show lldp neighbors detail` | Parse the supported neighbor record form and management address fields. |
+| Interfaces | `show interfaces` | Preserve explicit state and selected observed facts; no admin-up or output-drop-unit inference. |
+| CDP | `show cdp neighbors detail` | Require a complete neighbor record and preserve address roles; share the address queue with LLDP. |
 
 The planner checks duplicate keys, missing dependencies, cycles and unsafe command text. Its current common prerequisite is the identity result. This release has a small static plan; it does not implement the reference engine's full dependency catalog, shared distributed cache, or dynamic VRF command expansion.
 
@@ -97,15 +99,16 @@ The filesystem and SQLite are separate durability boundaries. There is no distri
 | Before a device document is accepted | Existing command files can remain. The lease expires and a bounded new attempt may run. |
 | After the device document is written, before queue acceptance | The document remains unaccepted. A stale attempt cannot replace the current result. |
 | After queue acceptance, before report/manifest creation | The accepted result and neighbor insertions remain in SQLite. A restart resumes pending work or rebuilds the final presentation. |
+| After report write but before the first manifest | Resume refuses a report without its frozen manifest. Retained evidence can be inspected; a new collection requires a new output directory. |
 | During cancellation | The snapshot becomes cancelled and active ownership is cleared. Captured evidence may remain; late results cannot become accepted success. |
 
 Writes flush file contents. On POSIX, the implementation also flushes the containing directory. The non-replacement path refuses an unsafe fallback when a POSIX filesystem cannot provide exclusive hard-link publication. Windows behavior still requires its own qualification; this is not a claim of crash durability on every filesystem.
 
-The manifest covers artifact files and `report.json`. It does not cover the database, `run.json`, or generated HTML as immutable source evidence. It is not signed. An attacker who can replace both evidence and manifest can replace the recorded hashes too.
+The manifest covers artifact files, `report.json`, and the 0.2.0 `run.json` identity record. It does not cover the database or generated HTML as immutable source evidence. It is not signed. An attacker who can replace both evidence and manifest can replace the recorded hashes too.
 
 ## 4. How recursive discovery terminates
 
-Only parsed LLDP management fields feed the present expansion path. ARP observations do not start an automatic endpoint sweep. A candidate retains its source address, protocol and command key. Scope, maximum device count and maximum depth apply before admission.
+Parsed LLDP management fields and explicit CDP entry/management sections feed the expansion path. Each protocol retains its own origin; they share the canonical address queue identity. ARP observations do not start an automatic endpoint sweep. A candidate retains its source address, protocol and command key. Scope, maximum device count and maximum depth apply before admission.
 
 An existing address is not collected again merely because another neighbor reports it. If a shorter path is discovered, its stored depth is reduced. An in-flight completion uses that current depth. For a completed device, retained accepted neighbor observations are re-expanded at the better depth without opening another session. Depth only improves, so cycles do not continually increase work. The device budget still applies; this is bounded exploration, not a claim that every reachable device is discovered. See [state.py](../atlas_collector/state.py) and the depth regressions in [test_core_adversarial.py](../tests/test_core_adversarial.py).
 
@@ -114,7 +117,7 @@ An existing address is not collected again merely because another neighbor repor
 Run:
 
 ```bash
-python -m atlas_collector demo --output runs/demo
+python -m atlas_collector demo --output runs/demo-v020
 ```
 
 The fixtures are authored examples in [demo.py](../atlas_collector/demo.py). Replay uses the same terminal reader as live SSH, including echo and prompt handling. No device socket opens. The following is the logical journey; concurrent events can interleave.
@@ -124,7 +127,7 @@ The fixtures are authored examples in [demo.py](../atlas_collector/demo.py). Rep
 | Seed admission | `192.0.2.1` and `192.0.2.3` enter the allowed scope at depth 0. | Queue events and origins. |
 | Identification | `.1` supplies a synthetic IOS XE 17.09.04a banner. | Identity command, decoded text, raw bytes and fingerprint. |
 | Feature collection | `.1` returns two ARP rows. Its first MAC command reports unsupported syntax; the alternative returns two rows. | Both MAC attempts, their separate hashes and final parsed rows. |
-| Expansion | `.1` reports `.2` in an LLDP management field. `.2` enters at depth 1. | `.2` origin: source `.1`, protocol `lldp`, command `lldp`. |
+| Expansion | `.1` reports `.2` through both LLDP and CDP. `.2` enters at depth 1 and receives one session. | Both origins from source `.1`: protocols `lldp` and `cdp`, with their command keys. |
 | Cycle handling | `.2` reports `.1`. The queue records the repeated observation and keeps the existing seed task. | `candidate_duplicate` event; one collection attempt per successful demo device. |
 | Unknown device | `.3` supplies a deliberately unsupported banner. It receives no feature commands. | `unsupported` outcome and identification evidence. |
 | Publication | Two devices complete and one is unsupported. The snapshot is `partial`; CLI exit code is 2. | Snapshot counters, manifest and offline inspector. |
@@ -148,8 +151,12 @@ The retained report names an `ipf-discovery_8.2.0+329_amd64` carrier. The three 
 
 ## 7. Operational boundary
 
-Use one collector process per output directory. Atomic claims were tested across independent database connections, but the whole application is not a distributed service. Resume checks the configuration digest and execution mode; it does not yet bind the snapshot to parser/profile code digests. Resume with the same application build.
+Use one collector process per output directory. Atomic claims were tested across independent database connections, but the whole application is not a distributed service. Resume binds configuration, mode and the SHA-256 identity of package files. A new parser, changed profile, code change or package asset invalidates resume before collection. Active-run continuity is rechecked at connection, parsing, result acceptance and publication boundaries. A detected source or metadata change cancels the active snapshot and prevents a new report/manifest; captured bytes and any unaccepted attempt artifact remain on disk. These checks do not attest in-memory code modifications or transient disk changes reverted between checks. This guard is intentionally conservative; it identifies package bytes, not the Python runtime, installed dependencies or executing code objects. A legacy snapshot without this identity remains readable, but collection requires a new output directory.
 
 Only the implemented output forms are parsed. There is no complete VRF model, controller API client, credential rotation, virtual-context scheduler, chassis deduplication, topology graph, packet-path engine, or Windows executable bundle. There is no global disk quota, encrypted evidence store, or production-scale performance qualification. The inspector limits inline raw/text content; retained original files remain available when that display budget is exceeded.
 
-Read [VALIDATION.md](VALIDATION.md) for the exact executed checks and [ROADMAP.md](ROADMAP.md) for qualification gates.
+Read [VALIDATION-0.2.0.md](VALIDATION-0.2.0.md) for the current executed checks and [ROADMAP.md](ROADMAP.md) for qualification gates.
+
+## 0.2.0 interface and CDP extension
+
+See [REA-INTERFACES-CDP.md](REA-INTERFACES-CDP.md) for the two additional static REA passes, exact source anchors and unknowns. Interface records preserve explicit states and observed fields. Missing counters stay absent; drop units stay unknown. CDP accepts complete neighbor records and keeps management and entry address roles separate. Incomplete siblings create partial parsing diagnostics. The offline inspector encodes integers beyond JavaScript's safe range as decimal strings without changing the complete JSON report.

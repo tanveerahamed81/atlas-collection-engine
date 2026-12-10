@@ -1,3 +1,5 @@
+> Historical 0.1.0 record. See [VALIDATION-0.2.0.md](VALIDATION-0.2.0.md) for the current release.
+
 # Validation record — 10 December 2026
 
 ## Executed build

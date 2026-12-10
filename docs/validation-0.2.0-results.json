@@ -1,0 +1,67 @@
+{
+  "release": "0.2.0",
+  "recorded_date": "2026-12-10",
+  "local": {
+    "python": "3.12.16",
+    "platform": "Linux",
+    "tests_run": 203,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 8.491,
+    "suites": {
+      "test_cdp": 31,
+      "test_core_adversarial": 50,
+      "test_delivery": 5,
+      "test_engine_integration": 16,
+      "test_inspector": 16,
+      "test_interfaces": 24,
+      "test_resume_identity": 25,
+      "test_terminal": 26,
+      "test_transport": 10
+    },
+    "issues": []
+  },
+  "optional_dependencies": {
+    "asyncssh": "2.24.2",
+    "cryptography": "51.0.1",
+    "typing_extensions": "4.16.0",
+    "cffi": "2.1.1",
+    "pycparser": "3.12"
+  },
+  "demo": {
+    "mode": "synthetic-replay",
+    "snapshot_status": "partial",
+    "counts": {
+      "cancelled": 0,
+      "complete": 2,
+      "failed": 0,
+      "leased": 0,
+      "partial": 0,
+      "queued": 0,
+      "unsupported": 1
+    },
+    "cli_exit": 2,
+    "verified_files": 35,
+    "implementation_sha256": "766c427c88f53d1126ec18b78bbec6fc0de942ea1056d276835752092657db65"
+  },
+  "wheel": {
+    "filename": "atlas_collection_engine-0.2.0-py3-none-any.whl",
+    "sha256": "b6a795bed78e317123c771c5472fc423b45ff31d4d05d8e3ac185deaf4585a5f",
+    "installed_demo_exit": 2,
+    "installed_demo_verified_files": 35,
+    "third_party_dependencies_installed": false
+  },
+  "hosted_ci": {
+    "status": "not_yet_observed",
+    "matrix": [
+      "ubuntu-latest",
+      "windows-latest"
+    ],
+    "python": [
+      "3.11",
+      "3.12",
+      "3.13"
+    ]
+  }
+}

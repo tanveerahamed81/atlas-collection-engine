@@ -1,0 +1,428 @@
+{
+  "schema_version": 1,
+  "purpose": "Sanitized original-source identity and behavior anchors for next Atlas interfaces/CDP extension",
+  "publication_boundary": "No original source bodies or retained device/customer outputs. Local REA full outputs remain private.",
+  "manifests": [
+    {
+      "id": "identity-interfaces",
+      "sha256": "021a1de9617ccfcd55c63f5f20a382ba6bf8025319094e2ed4c41ee6db26d627",
+      "origin": "Recovered baseline_v9 original-sources; no new vendor-version provenance inferred"
+    },
+    {
+      "id": "inherited-neighbor",
+      "sha256": "1de1e47e274565e75a09f505411142415753c3abdd1cc0142df4c287ed6aa374",
+      "source_index_sha256": "175473dd40cadb219e683459bed3abcd9e085e6e1df5b511d70e60ec6f7b9a04",
+      "source_map_identity_sha256": "d18d9ebe5b38fdb167f3fd3544b433f72fc3ac02b8e08d49c67dc358f60efbe0"
+    }
+  ],
+  "sources": [
+    {
+      "id": "SRC-IF01",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showInterfaces/index.js",
+      "sha256": "6be7144d41276920224d1a961a0e83cf715b72883b866686c1cd45f85c7cac33",
+      "bytes": 4412,
+      "line_count": 138,
+      "manifest_hash_verified": true,
+      "manifest": "identity-interfaces",
+      "fresh_rea_pass": "interfaces",
+      "evidence_kind": "retained original source; fresh hash and static review",
+      "anchors": [
+        {
+          "lines": [
+            20,
+            55
+          ],
+          "claim": "IOS/XE command and family dispatch"
+        },
+        {
+          "lines": [
+            57,
+            96
+          ],
+          "claim": "family parser dispatch"
+        },
+        {
+          "lines": [
+            99,
+            120
+          ],
+          "claim": "Catalyst output-drop unit dependency"
+        },
+        {
+          "lines": [
+            123,
+            138
+          ],
+          "claim": "wrapper and optional pipe flag"
+        }
+      ],
+      "retained_provenance": null,
+      "provenance_limit": "Source manifest identifies recovered baseline_v9 originals but does not provide carrier/map identity for this file."
+    },
+    {
+      "id": "SRC-IF02",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showInterfaces/ios/index.js",
+      "sha256": "6204f5b9f690028cc7ee0d24a42f49ea104a64fa65d0b07e07961aa007c6a5da",
+      "bytes": 3738,
+      "line_count": 124,
+      "manifest_hash_verified": true,
+      "manifest": "identity-interfaces",
+      "fresh_rea_pass": "interfaces",
+      "evidence_kind": "retained original source; fresh hash and static review",
+      "anchors": [
+        {
+          "lines": [
+            13,
+            95
+          ],
+          "claim": "header/block recognition and accumulation"
+        },
+        {
+          "lines": [
+            96,
+            119
+          ],
+          "claim": "invalid/deleted record behavior and no-interface error"
+        }
+      ],
+      "retained_provenance": null,
+      "provenance_limit": "Source manifest identifies recovered baseline_v9 originals but does not provide carrier/map identity for this file."
+    },
+    {
+      "id": "SRC-IF03",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showInterfaces/ios/parse.js",
+      "sha256": "0f1ea9cb84c7c1b2fc9a7c6c212742db005d8dcd0d61767aa9719235162da50c",
+      "bytes": 16770,
+      "line_count": 473,
+      "manifest_hash_verified": true,
+      "manifest": "identity-interfaces",
+      "fresh_rea_pass": "interfaces",
+      "evidence_kind": "retained original source; fresh hash and static review",
+      "anchors": [
+        {
+          "lines": [
+            146,
+            165
+          ],
+          "claim": "MAC, description, MTU, bandwidth"
+        },
+        {
+          "lines": [
+            181,
+            305
+          ],
+          "claim": "duplex/speed variants"
+        },
+        {
+          "lines": [
+            307,
+            327
+          ],
+          "claim": "error, packet and byte counters"
+        },
+        {
+          "lines": [
+            329,
+            441
+          ],
+          "claim": "additional upstream fields outside narrow scope"
+        },
+        {
+          "lines": [
+            452,
+            469
+          ],
+          "claim": "output-drop conversion or omission; validation"
+        }
+      ],
+      "retained_provenance": null,
+      "provenance_limit": "Source manifest identifies recovered baseline_v9 originals but does not provide carrier/map identity for this file."
+    },
+    {
+      "id": "SRC-IF04",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showInterfaces/ios/validate.js",
+      "sha256": "c40ef347893f98f8219ba7d15b233cb89ed3c1f901e34ca8d1f70e74aff1791c",
+      "bytes": 2709,
+      "line_count": 103,
+      "manifest_hash_verified": true,
+      "manifest": "identity-interfaces",
+      "fresh_rea_pass": "interfaces",
+      "evidence_kind": "retained original source; fresh hash and static review",
+      "anchors": [
+        {
+          "lines": [
+            22,
+            45
+          ],
+          "claim": "optional counter schema"
+        },
+        {
+          "lines": [
+            64,
+            103
+          ],
+          "claim": "required name/state and optional field validation"
+        }
+      ],
+      "retained_provenance": null,
+      "provenance_limit": "Source manifest identifies recovered baseline_v9 originals but does not provide carrier/map identity for this file."
+    },
+    {
+      "id": "SRC-IF05",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/helpers.js",
+      "sha256": "84b50f0165587a8223d2c0089746354818e2140ef5e4ab15a3f3e4d9deb76dac",
+      "bytes": 15539,
+      "line_count": 511,
+      "manifest_hash_verified": true,
+      "manifest": "identity-interfaces",
+      "fresh_rea_pass": "interfaces",
+      "evidence_kind": "retained original source; fresh hash and static review",
+      "anchors": [
+        {
+          "lines": [
+            12,
+            24
+          ],
+          "claim": "optional IOS/XE pipe"
+        },
+        {
+          "lines": [
+            205,
+            237
+          ],
+          "claim": "IOS/XE interface state normalization"
+        }
+      ],
+      "retained_provenance": {
+        "kind": "first_party_original",
+        "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/worker/configuration/commands/cisco/helpers.js?a85f",
+        "source_index": 3402,
+        "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+        "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+        "package": "ipf-discovery",
+        "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+        "map_occurrence": 1851
+      },
+      "provenance_limit": "Original carrier/source-map bytes not rehashed in this continuation."
+    },
+    {
+      "id": "SRC-IF06",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showInterfaces/helper.js",
+      "sha256": "af6e7dd74e28d0249c8b5c13d160ec573e62894aabb18be0da2e44521928f3fa",
+      "bytes": 1853,
+      "line_count": 57,
+      "manifest_hash_verified": true,
+      "manifest": "identity-interfaces",
+      "fresh_rea_pass": "interfaces",
+      "evidence_kind": "retained original source; fresh hash and static review",
+      "anchors": [
+        {
+          "lines": [
+            20,
+            57
+          ],
+          "claim": "tunnel address/protocol helpers; wider upstream behavior"
+        }
+      ],
+      "retained_provenance": null,
+      "provenance_limit": "Source manifest identifies recovered baseline_v9 originals but does not provide carrier/map identity for this file."
+    },
+    {
+      "id": "SRC-CDP01",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/cdp/index.js",
+      "sha256": "069f5f4d92aa20cbae2e64af28d2291fad23a98b3f56563dc29577ac65c4e7db",
+      "bytes": 2899,
+      "line_count": 98,
+      "manifest_hash_verified": true,
+      "manifest": "inherited-neighbor",
+      "fresh_rea_pass": "cdp",
+      "evidence_kind": "retained original source; fresh hash and static review",
+      "anchors": [
+        {
+          "lines": [
+            13,
+            47
+          ],
+          "claim": "IOS/XE command and parser selection"
+        },
+        {
+          "lines": [
+            81,
+            98
+          ],
+          "claim": "wrapper dependencies and sendCommand"
+        }
+      ],
+      "retained_provenance": {
+        "kind": "first_party_original",
+        "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/worker/configuration/commands/cisco/cdp/index.js?fe29",
+        "source_index": 9906,
+        "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+        "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+        "package": "ipf-discovery",
+        "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+        "map_occurrence": 1851
+      },
+      "provenance_limit": "Original carrier/source-map bytes not rehashed in this continuation."
+    },
+    {
+      "id": "SRC-CDP02",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/cdp/parse/ios.js",
+      "sha256": "553603632b08794e40f227150fe50c34faa4f55726d3d2132d6d14ce1e52f005",
+      "bytes": 6603,
+      "line_count": 195,
+      "manifest_hash_verified": true,
+      "manifest": "inherited-neighbor",
+      "fresh_rea_pass": "cdp",
+      "evidence_kind": "retained original source; fresh hash and static review",
+      "anchors": [
+        {
+          "lines": [
+            37,
+            54
+          ],
+          "claim": "record labels and recognizers"
+        },
+        {
+          "lines": [
+            67,
+            109
+          ],
+          "claim": "neighbor boundary and save predicate"
+        },
+        {
+          "lines": [
+            111,
+            138
+          ],
+          "claim": "address and platform observations"
+        },
+        {
+          "lines": [
+            140,
+            191
+          ],
+          "claim": "port, version and final-record behavior"
+        }
+      ],
+      "retained_provenance": {
+        "kind": "first_party_original",
+        "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/worker/configuration/commands/cisco/cdp/parse/ios.js?bfa7",
+        "source_index": 9901,
+        "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+        "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+        "package": "ipf-discovery",
+        "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+        "map_occurrence": 1851
+      },
+      "provenance_limit": "Original carrier/source-map bytes not rehashed in this continuation."
+    },
+    {
+      "id": "SRC-CDP03",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/cdp/parse/validate.js",
+      "sha256": "28979f38ae9abcd416fabbc08f1bf00093a9b8ca1c447ac1758f8fc33b0be89b",
+      "bytes": 1290,
+      "line_count": 28,
+      "manifest_hash_verified": true,
+      "manifest": "inherited-neighbor",
+      "fresh_rea_pass": "cdp",
+      "evidence_kind": "retained original source; fresh hash and static review",
+      "anchors": [
+        {
+          "lines": [
+            6,
+            28
+          ],
+          "claim": "required fields and optional address lists; empty array possible"
+        }
+      ],
+      "retained_provenance": {
+        "kind": "first_party_original",
+        "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/worker/configuration/commands/cisco/cdp/parse/validate.js?30e8",
+        "source_index": 9900,
+        "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+        "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+        "package": "ipf-discovery",
+        "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+        "map_occurrence": 1851
+      },
+      "provenance_limit": "Original carrier/source-map bytes not rehashed in this continuation."
+    },
+    {
+      "id": "SRC-CDP04",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/cdp/parse/helpers.js",
+      "sha256": "53c76d400b7f7d17f7df6399dc5ba8e80f28ab2272566024e59b183d306092c9",
+      "bytes": 687,
+      "line_count": 21,
+      "manifest_hash_verified": true,
+      "manifest": "inherited-neighbor",
+      "fresh_rea_pass": "cdp",
+      "evidence_kind": "retained original source; fresh hash and static review",
+      "anchors": [
+        {
+          "lines": [
+            1,
+            21
+          ],
+          "claim": "platform/version description merge"
+        }
+      ],
+      "retained_provenance": {
+        "kind": "first_party_original",
+        "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/worker/configuration/commands/cisco/cdp/parse/helpers.js?79f5",
+        "source_index": 9899,
+        "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+        "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+        "package": "ipf-discovery",
+        "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+        "map_occurrence": 1851
+      },
+      "provenance_limit": "Original carrier/source-map bytes not rehashed in this continuation."
+    },
+    {
+      "id": "SRC-CDP05",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/tasks/neighbors/cisco/mapResult/common.js",
+      "sha256": "9ff6467d5d25d3ffeec8c74c93f9ec13236d3489fb8794837c09693126b10349",
+      "bytes": 2743,
+      "line_count": 81,
+      "manifest_hash_verified": true,
+      "manifest": "inherited-neighbor",
+      "fresh_rea_pass": null,
+      "evidence_kind": "retained original source; fresh hash and static review",
+      "anchors": [
+        {
+          "lines": [
+            45,
+            80
+          ],
+          "claim": "CDP and LLDP contribute task observations"
+        }
+      ],
+      "retained_provenance": {
+        "kind": "first_party_original",
+        "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/worker/configuration/tasks/neighbors/cisco/mapResult/common.js?2982",
+        "source_index": 9916,
+        "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+        "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+        "package": "ipf-discovery",
+        "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+        "map_occurrence": 1851
+      },
+      "provenance_limit": "Original carrier/source-map bytes not rehashed in this continuation."
+    }
+  ],
+  "unknowns": [
+    "Interface file carrier/map identity is absent from the reviewed manifest except for the shared Cisco helper.",
+    "CDP carrier/map identities are inherited provenance, not fresh full-carrier verification.",
+    "Static syntax observations do not prove live execution, full application reachability, all parser variants or hardware support.",
+    "No original show inventory implementation was located in the bounded nonarchive search."
+  ],
+  "implementation_profile_evidence_ids": [
+    "SRC-IF01",
+    "SRC-IF03",
+    "SRC-IF04",
+    "SRC-CDP01",
+    "SRC-CDP02",
+    "SRC-CDP03"
+  ]
+}

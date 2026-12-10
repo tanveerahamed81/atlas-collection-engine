@@ -1,0 +1,501 @@
+{
+  "schema_version": 1,
+  "tool": {
+    "name": "rea-agents",
+    "version": "6.10.1",
+    "node_version": "v24.22.3",
+    "entrypoint": "scripts/rea.mjs",
+    "entrypoint_sha256": "029dbe9918c9af46f724915f255c94712b53afb8707a829fea35527a4d6a5576"
+  },
+  "execution": "Fresh local CLI static analysis; exact selected paths; summary delivery with complete private evidence bundles. No MCP registration required.",
+  "runs": [
+    {
+      "id": "REA-NEXT-INTERFACES",
+      "operation": "analyze_javascript_application",
+      "parent_evidence_id": "ev_53dcdb9a8348fc30a0cd47cda766281e2741bfffcc577ef41fe103b01e0a185d",
+      "summary_evidence_id": "ev_0b63ee134225e9359d4af98e80b4141a14b4ff57d41d860e53103a4344e9ec93",
+      "root_artifact_sha256": "746c5f386a409a660d2f16a1055054265dbd9fd4d79efefb239827e50981da9c",
+      "selected_files": [
+        {
+          "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showInterfaces/index.js",
+          "sha256": "6be7144d41276920224d1a961a0e83cf715b72883b866686c1cd45f85c7cac33",
+          "bytes": 4412
+        },
+        {
+          "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showInterfaces/ios/index.js",
+          "sha256": "6204f5b9f690028cc7ee0d24a42f49ea104a64fa65d0b07e07961aa007c6a5da",
+          "bytes": 3738
+        },
+        {
+          "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showInterfaces/ios/parse.js",
+          "sha256": "0f1ea9cb84c7c1b2fc9a7c6c212742db005d8dcd0d61767aa9719235162da50c",
+          "bytes": 16770
+        },
+        {
+          "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showInterfaces/ios/validate.js",
+          "sha256": "c40ef347893f98f8219ba7d15b233cb89ed3c1f901e34ca8d1f70e74aff1791c",
+          "bytes": 2709
+        },
+        {
+          "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/helpers.js",
+          "sha256": "84b50f0165587a8223d2c0089746354818e2140ef5e4ab15a3f3e4d9deb76dac",
+          "bytes": 15539
+        },
+        {
+          "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showInterfaces/helper.js",
+          "sha256": "af6e7dd74e28d0249c8b5c13d160ec573e62894aabb18be0da2e44521928f3fa",
+          "bytes": 1853
+        }
+      ],
+      "source_selection": {
+        "requested_paths": [
+          "packages/discovery-shared/src/worker/configuration/commands/cisco/showInterfaces/index.js",
+          "packages/discovery-shared/src/worker/configuration/commands/cisco/showInterfaces/ios/index.js",
+          "packages/discovery-shared/src/worker/configuration/commands/cisco/showInterfaces/ios/parse.js",
+          "packages/discovery-shared/src/worker/configuration/commands/cisco/showInterfaces/ios/validate.js",
+          "packages/discovery-shared/src/worker/configuration/commands/cisco/helpers.js",
+          "packages/discovery-shared/src/worker/configuration/commands/cisco/showInterfaces/helper.js"
+        ],
+        "unselected_files": 6
+      },
+      "statistics": {
+        "relevant_files": 12,
+        "nested_asar_containers": 0,
+        "text_bytes_read": 45021,
+        "invalid_utf8_files": 0,
+        "parsed_javascript_files": 6,
+        "skipped_javascript_files": 0,
+        "visited_ast_nodes": 5057,
+        "findings": 108,
+        "modules": 0,
+        "parse_failures": 0
+      },
+      "coverage": {
+        "static_sources": {
+          "sources": 12,
+          "unmeasured_sources": 0,
+          "syntax": {
+            "complete": 6,
+            "recovered": 0,
+            "failed": 0,
+            "not-examined": 6
+          },
+          "semantics": {
+            "unknown_sources": 0,
+            "unexamined_sources": 6
+          },
+          "examination": {
+            "complete": 6,
+            "limited": 0,
+            "not-examined": 6
+          },
+          "electron_applicability": {
+            "observed": 0,
+            "unknown": 12
+          }
+        },
+        "application": {
+          "status": "partial",
+          "truncated": false,
+          "omitted_count": null,
+          "limits": []
+        },
+        "semantic": {
+          "status": "partial",
+          "truncated": false,
+          "omitted_nodes": null,
+          "omitted_relations": null,
+          "limits": [],
+          "families": [
+            {
+              "family": "boundary",
+              "status": "partial",
+              "retained_relations": 51,
+              "omitted_relations": null,
+              "unknown_count": 6
+            },
+            {
+              "family": "call-flow",
+              "status": "partial",
+              "retained_relations": 48,
+              "omitted_relations": null,
+              "unknown_count": 439
+            },
+            {
+              "family": "child-process",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": null,
+              "unknown_count": 6
+            },
+            {
+              "family": "closure",
+              "status": "partial",
+              "retained_relations": 172,
+              "omitted_relations": null,
+              "unknown_count": 6
+            },
+            {
+              "family": "configuration",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": null,
+              "unknown_count": 6
+            },
+            {
+              "family": "data-flow",
+              "status": "partial",
+              "retained_relations": 2739,
+              "omitted_relations": null,
+              "unknown_count": 1121
+            },
+            {
+              "family": "event",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": null,
+              "unknown_count": 6
+            },
+            {
+              "family": "object-flow",
+              "status": "partial",
+              "retained_relations": 399,
+              "omitted_relations": null,
+              "unknown_count": 471
+            },
+            {
+              "family": "promise-ownership",
+              "status": "partial",
+              "retained_relations": 6,
+              "omitted_relations": null,
+              "unknown_count": 10
+            },
+            {
+              "family": "request",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": null,
+              "unknown_count": 6
+            },
+            {
+              "family": "resource-lifecycle",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": null,
+              "unknown_count": 6
+            },
+            {
+              "family": "timer",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": null,
+              "unknown_count": 6
+            }
+          ]
+        },
+        "application_unknowns": 6,
+        "semantic_unknowns": 2089
+      },
+      "unknowns": [
+        "2089 semantic graph unknowns remain in the parent Evidence.",
+        "6 application graph unknowns remain in the parent Evidence.",
+        "Boundary extraction covers unshadowed JSON/global coercions plus parse and validation method candidates.",
+        "Caller-selected source analysis leaves 6 inventoried files outside analysis scope. Inventory identity covers the complete artifact; relationships through unselected sources remain unknown.",
+        "Child-process extraction covers asynchronous node:child_process creation, literal argv/env/stdio options, exit/error listeners, and kill signals.",
+        "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+        "Configuration extraction covers process.env, process.argv, node:fs reads, and direct logical defaults.",
+        "Event extraction covers EventEmitter-style literal registrations, removals, and dispatch candidates; dynamic names remain unknown.",
+        "Function fingerprints are static candidates; equal digests can remain ambiguous and do not prove behavioral equivalence.",
+        "Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.",
+        "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+        "Local data flow does not claim control-flow-sensitive reaching definitions or arbitrary dynamic property resolution.",
+        "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+        "Request extraction covers fetch, WebSocket, node:http/node:https construction, direct option fields, and exact local response consumers.",
+        "Resource extraction covers built-in filesystem/network acquisition and exact local close/destroy/end handles.",
+        "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+        "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+        "The semantic graph contains static syntax observations and conservative relationship candidates; it does not claim runtime execution.",
+        "Timer extraction covers global or node:timers scheduling and exact local-handle cancellation.",
+        "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code.",
+        "graph.coverage.status is partial",
+        "semantic_graph.coverage.status is partial"
+      ],
+      "limitations": [
+        "Boundary extraction covers unshadowed JSON/global coercions plus parse and validation method candidates.",
+        "Caller-selected source analysis leaves 6 inventoried files outside analysis scope. Inventory identity covers the complete artifact; relationships through unselected sources remain unknown.",
+        "Child-process extraction covers asynchronous node:child_process creation, literal argv/env/stdio options, exit/error listeners, and kill signals.",
+        "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+        "Configuration extraction covers process.env, process.argv, node:fs reads, and direct logical defaults.",
+        "Event extraction covers EventEmitter-style literal registrations, removals, and dispatch candidates; dynamic names remain unknown.",
+        "Function fingerprints are static candidates; equal digests can remain ambiguous and do not prove behavioral equivalence.",
+        "Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.",
+        "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+        "Local data flow does not claim control-flow-sensitive reaching definitions or arbitrary dynamic property resolution.",
+        "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+        "Request extraction covers fetch, WebSocket, node:http/node:https construction, direct option fields, and exact local response consumers.",
+        "Resource extraction covers built-in filesystem/network acquisition and exact local close/destroy/end handles.",
+        "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+        "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+        "The semantic graph contains static syntax observations and conservative relationship candidates; it does not claim runtime execution.",
+        "Timer extraction covers global or node:timers scheduling and exact local-handle cancellation.",
+        "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code."
+      ],
+      "complete_private_bundle_sha256": "628a7c08c2605d1b58728b857688fc4a1ac1baf974882864ac51c1f6d15991d8",
+      "complete_private_bundle_bytes": 8283493,
+      "summary_file_sha256": "8898fa3184f5c24752fd840c55c208f885501ddffa991190aa65b3355658ee26",
+      "followup_module_page": {
+        "evidence_id": "ev_3e83e7381afcfde6db6a67d8138decbd16ae5348f6527100563bfb5c0a3921b3",
+        "parent_evidence_id": "ev_53dcdb9a8348fc30a0cd47cda766281e2741bfffcc577ef41fe103b01e0a185d",
+        "coverage": {
+          "status": "page",
+          "examined": 16,
+          "total": 88,
+          "next_offset": 16,
+          "exhausted": false
+        }
+      },
+      "target_executed": false,
+      "live_device_connections": 0
+    },
+    {
+      "id": "REA-NEXT-CDP",
+      "operation": "analyze_javascript_application",
+      "parent_evidence_id": "ev_cb82eaa9e72ed35bfa4fead34a2b421778a9a5f0790f8584897345d8e630a93e",
+      "summary_evidence_id": "ev_eab16e69579f394e9b8288d8113f2f65a58a0b4650f992f97779606994124ebd",
+      "root_artifact_sha256": "b275fa7669bea253ddfb9c4b1862668c0583b690f2a7d2f78d527b27f4d289b6",
+      "selected_files": [
+        {
+          "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/cdp/index.js",
+          "sha256": "069f5f4d92aa20cbae2e64af28d2291fad23a98b3f56563dc29577ac65c4e7db",
+          "bytes": 2899
+        },
+        {
+          "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/cdp/parse/ios.js",
+          "sha256": "553603632b08794e40f227150fe50c34faa4f55726d3d2132d6d14ce1e52f005",
+          "bytes": 6603
+        },
+        {
+          "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/cdp/parse/validate.js",
+          "sha256": "28979f38ae9abcd416fabbc08f1bf00093a9b8ca1c447ac1758f8fc33b0be89b",
+          "bytes": 1290
+        },
+        {
+          "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/cdp/parse/helpers.js",
+          "sha256": "53c76d400b7f7d17f7df6399dc5ba8e80f28ab2272566024e59b183d306092c9",
+          "bytes": 687
+        }
+      ],
+      "source_selection": {
+        "requested_paths": [
+          "packages/discovery-shared/src/worker/configuration/commands/cisco/cdp/index.js",
+          "packages/discovery-shared/src/worker/configuration/commands/cisco/cdp/parse/ios.js",
+          "packages/discovery-shared/src/worker/configuration/commands/cisco/cdp/parse/validate.js",
+          "packages/discovery-shared/src/worker/configuration/commands/cisco/cdp/parse/helpers.js"
+        ],
+        "unselected_files": 46
+      },
+      "statistics": {
+        "relevant_files": 50,
+        "nested_asar_containers": 0,
+        "text_bytes_read": 11479,
+        "invalid_utf8_files": 0,
+        "parsed_javascript_files": 4,
+        "skipped_javascript_files": 0,
+        "visited_ast_nodes": 1354,
+        "findings": 53,
+        "modules": 0,
+        "parse_failures": 0
+      },
+      "coverage": {
+        "static_sources": {
+          "sources": 50,
+          "unmeasured_sources": 0,
+          "syntax": {
+            "complete": 4,
+            "recovered": 0,
+            "failed": 0,
+            "not-examined": 46
+          },
+          "semantics": {
+            "unknown_sources": 0,
+            "unexamined_sources": 46
+          },
+          "examination": {
+            "complete": 4,
+            "limited": 0,
+            "not-examined": 46
+          },
+          "electron_applicability": {
+            "observed": 0,
+            "unknown": 50
+          }
+        },
+        "application": {
+          "status": "partial",
+          "truncated": false,
+          "omitted_count": null,
+          "limits": []
+        },
+        "semantic": {
+          "status": "partial",
+          "truncated": false,
+          "omitted_nodes": null,
+          "omitted_relations": null,
+          "limits": [],
+          "families": [
+            {
+              "family": "boundary",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": null,
+              "unknown_count": 46
+            },
+            {
+              "family": "call-flow",
+              "status": "partial",
+              "retained_relations": 18,
+              "omitted_relations": null,
+              "unknown_count": 177
+            },
+            {
+              "family": "child-process",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": null,
+              "unknown_count": 46
+            },
+            {
+              "family": "closure",
+              "status": "partial",
+              "retained_relations": 120,
+              "omitted_relations": null,
+              "unknown_count": 46
+            },
+            {
+              "family": "configuration",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": null,
+              "unknown_count": 46
+            },
+            {
+              "family": "data-flow",
+              "status": "partial",
+              "retained_relations": 839,
+              "omitted_relations": null,
+              "unknown_count": 352
+            },
+            {
+              "family": "event",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": null,
+              "unknown_count": 46
+            },
+            {
+              "family": "object-flow",
+              "status": "partial",
+              "retained_relations": 75,
+              "omitted_relations": null,
+              "unknown_count": 156
+            },
+            {
+              "family": "promise-ownership",
+              "status": "partial",
+              "retained_relations": 6,
+              "omitted_relations": null,
+              "unknown_count": 46
+            },
+            {
+              "family": "request",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": null,
+              "unknown_count": 46
+            },
+            {
+              "family": "resource-lifecycle",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": null,
+              "unknown_count": 46
+            },
+            {
+              "family": "timer",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": null,
+              "unknown_count": 46
+            }
+          ]
+        },
+        "application_unknowns": 46,
+        "semantic_unknowns": 1099
+      },
+      "unknowns": [
+        "1099 semantic graph unknowns remain in the parent Evidence.",
+        "46 application graph unknowns remain in the parent Evidence.",
+        "Boundary extraction covers unshadowed JSON/global coercions plus parse and validation method candidates.",
+        "Caller-selected source analysis leaves 46 inventoried files outside analysis scope. Inventory identity covers the complete artifact; relationships through unselected sources remain unknown.",
+        "Child-process extraction covers asynchronous node:child_process creation, literal argv/env/stdio options, exit/error listeners, and kill signals.",
+        "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+        "Configuration extraction covers process.env, process.argv, node:fs reads, and direct logical defaults.",
+        "Event extraction covers EventEmitter-style literal registrations, removals, and dispatch candidates; dynamic names remain unknown.",
+        "Function fingerprints are static candidates; equal digests can remain ambiguous and do not prove behavioral equivalence.",
+        "Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.",
+        "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+        "Local data flow does not claim control-flow-sensitive reaching definitions or arbitrary dynamic property resolution.",
+        "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+        "Request extraction covers fetch, WebSocket, node:http/node:https construction, direct option fields, and exact local response consumers.",
+        "Resource extraction covers built-in filesystem/network acquisition and exact local close/destroy/end handles.",
+        "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+        "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+        "The semantic graph contains static syntax observations and conservative relationship candidates; it does not claim runtime execution.",
+        "Timer extraction covers global or node:timers scheduling and exact local-handle cancellation.",
+        "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code.",
+        "graph.coverage.status is partial",
+        "semantic_graph.coverage.status is partial"
+      ],
+      "limitations": [
+        "Boundary extraction covers unshadowed JSON/global coercions plus parse and validation method candidates.",
+        "Caller-selected source analysis leaves 46 inventoried files outside analysis scope. Inventory identity covers the complete artifact; relationships through unselected sources remain unknown.",
+        "Child-process extraction covers asynchronous node:child_process creation, literal argv/env/stdio options, exit/error listeners, and kill signals.",
+        "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+        "Configuration extraction covers process.env, process.argv, node:fs reads, and direct logical defaults.",
+        "Event extraction covers EventEmitter-style literal registrations, removals, and dispatch candidates; dynamic names remain unknown.",
+        "Function fingerprints are static candidates; equal digests can remain ambiguous and do not prove behavioral equivalence.",
+        "Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.",
+        "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+        "Local data flow does not claim control-flow-sensitive reaching definitions or arbitrary dynamic property resolution.",
+        "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+        "Request extraction covers fetch, WebSocket, node:http/node:https construction, direct option fields, and exact local response consumers.",
+        "Resource extraction covers built-in filesystem/network acquisition and exact local close/destroy/end handles.",
+        "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+        "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+        "The semantic graph contains static syntax observations and conservative relationship candidates; it does not claim runtime execution.",
+        "Timer extraction covers global or node:timers scheduling and exact local-handle cancellation.",
+        "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code."
+      ],
+      "complete_private_bundle_sha256": "2b764faad450453367bf4a07b45d6c90ff53b3a773bafd69aeab67d33b770860",
+      "complete_private_bundle_bytes": 3274820,
+      "summary_file_sha256": "b1db37e7273fb36cd661a97713b902e9992e6dffdeec1a2b8fa310abd1f98005",
+      "followup_module_page": {
+        "evidence_id": "ev_4165d403bb73cc181f0d4d278b625fd64f81d68247617147620289b858a92c79",
+        "parent_evidence_id": "ev_cb82eaa9e72ed35bfa4fead34a2b421778a9a5f0790f8584897345d8e630a93e",
+        "coverage": {
+          "status": "page",
+          "examined": 16,
+          "total": 94,
+          "next_offset": 16,
+          "exhausted": false
+        }
+      },
+      "target_executed": false,
+      "live_device_connections": 0
+    }
+  ],
+  "total_selected_files": 10,
+  "total_selected_bytes": 56500,
+  "total_parse_failures": 0,
+  "claim_limit": "Both application and semantic coverage are partial; successful parsing does not imply complete semantic reconstruction or hardware qualification."
+}

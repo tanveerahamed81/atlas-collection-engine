@@ -1,3 +1,5 @@
+> Updated in 0.2.0: IOS XE interface and CDP subsets, package-file resume binding, and exact large-counter browser display are now implemented. Hardware and broader platform qualification remain open. See [REA-INTERFACES-CDP.md](REA-INTERFACES-CDP.md). The original 0.1.0 priorities below remain historical context where they describe these gaps.
+
 # Qualification roadmap
 
 The next goal is to turn the tested collection slice into a qualified device collector, then extend its platform and operational coverage. A broader command list alone does not establish compatibility. Each addition needs a grounded command contract, captured output, clear failure behavior and reproducible tests.
