@@ -2,12 +2,12 @@
   "date": "2026-12-10",
   "python": "3.12.16",
   "platform": "Linux",
-  "tests_run": 114,
+  "tests_run": 118,
   "failures": 0,
   "errors": 0,
   "skips": 0,
   "suites": {
-    "terminal": 22,
+    "terminal": 26,
     "transport": 10,
     "core_adversarial": 50,
     "engine_integration": 12,
@@ -22,7 +22,83 @@
     "verified_files": 26
   },
   "hardware_tested": false,
-  "windows_tested": false,
+  "windows_tested": true,
   "interactive_browser_tested": false,
-  "github_ci_run": false
+  "github_ci_run": true,
+  "github_ci": {
+    "date": "2026-12-10",
+    "repository": "tanveerahamed81/atlas-collection-engine",
+    "run_id": 48577291452,
+    "run_url": "https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48577291452",
+    "commit": "e77ac75fcb6414c3fb24d100e8518223debe8c13",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "name": "tests (ubuntu-latest, 3.12)",
+        "job_id": 149261127073,
+        "conclusion": "success",
+        "tests_run": 118,
+        "duration_seconds": 7.706,
+        "skips": 0,
+        "release_guard_ok": true,
+        "skipped_tests": []
+      },
+      {
+        "name": "tests (ubuntu-latest, 3.13)",
+        "job_id": 149261127529,
+        "conclusion": "success",
+        "tests_run": 118,
+        "duration_seconds": 8.021,
+        "skips": 0,
+        "release_guard_ok": true,
+        "skipped_tests": []
+      },
+      {
+        "name": "tests (windows-latest, 3.13)",
+        "job_id": 149261127558,
+        "conclusion": "success",
+        "tests_run": 118,
+        "duration_seconds": 25.29,
+        "skips": 1,
+        "release_guard_ok": true,
+        "skipped_tests": [
+          "test_no_overwrite_race_in_non_link_atomic_fallback (test_core_adversarial.EvidenceTests.test_no_overwrite_race_in_non_link_atomic_fallback) ... skipped 'models POSIX rename replacement semantics'"
+        ]
+      },
+      {
+        "name": "tests (ubuntu-latest, 3.11)",
+        "job_id": 149261127691,
+        "conclusion": "success",
+        "tests_run": 118,
+        "duration_seconds": 7.502,
+        "skips": 0,
+        "release_guard_ok": true,
+        "skipped_tests": []
+      },
+      {
+        "name": "tests (windows-latest, 3.11)",
+        "job_id": 149261127797,
+        "conclusion": "success",
+        "tests_run": 118,
+        "duration_seconds": 21.755,
+        "skips": 1,
+        "release_guard_ok": true,
+        "skipped_tests": [
+          "test_no_overwrite_race_in_non_link_atomic_fallback (test_core_adversarial.EvidenceTests.test_no_overwrite_race_in_non_link_atomic_fallback) ... skipped 'models POSIX rename replacement semantics'"
+        ]
+      },
+      {
+        "name": "tests (windows-latest, 3.12)",
+        "job_id": 149261128072,
+        "conclusion": "success",
+        "tests_run": 118,
+        "duration_seconds": 25.948,
+        "skips": 1,
+        "release_guard_ok": true,
+        "skipped_tests": [
+          "test_no_overwrite_race_in_non_link_atomic_fallback (test_core_adversarial.EvidenceTests.test_no_overwrite_race_in_non_link_atomic_fallback) ... skipped 'models POSIX rename replacement semantics'"
+        ]
+      }
+    ]
+  }
 }

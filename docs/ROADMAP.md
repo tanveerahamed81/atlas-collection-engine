@@ -93,7 +93,7 @@ A portable or installable Windows build requires:
 4. Test installation and portable operation without Internet access or a preinstalled Python environment.
 5. Define update, rollback and data-preservation behavior. Validate signing and distribution according to the selected release process.
 
-Configured Windows CI jobs are not proof of a passing Windows build. Promote a packaged artifact only after its actual installation and offline tests pass. Keep device qualification separate: a working executable does not prove a platform command profile.
+The Windows Python 3.11–3.13 test matrix has passed; see [validation](VALIDATION.md). These tests do not qualify a packaged application. Promote a packaged artifact only after its actual installation and offline tests pass. Keep device qualification separate: a working executable does not prove a platform command profile.
 
 ## Evidence and release gates
 
