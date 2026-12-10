@@ -40,6 +40,16 @@ Vlan10 is administratively down, line protocol is down
   Description: Explicit shutdown; counters not observed
 '''
 
+INVENTORY = '''NAME: "Switch 1", DESCR: "Synthetic C9300-24T chassis"
+PID: C9300-24T, VID: V01, SN: SYNTHETIC-CHASSIS-01
+
+NAME: "Switch 1 - Power Supply A", DESCR: "Synthetic power supply"
+PID: PWR-C1-350WAC, VID: V02, SN: SYNTHETIC-PSU-01
+
+NAME: "Te1/1/1", DESCR: "Synthetic optical transceiver; serial unavailable"
+PID: SFP-10G-SR, VID: , SN:
+'''
+
 
 def cdp(address, name='ATLAS-LAB-B'):
     return f'''-------------------------
@@ -77,19 +87,21 @@ Total entries displayed: 1
 def fixtures():
     # Documentation-only addresses; replay never opens a socket.
     return {
-        '192.0.2.1': {'show version': VERSION, 'show ip arp': ARP,
+        '192.0.2.1': {'show version': VERSION, 'terminal length 0': '', 'show ip arp': ARP,
                       'show mac-address': "% Invalid input detected at '^' marker.\n",
                       'show mac address-table': MAC,
                       'show lldp neighbors detail': lldp('192.0.2.2'),
                       'show interfaces': INTERFACES,
-                      'show cdp neighbors detail': cdp('192.0.2.2')},
-        '192.0.2.2': {'show version': VERSION, 'show ip arp': ARP.splitlines()[0] + '\n',
+                      'show cdp neighbors detail': cdp('192.0.2.2'),
+                      'show inventory': INVENTORY},
+        '192.0.2.2': {'show version': VERSION, 'terminal length 0': '', 'show ip arp': ARP.splitlines()[0] + '\n',
                       'show mac-address': "% Invalid input detected at '^' marker.\n",
                       'show mac address-table': MAC,
                       # A duplicate edge back to A demonstrates cycle control.
                       'show lldp neighbors detail': lldp('192.0.2.1', 'ATLAS-LAB-A'),
                       'show interfaces': INTERFACES,
-                      'show cdp neighbors detail': cdp('192.0.2.1', 'ATLAS-LAB-A')},
+                      'show cdp neighbors detail': cdp('192.0.2.1', 'ATLAS-LAB-A'),
+                      'show inventory': INVENTORY.replace('SYNTHETIC-CHASSIS-01', 'SYNTHETIC-CHASSIS-02').replace('SYNTHETIC-PSU-01', 'SYNTHETIC-PSU-02')},
         '192.0.2.3': {'show version': 'ExampleOS release 3.1\nThis is a deliberately unsupported synthetic device.\n'},
     }
 

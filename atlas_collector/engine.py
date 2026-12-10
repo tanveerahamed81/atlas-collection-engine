@@ -13,6 +13,7 @@ from .evidence import EvidenceStore, atomic_write, json_bytes
 from .parsers import parse, neighbors_from_lldp
 from .cdp import neighbors_from_cdp
 from .profiles import fingerprint, resolve_plan, order_plan
+from .preparation import resolve_preparation, validate_preparation
 from .scope import canonical_address
 from .state import StateStore
 
@@ -117,11 +118,48 @@ class Collector:
                         'facts': facts, 'neighbors': [], 'reasons': ['identity_' + probe.status]}
             identity = fingerprint(probe.text)
             try:
+                # Validate both stages before changing even session-local state.
                 plan = order_plan(resolve_plan(identity))
+                preparation = validate_preparation(resolve_preparation(identity),
+                    reserved=('identity', *(spec.key for spec in plan)))
             except CollectionError as exc:
                 return {'fingerprint': asdict(identity), 'outcome': 'unsupported', 'commands': commands,
                         'facts': {}, 'neighbors': [], 'reasons': [exc.reason]}
             succeeded, session_valid = {'identity'}, True
+            for spec in preparation:
+                if self.cancelled.is_set():
+                    reasons.append('cancelled')
+                    break
+                record = {'key': spec.key, 'phase': 'session_preparation',
+                          'attempts': [], 'requires': ['identity'],
+                          'evidence': list(spec.evidence), 'applied': False,
+                          # Session setup never removes terminal safety limits.
+                          'bounded_pager': True}
+                if not session_valid:
+                    record.update(status='skipped', reason='session_invalid',
+                                  continuation='session_invalid')
+                    commands.append(record)
+                    reasons.append(spec.key + '_skipped')
+                    continue
+                result = await session.execute(spec.command)
+                record['attempts'].append(self.evidence.command(lease, spec.key, 0, result))
+                # Capture bytes before applying the source-derived empty-response rule.
+                self._check_run_continuity(metadata=False)
+                status = result.status
+                if status == 'success' and result.text.strip():
+                    status = 'preparation_unexpected_output'
+                if status in UNSAFE:
+                    session_valid = False
+                record.update(status=status, applied=status == 'success',
+                              continuation=('session_invalid' if not session_valid else
+                                            'observations' if status == 'success' else 'bounded_pager'))
+                commands.append(record)
+                if status != 'success':
+                    reasons.append(status if status == 'preparation_unexpected_output' else
+                                   spec.key + '_' + status)
+                # Atlas policy: optional unsupported/denied/unconfirmed setup
+                # remains visible as partial, using the existing bounded pager.
+                # No fallback CLI, enable attempt, or credential change is made.
             for spec in plan:
                 if self.cancelled.is_set():
                     reasons.append('cancelled')

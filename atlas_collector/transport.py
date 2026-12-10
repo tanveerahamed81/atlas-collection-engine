@@ -183,6 +183,11 @@ class ReplayChannel:
                 due, data = self._ready[0]
                 await asyncio.sleep(max(0, due - time.monotonic()))
                 self._ready.popleft()
+                # An empty synthetic body fragment is not a channel EOF.
+                # Preserve its delay, then read the following prompt or chunk.
+                # Disconnects are represented by ReplayReply.eof or close().
+                if not data:
+                    continue
                 part, self._remainder = data[:size], data[size:]
                 return part
             if self._closed or self._eof:

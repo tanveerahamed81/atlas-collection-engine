@@ -40,6 +40,14 @@ class CommandSpec:
 
 
 @dataclass(frozen=True)
+class SessionPreparationSpec:
+    """One reviewed session-only command, without a fact parser or alternatives."""
+    key: str
+    command: str
+    evidence: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
 class Fingerprint:
     vendor: str | None = None
     os: str | None = None
