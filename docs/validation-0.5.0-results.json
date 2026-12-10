@@ -1,0 +1,78 @@
+{
+  "release": "0.5.0",
+  "date": "2026-12-10",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "local_tests": {
+    "ran": 425,
+    "passed": 425,
+    "skipped": 0,
+    "duration_seconds": 15.513,
+    "ssh_enabled": true,
+    "log_sha256": "a063ff31c7a8627c1afe219bb8b97ebecd9701f9c2993ba2327f27d3db0c7d23"
+  },
+  "demo": {
+    "status": "partial",
+    "counts": {
+      "cancelled": 0,
+      "complete": 2,
+      "failed": 0,
+      "leased": 0,
+      "partial": 0,
+      "queued": 0,
+      "unsupported": 1
+    },
+    "command_records": 25,
+    "command_attempts": 27,
+    "verified_manifest_files": 59,
+    "cli_exit": 2,
+    "verify_exit": 0,
+    "routes_per_supported_device": 5,
+    "vrfs_per_supported_device": 2,
+    "inspector_bytes": 123413,
+    "inspector_sha256": "77bc99a86b1fc82df482446d6ba3ef948b2c5d70f11df963c319b637cf9c2850",
+    "report_sha256": "2c0d9c2597b17602517130a21f864abaf7783ddd9e93949919f5978fc8fd244e"
+  },
+  "inspector_js_syntax": {
+    "exit_code": 0,
+    "sha256": "a066ffcb3b2fe7a396e6e28d56e7e193aef7e537e731c44927f8779d1d75f149"
+  },
+  "qualification": "Synthetic replay and local SSH emulator; no hardware or full-browser qualification.",
+  "independent_review": {
+    "parser_cases": 47,
+    "route_cases": 29,
+    "vrf_cases": 18,
+    "end_to_end_invariants": 8,
+    "remaining_blockers": 0,
+    "scope": "Declared default IPv4 and VRF inventory subset only"
+  },
+  "rea": {
+    "fresh_producer_runs": 3,
+    "distinct_verified_source_identities": 20,
+    "verified_extracted_copies": 22,
+    "fresh_syntax_selected_files": 18,
+    "builder_retained_views": 31,
+    "independent_asset_identity_views": 3,
+    "vendor_code_executed": false,
+    "full_runtime_parity_established": false
+  },
+  "hosted_ci": {
+    "status": "pending",
+    "matrix": {
+      "os": [
+        "ubuntu-latest",
+        "windows-latest"
+      ],
+      "python": [
+        "3.11",
+        "3.12",
+        "3.13"
+      ]
+    }
+  },
+  "release_guard": {
+    "intended_git_files": 79,
+    "findings": 0,
+    "diff_whitespace_check": "passed"
+  }
+}

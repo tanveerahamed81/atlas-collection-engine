@@ -1,0 +1,1113 @@
+{
+  "schema": "atlas.rea.vrf-contract.v1",
+  "release": "0.5.0",
+  "review_date": "2026-12-10",
+  "intent": "Original bounded IOS XE VRF inventory implementation informed by independently verified recovered source and inert REA analysis.",
+  "public_content_policy": "Metadata, conclusions, paths, identities, coverage and limits only. Original source bodies, full REA bundles, runtime credentials and real device captures are excluded.",
+  "tool": {
+    "package": "rea-agents",
+    "version": "6.10.1",
+    "entry_sha256": "029dbe9918c9af46f724915f255c94712b53afb8707a829fea35527a4d6a5576",
+    "execution": "Static analysis only; vendor JavaScript was never loaded or executed."
+  },
+  "provenance": {
+    "archive_sha256": "ed668874d5463ee158de4c19c810e14faff6ef7a4e1c8ce583ef02d20bbf1763",
+    "archive_bytes": 35406091,
+    "source_index_sha256": "175473dd40cadb219e683459bed3abcd9e085e6e1df5b511d70e60ec6f7b9a04",
+    "source_index_records": 16913,
+    "source_files": [
+      {
+        "evidence_id": "SRC-VRF01",
+        "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/vrfDetail/index.js",
+        "sha256": "c059721b0d4f23fe0d0b60bbad7b337fbebd08aebbf76cfc19edfc4e6e9dbf9c",
+        "bytes": 2767,
+        "source_index": [
+          4649
+        ],
+        "map_occurrence": [
+          1851
+        ],
+        "index_match": true,
+        "relevant_source_lines": [
+          {
+            "start_line": 13,
+            "end_line": 40,
+            "role": "command variants and vendor-family conditions"
+          },
+          {
+            "start_line": 43,
+            "end_line": 90,
+            "role": "parser dispatch and initialization dependency"
+          }
+        ],
+        "rea_asset_node_id": "jag_node_05f0e0df746bee9e6d8eb4b0e8d3f9d898dafef5df5e9ffd7428663de42eb367",
+        "archive_index_local_and_rea_asset_digests_match": true
+      },
+      {
+        "evidence_id": "SRC-VRF02",
+        "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/vrfDetail/ios/parse.js",
+        "sha256": "ed8976199a2aa4ac695f3c890a633e25196111110cf8232d5b1003092283261d",
+        "bytes": 6051,
+        "source_index": [
+          4646
+        ],
+        "map_occurrence": [
+          1851
+        ],
+        "index_match": true,
+        "relevant_source_lines": [
+          {
+            "start_line": 10,
+            "end_line": 48,
+            "role": "header, AFI, interface and target grammar"
+          },
+          {
+            "start_line": 50,
+            "end_line": 141,
+            "role": "row fields and unspecified-family fallback"
+          },
+          {
+            "start_line": 144,
+            "end_line": 192,
+            "role": "record segmentation and platform exclusion"
+          }
+        ],
+        "rea_asset_node_id": "jag_node_b4d882a4c62e4f1398fcc1704bb651f3617b7df9d66a05a56d4a97925ab91e81",
+        "archive_index_local_and_rea_asset_digests_match": true
+      },
+      {
+        "evidence_id": "SRC-VRF03",
+        "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/vrfDetail/validate.js",
+        "sha256": "d1dfe08c820f400ce59c36b8f2c0fe2f0a655432fd740b639a8ee28e6cc91768",
+        "bytes": 768,
+        "source_index": [
+          2943
+        ],
+        "map_occurrence": [
+          1851
+        ],
+        "index_match": true,
+        "relevant_source_lines": [
+          {
+            "start_line": 5,
+            "end_line": 25,
+            "role": "row and result validation schema"
+          }
+        ],
+        "rea_asset_node_id": "jag_node_29236a0a48327f09858aa1edf6681c8df1a5975b7d9e43b56822caa299d15d29",
+        "archive_index_local_and_rea_asset_digests_match": true
+      },
+      {
+        "evidence_id": "SRC-VRF04",
+        "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/helpers.js",
+        "sha256": "84b50f0165587a8223d2c0089746354818e2140ef5e4ab15a3f3e4d9deb76dac",
+        "bytes": 15539,
+        "source_index": [
+          3402
+        ],
+        "map_occurrence": [
+          1851
+        ],
+        "index_match": true,
+        "relevant_source_lines": [
+          {
+            "start_line": 12,
+            "end_line": 24,
+            "role": "pipe-disabled branch and IOS variants"
+          }
+        ],
+        "rea_asset_node_id": "jag_node_6107f87dfc77b699cae4f222caee39d7e5b8bf96e8c94b99fb9cde8f192973ba",
+        "archive_index_local_and_rea_asset_digests_match": true
+      },
+      {
+        "evidence_id": "SRC-VRF05",
+        "path": "packages/discovery-shared/src/lib/helpers/general.ts",
+        "sha256": "8fde8ea9042e6b8a7ba241cbcaefeae3334a073b77290ff530ba700ecee5eb00",
+        "bytes": 62769,
+        "source_index": [
+          0
+        ],
+        "map_occurrence": [
+          4039
+        ],
+        "index_match": true,
+        "relevant_source_lines": [
+          {
+            "start_line": 805,
+            "end_line": 939,
+            "role": "interface normalization delegation, wider than Atlas"
+          }
+        ],
+        "rea_asset_node_id": "jag_node_96e248b2128f7b76ed75d36501f865c8ed98879da4c242ba1dea439afb5443ce",
+        "archive_index_local_and_rea_asset_digests_match": true
+      },
+      {
+        "evidence_id": "SRC-VRF06",
+        "path": "packages/discovery-shared/src/lib/helpers/transform/index.ts",
+        "sha256": "6fc406d7cd2c5e1ed760d9744ec6be83ab3b50f3bf076da71779951b1443e7f6",
+        "bytes": 31639,
+        "source_index": [
+          2708
+        ],
+        "map_occurrence": [
+          1851
+        ],
+        "index_match": true,
+        "relevant_source_lines": [
+          {
+            "start_line": 667,
+            "end_line": 721,
+            "role": "ordered regex extraction and unmatched text"
+          },
+          {
+            "start_line": 762,
+            "end_line": 839,
+            "role": "first matching configured field transformation"
+          }
+        ],
+        "rea_asset_node_id": "jag_node_16091b96fbd454cb608dfd03e8c27e989db73471062de13ab0632bfa26ce9b8b",
+        "archive_index_local_and_rea_asset_digests_match": true
+      },
+      {
+        "evidence_id": "SRC-VRF07",
+        "path": "packages/discovery-shared/src/worker/configuration/commandProps.js",
+        "sha256": "6f8e3f6631198b47fee595ad107a7ba10cba0440f112f72463f11f05c961ac3e",
+        "bytes": 24379,
+        "source_index": [
+          0
+        ],
+        "map_occurrence": [
+          4065
+        ],
+        "index_match": true,
+        "relevant_source_lines": [
+          {
+            "start_line": 440,
+            "end_line": 451,
+            "role": "IOS command prompt properties"
+          }
+        ],
+        "rea_asset_node_id": "jag_node_3565a768533ec9878d712df236c922dfa2ee195779ac72f5501334c9af8d6534",
+        "archive_index_local_and_rea_asset_digests_match": true
+      },
+      {
+        "evidence_id": "SRC-VRF08",
+        "path": "packages/discovery-shared/src/lib/joiSchemas.ts",
+        "sha256": "4cb95862ed83ef0ff3583fdea312cc2d7e68d51abdb5360e900bf412e14ad9e8",
+        "bytes": 6174,
+        "source_index": [
+          2653
+        ],
+        "map_occurrence": [
+          1851
+        ],
+        "index_match": true,
+        "relevant_source_lines": [
+          {
+            "start_line": 10,
+            "end_line": 15,
+            "role": "empty-array schema permits zero rows but establishes no CLI empty grammar"
+          }
+        ],
+        "rea_asset_node_id": "jag_node_109abe4022d7c9d5dd32ff2b3126e6bc8fa6322b7c5f346c586f0d4212516fc6",
+        "archive_index_local_and_rea_asset_digests_match": true
+      },
+      {
+        "evidence_id": "SRC-VRF09",
+        "path": "packages/discovery-shared/src/worker/configuration/commands/validation.js",
+        "sha256": "8542162f735ee2f14b0463cb19df9420ec27377cf554ccf74604d979005e6bab",
+        "bytes": 193,
+        "source_index": [
+          2757
+        ],
+        "map_occurrence": [
+          1851
+        ],
+        "index_match": true,
+        "relevant_source_lines": [
+          {
+            "start_line": 1,
+            "end_line": 7,
+            "role": "Joi validation wrapper throws validation failures"
+          }
+        ],
+        "rea_asset_node_id": "jag_node_a25548fa1cb1bb04b4ab3b7d672611eb56321db5ff4efe94040c6739f5a352ae",
+        "archive_index_local_and_rea_asset_digests_match": true
+      }
+    ],
+    "carrier_limit": "Recovered original bytes and the supplied source index match. Original carrier and source-map bytes are absent; declared carrier/map hashes are not independently rederived. No whole-appliance or runtime equivalence is claimed."
+  },
+  "rea_runs": [
+    {
+      "scope": "Fresh exact command, IOS parser, VRF schema and direct Joi/validation definitions",
+      "operation": "analyze_javascript_application",
+      "parent_evidence_id": "ev_e2a80987361541d484e83bd56ac5a986e7bc9b9a3f704c4fdf2fee87f51d1ee3",
+      "summary_evidence_id": "ev_1a599bb309a980e66e65366d84bed4509432dff822be5c5200bea79d5508c16f",
+      "artifact_sha256": "9055b20cd11cea649ec690432bd0bf7a9f4049411df86fc289a8d4c5ec3560e6",
+      "bundle_sha256": "07b9183e8aac7e1ee052e3323ada869a9abfc7c3ad9f191e46351c6a8ed44bec",
+      "bundle_bytes": 3649052,
+      "selected_paths": [
+        "packages/discovery-shared/src/worker/configuration/commands/cisco/vrfDetail/index.js",
+        "packages/discovery-shared/src/worker/configuration/commands/cisco/vrfDetail/ios/parse.js",
+        "packages/discovery-shared/src/worker/configuration/commands/cisco/vrfDetail/validate.js",
+        "packages/discovery-shared/src/lib/joiSchemas.ts",
+        "packages/discovery-shared/src/worker/configuration/commands/validation.js"
+      ],
+      "statistics": {
+        "relevant_files": 9,
+        "nested_asar_containers": 0,
+        "text_bytes_read": 15953,
+        "invalid_utf8_files": 0,
+        "parsed_javascript_files": 5,
+        "skipped_javascript_files": 0,
+        "visited_ast_nodes": 2164,
+        "findings": 125,
+        "modules": 0,
+        "parse_failures": 0
+      },
+      "coverage": {
+        "static_sources": {
+          "sources": 9,
+          "unmeasured_sources": 0,
+          "syntax": {
+            "complete": 5,
+            "recovered": 0,
+            "failed": 0,
+            "not-examined": 4
+          },
+          "semantics": {
+            "unknown_sources": 0,
+            "unexamined_sources": 4
+          },
+          "examination": {
+            "complete": 5,
+            "limited": 0,
+            "not-examined": 4
+          },
+          "electron_applicability": {
+            "observed": 0,
+            "unknown": 9
+          }
+        },
+        "application": {
+          "status": "partial",
+          "truncated": false,
+          "omitted_count": null,
+          "limits": []
+        },
+        "semantic": {
+          "status": "partial",
+          "truncated": false,
+          "omitted_nodes": null,
+          "omitted_relations": null,
+          "limits": [],
+          "families": [
+            {
+              "family": "boundary",
+              "status": "partial",
+              "retained_relations": 1,
+              "omitted_relations": null,
+              "unknown_count": 5
+            },
+            {
+              "family": "call-flow",
+              "status": "partial",
+              "retained_relations": 39,
+              "omitted_relations": null,
+              "unknown_count": 234
+            },
+            {
+              "family": "child-process",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": null,
+              "unknown_count": 4
+            },
+            {
+              "family": "closure",
+              "status": "partial",
+              "retained_relations": 82,
+              "omitted_relations": null,
+              "unknown_count": 4
+            },
+            {
+              "family": "configuration",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": null,
+              "unknown_count": 4
+            },
+            {
+              "family": "data-flow",
+              "status": "partial",
+              "retained_relations": 937,
+              "omitted_relations": null,
+              "unknown_count": 459
+            },
+            {
+              "family": "event",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": null,
+              "unknown_count": 4
+            },
+            {
+              "family": "object-flow",
+              "status": "partial",
+              "retained_relations": 156,
+              "omitted_relations": null,
+              "unknown_count": 222
+            },
+            {
+              "family": "promise-ownership",
+              "status": "partial",
+              "retained_relations": 1,
+              "omitted_relations": null,
+              "unknown_count": 5
+            },
+            {
+              "family": "request",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": null,
+              "unknown_count": 4
+            },
+            {
+              "family": "resource-lifecycle",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": null,
+              "unknown_count": 4
+            },
+            {
+              "family": "timer",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": null,
+              "unknown_count": 4
+            }
+          ]
+        },
+        "application_unknowns": 4,
+        "semantic_unknowns": 953
+      },
+      "limitations": [
+        "Boundary extraction covers unshadowed JSON/global coercions plus parse and validation method candidates.",
+        "Caller-selected source analysis leaves 4 inventoried files outside analysis scope. Inventory identity covers the complete artifact; relationships through unselected sources remain unknown.",
+        "Child-process extraction covers asynchronous node:child_process creation, literal argv/env/stdio options, exit/error listeners, and kill signals.",
+        "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+        "Configuration extraction covers process.env, process.argv, node:fs reads, and direct logical defaults.",
+        "Event extraction covers EventEmitter-style literal registrations, removals, and dispatch candidates; dynamic names remain unknown.",
+        "Function fingerprints are static candidates; equal digests can remain ambiguous and do not prove behavioral equivalence.",
+        "Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.",
+        "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+        "Local data flow does not claim control-flow-sensitive reaching definitions or arbitrary dynamic property resolution.",
+        "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+        "Request extraction covers fetch, WebSocket, node:http/node:https construction, direct option fields, and exact local response consumers.",
+        "Resource extraction covers built-in filesystem/network acquisition and exact local close/destroy/end handles.",
+        "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+        "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+        "The semantic graph contains static syntax observations and conservative relationship candidates; it does not claim runtime execution.",
+        "Timer extraction covers global or node:timers scheduling and exact local-handle cancellation.",
+        "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code."
+      ]
+    },
+    {
+      "scope": "Exact-hash helper analysis reused from the retained 0.4.0 VLAN bundle; fresh retained views were read for pipe, command properties, interface normalization and regex transformations",
+      "operation": "reused_analyze_javascript_application",
+      "parent_evidence_id": "ev_61338302ec4e56b049baa965991d9894293e4656ba92e4eaf1ef6222482bac8f",
+      "bundle_sha256": "0a07f4ccfa75e9ebe60629624cb31271609df3dbc7d2256774113aec1844cb86",
+      "reused_source_ids": [
+        "SRC-VRF04",
+        "SRC-VRF05",
+        "SRC-VRF06",
+        "SRC-VRF07"
+      ],
+      "coverage": {
+        "static_sources": {
+          "sources": 9,
+          "unmeasured_sources": 0,
+          "syntax": {
+            "complete": 9,
+            "recovered": 0,
+            "failed": 0,
+            "not-examined": 0
+          },
+          "semantics": {
+            "unknown_sources": 1,
+            "unexamined_sources": 0
+          },
+          "examination": {
+            "complete": 9,
+            "limited": 0,
+            "not-examined": 0
+          },
+          "electron_applicability": {
+            "observed": 0,
+            "unknown": 9
+          }
+        },
+        "application": {
+          "status": "partial",
+          "truncated": false,
+          "omitted_count": null,
+          "limits": []
+        },
+        "semantic": {
+          "status": "unknown",
+          "truncated": false,
+          "omitted_nodes": 0,
+          "omitted_relations": 0,
+          "limits": [],
+          "families": [
+            {
+              "family": "boundary",
+              "status": "partial",
+              "retained_relations": 67,
+              "omitted_relations": 0,
+              "unknown_count": 2
+            },
+            {
+              "family": "call-flow",
+              "status": "partial",
+              "retained_relations": 276,
+              "omitted_relations": 0,
+              "unknown_count": 868
+            },
+            {
+              "family": "child-process",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "closure",
+              "status": "partial",
+              "retained_relations": 477,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "configuration",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "data-flow",
+              "status": "partial",
+              "retained_relations": 6698,
+              "omitted_relations": 0,
+              "unknown_count": 3660
+            },
+            {
+              "family": "event",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "object-flow",
+              "status": "partial",
+              "retained_relations": 1086,
+              "omitted_relations": 0,
+              "unknown_count": 1193
+            },
+            {
+              "family": "promise-ownership",
+              "status": "partial",
+              "retained_relations": 5,
+              "omitted_relations": 0,
+              "unknown_count": 5
+            },
+            {
+              "family": "request",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "resource-lifecycle",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "timer",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            }
+          ]
+        },
+        "application_unknowns": 0,
+        "semantic_unknowns": 5728
+      },
+      "negative_claim_limit": "Import aliases and extensionless references remain conservative unresolved graph relationships, including some co-selected source files. Manual inert source reads establish the bounded contract; retained page exhaustion does not make the application graph complete."
+    }
+  ],
+  "retained_views": [
+    {
+      "retained_file": "assets.view.json",
+      "evidence_id": "ev_52638255c8b9b9b6b3b6f091b46d1e5ada85182fccc940ca000c2a6b16ba51f8",
+      "parent_evidence_id": "ev_e2a80987361541d484e83bd56ac5a986e7bc9b9a3f704c4fdf2fee87f51d1ee3",
+      "view": {
+        "kind": "javascript",
+        "collection": "modules",
+        "projection": "references",
+        "where": {
+          "kind": "javascript-asset"
+        },
+        "offset": 0,
+        "limit": 16
+      },
+      "coverage": {
+        "status": "page",
+        "examined": 9,
+        "total": 9,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "file_sha256": "673203c32d58d380fb5569518684710b45d4591adc5e4d548836bc589100881a"
+    },
+    {
+      "retained_file": "command-module.view.json",
+      "evidence_id": "ev_81724301d9d579178ae08a4d84a4eefc7c887660d015a9f69cf47c1cd80d46e3",
+      "parent_evidence_id": "ev_e2a80987361541d484e83bd56ac5a986e7bc9b9a3f704c4fdf2fee87f51d1ee3",
+      "view": {
+        "kind": "item",
+        "collection": "modules",
+        "selector": {
+          "node_id": "jag_node_768c7fb66a33a38950ea82de60db5091dae764b501b0ad7a800f57d08991738a"
+        }
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "file_sha256": "6c75aadec5508010274876495154e0698c06aff502eadc98a9bd4a995e82652f"
+    },
+    {
+      "retained_file": "command-modules.view.json",
+      "evidence_id": "ev_9c1bc5ba794b0d41b0ade66483333c77e9b53cfd2cf541086ea3f5a1fa08f330",
+      "parent_evidence_id": "ev_e2a80987361541d484e83bd56ac5a986e7bc9b9a3f704c4fdf2fee87f51d1ee3",
+      "view": {
+        "kind": "javascript",
+        "collection": "modules",
+        "projection": "references",
+        "where": {
+          "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/vrfDetail/index.js",
+          "kind": "javascript-module"
+        },
+        "offset": 0,
+        "limit": 64
+      },
+      "coverage": {
+        "status": "page",
+        "examined": 19,
+        "total": 19,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "file_sha256": "0576205eb78372736dc52457bffd34f4967b99bb5c3e1274903c0e24126a5811"
+    },
+    {
+      "retained_file": "command-props.view.json",
+      "evidence_id": "ev_888a1407a5b3fc4e7258a0fb250e0849f2282e8c8dbdc561130aa5031d0be891",
+      "parent_evidence_id": "ev_61338302ec4e56b049baa965991d9894293e4656ba92e4eaf1ef6222482bac8f",
+      "view": {
+        "kind": "item",
+        "collection": "modules",
+        "selector": {
+          "node_id": "jag_node_3565a768533ec9878d712df236c922dfa2ee195779ac72f5501334c9af8d6534"
+        }
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "file_sha256": "ac0240f22490d0faafb04cab3d13e8422e2925f225e65550edc55c59e5daa26e"
+    },
+    {
+      "retained_file": "command-source.view.json",
+      "evidence_id": "ev_85d9f867782204ad871e5eb836b56868a14686af5772ce21f9d25e39f58fc174",
+      "parent_evidence_id": "ev_e2a80987361541d484e83bd56ac5a986e7bc9b9a3f704c4fdf2fee87f51d1ee3",
+      "view": {
+        "kind": "item",
+        "collection": "modules",
+        "selector": {
+          "node_id": "jag_node_05f0e0df746bee9e6d8eb4b0e8d3f9d898dafef5df5e9ffd7428663de42eb367"
+        }
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "file_sha256": "07b5a18e7a0d4136c418ed457d5fd2184558e5850accf4d6680cd8cc4afab6cb"
+    },
+    {
+      "retained_file": "joi-source.view.json",
+      "evidence_id": "ev_ed1ecab29892b4086358a844e992857e2e77c46a8bb4072c224798e8a44d2bb1",
+      "parent_evidence_id": "ev_e2a80987361541d484e83bd56ac5a986e7bc9b9a3f704c4fdf2fee87f51d1ee3",
+      "view": {
+        "kind": "item",
+        "collection": "modules",
+        "selector": {
+          "node_id": "jag_node_109abe4022d7c9d5dd32ff2b3126e6bc8fa6322b7c5f346c586f0d4212516fc6"
+        }
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "file_sha256": "c5fa11801a2843712050bf1dcadd5ea54a62b45c5c06cef808341ab65f89aeb3"
+    },
+    {
+      "retained_file": "modules-page2.view.json",
+      "evidence_id": "ev_1f9f5dc233f9ff0ac14f177cba1a71f420562eca8289a974f04e70f46315087e",
+      "parent_evidence_id": "ev_e2a80987361541d484e83bd56ac5a986e7bc9b9a3f704c4fdf2fee87f51d1ee3",
+      "view": {
+        "kind": "page",
+        "collection": "modules",
+        "offset": 40,
+        "limit": 40
+      },
+      "coverage": {
+        "status": "page",
+        "examined": 12,
+        "total": 52,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "file_sha256": "ba15ee9b2c7fa3424bb1ab1b10056b6a28d5e9014cecc165f38da9c029688ad8"
+    },
+    {
+      "retained_file": "modules.view.json",
+      "evidence_id": "ev_84f2098b897ade26b455d7398912c3e0d4b3d6d24c2ce2a2db75deb27ea67fe4",
+      "parent_evidence_id": "ev_e2a80987361541d484e83bd56ac5a986e7bc9b9a3f704c4fdf2fee87f51d1ee3",
+      "view": {
+        "kind": "page",
+        "collection": "modules",
+        "offset": 0,
+        "limit": 40
+      },
+      "coverage": {
+        "status": "page",
+        "examined": 40,
+        "total": 52,
+        "next_offset": 40,
+        "exhausted": false
+      },
+      "file_sha256": "382d9ea9e0dc28c1da180f9d8ac52873ecaf5d8c5fb1bd038a5a2d91a1c2de85"
+    },
+    {
+      "retained_file": "normalizer-module.view.json",
+      "evidence_id": "ev_c73a9c76db30b925472eef8acceb40ee275e912e9d0b5c5fb1cb500e4769333c",
+      "parent_evidence_id": "ev_61338302ec4e56b049baa965991d9894293e4656ba92e4eaf1ef6222482bac8f",
+      "view": {
+        "kind": "item",
+        "collection": "modules",
+        "selector": {
+          "node_id": "jag_node_de518424365f3881ee8d0008bf78afc46e81084e25092db601317e8db2763368"
+        }
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "file_sha256": "b5693668feb1adb1444abe94774fb13976c14b55dba1b17463f49270197b7773"
+    },
+    {
+      "retained_file": "normalizer-modules.view.json",
+      "evidence_id": "ev_e3f3c994fb55988902b3b85876500646452e434d29a035c1399dc79175e11ef5",
+      "parent_evidence_id": "ev_61338302ec4e56b049baa965991d9894293e4656ba92e4eaf1ef6222482bac8f",
+      "view": {
+        "kind": "javascript",
+        "collection": "modules",
+        "projection": "references",
+        "where": {
+          "path": "packages/discovery-shared/src/lib/helpers/general.ts",
+          "kind": "javascript-module"
+        },
+        "offset": 0,
+        "limit": 64
+      },
+      "coverage": {
+        "status": "page",
+        "examined": 19,
+        "total": 19,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "file_sha256": "9ce91ef054774291b468c2c19c78c974bf3ee1f3b9a11c6b92c50a7ffe7b0d9c"
+    },
+    {
+      "retained_file": "parser-module.view.json",
+      "evidence_id": "ev_91cbcc1b4336cabdd29908779f6b93e1cacdb327b7523478c8734d6d0395ac39",
+      "parent_evidence_id": "ev_e2a80987361541d484e83bd56ac5a986e7bc9b9a3f704c4fdf2fee87f51d1ee3",
+      "view": {
+        "kind": "item",
+        "collection": "modules",
+        "selector": {
+          "node_id": "jag_node_e0057304d151211e26365ebfd1a7b576d188d32742e9b1ee3565b610aae26847"
+        }
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "file_sha256": "6f06c5542cd210d396cb58574b456aa6ee6316aee68ad5a862fd8ee808b60bc2"
+    },
+    {
+      "retained_file": "parser-modules.view.json",
+      "evidence_id": "ev_43773a9af85297e0e42b7b533a41b848d5933fd084e22e109b2e7511141ffa24",
+      "parent_evidence_id": "ev_e2a80987361541d484e83bd56ac5a986e7bc9b9a3f704c4fdf2fee87f51d1ee3",
+      "view": {
+        "kind": "javascript",
+        "collection": "modules",
+        "projection": "references",
+        "where": {
+          "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/vrfDetail/ios/parse.js",
+          "kind": "javascript-module"
+        },
+        "offset": 0,
+        "limit": 64
+      },
+      "coverage": {
+        "status": "page",
+        "examined": 11,
+        "total": 11,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "file_sha256": "a3abee02afce4352abcbb779ee8d5925f0b1552f2c80fe1f85bc7fc7ad48adf7"
+    },
+    {
+      "retained_file": "parser-source.view.json",
+      "evidence_id": "ev_6695911d06f40479fc88ceac12310ffc913fdb622a17d19b91b114edc9a81ede",
+      "parent_evidence_id": "ev_e2a80987361541d484e83bd56ac5a986e7bc9b9a3f704c4fdf2fee87f51d1ee3",
+      "view": {
+        "kind": "item",
+        "collection": "modules",
+        "selector": {
+          "node_id": "jag_node_b4d882a4c62e4f1398fcc1704bb651f3617b7df9d66a05a56d4a97925ab91e81"
+        }
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "file_sha256": "773647d8d352da2d86fe357e855072e285a90fdb0c10e17e32f311a67827571a"
+    },
+    {
+      "retained_file": "pipe-helper.view.json",
+      "evidence_id": "ev_f4887bd2fe6e7784a7b3603da266c314c3dce9016afdeaa21df28664c544f2f2",
+      "parent_evidence_id": "ev_61338302ec4e56b049baa965991d9894293e4656ba92e4eaf1ef6222482bac8f",
+      "view": {
+        "kind": "item",
+        "collection": "modules",
+        "selector": {
+          "node_id": "jag_node_6107f87dfc77b699cae4f222caee39d7e5b8bf96e8c94b99fb9cde8f192973ba"
+        }
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "file_sha256": "16e9ba3e7a243e0ba2511b96dc5f104d75494eb6b127871d1781a27fa63ff584"
+    },
+    {
+      "retained_file": "schema-module.view.json",
+      "evidence_id": "ev_e184f57b405080859efae235f214907232ed070c483b1faeb4eb6761b47022e2",
+      "parent_evidence_id": "ev_e2a80987361541d484e83bd56ac5a986e7bc9b9a3f704c4fdf2fee87f51d1ee3",
+      "view": {
+        "kind": "item",
+        "collection": "modules",
+        "selector": {
+          "node_id": "jag_node_ca6afb9eb688fc8c7a3b8a3aced5654b51536449d4e6f1aae3dc9c3e8183e100"
+        }
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "file_sha256": "e4c677421f2c69c35ece571c2df7d525fbd258ca04f55d52e5179da4b9719c73"
+    },
+    {
+      "retained_file": "schema-modules.view.json",
+      "evidence_id": "ev_da2a691f07070181294d719abec67f3767a01788d9708a9698736b61545e1b67",
+      "parent_evidence_id": "ev_e2a80987361541d484e83bd56ac5a986e7bc9b9a3f704c4fdf2fee87f51d1ee3",
+      "view": {
+        "kind": "javascript",
+        "collection": "modules",
+        "projection": "references",
+        "where": {
+          "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/vrfDetail/validate.js",
+          "kind": "javascript-module"
+        },
+        "offset": 0,
+        "limit": 64
+      },
+      "coverage": {
+        "status": "page",
+        "examined": 7,
+        "total": 7,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "file_sha256": "7b13fbbbed4a5300b9c0b69e1c97b23095745c18ac0ef0d3ab32b8cc3885687e"
+    },
+    {
+      "retained_file": "schema-source.view.json",
+      "evidence_id": "ev_cce6812212451272ac6acd902f678800335d916dda36b3abbdff896d3219d4ff",
+      "parent_evidence_id": "ev_e2a80987361541d484e83bd56ac5a986e7bc9b9a3f704c4fdf2fee87f51d1ee3",
+      "view": {
+        "kind": "item",
+        "collection": "modules",
+        "selector": {
+          "node_id": "jag_node_29236a0a48327f09858aa1edf6681c8df1a5975b7d9e43b56822caa299d15d29"
+        }
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "file_sha256": "2910aded64214401cb9aa4b9b13bcc83128b5fa6463e1dd5c23148498f3a4fdd"
+    },
+    {
+      "retained_file": "transform-helper.view.json",
+      "evidence_id": "ev_5ec0716f09fa73656f1d143e36a9a9f6a6a9301a25b5f493eb6de91a2165b03a",
+      "parent_evidence_id": "ev_61338302ec4e56b049baa965991d9894293e4656ba92e4eaf1ef6222482bac8f",
+      "view": {
+        "kind": "item",
+        "collection": "modules",
+        "selector": {
+          "node_id": "jag_node_16091b96fbd454cb608dfd03e8c27e989db73471062de13ab0632bfa26ce9b8b"
+        }
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "file_sha256": "e8d753efa28dac4dcca5f3fb292a86727c82b9037a657faf13d64c10c45e287a"
+    },
+    {
+      "retained_file": "transform-module.view.json",
+      "evidence_id": "ev_d9b3e5eb1bc05f12f8b69c87e92a46623f3364a26f8c1d75b541feb6611682b0",
+      "parent_evidence_id": "ev_61338302ec4e56b049baa965991d9894293e4656ba92e4eaf1ef6222482bac8f",
+      "view": {
+        "kind": "item",
+        "collection": "modules",
+        "selector": {
+          "node_id": "jag_node_d3e0106e113c7b497c25e7311cd89112cde06d83744798295b7f6a7a84ec01ee"
+        }
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "file_sha256": "6987c8a9f85bb2e7780f3168cc290e71054aa7921dc6e047a3ea1a69b5aec3de"
+    },
+    {
+      "retained_file": "transform-modules.view.json",
+      "evidence_id": "ev_4e51f1528ab18530df40b21461238d04ed6274e68ea56b8bcc5c29a48697c58e",
+      "parent_evidence_id": "ev_61338302ec4e56b049baa965991d9894293e4656ba92e4eaf1ef6222482bac8f",
+      "view": {
+        "kind": "javascript",
+        "collection": "modules",
+        "projection": "references",
+        "where": {
+          "path": "packages/discovery-shared/src/lib/helpers/transform/index.ts",
+          "kind": "javascript-module"
+        },
+        "offset": 0,
+        "limit": 64
+      },
+      "coverage": {
+        "status": "page",
+        "examined": 7,
+        "total": 7,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "file_sha256": "882d84a8aacba5e2c81c7b4b72dfdeb1c31fd289b81c057cb30e5e6e65c5dbd2"
+    },
+    {
+      "retained_file": "validation-source.view.json",
+      "evidence_id": "ev_d4913b9094e7efaf11b7e3f9ae51f118a2ff1223673d3a66bdd4d7a529421318",
+      "parent_evidence_id": "ev_e2a80987361541d484e83bd56ac5a986e7bc9b9a3f704c4fdf2fee87f51d1ee3",
+      "view": {
+        "kind": "item",
+        "collection": "modules",
+        "selector": {
+          "node_id": "jag_node_a25548fa1cb1bb04b4ab3b7d672611eb56321db5ff4efe94040c6739f5a352ae"
+        }
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "file_sha256": "1bb4f7043daf0a92326b343b629f9a46e1881facb059e735602c3b4a58c1a5cb"
+    }
+  ],
+  "command_contract": {
+    "source_command_key": "commands/cisco/vrfDetail",
+    "atlas_key": "vrfs",
+    "source_ios_and_ios_xe_order": [
+      "show vrf detail",
+      "show ip vrf detail"
+    ],
+    "source_pipe_dependency": "dependencies.init.isPipeEnabled; getPipeForCmd(ver,false) returns an empty suffix",
+    "source_version_gate": "No numeric IOS release gate is present in the recovered command selector.",
+    "atlas_execution_policy": "Bare ordered candidates only; fallback only on explicit unsupported-command result; IOS XE 16/17 support is an independent Atlas tested policy. No discovered name is interpolated into any command.",
+    "excluded_variants": [
+      "IOS XR and NX-OS show vrf all detail",
+      "ACI parsing",
+      "Viptela cEdge execution",
+      "dynamic per-VRF route collection"
+    ]
+  },
+  "row_contract": {
+    "required_keys": [
+      "name",
+      "vrf_id",
+      "vrf_id_raw",
+      "route_distinguisher",
+      "route_distinguisher_raw",
+      "interfaces",
+      "address_families",
+      "source_span",
+      "conflicting_fields",
+      "duplicate_name"
+    ],
+    "names": "Opaque case-sensitive observed strings. default and Mgmt-vrf do not imply equivalence to management, default route context, another VRF or another device.",
+    "route_distinguisher": "Observed bounded string or null; raw spelling retained. Never a global identity key. Colon components bounded to unsigned 32-bit values; dotted left component must be a valid IPv4 spelling. This is an Atlas accepted-text policy and does not establish RD or RT wire-format validity.",
+    "interfaces": "Observed assignment tokens under an Interfaces section, preserving subinterfaces and raw text. Uses the existing narrow Atlas canonical_interface mapping. Interface existence, operational state, traffic and connectivity are not inferred.",
+    "address_families": "Ordered observed section objects with family ipv4, ipv6 or unspecified; each has import_targets, export_targets and a 1-based source_span. The list is not an exhaustive family capability declaration. Targets from an unsupported family or nested unknown block do not borrow a previous supported family.",
+    "target_values": "Literal complete RT:... tokens are retained with the RT: prefix. They are inventory observations, not proof of imported/exported routes, route installation or effective policy.",
+    "collection_keys": [
+      "state",
+      "values",
+      "raw",
+      "complete",
+      "observed_count"
+    ],
+    "collection_states": {
+      "unobserved": "No recognized section; values=null, complete=false, observed_count=0.",
+      "observed": "All tokens in each accepted bounded section were recognized; nonempty values array, complete=true.",
+      "unknown": "Malformed, unsupported, unfinished or over-budget section; values=null, complete=false, bounded raw evidence and encountered token count retained.",
+      "explicit_none": "Reserved but never emitted: no exact empty-collection grammar was established in this source."
+    },
+    "observed_count": "Counts encountered whitespace-delimited tokens in the collection, including rejected tokens; repeated recognized declarations add their token counts. It is not a unique-value count or a claim about device configuration completeness.",
+    "partial_records": "An exact valid VRF header is a name observation even when ID/RD/collections are unknown. A supported record with unknown fields remains a partial row with diagnostics. There is no row-wide complete flag.",
+    "empty_output": "Blank text, generic headings, claimed no/zero VRF messages, and internal-platform-only output remain recognized=false; no source-backed empty inventory grammar was established.",
+    "duplicates": "Same-name records and repeated AFI sections remain separate. Contradictory known fields add conflicting_fields markers to all affected retained rows. Same RD on different names is not a conflict. Repeated contradictory declarations in a single field become unknown; no winner is silently selected.",
+    "source_spans": "1-based inclusive start_line/end_line for each record and AFI, relative to the command text after the caller normalizes terminal framing.",
+    "internal_platform": "Exact supported __Platform_* header records are skipped with a diagnostic and skipped_internal_count; following ordinary records are retained."
+  },
+  "deliberate_differences": [
+    "Preserves a final supported AFI section at EOF; the recovered look-ahead expressions can omit it when the expected next heading is absent.",
+    "Keeps unknowns, malformed sections, omissions and count-limited diagnostics visible instead of treating arbitrary unmatched output as an empty array.",
+    "Accepts column-zero VRF and AFI headings matching the recovered outer section framing; invalid nested text creates an ancestor indentation fence before later supported-looking fields can be considered.",
+    "Uses a bounded streaming-style record/section walk and whole-token grammar instead of reproducing large cross-section regex extraction.",
+    "Retains invalid RD spelling and partial record identity; recovered validation can discard the entire section after an error.",
+    "Does not convert generic bracketed tokens into a proven empty interface list.",
+    "Rejects invalid IPv4-looking and excessively large colon components; recovered target matching is looser and may accept substrings.",
+    "Keeps source-unscoped targets as unspecified and never infers IPv4/IPv6 from their presence.",
+    "Atlas full interface names differ from the original vendor-wide abbreviation/type normalization; the existing canonical mapping and token limits are independently implemented.",
+    "Duplicate/conflict observations are retained visibly instead of accepting only a first matching field or first family block."
+  ],
+  "resource_limits": {
+    "input_characters": 2000000,
+    "input_lines": 50000,
+    "line_characters": 4096,
+    "records": 4096,
+    "name_characters": 256,
+    "interface_or_pair_token_characters": 128,
+    "numeric_components": "unsigned 32-bit; maximum 10 decimal characters",
+    "collection_tokens": 4096,
+    "command_accepted_values": 65536,
+    "address_families_per_record": 64,
+    "address_families_per_command": 4096,
+    "collection_raw_lines": 64,
+    "collection_text_characters": 16384,
+    "retained_raw_line_characters": 512,
+    "retained_diagnostics": 100,
+    "diagnostic_characters": 512,
+    "overrun_policy": "Input/line budgets reject the document. Record overrun makes recognized=false with bounded diagnostic rows. Collection overrun returns unknown values and encountered token counts, never a complete prefix. AFI overrun is diagnosed and fences subsequent target attribution."
+  },
+  "validation": {
+    "fixtures": "Independently authored synthetic command transcripts; no real network contact and no vendor code execution.",
+    "focused_command": "python -m unittest tests.test_vrfs -v",
+    "focused_tests_passed": 39,
+    "independent_vrf_adversaries_passed": 18,
+    "review_resolution": "Critic found pending unknown nested sections could lend AFI and VRF Table ID scope. Fixed by ending/fencing invalid token contexts, retaining ancestor indentation, and enforcing column-zero outer headings. Both reproductions now pass; no remaining critic VRF blocker.",
+    "frozen_files": [
+      {
+        "path": "atlas_collector/vrfs.py",
+        "bytes": 18026,
+        "sha256": "5fd3c2f35f435f26a4a62ed48b7693fa345193999786b14d753f106bf2fe7bcf"
+      },
+      {
+        "path": "tests/test_vrfs.py",
+        "bytes": 20718,
+        "sha256": "7339c3a5ca59cf25f1c80059e39a6fceb0afff6a389181f6ac2cf5264b671c1e"
+      }
+    ],
+    "integration_owner": "Root agent owns command planning, engine, persistence, demo, inspector, whole-suite tests and publication."
+  },
+  "unresolved_scope": [
+    "No live-device verification",
+    "No exact empty inventory or empty interface/RT marker grammar",
+    "No full IOS/XE output grammar or complete original product parity",
+    "No dynamic VRF command execution or per-VRF route collection",
+    "No vendor-wide canonicalization parity",
+    "No assertion of all original imported runtime dependencies or collection-task mapping",
+    "Partial application/semantic graph coverage; unmatched source and dynamic facts remain unknown"
+  ]
+}
