@@ -2,22 +2,22 @@
 
 An independent implementation of an evidence-led network collection engine, built for the **IP-FABRIC-DECONSTRUCT** project. It discovers permitted devices, identifies a supported platform, resolves a command plan, collects over a trusted SSH session, preserves raw channel bytes, parses a small feature set, and publishes a durable snapshot with an offline browser inspector.
 
-**Current release: 0.1.0, engineering preview.** The core pipeline runs. Initial collection support is Cisco IOS XE 16.x/17.x within the explicit version syntax and output subset described below. Tests use authored synthetic inputs and local SSH emulators. Hardware qualification and full proprietary-engine parity are not established.
+**Current release: 0.2.0, engineering preview.** The core pipeline runs. Initial collection support is Cisco IOS XE 16.x/17.x within the explicit version syntax and output subset described below. Tests use authored synthetic inputs and local SSH emulators. Hardware qualification and full proprietary-engine parity are not established.
 
 ## Start with the offline demo
 
 Requires **Python 3.11 or newer**. The demo and inspector need no third-party Python package, Internet connection, device credentials, PuTTY, or SecureCRT.
 
 ```bash
-python -m atlas_collector demo --output runs/demo
+python -m atlas_collector demo --output runs/demo-v020
 ```
 
 The demo intentionally exits **2**: two devices complete, and one deliberately unknown device remains unsupported. The snapshot is correctly `partial`. This is the expected result.
 
-Open `runs/demo/index.html` directly in your browser, or run:
+Open `runs/demo-v020/index.html` directly in your browser, or run:
 
 ```bash
-python -m atlas_collector inspect --output runs/demo --port 8765
+python -m atlas_collector inspect --output runs/demo-v020 --port 8765
 ```
 
 Then open **http://127.0.0.1:8765** on the same computer. The listener serves only the saved inspector. It has no network-action endpoint. On Windows, double-click **Start-Demo.cmd** after installing Python 3.11 or newer. This is a Python application, not yet a packaged Windows executable.
@@ -29,7 +29,7 @@ A saved synthetic example is included at [examples/demo-inspector.html](examples
 1. Seeds `192.0.2.1` and `192.0.2.3` enter an explicit documentation-address scope.
 2. The first device returns a positive IOS XE identity.
 3. Its ARP command succeeds. The first MAC command reports unsupported syntax, so the engine tries the second defined alternative.
-4. LLDP reports `192.0.2.2`. The engine admits that candidate and records its origin.
+4. LLDP and CDP both report `192.0.2.2`. The engine retains both origins and opens one session for the address. Interface records expose states, explicit counters and output drops with an unknown unit.
 5. The second device reports the first device as a neighbor. The queue suppresses that loop.
 6. The unknown device stops after identification and remains unsupported.
 7. Every accepted command capture is written with a byte length and SHA-256. The inspector exposes decoded text, raw stream, hex, fallback attempts, parsed facts, and queue events.
@@ -40,8 +40,8 @@ A saved synthetic example is included at [examples/demo-inspector.html](examples
 |---|---|
 | Scope | Explicit include networks; exclusions win; IPv4/IPv6 canonicalization; no implicit DNS resolution or subnet sweep |
 | Work queue | Snapshot-scoped SQLite records, bounded device/depth budgets, concurrent workers, atomic claims, leases and attempt fencing |
-| Restart | Durable task state; expired work can be reclaimed; identical completed runs open no new session; changed configuration cannot silently resume |
-| Discovery | LLDP management addresses with provenance; duplicate/cycle handling; shortest-known-depth relaxation and accepted-observation re-expansion |
+| Restart | Durable task state; expired work can be reclaimed; identical completed runs open no new session; changed configuration or package-file identity cannot silently resume |
+| Discovery | LLDP management and CDP entry/management addresses with provenance; duplicate/cycle handling; shortest-known-depth relaxation and accepted-observation re-expansion |
 | Identification | Positive family signatures; unknown/conflicting identity remains explicit; recognition is separate from collection qualification |
 | Command plan | Dependency validation, stable ordering, shared prerequisite identity, one active command per shell, ordered syntax fallback |
 | SSH | Optional AsyncSSH; mandatory known-host verification; ambient SSH configuration, agent, and key discovery disabled |
@@ -63,6 +63,8 @@ After a positive Cisco IOS XE identity with a qualified 16.x/17.x version string
 | ARP | `show ip arp` |
 | MAC | `show mac-address` → `show mac address-table` |
 | LLDP | `show lldp neighbors detail` |
+| Interfaces | `show interfaces` |
+| CDP | `show cdp neighbors detail` |
 
 Only an **unsupported-syntax** result permits the next command alternative. Authorization denial, timeout, disconnection, cancellation, or truncation does not. A failed or desynchronized shell stops further commands on that session.
 
@@ -96,7 +98,7 @@ python -m atlas_collector verify --output runs/lab-001
 python -m atlas_collector inspect --output runs/lab-001
 ```
 
-On a restart, invoke the same command and output directory with the identical configuration. Expired attempts are eligible for bounded retry. A cancelled snapshot is terminal; use a new output directory for a new run. Run one collector process per output directory. The queue's claim transactions are independently tested across multiple database connections, but the entire application is not a distributed service.
+On a restart, invoke the same command and output directory with the identical configuration and package files. A changed parser, profile, code file or package asset requires a new output directory. Existing 0.1.0 snapshots remain readable with `verify` and `inspect`, but lack the implementation identity required for 0.2.0 collection/resume. Expired attempts are eligible for bounded retry. A cancelled snapshot is terminal; use a new output directory for a new run. Run one collector process per output directory. The queue's claim transactions are independently tested across multiple database connections, but the entire application is not a distributed service.
 
 **Exit codes:** `0` = complete/valid; `2` = completed with partial/unsupported/failed device coverage or cancellation; `1` = input/operational error or integrity failure; `130` = terminal interrupt outside managed collection handling.
 
@@ -104,7 +106,7 @@ On a restart, invoke the same command and output directory with the identical co
 
 Each run writes:
 
-- `run.json`: snapshot identity and configuration digest.
+- `run.json`: snapshot identity, configuration digest, package-file hashes and their combined resume binding.
 - `state.sqlite3`: queue, attempts, origins, retained neighbor observations, and event history.
 - `artifacts/<snapshot>/<address-hash>/<attempt-token>/`: per-command raw `.bin` files, command metadata, and the accepted device document.
 - `manifest.json`: file hashes, byte counts, snapshot outcome, and evidence mode.
@@ -113,7 +115,7 @@ Each run writes:
 
 Raw data means **SSH application channel bytes after decryption**, including echo, pager, and prompt bytes. It is not a packet capture. The decoded view is a separate interpretation. Command errors and partial captures are retained. Interrupted/stale attempts can remain in the artifact store for inspection but do not become accepted device results.
 
-The manifest detects changes relative to its recorded hashes. It is **not digitally signed** and cannot prove authenticity if an attacker can replace both evidence and manifest. The SQLite database and generated HTML are not themselves covered as immutable source evidence. Live captures may contain operational network data and stay under the selected output directory; they are ignored by Git.
+The manifest detects changes relative to its recorded hashes. It is **not digitally signed** and cannot prove authenticity if an attacker can replace both evidence and manifest. The SQLite database and generated HTML are not themselves covered as immutable source evidence. The implementation fingerprint is a compatibility guard; it does not attest Python, third-party dependencies, loaded code objects or the device. Live captures may contain operational network data and stay under the selected output directory; they are ignored by Git.
 
 ## Validation and evidence
 
@@ -122,9 +124,17 @@ python -m unittest discover -s tests -v
 python tools/check_repository.py
 ```
 
-Without AsyncSSH, the SSH-dependent tests are explicitly skipped. Install `.[ssh]` to run them. **All six hosted CI jobs passed on Windows and Ubuntu with Python 3.11–3.13.** Each Ubuntu job passed 118 tests; each Windows job passed 117 and explicitly skipped one POSIX-only filesystem test. The release guard passed in every job. See the [verified CI run](https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48577291452) and [docs/VALIDATION.md](docs/VALIDATION.md) for exact results, repaired findings, and the remaining hardware, packaged-app, and interactive-browser boundaries.
+Without AsyncSSH, the SSH-dependent tests are explicitly skipped. Install `.[ssh]` to run them. See [docs/VALIDATION-0.2.0.md](docs/VALIDATION-0.2.0.md) for this release's exact executed results and review closures. The previous release's six-platform CI record remains in [docs/VALIDATION.md](docs/VALIDATION.md).
 
-REA was actually executed: three new static passes over 15 selected recovered JS/TS files, with identities checked against the supplied project report. The original carrier named by that report is `ipf-discovery_8.2.0+329_amd64`; this is not a fresh audit of an 8.2.6 appliance. See [docs/REA-BEHAVIOR-CONTRACT.md](docs/REA-BEHAVIOR-CONTRACT.md), [docs/rea-run-receipts.json](docs/rea-run-receipts.json), and [docs/source-id-map.json](docs/source-id-map.json).
+REA was executed again for this continuation: **two fresh static analyses over 10 selected recovered JavaScript files (56,500 bytes), plus focused module views**, with zero syntax parse failures. Application and semantic coverage remain partial. The sources and their provenance are identified in [docs/REA-INTERFACES-CDP.md](docs/REA-INTERFACES-CDP.md), [docs/rea-0.2.0-receipts.json](docs/rea-0.2.0-receipts.json), and [docs/source-ledger-0.2.0.json](docs/source-ledger-0.2.0.json). The original release's three analyses and 15 selected files remain separately documented; file counts across the two passes are not claimed to be disjoint.
+
+Retained CDP provenance names `ipf-discovery_8.2.0+329_amd64`; some interface-source carrier metadata remains unknown. This is not a fresh complete audit of an 8.2.6 appliance.
+
+### Interface and neighbor interpretation
+
+Interface state, description, MAC, MTU, bandwidth, speed and selected counters are normalized only when observed. Integer fields are bounded to unsigned 64-bit values; invalid or unsupported numeric forms make the parse partial. A missing counter stays absent. Ordinary operational up/down does not establish configured administrative-up. Output drops retain `unit: "unknown"` because the platform-specific conversion dependency is not implemented. The browser preserves values above JavaScript's exact integer range as decimal strings; `report.json` retains integer types.
+
+CDP requires a Device ID, local interface and outgoing port. Entry and management address sections remain separate in each row; software-description addresses cannot become discovery candidates. A neighbor without an IP remains a useful observation, but creates no connection. Unknown lines, incomplete records, conflicting fields and count mismatches remain visible. These parsers cover declared subsets, not every CLI form.
 
 All implementation and fixtures in this repository are independently written. Recovered vendor source, appliance packages, full private REA records, client data, and credentials are excluded. The behavioral evidence supports the reconstruction; passing these tests does not establish proprietary-engine equivalence.
 
@@ -132,5 +142,6 @@ All implementation and fixtures in this repository are independently written. Re
 
 - [Architecture and lifecycle](docs/ARCHITECTURE.md)
 - [Behavior contracts and REA limitations](docs/REA-BEHAVIOR-CONTRACT.md)
-- [Validation and repaired findings](docs/VALIDATION.md)
+- [Current validation and repaired findings](docs/VALIDATION-0.2.0.md)
+- [Interface and CDP evidence contracts](docs/REA-INTERFACES-CDP.md)
 - [Qualification roadmap](docs/ROADMAP.md)
