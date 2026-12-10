@@ -122,7 +122,7 @@ python -m unittest discover -s tests -v
 python tools/check_repository.py
 ```
 
-Without AsyncSSH, the SSH-dependent tests are explicitly skipped. Install `.[ssh]` to run them. See [docs/VALIDATION.md](docs/VALIDATION.md) for exact executed results, repaired findings, and the untested Windows/hardware boundaries. CI is configured for Windows and Ubuntu with Python 3.11–3.13; configured jobs are not claims of successful remote runs.
+Without AsyncSSH, the SSH-dependent tests are explicitly skipped. Install `.[ssh]` to run them. **All six hosted CI jobs passed on Windows and Ubuntu with Python 3.11–3.13.** Each Ubuntu job passed 118 tests; each Windows job passed 117 and explicitly skipped one POSIX-only filesystem test. The release guard passed in every job. See the [verified CI run](https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48577291452) and [docs/VALIDATION.md](docs/VALIDATION.md) for exact results, repaired findings, and the remaining hardware, packaged-app, and interactive-browser boundaries.
 
 REA was actually executed: three new static passes over 15 selected recovered JS/TS files, with identities checked against the supplied project report. The original carrier named by that report is `ipf-discovery_8.2.0+329_amd64`; this is not a fresh audit of an 8.2.6 appliance. See [docs/REA-BEHAVIOR-CONTRACT.md](docs/REA-BEHAVIOR-CONTRACT.md), [docs/rea-run-receipts.json](docs/rea-run-receipts.json), and [docs/source-id-map.json](docs/source-id-map.json).
 
