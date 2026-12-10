@@ -43,6 +43,8 @@ IOSXE = (
     CommandSpec('interfaces', ('show interfaces',), ('identity',), 'interfaces', evidence=('SRC-IF01', 'SRC-IF03', 'SRC-IF04')),
     CommandSpec('cdp', ('show cdp neighbors detail',), ('identity',), 'cdp', evidence=('SRC-CDP01', 'SRC-CDP02', 'SRC-CDP03')),
     CommandSpec('inventory', ('show inventory',), ('identity',), 'inventory', evidence=('SRC-INV01', 'SRC-INV02', 'SRC-INV03', 'SRC-INV04')),
+    CommandSpec('switchport', ('show interface switchport',), ('identity',), 'switchport', evidence=('SRC-SWP01', 'SRC-SWP02', 'SRC-SWP03', 'SRC-SWP04', 'SRC-SWP05')),
+    CommandSpec('vlans', ('show vlan brief', 'show vlan-switch brief'), ('identity',), 'vlans', evidence=('SRC-VLAN01', 'SRC-VLAN02', 'SRC-VLAN03')),
 )
 
 
@@ -88,6 +90,8 @@ def capabilities() -> dict:
                   'qualification': 'synthetic replay and local SSH emulator; device lab pending',
                   'session_preparation': ['terminal length 0'],
                   'preparation_policy': 'qualified identity first; exact command allowlist; framed empty body accepts paging setup',
+                  'switchport_policy': 'separate observed operational mode and encapsulation; no configured-mode or port-membership inference',
+                  'vlan_policy': 'IDs 1..4094; observed name/status only; no VLAN-to-port membership claim',
                   'commands': ['show version'] + [c for s in IOSXE for c in s.alternatives]},
         'ios': {'qualification': 'fingerprint only; no collection profile'},
         'iosxr': {'qualification': 'fingerprint only; no collection profile'},

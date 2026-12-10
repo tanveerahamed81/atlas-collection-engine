@@ -191,8 +191,19 @@ class Collector:
                     # an alternative. Authorization failure or bad framing never does.
                     if status != 'unsupported':
                         break
-                commands.append({'key': spec.key, 'status': status, 'attempts': attempts,
-                                 'requires': list(spec.requires), 'evidence': list(spec.evidence)})
+                record = {'key': spec.key, 'status': status, 'attempts': attempts,
+                          'requires': list(spec.requires), 'evidence': list(spec.evidence)}
+                if parsed is not None:
+                    # A rejected parse is still useful evidence. Keep its bounded
+                    # explanation without admitting rows or satisfying dependencies.
+                    record['parse_diagnostics'] = {
+                        'parser': spec.parser, 'attempt_index': len(attempts) - 1,
+                        'recognized': parsed['recognized'],
+                        'unparsed_count': parsed['unparsed_count'],
+                        'unparsed_lines': [str(line)[:512]
+                                           for line in parsed['unparsed_lines'][:100]],
+                    }
+                commands.append(record)
                 if status in ('success', 'partial_parse'):
                     succeeded.add(spec.key)
                     if parsed is not None:

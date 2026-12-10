@@ -50,6 +50,32 @@ NAME: "Te1/1/1", DESCR: "Synthetic optical transceiver; serial unavailable"
 PID: SFP-10G-SR, VID: , SN:
 '''
 
+# Original synthetic observations. These fields do not assert configured mode
+# or a complete interface-to-VLAN membership map.
+SWITCHPORT = '''Name: Gi1/0/1
+Operational Mode: static access
+Operational Trunking Encapsulation: native
+Access Mode VLAN: 10 (USERS)
+Trunking Native Mode VLAN: 1 (default)
+Voice VLAN: 20 (VOICE)
+Trunking VLANs Enabled: ALL
+
+Name: Gi1/0/24
+Operational Mode: trunk
+Operational Trunking Encapsulation: dot1q
+Access Mode VLAN: 1 (default)
+Trunking Native Mode VLAN: 1 (default)
+Trunking VLANs Enabled: 1,10,20,30
+'''
+
+VLANS = '''VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Gi1/0/2
+10   USERS                            active    Gi1/0/1
+20   VOICE                            active
+30   SERVERS                          active
+'''
+
 
 def cdp(address, name='ATLAS-LAB-B'):
     return f'''-------------------------
@@ -93,7 +119,9 @@ def fixtures():
                       'show lldp neighbors detail': lldp('192.0.2.2'),
                       'show interfaces': INTERFACES,
                       'show cdp neighbors detail': cdp('192.0.2.2'),
-                      'show inventory': INVENTORY},
+                      'show inventory': INVENTORY,
+                      'show interface switchport': SWITCHPORT,
+                      'show vlan brief': VLANS},
         '192.0.2.2': {'show version': VERSION, 'terminal length 0': '', 'show ip arp': ARP.splitlines()[0] + '\n',
                       'show mac-address': "% Invalid input detected at '^' marker.\n",
                       'show mac address-table': MAC,
@@ -101,7 +129,9 @@ def fixtures():
                       'show lldp neighbors detail': lldp('192.0.2.1', 'ATLAS-LAB-A'),
                       'show interfaces': INTERFACES,
                       'show cdp neighbors detail': cdp('192.0.2.1', 'ATLAS-LAB-A'),
-                      'show inventory': INVENTORY.replace('SYNTHETIC-CHASSIS-01', 'SYNTHETIC-CHASSIS-02').replace('SYNTHETIC-PSU-01', 'SYNTHETIC-PSU-02')},
+                      'show inventory': INVENTORY.replace('SYNTHETIC-CHASSIS-01', 'SYNTHETIC-CHASSIS-02').replace('SYNTHETIC-PSU-01', 'SYNTHETIC-PSU-02'),
+                      'show interface switchport': SWITCHPORT,
+                      'show vlan brief': VLANS},
         '192.0.2.3': {'show version': 'ExampleOS release 3.1\nThis is a deliberately unsupported synthetic device.\n'},
     }
 

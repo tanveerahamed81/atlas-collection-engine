@@ -160,9 +160,12 @@ def parse(kind: str, text: str) -> dict:
     from .interfaces import parse_interfaces
     from .cdp import parse_cdp
     from .inventory import parse_inventory
+    from .switchport import parse_switchport
+    from .vlans import parse_vlans
     return {'arp': parse_arp, 'mac': parse_mac, 'lldp': parse_lldp,
             'interfaces': parse_interfaces, 'cdp': parse_cdp,
-            'inventory': parse_inventory}[kind](text)
+            'inventory': parse_inventory, 'switchport': parse_switchport,
+            'vlans': parse_vlans}[kind](text)
 
 
 def neighbors_from_lldp(parsed: dict, *, limit=1000) -> list[Neighbor]:
