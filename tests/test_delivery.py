@@ -1,0 +1,80 @@
+"""Public-entry and delivery integrity regressions."""
+import asyncio
+from contextlib import redirect_stdout, redirect_stderr
+from dataclasses import replace
+import io
+import json
+from pathlib import Path
+import tempfile
+import time
+import unittest
+
+from atlas_collector.cli import main
+from atlas_collector.contracts import CollectionError, Lease
+from atlas_collector.demo import demo_config, fixtures, session_factory
+from atlas_collector.engine import Collector
+from atlas_collector.evidence import EvidenceStore
+from atlas_collector.transport import ReplaySession, ReplayReply
+
+
+class DeliveryTests(unittest.TestCase):
+    def test_live_flag_required_before_config_or_network(self):
+        error = io.StringIO()
+        with redirect_stderr(error):
+            self.assertEqual(main(['collect', '--config', 'does-not-exist', '--output', 'unused']), 1)
+        self.assertIn('live_flag_required', error.getvalue())
+
+    def test_real_cli_demo_and_verify(self):
+        with tempfile.TemporaryDirectory() as output, redirect_stdout(io.StringIO()) as stream:
+            self.assertEqual(main(['demo', '--output', output]), 2)
+            result = json.loads(stream.getvalue())
+            self.assertEqual(result['counts']['complete'], 2)
+            self.assertEqual(result['counts']['unsupported'], 1)
+            self.assertEqual(main(['verify', '--output', output]), 0)
+            self.assertTrue((Path(output) / 'index.html').is_file())
+
+    def test_authoritative_evidence_identity_cannot_be_overridden(self):
+        with tempfile.TemporaryDirectory() as output:
+            evidence = EvidenceStore(Path(output))
+            lease = Lease('1' * 32, '192.0.2.1', '2' * 32, 1, 0, 100)
+            relative = evidence.device(lease, {'snapshot_id': 'evil', 'address': '203.0.113.1', 'commands': []})
+            record = evidence.read_device(relative, snapshot_id=lease.snapshot_id, address=lease.address)
+            self.assertEqual(record['snapshot_id'], lease.snapshot_id)
+            self.assertEqual(record['address'], lease.address)
+
+
+class AsyncDeliveryTests(unittest.IsolatedAsyncioTestCase):
+    async def test_device_deadline_retains_partial_and_stops_plan(self):
+        with tempfile.TemporaryDirectory() as output:
+            config = replace(demo_config(), seeds=('192.0.2.1',), concurrency=1, device_timeout=.16)
+            fixture = fixtures()['192.0.2.1']
+            fixture['show ip arp'] = ReplayReply((b'partial arp evidence',), append_prompt=False)
+            session = ReplaySession(fixture, command_timeout=3, idle_timeout=2)
+            collector = Collector(config, Path(output), lambda _: session)
+            start = time.monotonic()
+            try:
+                report = await collector.run()
+                self.assertLess(time.monotonic() - start, 1)
+                self.assertEqual(session.executed, ['show version', 'show ip arp'])
+                self.assertEqual(report['devices'][0]['outcome'], 'partial')
+                self.assertIn('device_deadline', report['devices'][0]['reasons'])
+                self.assertIn(b'partial arp evidence', b''.join(p.read_bytes() for p in Path(output).rglob('*.bin')))
+            finally:
+                collector.close()
+
+    async def test_resume_checks_frozen_manifest_before_resealing(self):
+        with tempfile.TemporaryDirectory() as output:
+            collector = Collector(demo_config(), Path(output), session_factory)
+            await collector.run()
+            collector.close()
+            original_manifest = (Path(output) / 'manifest.json').read_bytes()
+            report_path = Path(output) / 'report.json'
+            report_path.write_text('{}')
+            collector = Collector(demo_config(), Path(output), session_factory)
+            try:
+                with self.assertRaisesRegex(CollectionError, 'existing_manifest_verification_failed'):
+                    await collector.run()
+                self.assertEqual((Path(output) / 'manifest.json').read_bytes(), original_manifest)
+                self.assertEqual(report_path.read_text(), '{}')
+            finally:
+                collector.close()

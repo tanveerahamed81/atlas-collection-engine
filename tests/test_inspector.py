@@ -1,0 +1,177 @@
+"""Public-boundary checks for offline inspector generation and injection safety."""
+import json
+import math
+import shutil
+import subprocess
+from pathlib import Path
+import re
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from atlas_collector.inspector import build_html, compact_report, write_inspector
+
+
+class InspectorTests(unittest.TestCase):
+    def report(self):
+        return {
+            "mode": "synthetic_replay",
+            "snapshot": {"id": "test-01", "status": "partial", "counts": {"partial": 1}},
+            "devices": [{"address": "192.0.2.10", "state": "partial", "commands": []}],
+            "events": [],
+        }
+
+    def embedded_data(self, page):
+        match = re.search(r'<script id="atlas-report" type="application/json">(.*?)</script>', page, re.S)
+        self.assertIsNotNone(match)
+        return json.loads(match.group(1))
+
+    def test_preserves_complete_report(self):
+        report = self.report()
+        report["devices"][0]["commands"] = [{"key": "show", "attempts": [
+            {"command": "show version", "raw_b64": "YWJjAP8=", "text": "abc\x00\ufffd", "sha256": "a" * 64}
+        ]}]
+        self.assertEqual(self.embedded_data(build_html(report)), report)
+
+    def test_script_closing_and_html_metacharacters_are_inert(self):
+        report = self.report()
+        payload = '</script><img src=x onerror="alert(1)">&\u2028\u2029<!--'
+        report["devices"][0]["address"] = payload
+        report["events"] = [{"detail": payload}]
+        page = build_html(report)
+        self.assertNotIn(payload, page)
+        self.assertEqual(self.embedded_data(page), report)
+        self.assertEqual(page.count('</script>'), 2)
+        self.assertIn('\\u003c/script\\u003e', page)
+        self.assertIn('\\u2028', page)
+        self.assertIn('\\u0026', page)
+
+    def test_no_network_or_html_injection_sinks(self):
+        page = build_html(self.report())
+        self.assertNotRegex(page, r'<(?:script|link|iframe)[^>]+(?:src|href)=["\']https?://')
+        self.assertNotIn('fetch(', page)
+        self.assertNotIn('XMLHttpRequest', page)
+        self.assertNotIn('.innerHTML', page)
+        self.assertNotIn('insertAdjacentHTML', page)
+        self.assertNotIn('document.write(', page)
+        self.assertIn("connect-src 'none'", page)
+        self.assertIn("object-src 'none'", page)
+        self.assertIn('.textContent=', page)
+
+    def test_limit_checks_serialized_utf8_bytes(self):
+        with patch('atlas_collector.inspector.MAX_REPORT_BYTES', 64):
+            with self.assertRaisesRegex(ValueError, 'inspector limit'):
+                build_html({"text": "\u03a9" * 40})
+            build_html({"text": "ok"})
+
+    def test_nonfinite_and_non_dictionary_inputs_rejected(self):
+        for value in [math.nan, math.inf, -math.inf]:
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                build_html({"duration": value})
+        with self.assertRaises(TypeError):
+            build_html([])
+
+    def test_empty_report_still_has_valid_data_and_empty_state(self):
+        page = build_html({})
+        self.assertEqual(self.embedded_data(page), {})
+        self.assertIn('No device evidence is available', page)
+        self.assertIn('No matching events were recorded', page)
+
+    def test_write_inspector_creates_output_atomically(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary) / 'nested' / 'snapshot'
+            result = write_inspector(output, self.report())
+            self.assertEqual(result, (output / 'index.html').resolve())
+            self.assertEqual(self.embedded_data(result.read_text(encoding='utf-8')), compact_report(self.report()))
+            changed = self.report()
+            changed['snapshot']['id'] = 'test-02'
+            self.assertEqual(write_inspector(output, changed), result)
+            self.assertEqual(self.embedded_data(result.read_text(encoding='utf-8')), compact_report(changed))
+            self.assertEqual([p.name for p in output.iterdir()], ['index.html'])
+
+    def test_invalid_report_does_not_replace_existing_file(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            result = write_inspector(output, self.report())
+            before = result.read_bytes()
+            with self.assertRaises(ValueError):
+                write_inspector(output, {"value": math.nan})
+            self.assertEqual(result.read_bytes(), before)
+
+    def test_report_placeholder_inside_data_is_not_reinterpreted(self):
+        report = {"label": "__ATLAS_REPORT_JSON__"}
+        self.assertEqual(self.embedded_data(build_html(report)), report)
+
+    @unittest.skipUnless(shutil.which('node'), 'Node is optional; runtime JS helper check skipped')
+    def test_epoch_seconds_display_matches_iso_time_and_missing_time(self):
+        page = build_html(self.report())
+        helper = next(line for line in page.splitlines() if 'const shortDate = ' in line)
+        result = subprocess.run(['node', '-e', helper + "\n"
+            "if(shortDate(1700000000)!==shortDate('2023-11-14T22:13:20Z'))process.exit(1);"
+            "if(shortDate(null)!=='Time not recorded')process.exit(2);"],
+            capture_output=True, text=True, timeout=10)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    @unittest.skipUnless(shutil.which('node'), 'Node is optional; runtime JS helper check skipped')
+    def test_omitted_raw_record_cannot_download_as_empty_bytes(self):
+        page = build_html(self.report())
+        helper = next(line for line in page.splitlines() if 'function rawBytes(attempt)' in line)
+        code = "const object=v=>v&&typeof v==='object'?v:{};\n" + helper
+        code += "\nif(rawBytes({raw_b64:'',inline_omitted:true})!==null)process.exit(1);"
+        code += "if(rawBytes({raw_b64:''}).length!==0)process.exit(2);"
+        result = subprocess.run(['node', '-e', code], capture_output=True, text=True, timeout=10)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_compact_report_bounds_counts_and_preserves_original(self):
+        report = self.report()
+        report['devices'] = [dict(report['devices'][0], facts={'arp': {'rows': list(range(140))}}) for _ in range(520)]
+        report['events'] = [{'seq': i} for i in range(5012)]
+        compact = compact_report(report)
+        self.assertEqual(len(compact['devices']), 512)
+        self.assertEqual(len(compact['events']), 5000)
+        self.assertEqual(len(compact['devices'][0]['facts']['arp']['rows']), 100)
+        self.assertEqual(compact['ui_limits']['devices_total'], 520)
+        self.assertEqual(compact['ui_limits']['events_total'], 5012)
+        self.assertEqual(compact['ui_limits']['fact_rows_omitted'], 512 * 40)
+        self.assertTrue(compact['ui_limits']['active'])
+        self.assertEqual(len(report['devices']), 520)
+        self.assertEqual(len(report['events']), 5012)
+        self.assertEqual(len(report['devices'][0]['facts']['arp']['rows']), 140)
+        self.assertNotIn('ui_limits', report)
+
+    def test_compact_report_omits_largest_payload_and_keeps_evidence_metadata(self):
+        report = self.report()
+        report['devices'][0]['commands'] = [{'key': 'identity', 'attempts': [
+            {'raw_b64': 'A' * 12000, 'text': 'output' * 1000, 'raw_path': 'artifacts/raw.bin', 'bytes': 9000, 'sha256': 'abc'},
+            {'raw_b64': 'YWJj', 'text': 'abc', 'raw_path': 'artifacts/small.bin', 'bytes': 3, 'sha256': 'def'}]}]
+        with patch('atlas_collector.inspector.MAX_REPORT_BYTES', 8192):
+            compact = compact_report(report)
+            build_html(compact)
+        first, second = compact['devices'][0]['commands'][0]['attempts']
+        self.assertTrue(first['inline_omitted'])
+        self.assertEqual(first['raw_b64'], '')
+        self.assertEqual(first['raw_path'], 'artifacts/raw.bin')
+        self.assertEqual(first['sha256'], 'abc')
+        self.assertEqual(first['bytes'], 9000)
+        self.assertEqual(second['raw_b64'], 'YWJj')
+        self.assertEqual(compact['ui_limits']['inline_attempts_omitted'], 1)
+        self.assertEqual(report['devices'][0]['commands'][0]['attempts'][0]['raw_b64'], 'A' * 12000)
+
+    def test_compaction_refuses_unbounded_non_preview_fields(self):
+        with patch('atlas_collector.inspector.MAX_REPORT_BYTES', 4096):
+            with self.assertRaisesRegex(ValueError, 'after preview compaction'):
+                compact_report({'unknown_payload': 'x' * 5000})
+
+    def test_accessible_controls_and_provenance_labels_present(self):
+        page = build_html(self.report())
+        for marker in ['aria-live="polite"', 'aria-pressed="true"', 'prefers-reduced-motion',
+                       'Synthetic replay evidence.', 'Raw channel bytes', 'Needs attention',
+                       'aria-label="Choose command attempt"']:
+            if marker == 'aria-label="Choose command attempt"':
+                self.assertIn("setAttribute('aria-label','Choose command attempt')", page)
+            else:
+                self.assertIn(marker, page)
+
+
+if __name__ == '__main__':
+    unittest.main()

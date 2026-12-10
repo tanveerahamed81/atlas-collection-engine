@@ -1,0 +1,358 @@
+"""Public collection journeys with replay and an isolated real SSH server.
+
+Expected outcomes come from declared demo scenarios and collection invariants.
+Every network socket in this file is bound to 127.0.0.1. Synthetic secrets and
+fixtures are generated solely for the test; no customer target is contacted.
+"""
+from __future__ import annotations
+
+import asyncio
+from dataclasses import replace
+import hashlib
+from html.parser import HTMLParser
+import importlib.util
+import json
+from pathlib import Path
+import socket
+import tempfile
+import unittest
+
+from atlas_collector.config import Config
+from atlas_collector.contracts import CollectionError
+from atlas_collector.demo import ARP, MAC, VERSION, demo_config, fixtures, lldp
+from atlas_collector.engine import Collector
+from atlas_collector.evidence import EvidenceStore
+from atlas_collector.scope import Scope
+from atlas_collector.transport import ReplayReply, ReplaySession, SSHSession
+
+
+class InspectorReport(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.reading = False
+        self.pieces = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'script' and dict(attrs).get('id') == 'atlas-report':
+            self.reading = True
+
+    def handle_data(self, data):
+        if self.reading:
+            self.pieces.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == 'script':
+            self.reading = False
+
+    @property
+    def report(self):
+        return json.loads(''.join(self.pieces))
+
+
+def one_device_config(**overrides):
+    return replace(demo_config(), seeds=('192.0.2.1',), concurrency=1,
+                   expand_neighbors=False, **overrides)
+
+
+class ReplayIntegrationTests(unittest.IsolatedAsyncioTestCase):
+    async def asyncSetUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.output = Path(self.temp.name) / 'run'
+        self.sessions = {}
+
+    def factory(self, data=None, **limits):
+        data = fixtures() if data is None else data
+        def create(address):
+            session = ReplaySession(data[address], prompt='ATLAS-LAB#', settle_time=.005, **limits)
+            self.sessions.setdefault(address, []).append(session)
+            return session
+        return create
+
+    def collector(self, cfg=None, factory=None):
+        result = Collector(cfg or demo_config(), self.output, factory or self.factory(), mode='replay')
+        self.addCleanup(result.close)
+        return result
+
+    @staticmethod
+    def device(report, address='192.0.2.1'):
+        return next(v for v in report['devices'] if v['address'] == address)
+
+    @staticmethod
+    def command(device, key):
+        return next(v for v in device['commands'] if v['key'] == key)
+
+    async def test_demo_discovers_two_supported_devices_and_one_unknown(self):
+        collector = self.collector()
+        report = await asyncio.wait_for(collector.run(), 5)
+        self.assertEqual(report['snapshot']['status'], 'partial')
+        self.assertEqual(report['snapshot']['counts']['complete'], 2)
+        self.assertEqual(report['snapshot']['counts']['unsupported'], 1)
+        self.assertEqual(set(self.sessions), {'192.0.2.1', '192.0.2.2', '192.0.2.3'})
+        unknown = self.device(report, '192.0.2.3')
+        self.assertEqual(unknown['outcome'], 'unsupported')
+        self.assertEqual(self.sessions['192.0.2.3'][0].executed, ['show version'])
+        for address in ('192.0.2.1', '192.0.2.2'):
+            self.assertEqual(self.device(report, address)['outcome'], 'complete')
+        self.assertEqual(self.device(report, '192.0.2.2')['depth'], 1)
+        origins = self.device(report, '192.0.2.2')['origins']
+        self.assertTrue(any(o['source'] == '192.0.2.1' and o['protocol'] == 'lldp' for o in origins))
+        self.assertTrue(collector.evidence.verify()['ok'])
+
+    async def test_neighbor_cycle_is_deduplicated_without_recollecting_seed(self):
+        report = await self.collector().run()
+        self.assertEqual(len(report['devices']), 3)
+        self.assertTrue(all(len(sessions) == 1 for sessions in self.sessions.values()))
+        duplicates = [e for e in report['events'] if e['kind'] == 'candidate_duplicate']
+        self.assertTrue(any(e['address'] == '192.0.2.1' for e in duplicates))
+        self.assertTrue(all(v['state'] not in ('queued', 'leased') for v in report['devices']))
+
+    async def test_unsupported_primary_command_uses_ordered_fallback(self):
+        report = await self.collector(one_device_config()).run()
+        mac = self.command(self.device(report), 'mac')
+        self.assertEqual([v['command'] for v in mac['attempts']],
+                         ['show mac-address', 'show mac address-table'])
+        self.assertEqual([v['status'] for v in mac['attempts']], ['unsupported', 'success'])
+        self.assertEqual(mac['status'], 'success')
+        self.assertEqual(report['snapshot']['status'], 'complete')
+        self.assertEqual(len(self.device(report)['facts']['mac']['rows']), 2)
+
+    async def test_denied_primary_command_does_not_try_an_alternative(self):
+        data = fixtures()
+        data['192.0.2.1']['show mac-address'] = '% Authorization failed.'
+        report = await self.collector(one_device_config(), self.factory(data)).run()
+        mac = self.command(self.device(report), 'mac')
+        self.assertEqual(mac['status'], 'denied')
+        self.assertEqual(len(mac['attempts']), 1)
+        self.assertNotIn('show mac address-table', self.sessions['192.0.2.1'][0].executed)
+        self.assertEqual(report['snapshot']['status'], 'partial')
+        self.assertNotIn('mac', self.device(report)['facts'])
+
+    async def test_timeout_persists_partial_bytes_and_skips_following_commands(self):
+        data = fixtures()
+        data['192.0.2.1']['show mac-address'] = ReplayReply((b'partial MAC table bytes',), append_prompt=False)
+        cfg = one_device_config(command_timeout=.2, idle_timeout=.05)
+        collector = self.collector(cfg, self.factory(data, command_timeout=.2, idle_timeout=.05))
+        report = await collector.run()
+        device = self.device(report)
+        mac = self.command(device, 'mac')
+        self.assertEqual(mac['status'], 'timeout')
+        self.assertEqual(self.command(device, 'lldp')['status'], 'skipped')
+        self.assertEqual(self.sessions['192.0.2.1'][0].executed,
+                         ['show version', 'show ip arp', 'show mac-address'])
+        record = mac['attempts'][0]
+        raw = (self.output / record['raw_path']).read_bytes()
+        self.assertIn(b'partial MAC table bytes', raw)
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), record['sha256'])
+        self.assertEqual(device['outcome'], 'partial')
+        self.assertTrue(collector.evidence.verify()['ok'])
+
+    async def test_cancellation_fences_completion_but_retains_partial_command(self):
+        data = fixtures()
+        data['192.0.2.1']['show ip arp'] = ReplayReply((b'cancel-partial-evidence',), append_prompt=False)
+        received = asyncio.Event()
+        base = self.factory(data, command_timeout=5, idle_timeout=4)
+        def factory(address):
+            session = base(address)
+            original_read = session.channel.read
+            async def observed_read(size=4096):
+                chunk = await original_read(size)
+                if b'cancel-partial-evidence' in chunk:
+                    received.set()
+                return chunk
+            session.channel.read = observed_read
+            return session
+        collector = self.collector(one_device_config(), factory)
+        running = asyncio.create_task(collector.run())
+        await asyncio.wait_for(received.wait(), 2)
+        await collector.cancel()
+        report = await asyncio.wait_for(running, 2)
+        self.assertEqual(report['snapshot']['status'], 'cancelled')
+        self.assertEqual(report['snapshot']['counts']['complete'], 0)
+        self.assertEqual(report['snapshot']['counts']['cancelled'], 1)
+        self.assertEqual(self.device(report)['state'], 'cancelled')
+        self.assertIsNone(self.device(report).get('artifact'))
+        captures = list((self.output / 'artifacts').rglob('*.bin'))
+        self.assertTrue(any(b'cancel-partial-evidence' in path.read_bytes() for path in captures))
+        self.assertNotIn('show mac-address', self.sessions['192.0.2.1'][0].executed)
+        self.assertTrue(collector.evidence.verify()['ok'])
+
+    async def test_completed_resume_does_not_open_another_session(self):
+        cfg = one_device_config()
+        original = self.collector(cfg)
+        before = await original.run()
+        first_artifact = original.state.tasks(original.snapshot_id)[0]['artifact']
+        old_bytes = (self.output / first_artifact).read_bytes()
+        def forbidden(address):
+            self.fail('completed snapshot unexpectedly opened a device session')
+        resumed = self.collector(cfg, forbidden)
+        after = await resumed.run()
+        self.assertEqual(after['snapshot']['id'], before['snapshot']['id'])
+        self.assertEqual(after['snapshot']['counts'], before['snapshot']['counts'])
+        self.assertEqual(after['snapshot']['status'], 'complete')
+        self.assertEqual((self.output / first_artifact).read_bytes(), old_bytes)
+        self.assertTrue(resumed.evidence.verify()['ok'])
+
+    async def test_raw_tamper_detected_and_resume_does_not_reseal_it(self):
+        cfg = one_device_config()
+        collector = self.collector(cfg)
+        report = await collector.run()
+        attempt = self.command(self.device(report), 'identity')['attempts'][0]
+        raw_path = self.output / attempt['raw_path']
+        raw_path.write_bytes(raw_path.read_bytes() + b'forged')
+        verification = collector.evidence.verify()
+        self.assertFalse(verification['ok'])
+        self.assertTrue(any(f['path'] == attempt['raw_path'] for f in verification['failures']))
+        manifest_before = (self.output / 'manifest.json').read_bytes()
+        resumed = self.collector(cfg, lambda address: self.fail('tampered resume opened a session'))
+        with self.assertRaises(CollectionError):
+            await resumed.run()
+        self.assertEqual((self.output / 'manifest.json').read_bytes(), manifest_before)
+
+    async def test_report_and_offline_inspector_represent_the_same_result(self):
+        report = await self.collector().run()
+        stored = json.loads((self.output / 'report.json').read_text())
+        self.assertEqual(stored['snapshot'], report['snapshot'])
+        parser = InspectorReport()
+        parser.feed((self.output / 'index.html').read_text())
+        embedded = parser.report
+        self.assertEqual(embedded['snapshot']['status'], 'partial')
+        self.assertEqual(embedded['snapshot']['counts'], report['snapshot']['counts'])
+        self.assertEqual({v['address'] for v in embedded['devices']},
+                         {v['address'] for v in report['devices']})
+
+
+@unittest.skipUnless(importlib.util.find_spec('asyncssh'), 'optional AsyncSSH dependency not installed')
+class SSHCollectorIntegrationTests(unittest.IsolatedAsyncioTestCase):
+    async def asyncSetUp(self):
+        import asyncssh
+        self.asyncssh = asyncssh
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.output = Path(self.temp.name) / 'run'
+        self.key = asyncssh.generate_private_key('ssh-ed25519')
+        self.commands = []
+        self.sessions = []
+        self.auth_requests = 0
+        self.processes = []
+        owner = self
+        class Server(asyncssh.SSHServer):
+            def begin_auth(self, username): return True
+            def password_auth_supported(self): return True
+            def validate_password(self, username, password):
+                owner.auth_requests += 1
+                return username == 'collector' and password == 'synthetic-only'
+
+        replies = {'show version': VERSION, 'show ip arp': ARP,
+                   'show mac-address': "% Invalid input detected at '^' marker.",
+                   'show mac address-table': MAC,
+                   'show lldp neighbors detail': 'Total entries displayed: 0\n'}
+        async def process(shell):
+            owner.processes.append(shell)
+            shell.stdout.write(b'Isolated synthetic collector integration server\r\nLAB#')
+            try:
+                while True:
+                    line = await shell.stdin.readline()
+                    if not line:
+                        break
+                    command = line.strip().decode()
+                    owner.commands.append(command)
+                    body = replies.get(command, '% Invalid input detected.')
+                    shell.stdout.write(command.encode() + b'\r\n' + body.replace('\n', '\r\n').encode() + b'\r\nLAB#')
+            except (asyncssh.Error, asyncio.CancelledError):
+                pass
+            finally:
+                shell.close()
+        self.server = await asyncssh.create_server(Server, '127.0.0.1', 0,
+            server_host_keys=[self.key], process_factory=process, encoding=None, line_editor=False)
+        self.port = self.server.get_port()
+        self.hosts = Path(self.temp.name) / 'known_hosts'
+        self.hosts.write_bytes(f'[127.0.0.1]:{self.port} '.encode() + self.key.export_public_key())
+        self.addAsyncCleanup(self.stop)
+
+    async def stop(self):
+        for process in self.processes:
+            process.close()
+        for session in self.sessions:
+            await session.close()
+        self.server.close()
+        await self.server.wait_closed()
+
+    def config(self, **kwargs):
+        return Config(seeds=('127.0.0.1',), scope=Scope(('127.0.0.1/32',)),
+                      concurrency=1, expand_neighbors=False, port=self.port,
+                      username='collector', known_hosts=str(self.hosts), **kwargs)
+
+    def factory(self, *, password='synthetic-only', port=None):
+        def create(address):
+            result = SSHSession(address, 'collector', self.hosts, password=password,
+                                port=self.port if port is None else port, settle_time=.005,
+                                connect_timeout=1, command_timeout=1, idle_timeout=.5)
+            self.sessions.append(result)
+            return result
+        return create
+
+    def collector(self, cfg=None, factory=None):
+        result = Collector(cfg or self.config(), self.output, factory or self.factory(), mode='ssh')
+        self.addCleanup(result.close)
+        return result
+
+    async def test_real_ssh_collection_through_sealed_evidence_and_inspector(self):
+        collector = self.collector()
+        report = await asyncio.wait_for(collector.run(), 5)
+        self.assertEqual(report['mode'], 'ssh')
+        self.assertEqual(report['snapshot']['status'], 'complete')
+        self.assertEqual(report['snapshot']['counts']['complete'], 1)
+        self.assertEqual(self.commands, ['show version', 'show ip arp', 'show mac-address',
+                                         'show mac address-table', 'show lldp neighbors detail'])
+        device = report['devices'][0]
+        self.assertEqual(device['fingerprint']['os'], 'iosxe')
+        self.assertEqual(device['fingerprint']['model'], 'C9300-24T')
+        self.assertEqual(len(device['facts']['arp']['rows']), 2)
+        self.assertEqual(len(device['facts']['mac']['rows']), 2)
+        manifest = json.loads((self.output / 'manifest.json').read_text())
+        paths = {v['path'] for v in manifest['files']}
+        for command in device['commands']:
+            for attempt in command['attempts']:
+                raw = (self.output / attempt['raw_path']).read_bytes()
+                self.assertIn(attempt['raw_path'], paths)
+                self.assertEqual(hashlib.sha256(raw).hexdigest(), attempt['sha256'])
+                self.assertIn(attempt['command'].encode(), raw)
+                self.assertNotIn(b'synthetic-only', raw)
+        self.assertTrue(collector.evidence.verify()['ok'])
+        parser = InspectorReport()
+        parser.feed((self.output / 'index.html').read_text())
+        self.assertEqual(parser.report['snapshot']['status'], 'complete')
+        self.assertEqual(parser.report['mode'], 'ssh')
+
+    async def test_authentication_failure_is_not_retried(self):
+        collector = self.collector(self.config(max_attempts=3), self.factory(password='incorrect'))
+        report = await asyncio.wait_for(collector.run(), 5)
+        self.assertEqual(report['snapshot']['status'], 'partial')
+        self.assertEqual(report['snapshot']['counts']['failed'], 1)
+        self.assertEqual(report['devices'][0]['attempt'], 1)
+        self.assertEqual(report['devices'][0]['error'], 'authentication_failed')
+        self.assertEqual(len(self.sessions), 1)
+        self.assertEqual(self.commands, [])
+
+    async def test_refused_connection_retries_only_to_configured_bound(self):
+        # A bound, non-listening loopback socket reserves the port while refusing
+        # TCP connections. No remote host or unroutable address is involved.
+        reservation = socket.socket()
+        reservation.bind(('127.0.0.1', 0))
+        self.addCleanup(reservation.close)
+        port = reservation.getsockname()[1]
+        collector = self.collector(self.config(max_attempts=2), self.factory(port=port))
+        report = await asyncio.wait_for(collector.run(), 5)
+        self.assertEqual(report['snapshot']['status'], 'partial')
+        self.assertEqual(report['snapshot']['counts']['failed'], 1)
+        self.assertEqual(report['devices'][0]['attempt'], 2)
+        self.assertEqual(len(self.sessions), 2)
+        self.assertEqual(self.commands, [])
+        retries = [e for e in report['events'] if e['kind'] == 'device_retry']
+        self.assertEqual(len(retries), 1)
+        self.assertEqual(report['devices'][0]['error'], 'connection_failed')
+
+
+if __name__ == '__main__':
+    unittest.main()
