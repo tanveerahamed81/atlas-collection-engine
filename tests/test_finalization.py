@@ -1,6 +1,7 @@
 """Crash/recovery and refusal cases at the public collector/evidence boundary."""
 from __future__ import annotations
 
+from contextlib import closing
 from copy import deepcopy
 import json
 import os
@@ -38,7 +39,9 @@ class FinalizationRecoveryTests(unittest.IsolatedAsyncioTestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
-        self.root = Path(self.temporary.name) / 'run'
+        # Collector canonicalizes its output path. Match that identity before
+        # path-specific mocks, including Windows short-name temporary paths.
+        self.root = Path(self.temporary.name).resolve() / 'run'
         self.config = Config(('192.0.2.1',), Scope(('192.0.2.0/24',)), concurrency=1)
         self.connections = []
 
@@ -175,37 +178,37 @@ class FinalizationRecoveryTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_changed_accepted_task_projection_is_refused(self):
         await self.initial('seal-intent.json')
-        with sqlite3.connect(self.root / 'state.sqlite3') as connection:
+        with closing(sqlite3.connect(self.root / 'state.sqlite3')) as connection, connection:
             connection.execute('UPDATE tasks SET depth=depth+1')
         self.refused_without_writes('seal_state_projection_mismatch')
 
     async def test_changed_accepted_artifact_mapping_is_refused(self):
         await self.initial('seal-intent.json')
-        with sqlite3.connect(self.root / 'state.sqlite3') as connection:
+        with closing(sqlite3.connect(self.root / 'state.sqlite3')) as connection, connection:
             connection.execute('UPDATE tasks SET artifact=NULL')
         self.refused_without_writes('seal_state_projection_mismatch')
 
     async def test_terminal_snapshot_with_queued_task_is_refused(self):
         await self.initial('seal-intent.json')
-        with sqlite3.connect(self.root / 'state.sqlite3') as connection:
+        with closing(sqlite3.connect(self.root / 'state.sqlite3')) as connection, connection:
             connection.execute("UPDATE tasks SET state='queued'")
         self.refused_without_writes('seal_state_not_terminal')
 
     async def test_running_snapshot_cannot_authorize_recovery(self):
         await self.initial('seal-intent.json')
-        with sqlite3.connect(self.root / 'state.sqlite3') as connection:
+        with closing(sqlite3.connect(self.root / 'state.sqlite3')) as connection, connection:
             connection.execute("UPDATE snapshots SET status='running'")
         self.refused_without_writes('seal_state_not_terminal')
 
     async def test_changed_event_projection_is_refused(self):
         await self.initial('seal-intent.json')
-        with sqlite3.connect(self.root / 'state.sqlite3') as connection:
+        with closing(sqlite3.connect(self.root / 'state.sqlite3')) as connection, connection:
             connection.execute("UPDATE events SET kind='changed' WHERE seq=1")
         self.refused_without_writes('seal_state_projection_mismatch')
 
     async def test_malformed_event_projection_is_a_closed_refusal(self):
         await self.initial('seal-intent.json')
-        with sqlite3.connect(self.root / 'state.sqlite3') as connection:
+        with closing(sqlite3.connect(self.root / 'state.sqlite3')) as connection, connection:
             connection.execute("UPDATE events SET detail='not json' WHERE seq=1")
         self.refused_without_writes('seal_state_projection_invalid')
 
@@ -306,7 +309,8 @@ class FinalizationRecoveryTests(unittest.IsolatedAsyncioTestCase):
                 return SimpleNamespace(st_mode=stat.S_IFIFO, st_size=0)
             return lstat(path)
         before = files(self.root)
-        with patch.object(Path, 'lstat', special), patch('atlas_collector.finalization.os.open') as opened:
+        with patch.object(Path, 'lstat', special), patch('atlas_collector.finalization.os.open',
+                side_effect=AssertionError('Manifest payload must not be opened')) as opened:
             with self.assertRaisesRegex(CollectionError, 'resume_manifest_identity_invalid'):
                 Collector(self.config, self.root, self.factory)
             opened.assert_not_called()
