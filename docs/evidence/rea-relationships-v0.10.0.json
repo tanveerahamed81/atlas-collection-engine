@@ -1,0 +1,2536 @@
+{
+  "schema": "atlas.rea-relationships.v0.10.0",
+  "date": "2026-12-11",
+  "purpose": "Fresh source reconstruction of post-ingestion peer assignment, ambiguity, relationship projection and derived interface classification.",
+  "target_executed": false,
+  "vendor_javascript_executed": false,
+  "sql_executed": false,
+  "tool": {
+    "name": "REA JavaScript application analyzer",
+    "package": "rea-agents",
+    "version": "6.10.1",
+    "transport": "local CLI",
+    "producer_invocations": 1,
+    "unchanged_parent_producers_repeated": 0
+  },
+  "archive": {
+    "sha256": "ed668874d5463ee158de4c19c810e14faff6ef7a4e1c8ce583ef02d20bbf1763",
+    "bytes": 35406091,
+    "members": 19031
+  },
+  "source_index": {
+    "sha256": "175473dd40cadb219e683459bed3abcd9e085e6e1df5b511d70e60ec6f7b9a04",
+    "sources": 16913,
+    "verified_body_bytes": 35456999
+  },
+  "analysis": {
+    "parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+    "summary_evidence_id": "ev_2c6110fed2d89dbc05dfcfa053b9915a495ebf6749a4ac072b62335828c2b064",
+    "artifact_sha256": "acd92941bf3e9407118bc095c04d2021dca71f2d811dedfea3de073609230182",
+    "fresh_selected_files": 15,
+    "fresh_selected_bytes": 120255,
+    "statistics": {
+      "findings": 104,
+      "invalid_utf8_files": 0,
+      "modules": 0,
+      "nested_asar_containers": 0,
+      "parse_failures": 0,
+      "parsed_javascript_files": 15,
+      "relevant_files": 15,
+      "skipped_javascript_files": 0,
+      "text_bytes_read": 120255,
+      "visited_ast_nodes": 4389
+    },
+    "application_graph": {
+      "nodes": 99,
+      "edges": 98,
+      "coverage": {
+        "limits": [],
+        "omitted_count": 0,
+        "status": "complete",
+        "truncated": false
+      }
+    },
+    "semantic_graph": {
+      "nodes": 1474,
+      "relations": 1234,
+      "unknowns": 630,
+      "status": "unknown"
+    },
+    "source_scope": "Complete parsing of the explicitly selected 15-file directory, not complete application or recovery-corpus coverage.",
+    "module_reference_rows": 67,
+    "canonical_source_modules": 15,
+    "all_source_hashes_verified": true,
+    "fresh_item_views": 8,
+    "reused_parent_item_views": 2,
+    "parent_bundles_reused": [
+      "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75"
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "REL100-S01",
+      "path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+      "sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+      "bytes": 15520,
+      "lines": 480,
+      "source_index": 3347,
+      "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+      "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+      "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+      "package": "ipf-backend-extensions-orchestrator",
+      "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts?cb15",
+      "archive_aliases": [
+        {
+          "member": "ipfabric_v20/relationship/original/packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "bytes": 15520,
+          "identical_to_indexed": true
+        }
+      ],
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+      "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+      "rea_item_view_evidence_id": "ev_75ae72f8410b07a205b9de7ddbf05bdc23d73c640d0c028ea0b7d70b9acf5cc5",
+      "rea_item_view_sha256": "bfc85bfd8898e2edd832be5a2e479f0328a482db5b4cac9f4041335b1fef04fb"
+    },
+    {
+      "source_id": "REL100-S02",
+      "path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/taskerVoidCdpAssignDataProvider.ts",
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/taskerVoidCdpAssignDataProvider.ts",
+      "sha256": "4b0cea01b1753a2dfdc7430d7c9a22f72359773ff7fc2762257f891d7a94b02f",
+      "bytes": 809,
+      "lines": 23,
+      "source_index": 3346,
+      "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+      "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+      "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+      "package": "ipf-backend-extensions-orchestrator",
+      "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/taskerVoidCdpAssignDataProvider.ts?f176",
+      "archive_aliases": [
+        {
+          "member": "ipfabric_v20/relationship/original/packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/taskerVoidCdpAssignDataProvider.ts",
+          "sha256": "4b0cea01b1753a2dfdc7430d7c9a22f72359773ff7fc2762257f891d7a94b02f",
+          "bytes": 809,
+          "identical_to_indexed": true
+        }
+      ],
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "rea_source_module_id": "jag_node_49472b15b083992b524c2f0ff3047990bd33b8ddeb50fa38384af7cfef8c2990",
+      "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75"
+    },
+    {
+      "source_id": "REL100-S03",
+      "path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/index.ts",
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/index.ts",
+      "sha256": "5bb40e520f29b8f1edefc92ee1d54c7a4acd7641fb3596f1bd09ba9350c633e4",
+      "bytes": 275,
+      "lines": 7,
+      "source_index": 3348,
+      "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+      "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+      "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+      "package": "ipf-backend-extensions-orchestrator",
+      "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/index.ts?2928",
+      "archive_aliases": [],
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "rea_source_module_id": "jag_node_6c5a5ce365aae4fa500acd966338c31b7d44661cb018192d6d78f5d4fff91623",
+      "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75"
+    },
+    {
+      "source_id": "REL100-S04",
+      "path": "packages/postgres/src/lib/dataProviders/tasker/setCdpMismatchHostname/postgresTaskerSetCdpMismatchHostnameDataProvider.ts",
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/dataProviders/tasker/setCdpMismatchHostname/postgresTaskerSetCdpMismatchHostnameDataProvider.ts",
+      "sha256": "2579da984693ccff0b2d28b13fe790a2303561340c0c6eabc2b30f5dbcf359bc",
+      "bytes": 1355,
+      "lines": 43,
+      "source_index": 3299,
+      "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+      "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+      "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+      "package": "ipf-backend-extensions-orchestrator",
+      "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/dataProviders/tasker/setCdpMismatchHostname/postgresTaskerSetCdpMismatchHostnameDataProvider.ts?e670",
+      "archive_aliases": [
+        {
+          "member": "ipfabric_v20/relationship/original/packages/postgres/src/lib/dataProviders/tasker/setCdpMismatchHostname/postgresTaskerSetCdpMismatchHostnameDataProvider.ts",
+          "sha256": "2579da984693ccff0b2d28b13fe790a2303561340c0c6eabc2b30f5dbcf359bc",
+          "bytes": 1355,
+          "identical_to_indexed": true
+        }
+      ],
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "rea_source_module_id": "jag_node_7d106e7c1936e1b73a548f30ba9d58a84afa2ad1497f7a584e149a91e41f8d49",
+      "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+      "rea_item_view_evidence_id": "ev_aafbf1c42687d3e648d38162b4116ca3e707b613d52de95bc2ff6f582c0fd260",
+      "rea_item_view_sha256": "fbd14ff8d3fba6e58d29af1c18550af2f76e160e5f5facb7ed243a4cd293de0b"
+    },
+    {
+      "source_id": "REL100-S05",
+      "path": "packages/postgres/src/lib/dataProviders/tasker/setCdpVoidDevType/postgresTaskerSetCdpVoidDevTypeDataProvider.ts",
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/dataProviders/tasker/setCdpVoidDevType/postgresTaskerSetCdpVoidDevTypeDataProvider.ts",
+      "sha256": "951471d64aa372aa7191c9a934100219b0a49dbefac8ca47b1f127ea972997b5",
+      "bytes": 1072,
+      "lines": 33,
+      "source_index": 3302,
+      "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+      "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+      "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+      "package": "ipf-backend-extensions-orchestrator",
+      "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/dataProviders/tasker/setCdpVoidDevType/postgresTaskerSetCdpVoidDevTypeDataProvider.ts?2e76",
+      "archive_aliases": [
+        {
+          "member": "ipfabric_v20/relationship/original/packages/postgres/src/lib/dataProviders/tasker/setCdpVoidDevType/postgresTaskerSetCdpVoidDevTypeDataProvider.ts",
+          "sha256": "951471d64aa372aa7191c9a934100219b0a49dbefac8ca47b1f127ea972997b5",
+          "bytes": 1072,
+          "identical_to_indexed": true
+        }
+      ],
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "rea_source_module_id": "jag_node_981ddd66ff57749702f8c74cf0586b528fe294cd71c42a69688f215cc3fcf458",
+      "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+      "rea_item_view_evidence_id": "ev_2bb7ffedd75c6465a4d12d857a88628cb8afe69e93b69c1e5df64bc40cd1ca86",
+      "rea_item_view_sha256": "f3a18b508ba156f6b407af6166f26f940963ffc3d395a5860835bf787e9ff0c8"
+    },
+    {
+      "source_id": "REL100-S06",
+      "path": "packages/postgres/src/lib/dataProviders/tasker/setL2Edge/postgresTaskerSetL2EdgeDataProvider.ts",
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/dataProviders/tasker/setL2Edge/postgresTaskerSetL2EdgeDataProvider.ts",
+      "sha256": "225996728e0c7e556caad386fa9301060b784a1efcf88928593ed393bf5905c0",
+      "bytes": 9882,
+      "lines": 268,
+      "source_index": 3323,
+      "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+      "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+      "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+      "package": "ipf-backend-extensions-orchestrator",
+      "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/dataProviders/tasker/setL2Edge/postgresTaskerSetL2EdgeDataProvider.ts?9bb4",
+      "archive_aliases": [
+        {
+          "member": "ipfabric_v20/relationship/original/packages/postgres/src/lib/dataProviders/tasker/setL2Edge/postgresTaskerSetL2EdgeDataProvider.ts",
+          "sha256": "225996728e0c7e556caad386fa9301060b784a1efcf88928593ed393bf5905c0",
+          "bytes": 9882,
+          "identical_to_indexed": true
+        },
+        {
+          "member": "ipfabric_v19/relationship_worksheet/original/packages/postgres/src/lib/dataProviders/tasker/setL2Edge/postgresTaskerSetL2EdgeDataProvider.ts",
+          "sha256": "225996728e0c7e556caad386fa9301060b784a1efcf88928593ed393bf5905c0",
+          "bytes": 9882,
+          "identical_to_indexed": true
+        },
+        {
+          "member": "ipfabric_v19/relationship_worksheet/source/packages/postgres/src/lib/dataProviders/tasker/setL2Edge/postgresTaskerSetL2EdgeDataProvider.ts",
+          "sha256": "225996728e0c7e556caad386fa9301060b784a1efcf88928593ed393bf5905c0",
+          "bytes": 9882,
+          "identical_to_indexed": true
+        }
+      ],
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "rea_source_module_id": "jag_node_e578787d2687d0a87da458279bf92af779ea47850956af7758b78d384b84a269",
+      "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+      "rea_item_view_evidence_id": "ev_e696ba803bdbb07b0d676a32fa68909a74c1e3ab7f7d280259cc1d8c548b07ff",
+      "rea_item_view_sha256": "270a5d16989d421d3779c88c7f60c81ed6c23adad6670e72b589e5a6d6bef3bd"
+    },
+    {
+      "source_id": "REL100-S07",
+      "path": "packages/postgres/src/lib/dataProviders/tasker/setL2Edge/taskerSetL2EdgeDataProvider.ts",
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/dataProviders/tasker/setL2Edge/taskerSetL2EdgeDataProvider.ts",
+      "sha256": "de323e9cdea46b836078185ad32acc4e394b576984b6fd725eed6e8495579eb8",
+      "bytes": 288,
+      "lines": 8,
+      "source_index": 3322,
+      "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+      "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+      "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+      "package": "ipf-backend-extensions-orchestrator",
+      "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/dataProviders/tasker/setL2Edge/taskerSetL2EdgeDataProvider.ts?e058",
+      "archive_aliases": [],
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "rea_source_module_id": "jag_node_4329a19272f1e4180ab0c7e75ba45224ec9183024b8ddd91aeb01f4013e55069",
+      "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75"
+    },
+    {
+      "source_id": "REL100-S08",
+      "path": "packages/postgres/src/lib/dataProviders/tasker/saveELinks/postgresTaskerSaveELinksDataProvider.ts",
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/dataProviders/tasker/saveELinks/postgresTaskerSaveELinksDataProvider.ts",
+      "sha256": "634b5633303e1630a97153aa59243359c650b75afebd2afb78c1764dd0accd80",
+      "bytes": 20947,
+      "lines": 622,
+      "source_index": 3277,
+      "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+      "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+      "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+      "package": "ipf-backend-extensions-orchestrator",
+      "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/dataProviders/tasker/saveELinks/postgresTaskerSaveELinksDataProvider.ts?3079",
+      "archive_aliases": [],
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "rea_source_module_id": "jag_node_185f70612285fa5b0dcd26a29edad2470fcad38cf99bb41ed010b22db5f5e1ce",
+      "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+      "rea_item_view_evidence_id": "ev_03f2822cff7c7e6d48abaa494686d7a3d494074ed428bf3a9570d83bd34d0e7b",
+      "rea_item_view_sha256": "6aba8bfbc6d1c219f7c706b6d21a69e589e73533dbc38eb2eea1925f2dbd76fa"
+    },
+    {
+      "source_id": "REL100-S09",
+      "path": "packages/postgres/src/lib/dataProviders/tasker/saveELinks/taskerSaveELinksDataProvider.ts",
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/dataProviders/tasker/saveELinks/taskerSaveELinksDataProvider.ts",
+      "sha256": "e2fe0e75d599e34c618235e44e5b7a0ab6f8f4e46bbdbc75da312a8f92d311df",
+      "bytes": 418,
+      "lines": 8,
+      "source_index": 3276,
+      "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+      "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+      "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+      "package": "ipf-backend-extensions-orchestrator",
+      "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/dataProviders/tasker/saveELinks/taskerSaveELinksDataProvider.ts?3644",
+      "archive_aliases": [],
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "rea_source_module_id": "jag_node_afe51ae9819c90ae4f392c91ce5e26f205551395deb300677d2609dd2dde7210",
+      "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75"
+    },
+    {
+      "source_id": "REL100-S10",
+      "path": "packages/postgres/src/lib/dataProviders/tasker/saveGraphElements/postgresTaskerSaveGraphElementsDataProvider.ts",
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/dataProviders/tasker/saveGraphElements/postgresTaskerSaveGraphElementsDataProvider.ts",
+      "sha256": "b2eda5b785aa08c64940088bbbac1db84d8162cb377e6cb02208382669e17e11",
+      "bytes": 56193,
+      "lines": 1651,
+      "source_index": 3283,
+      "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+      "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+      "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+      "package": "ipf-backend-extensions-orchestrator",
+      "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/dataProviders/tasker/saveGraphElements/postgresTaskerSaveGraphElementsDataProvider.ts?6466",
+      "archive_aliases": [],
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "rea_source_module_id": "jag_node_5371af37e9f0ac75ba951a4f0955a1791c8ebbcb9705186f5cbca75c35f5ee00",
+      "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+      "rea_item_view_evidence_id": "ev_a158507e2717f11efaf5096c5cd4579d0cb7ea1ed32afc403e97e2cb5e777afb",
+      "rea_item_view_sha256": "79426fdaa8a1583d85371851964760585b6b43072ee8e68fe6120ec53d0d8649"
+    },
+    {
+      "source_id": "REL100-S11",
+      "path": "packages/postgres/src/lib/dataProviders/tasker/saveGraphElements/taskerSaveGraphElementsDataProvider.ts",
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/dataProviders/tasker/saveGraphElements/taskerSaveGraphElementsDataProvider.ts",
+      "sha256": "da0d8c02379c1c462252bef89eac770e6d0724ff068ee2a2aa48d0e787116f30",
+      "bytes": 2704,
+      "lines": 74,
+      "source_index": 3282,
+      "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+      "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+      "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+      "package": "ipf-backend-extensions-orchestrator",
+      "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/dataProviders/tasker/saveGraphElements/taskerSaveGraphElementsDataProvider.ts?d266",
+      "archive_aliases": [],
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "rea_source_module_id": "jag_node_27b67ceb98b345ed95d84396ea40096dba865825b7064ea0b3626517bf82ef6c",
+      "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75"
+    },
+    {
+      "source_id": "REL100-S12",
+      "path": "packages/postgres/src/lib/models/postgres/eCdp.ts",
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/models/postgres/eCdp.ts",
+      "sha256": "83e9a5ac61386e43deb4231b22be4abd6de1997e8d5bf07f99806a31beecfe1e",
+      "bytes": 1761,
+      "lines": 69,
+      "source_index": 2881,
+      "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+      "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+      "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+      "package": "ipf-backend-extensions-orchestrator",
+      "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/models/postgres/eCdp.ts?b81c",
+      "archive_aliases": [
+        {
+          "member": "ipfabric_v20/relationship/original/packages/postgres/src/lib/models/postgres/eCdp.ts",
+          "sha256": "83e9a5ac61386e43deb4231b22be4abd6de1997e8d5bf07f99806a31beecfe1e",
+          "bytes": 1761,
+          "identical_to_indexed": true
+        }
+      ],
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "rea_source_module_id": "jag_node_b3e5a6bc432def9e295c0391b02fdcd09fc28c878f876e12eb21723081a015ae",
+      "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+      "rea_item_view_evidence_id": "ev_9c446a42b7cf155a01d850e5f05e3cec3eafe32b164c71a6eceb68d6d9603668",
+      "rea_item_view_sha256": "0709795ddf9b624e1f99bb6e58166ff2385acbb410a932ea4ea2db0eb172a8bf"
+    },
+    {
+      "source_id": "REL100-S13",
+      "path": "packages/postgres/src/lib/models/postgres/eLink.ts",
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/models/postgres/eLink.ts",
+      "sha256": "5e81b8eeb225e423464deb7daa610e8eb5acb0c1a2302257962de6d61100b26d",
+      "bytes": 1237,
+      "lines": 56,
+      "source_index": 2905,
+      "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+      "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+      "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+      "package": "ipf-backend-extensions-orchestrator",
+      "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/models/postgres/eLink.ts?7a8a",
+      "archive_aliases": [],
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "rea_source_module_id": "jag_node_599fe28abe02b0c8d0cb680b68cffc48c1ac8aabab9b9b516132d5005fcf3fa8",
+      "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75"
+    },
+    {
+      "source_id": "REL100-S14",
+      "path": "packages/postgres/src/lib/models/postgres/vIntL2.ts",
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/models/postgres/vIntL2.ts",
+      "sha256": "014c26277bceb922ef915119c58a8bf7e368f1c53c8cc7200ce2f2d65db1b8a5",
+      "bytes": 3227,
+      "lines": 138,
+      "source_index": 3024,
+      "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+      "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+      "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+      "package": "ipf-backend-extensions-orchestrator",
+      "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/models/postgres/vIntL2.ts?7c9d",
+      "archive_aliases": [
+        {
+          "member": "ipfabric_v20/relationship/original/packages/postgres/src/lib/models/postgres/vIntL2.ts",
+          "sha256": "014c26277bceb922ef915119c58a8bf7e368f1c53c8cc7200ce2f2d65db1b8a5",
+          "bytes": 3227,
+          "identical_to_indexed": true
+        }
+      ],
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "rea_source_module_id": "jag_node_872131ea1f996f05942194a47e8cad56114700876a3e1f3b86a6433586613e60",
+      "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75"
+    },
+    {
+      "source_id": "REL100-S15",
+      "path": "packages/postgres/src/lib/models/postgres/vDevice.ts",
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/models/postgres/vDevice.ts",
+      "sha256": "f1a6df00d5781baa574fe98564f10573c2a56acfcccfd96ca681ce20b94caa1c",
+      "bytes": 4567,
+      "lines": 189,
+      "source_index": 2995,
+      "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+      "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+      "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+      "package": "ipf-backend-extensions-orchestrator",
+      "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/models/postgres/vDevice.ts?890e",
+      "archive_aliases": [
+        {
+          "member": "ipfabric_v20/relationship/original/packages/postgres/src/lib/models/postgres/vDevice.ts",
+          "sha256": "f1a6df00d5781baa574fe98564f10573c2a56acfcccfd96ca681ce20b94caa1c",
+          "bytes": 4567,
+          "identical_to_indexed": true
+        }
+      ],
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "rea_source_module_id": "jag_node_cc1e31ba7cab312c1ceaa8473396def52a2d5a617ccf5986c487050f4cd5aa64",
+      "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+      "rea_item_view_evidence_id": "ev_f3ec2c824c89a616ef89b79fc2c073b12582460dba93817500a7f40fefdd0b62",
+      "rea_item_view_sha256": "4d86115cd4a1e3f7e792d7feef3bd706006696ed546d76a5f9d9737c78e8dd3d"
+    },
+    {
+      "source_id": "REL100-R01",
+      "path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveNeighbors.ts",
+      "archive_member": "baseline_v9/original-sources/packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveNeighbors.ts",
+      "sha256": "6ac56c3421e9799e8ce6b77b70284fa2be6e3de0fa4d8ad94cf02351ffda4109",
+      "bytes": 1435,
+      "source_index": 16599,
+      "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "package": "ipf-discovery",
+      "rea_source_module_id": "jag_node_0d05c11447ac9b9db0990434adcc4c4f2301293c308c7d28d7f355d84a0fdcb7",
+      "rea_parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "analysis_reused": true,
+      "rea_item_view_evidence_id": "ev_936d078c674b5dda91ef71007e50ae7795b5c8c45c4c64ff0be934972a5ea2c4",
+      "rea_item_view_sha256": "d8a1b73aac8eafb44832c800e4f3199b0e61f6472bf88152415579b6d00406ff",
+      "lines": 59
+    },
+    {
+      "source_id": "REL100-R02",
+      "path": "packages/postgres/src/lib/dataProviders/updater/postgresUpdaterDataProvider.ts",
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/dataProviders/updater/postgresUpdaterDataProvider.ts",
+      "sha256": "f9de8b9be2961261d9b61380c97d902b2e050195fe2c204bba0d5eb0bf8f974b",
+      "bytes": 23218,
+      "source_index": 3356,
+      "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+      "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+      "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+      "package": "ipf-backend-extensions-orchestrator",
+      "rea_source_module_id": "jag_node_e76cb494380b0bcdf59829ad3d0997acfa421490b52fde5142d2064e6807472a",
+      "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "analysis_reused": true,
+      "rea_item_view_evidence_id": "ev_cd7d113d9109878580a881eb1cd6d24ad9b1d10336a2b4db3125a8f6cef3aa59",
+      "rea_item_view_sha256": "3a968dd4fe21312ec069106f528c9cdc7cd30b9a7a857ce704616221bc5073ae",
+      "lines": 765
+    }
+  ],
+  "exact_module_views": [
+    {
+      "source_id": "REL100-S01",
+      "path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+      "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+      "parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+      "source_module_node_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+      "view_evidence_id": "ev_75ae72f8410b07a205b9de7ddbf05bdc23d73c640d0c028ea0b7d70b9acf5cc5",
+      "returncode": 0,
+      "request_sha256": "6d814fda99618576c4d72154fd08b91d5f5913b752371361b4fb90ce598b100b",
+      "view_sha256": "bfc85bfd8898e2edd832be5a2e479f0328a482db5b4cac9f4041335b1fef04fb",
+      "view_bytes": 11198
+    },
+    {
+      "source_id": "REL100-S04",
+      "path": "packages/postgres/src/lib/dataProviders/tasker/setCdpMismatchHostname/postgresTaskerSetCdpMismatchHostnameDataProvider.ts",
+      "source_sha256": "2579da984693ccff0b2d28b13fe790a2303561340c0c6eabc2b30f5dbcf359bc",
+      "parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+      "source_module_node_id": "jag_node_7d106e7c1936e1b73a548f30ba9d58a84afa2ad1497f7a584e149a91e41f8d49",
+      "view_evidence_id": "ev_aafbf1c42687d3e648d38162b4116ca3e707b613d52de95bc2ff6f582c0fd260",
+      "returncode": 0,
+      "request_sha256": "9056c9afd48801fe2b418214ba1f8dec055ac665183fcfa8b920f71d9d1f1571",
+      "view_sha256": "fbd14ff8d3fba6e58d29af1c18550af2f76e160e5f5facb7ed243a4cd293de0b",
+      "view_bytes": 11358
+    },
+    {
+      "source_id": "REL100-S05",
+      "path": "packages/postgres/src/lib/dataProviders/tasker/setCdpVoidDevType/postgresTaskerSetCdpVoidDevTypeDataProvider.ts",
+      "source_sha256": "951471d64aa372aa7191c9a934100219b0a49dbefac8ca47b1f127ea972997b5",
+      "parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+      "source_module_node_id": "jag_node_981ddd66ff57749702f8c74cf0586b528fe294cd71c42a69688f215cc3fcf458",
+      "view_evidence_id": "ev_2bb7ffedd75c6465a4d12d857a88628cb8afe69e93b69c1e5df64bc40cd1ca86",
+      "returncode": 0,
+      "request_sha256": "bcdbadf66e512cd5164f6ce5d73635d0e994e6da30953140868b3e0dea1e2aa0",
+      "view_sha256": "f3a18b508ba156f6b407af6166f26f940963ffc3d395a5860835bf787e9ff0c8",
+      "view_bytes": 11268
+    },
+    {
+      "source_id": "REL100-S06",
+      "path": "packages/postgres/src/lib/dataProviders/tasker/setL2Edge/postgresTaskerSetL2EdgeDataProvider.ts",
+      "source_sha256": "225996728e0c7e556caad386fa9301060b784a1efcf88928593ed393bf5905c0",
+      "parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+      "source_module_node_id": "jag_node_e578787d2687d0a87da458279bf92af779ea47850956af7758b78d384b84a269",
+      "view_evidence_id": "ev_e696ba803bdbb07b0d676a32fa68909a74c1e3ab7f7d280259cc1d8c548b07ff",
+      "returncode": 0,
+      "request_sha256": "f1363b7175bace5d0b91e50219a6763ce5e57b0302110ac212e4b3c026b55422",
+      "view_sha256": "270a5d16989d421d3779c88c7f60c81ed6c23adad6670e72b589e5a6d6bef3bd",
+      "view_bytes": 11126
+    },
+    {
+      "source_id": "REL100-S08",
+      "path": "packages/postgres/src/lib/dataProviders/tasker/saveELinks/postgresTaskerSaveELinksDataProvider.ts",
+      "source_sha256": "634b5633303e1630a97153aa59243359c650b75afebd2afb78c1764dd0accd80",
+      "parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+      "source_module_node_id": "jag_node_185f70612285fa5b0dcd26a29edad2470fcad38cf99bb41ed010b22db5f5e1ce",
+      "view_evidence_id": "ev_03f2822cff7c7e6d48abaa494686d7a3d494074ed428bf3a9570d83bd34d0e7b",
+      "returncode": 0,
+      "request_sha256": "a2178d7d5adc9c5837819723f87255632eb5d91c92f3e48ff9b33e8b9ddbbff3",
+      "view_sha256": "6aba8bfbc6d1c219f7c706b6d21a69e589e73533dbc38eb2eea1925f2dbd76fa",
+      "view_bytes": 11144
+    },
+    {
+      "source_id": "REL100-S10",
+      "path": "packages/postgres/src/lib/dataProviders/tasker/saveGraphElements/postgresTaskerSaveGraphElementsDataProvider.ts",
+      "source_sha256": "b2eda5b785aa08c64940088bbbac1db84d8162cb377e6cb02208382669e17e11",
+      "parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+      "source_module_node_id": "jag_node_5371af37e9f0ac75ba951a4f0955a1791c8ebbcb9705186f5cbca75c35f5ee00",
+      "view_evidence_id": "ev_a158507e2717f11efaf5096c5cd4579d0cb7ea1ed32afc403e97e2cb5e777afb",
+      "returncode": 0,
+      "request_sha256": "93023c515f6dad9a15556401f1dbe9ef702591edb59b2dcc577fbebbde87c97f",
+      "view_sha256": "79426fdaa8a1583d85371851964760585b6b43072ee8e68fe6120ec53d0d8649",
+      "view_bytes": 11272
+    },
+    {
+      "source_id": "REL100-S12",
+      "path": "packages/postgres/src/lib/models/postgres/eCdp.ts",
+      "source_sha256": "83e9a5ac61386e43deb4231b22be4abd6de1997e8d5bf07f99806a31beecfe1e",
+      "parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+      "source_module_node_id": "jag_node_b3e5a6bc432def9e295c0391b02fdcd09fc28c878f876e12eb21723081a015ae",
+      "view_evidence_id": "ev_9c446a42b7cf155a01d850e5f05e3cec3eafe32b164c71a6eceb68d6d9603668",
+      "returncode": 0,
+      "request_sha256": "b046a160d146c3f5906fa1f096746a3f573ba34ee597ce1e33ef8b6cc261e758",
+      "view_sha256": "0709795ddf9b624e1f99bb6e58166ff2385acbb410a932ea4ea2db0eb172a8bf",
+      "view_bytes": 10710
+    },
+    {
+      "source_id": "REL100-S15",
+      "path": "packages/postgres/src/lib/models/postgres/vDevice.ts",
+      "source_sha256": "f1a6df00d5781baa574fe98564f10573c2a56acfcccfd96ca681ce20b94caa1c",
+      "parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+      "source_module_node_id": "jag_node_cc1e31ba7cab312c1ceaa8473396def52a2d5a617ccf5986c487050f4cd5aa64",
+      "view_evidence_id": "ev_f3ec2c824c89a616ef89b79fc2c073b12582460dba93817500a7f40fefdd0b62",
+      "returncode": 0,
+      "request_sha256": "cfaeb0cfac6e136c39e68f3de9b12285d05ff93464e1abcf79b8f5cb8e059e78",
+      "view_sha256": "4d86115cd4a1e3f7e792d7feef3bd706006696ed546d76a5f9d9737c78e8dd3d",
+      "view_bytes": 10746
+    },
+    {
+      "source_id": "REL100-R01",
+      "path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveNeighbors.ts",
+      "source_sha256": "6ac56c3421e9799e8ce6b77b70284fa2be6e3de0fa4d8ad94cf02351ffda4109",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "source_module_node_id": "jag_node_0d05c11447ac9b9db0990434adcc4c4f2301293c308c7d28d7f355d84a0fdcb7",
+      "view_evidence_id": "ev_936d078c674b5dda91ef71007e50ae7795b5c8c45c4c64ff0be934972a5ea2c4",
+      "returncode": 0,
+      "request_sha256": "4af9ef91ea044f143546265c75a38982efcba4c43a9adf9fd01f8750366c1d14",
+      "view_sha256": "d8a1b73aac8eafb44832c800e4f3199b0e61f6472bf88152415579b6d00406ff",
+      "view_bytes": 11396
+    },
+    {
+      "source_id": "REL100-R02",
+      "path": "packages/postgres/src/lib/dataProviders/updater/postgresUpdaterDataProvider.ts",
+      "source_sha256": "f9de8b9be2961261d9b61380c97d902b2e050195fe2c204bba0d5eb0bf8f974b",
+      "parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+      "source_module_node_id": "jag_node_e76cb494380b0bcdf59829ad3d0997acfa421490b52fde5142d2064e6807472a",
+      "view_evidence_id": "ev_cd7d113d9109878580a881eb1cd6d24ad9b1d10336a2b4db3125a8f6cef3aa59",
+      "returncode": 0,
+      "request_sha256": "7b6d82acd913abf34edf49908ee7f39c76f8667cfc047264c2db144e64a9fecf",
+      "view_sha256": "3a968dd4fe21312ec069106f528c9cdc7cd30b9a7a857ce704616221bc5073ae",
+      "view_bytes": 11303
+    }
+  ],
+  "searches": [
+    {
+      "schema": "atlas.rea-relationships.source-search.v0.10.0",
+      "archive_sha256": "ed668874d5463ee158de4c19c810e14faff6ef7a4e1c8ce583ef02d20bbf1763",
+      "archive_members": 19031,
+      "source_count": 16913,
+      "mismatches": [],
+      "terms": [
+        "voidCdpAssign",
+        "establishNonDuplicateNeighborsIpv4",
+        "establishNeighborshipOnlyL2",
+        "setCdpMismatchHostname",
+        "setCdpVoidDevType",
+        "setL2Edge",
+        "l2Void",
+        "getVoidVertex"
+      ],
+      "matching_sources": {
+        "voidCdpAssign": [
+          {
+            "path": "packages/postgres/src/lib/dataProviders/index.ts",
+            "lines": [
+              188
+            ]
+          }
+        ],
+        "establishNonDuplicateNeighborsIpv4": [
+          {
+            "path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+            "lines": [
+              71,
+              74
+            ]
+          },
+          {
+            "path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/taskerVoidCdpAssignDataProvider.ts",
+            "lines": [
+              7
+            ]
+          }
+        ],
+        "establishNeighborshipOnlyL2": [
+          {
+            "path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+            "lines": [
+              304,
+              313,
+              399,
+              409
+            ]
+          },
+          {
+            "path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/taskerVoidCdpAssignDataProvider.ts",
+            "lines": [
+              19,
+              20
+            ]
+          }
+        ],
+        "setCdpMismatchHostname": [
+          {
+            "path": "packages/postgres/src/lib/dataProviders/index.ts",
+            "lines": [
+              124
+            ]
+          },
+          {
+            "path": "packages/postgres/src/lib/dataProviders/tasker/setCdpMismatchHostname/postgresTaskerSetCdpMismatchHostnameDataProvider.ts",
+            "lines": [
+              14,
+              17
+            ]
+          },
+          {
+            "path": "packages/postgres/src/lib/dataProviders/tasker/setCdpMismatchHostname/taskerSetCdpMismatchHostnameDataProvider.ts",
+            "lines": [
+              4
+            ]
+          }
+        ],
+        "setCdpVoidDevType": [
+          {
+            "path": "packages/postgres/src/lib/dataProviders/index.ts",
+            "lines": [
+              128
+            ]
+          },
+          {
+            "path": "packages/postgres/src/lib/dataProviders/tasker/setCdpVoidDevType/postgresTaskerSetCdpVoidDevTypeDataProvider.ts",
+            "lines": [
+              14,
+              18
+            ]
+          },
+          {
+            "path": "packages/postgres/src/lib/dataProviders/tasker/setCdpVoidDevType/taskerSetCdpVoidDevTypeDataProvider.ts",
+            "lines": [
+              4
+            ]
+          }
+        ],
+        "setL2Edge": [
+          {
+            "path": "packages/postgres/src/lib/dataProviders/index.ts",
+            "lines": [
+              156
+            ]
+          },
+          {
+            "path": "packages/postgres/src/lib/dataProviders/tasker/setL2Edge/postgresTaskerSetL2EdgeDataProvider.ts",
+            "lines": [
+              19,
+              38
+            ]
+          },
+          {
+            "path": "packages/postgres/src/lib/dataProviders/tasker/setL2Edge/taskerSetL2EdgeDataProvider.ts",
+            "lines": [
+              4
+            ]
+          }
+        ],
+        "l2Void": [
+          {
+            "path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveNeighbors.ts",
+            "lines": [
+              24,
+              35,
+              54
+            ]
+          }
+        ],
+        "getVoidVertex": [
+          {
+            "path": "packages/postgres/src/lib/dataProviders/updater/postgresUpdaterDataProvider.ts",
+            "lines": [
+              755
+            ]
+          },
+          {
+            "path": "packages/postgres/src/lib/dataProviders/updater/updaterDataProvider.ts",
+            "lines": [
+              114
+            ]
+          }
+        ]
+      },
+      "file": "rea-v100/relationships/source-search.json",
+      "sha256": "da675068075ce83ef4088753ac759709da6d22c1a896b2b30e0093c2346db3b4",
+      "bytes": 3717,
+      "receipt_bytes": 3717,
+      "indexed_source_bytes": 35456999
+    },
+    {
+      "schema": "atlas.rea-relationships.graph-caller-search.v0.10.0",
+      "terms": [
+        "getXdpEdges",
+        "createELinksFromECdp",
+        "setMacAddressesFromParentInterfaces",
+        "get_graph_edge_hash",
+        "edge_links_ecdp",
+        "SaveGraphElementsTypes"
+      ],
+      "source_count": 16913,
+      "mismatches": [],
+      "matching_sources": {
+        "getXdpEdges": [
+          {
+            "path": "packages/postgres/src/lib/dataProviders/tasker/saveGraphElements/postgresTaskerSaveGraphElementsDataProvider.ts",
+            "lines": [
+              639,
+              642
+            ]
+          },
+          {
+            "path": "packages/postgres/src/lib/dataProviders/tasker/saveGraphElements/taskerSaveGraphElementsDataProvider.ts",
+            "lines": [
+              15
+            ]
+          }
+        ],
+        "createELinksFromECdp": [
+          {
+            "path": "packages/postgres/src/lib/dataProviders/tasker/saveELinks/postgresTaskerSaveELinksDataProvider.ts",
+            "lines": [
+              13,
+              16
+            ]
+          },
+          {
+            "path": "packages/postgres/src/lib/dataProviders/tasker/saveELinks/taskerSaveELinksDataProvider.ts",
+            "lines": [
+              4
+            ]
+          }
+        ],
+        "setMacAddressesFromParentInterfaces": [
+          {
+            "path": "packages/postgres/src/lib/dataProviders/tasker/setL2Edge/postgresTaskerSetL2EdgeDataProvider.ts",
+            "lines": [
+              238
+            ]
+          },
+          {
+            "path": "packages/postgres/src/lib/dataProviders/tasker/setL2Edge/taskerSetL2EdgeDataProvider.ts",
+            "lines": [
+              5
+            ]
+          }
+        ],
+        "get_graph_edge_hash": [
+          {
+            "path": "packages/postgres/src/lib/dataProviders/tasker/saveGraphElements/postgresTaskerSaveGraphElementsDataProvider.ts",
+            "lines": [
+              34,
+              39,
+              133,
+              138,
+              222,
+              227,
+              327,
+              332,
+              338,
+              450,
+              455,
+              557,
+              571,
+              652,
+              657,
+              722,
+              730,
+              811,
+              816,
+              861,
+              866,
+              1294,
+              1354,
+              1409,
+              1539,
+              1540,
+              1570,
+              1571,
+              1590,
+              1591,
+              1622,
+              1623,
+              1639,
+              1640
+            ]
+          }
+        ],
+        "edge_links_ecdp": [
+          {
+            "path": "packages/postgres/src/lib/dataProviders/tasker/saveELinks/postgresTaskerSaveELinksDataProvider.ts",
+            "lines": [
+              58,
+              68
+            ]
+          }
+        ],
+        "SaveGraphElementsTypes": [
+          {
+            "path": "packages/postgres/src/lib/dataProviders/tasker/saveGraphElements/postgresTaskerSaveGraphElementsDataProvider.ts",
+            "lines": [
+              9
+            ]
+          },
+          {
+            "path": "packages/postgres/src/lib/dataProviders/tasker/saveGraphElements/taskerSaveGraphElementsDataProvider.ts",
+            "lines": [
+              6
+            ]
+          }
+        ]
+      },
+      "archive_members": 19031,
+      "archive_matching_member_names": {
+        "SaveGraphElementsTypes": [],
+        "get_graph_edge_hash": [],
+        "edge_links_ecdp": []
+      },
+      "file": "rea-v100/relationships/graph-caller-search.json",
+      "sha256": "caaced231c856ae0af362bf945277733e43b080caff630113079284db09768ea",
+      "bytes": 3079,
+      "receipt_bytes": 3079,
+      "indexed_source_bytes": 35456999
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "REL100-C01",
+      "classification": "observed",
+      "claim": "The reused neighbor writer resolves the local interface by supplied name and device, then copies the supplied l2Void._id to _to and bulk inserts the records.",
+      "anchors": [
+        {
+          "source_id": "REL100-R01",
+          "source_path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveNeighbors.ts",
+          "source_sha256": "6ac56c3421e9799e8ce6b77b70284fa2be6e3de0fa4d8ad94cf02351ffda4109",
+          "start_line": 7,
+          "end_line": 11,
+          "byte_range": [
+            218,
+            387
+          ],
+          "slice_sha256": "fc6bb4972f6271054735a7d63e15b0ac5f4299792602d1f1b98f4b5ca34dc82b",
+          "rea_parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+          "rea_source_module_id": "jag_node_0d05c11447ac9b9db0990434adcc4c4f2301293c308c7d28d7f355d84a0fdcb7",
+          "rea_item_view_evidence_id": "ev_936d078c674b5dda91ef71007e50ae7795b5c8c45c4c64ff0be934972a5ea2c4"
+        },
+        {
+          "source_id": "REL100-R01",
+          "source_path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveNeighbors.ts",
+          "source_sha256": "6ac56c3421e9799e8ce6b77b70284fa2be6e3de0fa4d8ad94cf02351ffda4109",
+          "start_line": 30,
+          "end_line": 58,
+          "byte_range": [
+            690,
+            1433
+          ],
+          "slice_sha256": "def11ab6c3ba8b641fbb2e548cda89dfd3f40c10aeca52db99ac5ce4576523bd",
+          "rea_parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+          "rea_source_module_id": "jag_node_0d05c11447ac9b9db0990434adcc4c4f2301293c308c7d28d7f355d84a0fdcb7",
+          "rea_item_view_evidence_id": "ev_936d078c674b5dda91ef71007e50ae7795b5c8c45c4c64ff0be934972a5ea2c4"
+        }
+      ]
+    },
+    {
+      "claim_id": "REL100-C02",
+      "classification": "observed",
+      "claim": "The reused indexed updater provider getVoidVertex returns an object with null _id, null _key and void=true.",
+      "anchors": [
+        {
+          "source_id": "REL100-R02",
+          "source_path": "packages/postgres/src/lib/dataProviders/updater/postgresUpdaterDataProvider.ts",
+          "source_sha256": "f9de8b9be2961261d9b61380c97d902b2e050195fe2c204bba0d5eb0bf8f974b",
+          "start_line": 754,
+          "end_line": 764,
+          "byte_range": [
+            22767,
+            23216
+          ],
+          "slice_sha256": "b6b1f6f918d42b7681e97d2a1ec17e732cd10c00a3caf1fd7aeb226e27222eb0",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_e76cb494380b0bcdf59829ad3d0997acfa421490b52fde5142d2064e6807472a",
+          "rea_item_view_evidence_id": "ev_cd7d113d9109878580a881eb1cd6d24ad9b1d10336a2b4db3125a8f6cef3aa59"
+        }
+      ],
+      "boundary": "The current indexed corpus does not contain a caller binding this object to saveNeighbors parameters. The consumer chapter treats separate historical emitted wiring at its own provenance tier."
+    },
+    {
+      "claim_id": "REL100-C03",
+      "classification": "observed",
+      "claim": "The eCdp model declares a nullable target and separate advertised identity, destination port, address, protocol and network-device fields. These model declarations are not deployed DDL.",
+      "anchors": [
+        {
+          "source_id": "REL100-S12",
+          "source_path": "packages/postgres/src/lib/models/postgres/eCdp.ts",
+          "source_sha256": "83e9a5ac61386e43deb4231b22be4abd6de1997e8d5bf07f99806a31beecfe1e",
+          "start_line": 9,
+          "end_line": 61,
+          "byte_range": [
+            290,
+            1496
+          ],
+          "slice_sha256": "f86fd38ad4513fcd1c9670b8e1251d9e7870e76c63ed489edf9a91b99f0fc7db",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_b3e5a6bc432def9e295c0391b02fdcd09fc28c878f876e12eb21723081a015ae",
+          "rea_item_view_evidence_id": "ev_9c446a42b7cf155a01d850e5f05e3cec3eafe32b164c71a6eceb68d6d9603668"
+        }
+      ]
+    },
+    {
+      "claim_id": "REL100-C04",
+      "classification": "observed",
+      "claim": "The seven selected peer-assignment SQL methods select null _to rows for a supplied snapshot and set _to, netDev=true, and dstIntL2Name when a candidate group survives.",
+      "anchors": [
+        {
+          "source_id": "REL100-S01",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 14,
+          "end_line": 68,
+          "byte_range": [
+            443,
+            2096
+          ],
+          "slice_sha256": "0901029998b98eb4767e3bf147bb5f86030a5bce1c53792d9edcd2c11022b099",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_item_view_evidence_id": "ev_75ae72f8410b07a205b9de7ddbf05bdc23d73c640d0c028ea0b7d70b9acf5cc5"
+        },
+        {
+          "source_id": "REL100-S01",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 71,
+          "end_line": 181,
+          "byte_range": [
+            2101,
+            5927
+          ],
+          "slice_sha256": "a0eb6280bbe67b16b4088bf9a7c5dd9a6a50d9339fc6417c732514152bfc76af",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_item_view_evidence_id": "ev_75ae72f8410b07a205b9de7ddbf05bdc23d73c640d0c028ea0b7d70b9acf5cc5"
+        },
+        {
+          "source_id": "REL100-S01",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 184,
+          "end_line": 301,
+          "byte_range": [
+            5932,
+            9978
+          ],
+          "slice_sha256": "df386072c50ad2c0e607fdfee93e2dd27c251b27b7aa67e1c6d31b22e77223c0",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_item_view_evidence_id": "ev_75ae72f8410b07a205b9de7ddbf05bdc23d73c640d0c028ea0b7d70b9acf5cc5"
+        },
+        {
+          "source_id": "REL100-S01",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 304,
+          "end_line": 383,
+          "byte_range": [
+            9983,
+            12402
+          ],
+          "slice_sha256": "4bb89a725ebdf028c79827d9e28b652b6a67b07fbe368fc333cb8bd30daec0a0",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_item_view_evidence_id": "ev_75ae72f8410b07a205b9de7ddbf05bdc23d73c640d0c028ea0b7d70b9acf5cc5"
+        },
+        {
+          "source_id": "REL100-S01",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 399,
+          "end_line": 478,
+          "byte_range": [
+            12991,
+            15514
+          ],
+          "slice_sha256": "b269fa49bd9b28725fd874dde94a3040ab3af68ecbdbb74adf3f9829563d3e3a",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_item_view_evidence_id": "ev_75ae72f8410b07a205b9de7ddbf05bdc23d73c640d0c028ea0b7d70b9acf5cc5"
+        }
+      ],
+      "boundary": "The methods are callable bodies; their runtime invocation, sequence, transaction, success and affected-row counts are unobserved."
+    },
+    {
+      "claim_id": "REL100-C05",
+      "classification": "observed",
+      "claim": "The destination-port-address method joins chassis identity to device xdpIdList, destination port to the host address of an L3 address row, and an eligible L2 name to either the reported destination name or matching L3 name. It restricts port subtypes and includes an IPv4-shaped pattern.",
+      "anchors": [
+        {
+          "source_id": "REL100-S01",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 14,
+          "end_line": 68,
+          "byte_range": [
+            443,
+            2096
+          ],
+          "slice_sha256": "0901029998b98eb4767e3bf147bb5f86030a5bce1c53792d9edcd2c11022b099",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_item_view_evidence_id": "ev_75ae72f8410b07a205b9de7ddbf05bdc23d73c640d0c028ea0b7d70b9acf5cc5"
+        }
+      ],
+      "boundary": "The source regex is not a substitute for independently recovered database address validation."
+    },
+    {
+      "claim_id": "REL100-C06",
+      "classification": "observed",
+      "claim": "The nonduplicate IPv4 method uses neighbor-address entries, L3 ipList membership, a device-L3 edge, chassis membership, exact eligible destination interface name, and one counted distinct serial after filtering.",
+      "anchors": [
+        {
+          "source_id": "REL100-S01",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 71,
+          "end_line": 126,
+          "byte_range": [
+            2101,
+            4035
+          ],
+          "slice_sha256": "eb31c3a60dc06f6ea4428c2dccf06edb87f861a424498c54b1f5b0589df1e0c4",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_item_view_evidence_id": "ev_75ae72f8410b07a205b9de7ddbf05bdc23d73c640d0c028ea0b7d70b9acf5cc5"
+        }
+      ]
+    },
+    {
+      "claim_id": "REL100-C07",
+      "classification": "observed",
+      "claim": "The nonduplicate IPv6 method uses neighbor IPv6 JSON entries and L3 ipv6List membership with device/interface/state/serial gates, but contains no corresponding chassis-membership predicate.",
+      "anchors": [
+        {
+          "source_id": "REL100-S01",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 128,
+          "end_line": 182,
+          "byte_range": [
+            4036,
+            5931
+          ],
+          "slice_sha256": "d14b70a26886b5dce87b86c62f8e2f47bfd83d5ae926badec126eb7e7b45ec89",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_item_view_evidence_id": "ev_75ae72f8410b07a205b9de7ddbf05bdc23d73c640d0c028ea0b7d70b9acf5cc5"
+        }
+      ],
+      "boundary": "This is an exact difference between these two methods, not a universal statement about all IPv4 and IPv6 processing."
+    },
+    {
+      "claim_id": "REL100-C08",
+      "classification": "observed",
+      "claim": "Both methods named duplicate-with-different-hostname join neighbor interface addresses and require nonnull advertised hostname plus a SQL LIKE pattern containing the candidate device hostname. They still require an eligible exact destination interface and one counted distinct serial.",
+      "anchors": [
+        {
+          "source_id": "REL100-S01",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 184,
+          "end_line": 302,
+          "byte_range": [
+            5932,
+            9982
+          ],
+          "slice_sha256": "cafcf353f38f62889d29379d75064337c46f56a82d0e95d35478f3cc72779279",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_item_view_evidence_id": "ev_75ae72f8410b07a205b9de7ddbf05bdc23d73c640d0c028ea0b7d70b9acf5cc5"
+        }
+      ],
+      "boundary": "The pattern is not exact hostname equality; these bodies do not themselves establish that a prior method ran or that a previous result was duplicated."
+    },
+    {
+      "claim_id": "REL100-C09",
+      "classification": "observed",
+      "claim": "The L2 method requires chassis membership and a supported port subtype, and allows the reported port to match interface name, description, SNMP index, standardized name, or the result of a database MAC conversion against interface MAC.",
+      "anchors": [
+        {
+          "source_id": "REL100-S01",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 304,
+          "end_line": 383,
+          "byte_range": [
+            9983,
+            12402
+          ],
+          "slice_sha256": "4bb89a725ebdf028c79827d9e28b652b6a67b07fbe368fc333cb8bd30daec0a0",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_item_view_evidence_id": "ev_75ae72f8410b07a205b9de7ddbf05bdc23d73c640d0c028ea0b7d70b9acf5cc5"
+        }
+      ],
+      "boundary": "try_cast_to_mac implementation and deployed operator/collation behavior are not recovered here."
+    },
+    {
+      "claim_id": "REL100-C10",
+      "classification": "observed",
+      "claim": "The stack method requires a device stack containing more than one member and matches the reported port by prefixing each recorded member ID and slash. Its accepted port subtypes exclude mac, unlike the general L2 method.",
+      "anchors": [
+        {
+          "source_id": "REL100-S01",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 386,
+          "end_line": 478,
+          "byte_range": [
+            12407,
+            15514
+          ],
+          "slice_sha256": "69432b83e91552d7c5c141255d34556385320cd3fa807d57f46f3c0bb3d58a0e",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_item_view_evidence_id": "ev_75ae72f8410b07a205b9de7ddbf05bdc23d73c640d0c028ea0b7d70b9acf5cc5"
+        }
+      ]
+    },
+    {
+      "claim_id": "REL100-C11",
+      "classification": "inferred",
+      "claim": "COUNT(DISTINCT serial)=1 establishes one counted nonnull serial after the branch predicates. It does not establish one device row or one interface endpoint, and SQL COUNT does not count null serials.",
+      "anchors": [
+        {
+          "source_id": "REL100-S01",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 52,
+          "end_line": 53,
+          "byte_range": [
+            1723,
+            1795
+          ],
+          "slice_sha256": "3d57ccba28b4b07f8716b2c8688bf1fd20cc5e5b3e55d8aa80c1b8f4f4230fa0",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_item_view_evidence_id": "ev_75ae72f8410b07a205b9de7ddbf05bdc23d73c640d0c028ea0b7d70b9acf5cc5"
+        },
+        {
+          "source_id": "REL100-S01",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 97,
+          "end_line": 112,
+          "byte_range": [
+            3153,
+            3721
+          ],
+          "slice_sha256": "dbcc31833b3ea98be5685808a3330bd6d713757fe8bc84303ca3a47a7c7175d5",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_item_view_evidence_id": "ev_75ae72f8410b07a205b9de7ddbf05bdc23d73c640d0c028ea0b7d70b9acf5cc5"
+        },
+        {
+          "source_id": "REL100-S01",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 154,
+          "end_line": 169,
+          "byte_range": [
+            5052,
+            5618
+          ],
+          "slice_sha256": "97c78c9df1833f1c4547f7e6462ab6dc658031e8bd643ac82df29c0a1f54b7bd",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_item_view_evidence_id": "ev_75ae72f8410b07a205b9de7ddbf05bdc23d73c640d0c028ea0b7d70b9acf5cc5"
+        },
+        {
+          "source_id": "REL100-S01",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 338,
+          "end_line": 370,
+          "byte_range": [
+            11162,
+            12113
+          ],
+          "slice_sha256": "6cef5f45f09e8e2221c5173ae77f034458cc2b71a41fac8b268560e8d8a911ca",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_item_view_evidence_id": "ev_75ae72f8410b07a205b9de7ddbf05bdc23d73c640d0c028ea0b7d70b9acf5cc5"
+        },
+        {
+          "source_id": "REL100-S01",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 442,
+          "end_line": 465,
+          "byte_range": [
+            14589,
+            15225
+          ],
+          "slice_sha256": "297a120591607f0e3d2e99bb16d96cb3d675dbd5c137b28b111df0987f07914e",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_item_view_evidence_id": "ev_75ae72f8410b07a205b9de7ddbf05bdc23d73c640d0c028ea0b7d70b9acf5cc5"
+        },
+        {
+          "source_id": "REL100-S15",
+          "source_path": "packages/postgres/src/lib/models/postgres/vDevice.ts",
+          "source_sha256": "f1a6df00d5781baa574fe98564f10573c2a56acfcccfd96ca681ce20b94caa1c",
+          "start_line": 29,
+          "end_line": 78,
+          "byte_range": [
+            692,
+            1944
+          ],
+          "slice_sha256": "63c0fcc4efa62a9623790902687653537937ffa05f90138df6eb5cd6006b229e",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_cc1e31ba7cab312c1ceaa8473396def52a2d5a617ccf5986c487050f4cd5aa64",
+          "rea_item_view_evidence_id": "ev_f3ec2c824c89a616ef89b79fc2c073b12582460dba93817500a7f40fefdd0b62"
+        }
+      ],
+      "boundary": "The model types serial as a string; deployed NOT NULL and uniqueness constraints are not independently recovered. The null qualifier describes the SQL expression, not an observed null row."
+    },
+    {
+      "claim_id": "REL100-C12",
+      "classification": "observed",
+      "claim": "Address-based branches select first array_agg elements without aggregate ORDER BY. The L2 and stack branches select by interface name with LIMIT 1 and no interface-ID tie-breaker.",
+      "anchors": [
+        {
+          "source_id": "REL100-S01",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 20,
+          "end_line": 22,
+          "byte_range": [
+            651,
+            767
+          ],
+          "slice_sha256": "def7b5b821b0fc009039a45f7fb2c56e61b51851c9b477981d4f7ced613a910c",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_item_view_evidence_id": "ev_75ae72f8410b07a205b9de7ddbf05bdc23d73c640d0c028ea0b7d70b9acf5cc5"
+        },
+        {
+          "source_id": "REL100-S01",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 97,
+          "end_line": 112,
+          "byte_range": [
+            3153,
+            3721
+          ],
+          "slice_sha256": "dbcc31833b3ea98be5685808a3330bd6d713757fe8bc84303ca3a47a7c7175d5",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_item_view_evidence_id": "ev_75ae72f8410b07a205b9de7ddbf05bdc23d73c640d0c028ea0b7d70b9acf5cc5"
+        },
+        {
+          "source_id": "REL100-S01",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 154,
+          "end_line": 169,
+          "byte_range": [
+            5052,
+            5618
+          ],
+          "slice_sha256": "97c78c9df1833f1c4547f7e6462ab6dc658031e8bd643ac82df29c0a1f54b7bd",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_item_view_evidence_id": "ev_75ae72f8410b07a205b9de7ddbf05bdc23d73c640d0c028ea0b7d70b9acf5cc5"
+        },
+        {
+          "source_id": "REL100-S01",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 214,
+          "end_line": 229,
+          "byte_range": [
+            7067,
+            7632
+          ],
+          "slice_sha256": "dc5460871c096a566af6e5e041ef0c62cba71a220d091a95f3418325a01a111a",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_item_view_evidence_id": "ev_75ae72f8410b07a205b9de7ddbf05bdc23d73c640d0c028ea0b7d70b9acf5cc5"
+        },
+        {
+          "source_id": "REL100-S01",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 274,
+          "end_line": 289,
+          "byte_range": [
+            9103,
+            9669
+          ],
+          "slice_sha256": "97c78c9df1833f1c4547f7e6462ab6dc658031e8bd643ac82df29c0a1f54b7bd",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_item_view_evidence_id": "ev_75ae72f8410b07a205b9de7ddbf05bdc23d73c640d0c028ea0b7d70b9acf5cc5"
+        },
+        {
+          "source_id": "REL100-S01",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 355,
+          "end_line": 370,
+          "byte_range": [
+            11678,
+            12113
+          ],
+          "slice_sha256": "8830b51efc4a6ffd898a6761202e3e8ec32118ec72755b8f8ed5b8d24f0f388f",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_item_view_evidence_id": "ev_75ae72f8410b07a205b9de7ddbf05bdc23d73c640d0c028ea0b7d70b9acf5cc5"
+        },
+        {
+          "source_id": "REL100-S01",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 450,
+          "end_line": 465,
+          "byte_range": [
+            14790,
+            15225
+          ],
+          "slice_sha256": "8830b51efc4a6ffd898a6761202e3e8ec32118ec72755b8f8ed5b8d24f0f388f",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_item_view_evidence_id": "ev_75ae72f8410b07a205b9de7ddbf05bdc23d73c640d0c028ea0b7d70b9acf5cc5"
+        }
+      ],
+      "boundary": "These statements do not assert runtime nondeterminism was observed; equal-name L2 ties and source ordering remain unclosed."
+    },
+    {
+      "claim_id": "REL100-C13",
+      "classification": "inferred",
+      "claim": "Multiple same-serial interfaces can survive the selected branch. Multiple counted serials prevent that branch from supplying a target. The unused distincts CTE in the L2 query adds no endpoint-uniqueness test.",
+      "anchors": [
+        {
+          "source_id": "REL100-S01",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 338,
+          "end_line": 370,
+          "byte_range": [
+            11162,
+            12113
+          ],
+          "slice_sha256": "6cef5f45f09e8e2221c5173ae77f034458cc2b71a41fac8b268560e8d8a911ca",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_item_view_evidence_id": "ev_75ae72f8410b07a205b9de7ddbf05bdc23d73c640d0c028ea0b7d70b9acf5cc5"
+        },
+        {
+          "source_id": "REL100-S01",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 442,
+          "end_line": 465,
+          "byte_range": [
+            14589,
+            15225
+          ],
+          "slice_sha256": "297a120591607f0e3d2e99bb16d96cb3d675dbd5c137b28b111df0987f07914e",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_item_view_evidence_id": "ev_75ae72f8410b07a205b9de7ddbf05bdc23d73c640d0c028ea0b7d70b9acf5cc5"
+        }
+      ]
+    },
+    {
+      "claim_id": "REL100-C14",
+      "classification": "unknown",
+      "claim": "No indexed caller of the selected assignment methods, createELinksFromECdp or getXdpEdges was found by exact literal search. Method declaration order therefore does not establish execution order.",
+      "anchors": [
+        {
+          "source_id": "REL100-S01",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 14,
+          "end_line": 478,
+          "byte_range": [
+            443,
+            15514
+          ],
+          "slice_sha256": "dfb367f8f90b40d7f2763df8bb29d3a451d0681e249e184e012452fd24ac43b3",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_item_view_evidence_id": "ev_75ae72f8410b07a205b9de7ddbf05bdc23d73c640d0c028ea0b7d70b9acf5cc5"
+        },
+        {
+          "source_id": "REL100-S02",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/taskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4b0cea01b1753a2dfdc7430d7c9a22f72359773ff7fc2762257f891d7a94b02f",
+          "start_line": 3,
+          "end_line": 23,
+          "byte_range": [
+            60,
+            809
+          ],
+          "slice_sha256": "a0ad9e9685fe581df93d45c59abfbb665ac32a3e3f42aad4489b2ba4abf906a9",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_49472b15b083992b524c2f0ff3047990bd33b8ddeb50fa38384af7cfef8c2990"
+        },
+        {
+          "source_id": "REL100-S08",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/saveELinks/postgresTaskerSaveELinksDataProvider.ts",
+          "source_sha256": "634b5633303e1630a97153aa59243359c650b75afebd2afb78c1764dd0accd80",
+          "start_line": 13,
+          "end_line": 136,
+          "byte_range": [
+            430,
+            4671
+          ],
+          "slice_sha256": "f514a29b86ceeb4599129d2563025dfef44321534271c157b1209ae247f52a1d",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_185f70612285fa5b0dcd26a29edad2470fcad38cf99bb41ed010b22db5f5e1ce",
+          "rea_item_view_evidence_id": "ev_03f2822cff7c7e6d48abaa494686d7a3d494074ed428bf3a9570d83bd34d0e7b"
+        },
+        {
+          "source_id": "REL100-S09",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/saveELinks/taskerSaveELinksDataProvider.ts",
+          "source_sha256": "e2fe0e75d599e34c618235e44e5b7a0ab6f8f4e46bbdbc75da312a8f92d311df",
+          "start_line": 3,
+          "end_line": 8,
+          "byte_range": [
+            60,
+            418
+          ],
+          "slice_sha256": "18c0ca1a924ebf931570daecb6a6aaa36f6a97fde0c3defe930ab4fc18d5721d",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_afe51ae9819c90ae4f392c91ce5e26f205551395deb300677d2609dd2dde7210"
+        },
+        {
+          "source_id": "REL100-S10",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/saveGraphElements/postgresTaskerSaveGraphElementsDataProvider.ts",
+          "source_sha256": "b2eda5b785aa08c64940088bbbac1db84d8162cb377e6cb02208382669e17e11",
+          "start_line": 639,
+          "end_line": 694,
+          "byte_range": [
+            22058,
+            23860
+          ],
+          "slice_sha256": "b5817e869cca50e3d2afced4877d217c649da019dd58a8bc74d617da4077d041",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_5371af37e9f0ac75ba951a4f0955a1791c8ebbcb9705186f5cbca75c35f5ee00",
+          "rea_item_view_evidence_id": "ev_a158507e2717f11efaf5096c5cd4579d0cb7ea1ed32afc403e97e2cb5e777afb"
+        },
+        {
+          "source_id": "REL100-S11",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/saveGraphElements/taskerSaveGraphElementsDataProvider.ts",
+          "source_sha256": "da0d8c02379c1c462252bef89eac770e6d0724ff068ee2a2aa48d0e787116f30",
+          "start_line": 8,
+          "end_line": 18,
+          "byte_range": [
+            168,
+            942
+          ],
+          "slice_sha256": "3a4e77088c05d542e90afa13e032557e91ef56dc77cc55431c6b53a4899b8be4",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_27b67ceb98b345ed95d84396ea40096dba865825b7064ea0b3626517bf82ef6c"
+        }
+      ],
+      "boundary": "The search covers 16,913 hash-verified indexed bodies, not every historical archive snippet or absent carrier. Omitted/generated dispatch or aliases remain possible."
+    },
+    {
+      "claim_id": "REL100-C15",
+      "classification": "inferred",
+      "claim": "If one selected assignment query fills a target and a later selected query sees that value, the later query excludes it through _to IS NULL. The selected methods do not compare competing strategy results or reconsider already assigned targets.",
+      "anchors": [
+        {
+          "source_id": "REL100-S01",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 42,
+          "end_line": 46,
+          "byte_range": [
+            1379,
+            1524
+          ],
+          "slice_sha256": "59b28b68cfe4c3d115fa2ac62b1bcbb385a91bb0a3c3ce2b1b5c6c55db8f6679",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_item_view_evidence_id": "ev_75ae72f8410b07a205b9de7ddbf05bdc23d73c640d0c028ea0b7d70b9acf5cc5"
+        },
+        {
+          "source_id": "REL100-S01",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 92,
+          "end_line": 95,
+          "byte_range": [
+            2920,
+            3107
+          ],
+          "slice_sha256": "6bd3fa9193225688f9c1a654b3ad2e43709822368d6bc5392267bea28a0bfe41",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_item_view_evidence_id": "ev_75ae72f8410b07a205b9de7ddbf05bdc23d73c640d0c028ea0b7d70b9acf5cc5"
+        },
+        {
+          "source_id": "REL100-S01",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 149,
+          "end_line": 152,
+          "byte_range": [
+            4873,
+            5043
+          ],
+          "slice_sha256": "82c6c447047acd0457c441a38c4bf2b109150a33c0ade94fb93a2cd5ef2caca7",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_item_view_evidence_id": "ev_75ae72f8410b07a205b9de7ddbf05bdc23d73c640d0c028ea0b7d70b9acf5cc5"
+        },
+        {
+          "source_id": "REL100-S01",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 207,
+          "end_line": 212,
+          "byte_range": [
+            6797,
+            7058
+          ],
+          "slice_sha256": "e9404b3cc9211fa4ab3b53d2a42f4ec7bc57c2a1a7d27c8e6bcb2ad6c1d64a71",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_item_view_evidence_id": "ev_75ae72f8410b07a205b9de7ddbf05bdc23d73c640d0c028ea0b7d70b9acf5cc5"
+        },
+        {
+          "source_id": "REL100-S01",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 267,
+          "end_line": 272,
+          "byte_range": [
+            8828,
+            9094
+          ],
+          "slice_sha256": "8745844b33e942bde409ad232b20ecc6ed69ea33dc9d68b4015544e0809c9f9e",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_item_view_evidence_id": "ev_75ae72f8410b07a205b9de7ddbf05bdc23d73c640d0c028ea0b7d70b9acf5cc5"
+        },
+        {
+          "source_id": "REL100-S01",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 330,
+          "end_line": 336,
+          "byte_range": [
+            10780,
+            11153
+          ],
+          "slice_sha256": "a92d01d0ee6bb07c03c5ec88742394ac642d163f3f8f8e78088756cd9360c3b9",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_item_view_evidence_id": "ev_75ae72f8410b07a205b9de7ddbf05bdc23d73c640d0c028ea0b7d70b9acf5cc5"
+        },
+        {
+          "source_id": "REL100-S01",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 429,
+          "end_line": 440,
+          "byte_range": [
+            14011,
+            14580
+          ],
+          "slice_sha256": "a0d59e0d01b6b15ea755e849fccedbf56e224d1fde1984aad8837dfbdd41614c",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_item_view_evidence_id": "ev_75ae72f8410b07a205b9de7ddbf05bdc23d73c640d0c028ea0b7d70b9acf5cc5"
+        }
+      ],
+      "boundary": "This is a conditional source consequence, not proof of a deployed fallback sequence or system-wide absence of conflict handling."
+    },
+    {
+      "claim_id": "REL100-C16",
+      "classification": "observed",
+      "claim": "setCdpMismatchHostname updates the neighbor hostname to the assigned target device hostname when their COALESCE-to-empty values differ. It creates no conflict flag in this method.",
+      "anchors": [
+        {
+          "source_id": "REL100-S04",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/setCdpMismatchHostname/postgresTaskerSetCdpMismatchHostnameDataProvider.ts",
+          "source_sha256": "2579da984693ccff0b2d28b13fe790a2303561340c0c6eabc2b30f5dbcf359bc",
+          "start_line": 14,
+          "end_line": 41,
+          "byte_range": [
+            485,
+            1349
+          ],
+          "slice_sha256": "afa497118a8e960c644d2b7189b8ea33637d2edca3392d3c3509a9de7ff43cd0",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_7d106e7c1936e1b73a548f30ba9d58a84afa2ad1497f7a584e149a91e41f8d49",
+          "rea_item_view_evidence_id": "ev_aafbf1c42687d3e648d38162b4116ca3e707b613d52de95bc2ff6f582c0fd260"
+        }
+      ],
+      "boundary": "A successfully joined null target-device hostname can replace a nonempty value; null and empty compare equal. The deployed data constraints are unverified."
+    },
+    {
+      "claim_id": "REL100-C17",
+      "classification": "observed",
+      "claim": "setCdpVoidDevType fills a missing devType only for unresolved rows, using capabilities to choose l3switch, switch, router, or the host fallback.",
+      "anchors": [
+        {
+          "source_id": "REL100-S05",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/setCdpVoidDevType/postgresTaskerSetCdpVoidDevTypeDataProvider.ts",
+          "source_sha256": "951471d64aa372aa7191c9a934100219b0a49dbefac8ca47b1f127ea972997b5",
+          "start_line": 14,
+          "end_line": 31,
+          "byte_range": [
+            459,
+            1066
+          ],
+          "slice_sha256": "4ac9a09f851f827907d2db1dab532b1c83eed6e476a8fa95a141b8092ec63ae8",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_981ddd66ff57749702f8c74cf0586b528fe294cd71c42a69688f215cc3fcf458",
+          "rea_item_view_evidence_id": "ev_2bb7ffedd75c6465a4d12d857a88628cb8afe69e93b69c1e5df64bc40cd1ca86"
+        }
+      ],
+      "boundary": "This is a capability-derived label and does not resolve a peer or certify that a host is physically attached."
+    },
+    {
+      "claim_id": "REL100-C18",
+      "classification": "observed",
+      "claim": "createELinksFromECdp uses inner joins from the source device/interface through the assigned neighbor target to the target interface/device within the snapshot. The query contains neither a reciprocal-neighbor prerequisite nor a netDev filter.",
+      "anchors": [
+        {
+          "source_id": "REL100-S08",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/saveELinks/postgresTaskerSaveELinksDataProvider.ts",
+          "source_sha256": "634b5633303e1630a97153aa59243359c650b75afebd2afb78c1764dd0accd80",
+          "start_line": 13,
+          "end_line": 44,
+          "byte_range": [
+            430,
+            1596
+          ],
+          "slice_sha256": "f40b0de4b2e04f132f8e117a909b76644106d9b3efd5e4048fd209a7c416542e",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_185f70612285fa5b0dcd26a29edad2470fcad38cf99bb41ed010b22db5f5e1ce",
+          "rea_item_view_evidence_id": "ev_03f2822cff7c7e6d48abaa494686d7a3d494074ed428bf3a9570d83bd34d0e7b"
+        }
+      ]
+    },
+    {
+      "claim_id": "REL100-C19",
+      "classification": "observed",
+      "claim": "The link query compares device serials using upperfirst collation, selects orientation-dependent composite tuples containing complementary 0/1 values, groups device/interface endpoint pairs, and SUMs named srcArrow and dstArrow fields.",
+      "anchors": [
+        {
+          "source_id": "REL100-S08",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/saveELinks/postgresTaskerSaveELinksDataProvider.ts",
+          "source_sha256": "634b5633303e1630a97153aa59243359c650b75afebd2afb78c1764dd0accd80",
+          "start_line": 45,
+          "end_line": 88,
+          "byte_range": [
+            1596,
+            3397
+          ],
+          "slice_sha256": "49115df4bc5bf9f68ebdf866eaeb157a49c771eb594e02905c56d5adb0293fa7",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_185f70612285fa5b0dcd26a29edad2470fcad38cf99bb41ed010b22db5f5e1ce",
+          "rea_item_view_evidence_id": "ev_03f2822cff7c7e6d48abaa494686d7a3d494074ed428bf3a9570d83bd34d0e7b"
+        },
+        {
+          "source_id": "REL100-S13",
+          "source_path": "packages/postgres/src/lib/models/postgres/eLink.ts",
+          "source_sha256": "5e81b8eeb225e423464deb7daa610e8eb5acb0c1a2302257962de6d61100b26d",
+          "start_line": 5,
+          "end_line": 25,
+          "byte_range": [
+            142,
+            634
+          ],
+          "slice_sha256": "a800a4e2c912fc0125534e39a3608070311e163b96a90296b40563d5885f452e",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_599fe28abe02b0c8d0cb680b68cffc48c1ac8aabab9b9b516132d5005fcf3fa8"
+        }
+      ],
+      "boundary": "The sums count selected joined rows, not necessarily unique advertisements. The edge_links_ecdp composite layout and upperfirst collation definition are not independently recovered. Directional support is not physical cable certification."
+    },
+    {
+      "claim_id": "REL100-C20",
+      "classification": "observed",
+      "claim": "The link insert uses type cdp and priority 1. Its NOT EXISTS comparison includes snapshot, endpoints, interface names, arrow values, type and priority; the comparison is not a recovered unique constraint or concurrency lock.",
+      "anchors": [
+        {
+          "source_id": "REL100-S08",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/saveELinks/postgresTaskerSaveELinksDataProvider.ts",
+          "source_sha256": "634b5633303e1630a97153aa59243359c650b75afebd2afb78c1764dd0accd80",
+          "start_line": 89,
+          "end_line": 135,
+          "byte_range": [
+            3397,
+            4667
+          ],
+          "slice_sha256": "a0ebee7361463fc38725e089b7fcfe3ef9385f5bc641e1957d55366678a86478",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_185f70612285fa5b0dcd26a29edad2470fcad38cf99bb41ed010b22db5f5e1ce",
+          "rea_item_view_evidence_id": "ev_03f2822cff7c7e6d48abaa494686d7a3d494074ed428bf3a9570d83bd34d0e7b"
+        }
+      ],
+      "boundary": "If direction counts change, this query can regard the new state as distinct from an existing row; cleanup/rebuild policy and caller transaction are unknown."
+    },
+    {
+      "claim_id": "REL100-C21",
+      "classification": "observed",
+      "claim": "getXdpEdges uses LEFT JOINs to source/target interfaces, devices and graph nodes, selects protocol xdp and endpoint metadata, filters by netDev=true plus snapshot, then returns result.rows.",
+      "anchors": [
+        {
+          "source_id": "REL100-S10",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/saveGraphElements/postgresTaskerSaveGraphElementsDataProvider.ts",
+          "source_sha256": "b2eda5b785aa08c64940088bbbac1db84d8162cb377e6cb02208382669e17e11",
+          "start_line": 639,
+          "end_line": 694,
+          "byte_range": [
+            22058,
+            23860
+          ],
+          "slice_sha256": "b5817e869cca50e3d2afced4877d217c649da019dd58a8bc74d617da4077d041",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_5371af37e9f0ac75ba951a4f0955a1791c8ebbcb9705186f5cbca75c35f5ee00",
+          "rea_item_view_evidence_id": "ev_a158507e2717f11efaf5096c5cd4579d0cb7ea1ed32afc403e97e2cb5e777afb"
+        }
+      ],
+      "boundary": "There is no explicit nonnull endpoint guard. Relational joins preserve an unmatched neighbor row; actual output is conditional on successful custom hash evaluation. This method contains no eEdge insert."
+    },
+    {
+      "claim_id": "REL100-C22",
+      "classification": "unknown",
+      "claim": "The complete indexed-source search finds only uses of get_graph_edge_hash and edge_links_ecdp, and imports of SaveGraphElementsTypes. Their definitions are not recovered by this search; no archive member name contains those exact names.",
+      "anchors": [
+        {
+          "source_id": "REL100-S08",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/saveELinks/postgresTaskerSaveELinksDataProvider.ts",
+          "source_sha256": "634b5633303e1630a97153aa59243359c650b75afebd2afb78c1764dd0accd80",
+          "start_line": 45,
+          "end_line": 88,
+          "byte_range": [
+            1596,
+            3397
+          ],
+          "slice_sha256": "49115df4bc5bf9f68ebdf866eaeb157a49c771eb594e02905c56d5adb0293fa7",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_185f70612285fa5b0dcd26a29edad2470fcad38cf99bb41ed010b22db5f5e1ce",
+          "rea_item_view_evidence_id": "ev_03f2822cff7c7e6d48abaa494686d7a3d494074ed428bf3a9570d83bd34d0e7b"
+        },
+        {
+          "source_id": "REL100-S10",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/saveGraphElements/postgresTaskerSaveGraphElementsDataProvider.ts",
+          "source_sha256": "b2eda5b785aa08c64940088bbbac1db84d8162cb377e6cb02208382669e17e11",
+          "start_line": 5,
+          "end_line": 10,
+          "byte_range": [
+            220,
+            421
+          ],
+          "slice_sha256": "21db6ac17cc0c317423dc3cbae56b190a716ea7bd9680a0458fe55054fa82038",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_5371af37e9f0ac75ba951a4f0955a1791c8ebbcb9705186f5cbca75c35f5ee00",
+          "rea_item_view_evidence_id": "ev_a158507e2717f11efaf5096c5cd4579d0cb7ea1ed32afc403e97e2cb5e777afb"
+        },
+        {
+          "source_id": "REL100-S10",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/saveGraphElements/postgresTaskerSaveGraphElementsDataProvider.ts",
+          "source_sha256": "b2eda5b785aa08c64940088bbbac1db84d8162cb377e6cb02208382669e17e11",
+          "start_line": 652,
+          "end_line": 661,
+          "byte_range": [
+            22469,
+            22775
+          ],
+          "slice_sha256": "87ae5b1dcd31322554944b52947be2f14030d228e0b965cfc57aa4ecd98a4921",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_5371af37e9f0ac75ba951a4f0955a1791c8ebbcb9705186f5cbca75c35f5ee00",
+          "rea_item_view_evidence_id": "ev_a158507e2717f11efaf5096c5cd4579d0cb7ea1ed32afc403e97e2cb5e777afb"
+        }
+      ],
+      "boundary": "An exact-name search does not establish the absence of differently named SQL resources or a deployed definition."
+    },
+    {
+      "claim_id": "REL100-C23",
+      "classification": "observed",
+      "claim": "setL2Edge starts from L2-up non-VXLAN interfaces without linked L3 tunnels, applies negative checks using resolved network-neighbor records, VLAN/routing/CEF relations and discovered MACs, and writes l2edge=true for surviving rows.",
+      "anchors": [
+        {
+          "source_id": "REL100-S06",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/setL2Edge/postgresTaskerSetL2EdgeDataProvider.ts",
+          "source_sha256": "225996728e0c7e556caad386fa9301060b784a1efcf88928593ed393bf5905c0",
+          "start_line": 14,
+          "end_line": 57,
+          "byte_range": [
+            433,
+            1632
+          ],
+          "slice_sha256": "d9a30b3925c3e7dc822cc90a368e75017ae5c8c7d5fc62c824c85e7e81bd1163",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_e578787d2687d0a87da458279bf92af779ea47850956af7758b78d384b84a269",
+          "rea_item_view_evidence_id": "ev_e696ba803bdbb07b0d676a32fa68909a74c1e3ab7f7d280259cc1d8c548b07ff"
+        },
+        {
+          "source_id": "REL100-S06",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/setL2Edge/postgresTaskerSetL2EdgeDataProvider.ts",
+          "source_sha256": "225996728e0c7e556caad386fa9301060b784a1efcf88928593ed393bf5905c0",
+          "start_line": 58,
+          "end_line": 171,
+          "byte_range": [
+            1632,
+            6372
+          ],
+          "slice_sha256": "7e52004cb8c141f97eff0f71e5cd5b843af9f89e0085b92c9909b41587fac162",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_e578787d2687d0a87da458279bf92af779ea47850956af7758b78d384b84a269",
+          "rea_item_view_evidence_id": "ev_e696ba803bdbb07b0d676a32fa68909a74c1e3ab7f7d280259cc1d8c548b07ff"
+        },
+        {
+          "source_id": "REL100-S06",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/setL2Edge/postgresTaskerSetL2EdgeDataProvider.ts",
+          "source_sha256": "225996728e0c7e556caad386fa9301060b784a1efcf88928593ed393bf5905c0",
+          "start_line": 172,
+          "end_line": 235,
+          "byte_range": [
+            6372,
+            8717
+          ],
+          "slice_sha256": "7ee65624a7f31cde9b72a5db92a827316e98603b84e6b95e7655283fc0b71511",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_e578787d2687d0a87da458279bf92af779ea47850956af7758b78d384b84a269",
+          "rea_item_view_evidence_id": "ev_e696ba803bdbb07b0d676a32fa68909a74c1e3ab7f7d280259cc1d8c548b07ff"
+        }
+      ],
+      "boundary": "The field is a model classification derived from available records, not direct observation of an endpoint or cable."
+    },
+    {
+      "claim_id": "REL100-C24",
+      "classification": "observed",
+      "claim": "The selected setL2Edge query only sets qualifying rows true and contains no reset-to-false operation. Missing port identities and port-channel relationships participate in its exclusion logic.",
+      "anchors": [
+        {
+          "source_id": "REL100-S06",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/setL2Edge/postgresTaskerSetL2EdgeDataProvider.ts",
+          "source_sha256": "225996728e0c7e556caad386fa9301060b784a1efcf88928593ed393bf5905c0",
+          "start_line": 69,
+          "end_line": 134,
+          "byte_range": [
+            2072,
+            4993
+          ],
+          "slice_sha256": "c468f904a49772c8126414ac1a629d79c98e5652f055ba0ef7ca418dc799752a",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_e578787d2687d0a87da458279bf92af779ea47850956af7758b78d384b84a269",
+          "rea_item_view_evidence_id": "ev_e696ba803bdbb07b0d676a32fa68909a74c1e3ab7f7d280259cc1d8c548b07ff"
+        },
+        {
+          "source_id": "REL100-S06",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/setL2Edge/postgresTaskerSetL2EdgeDataProvider.ts",
+          "source_sha256": "225996728e0c7e556caad386fa9301060b784a1efcf88928593ed393bf5905c0",
+          "start_line": 180,
+          "end_line": 235,
+          "byte_range": [
+            6646,
+            8717
+          ],
+          "slice_sha256": "18d6523376fd83df0d296c1f78ce99537662bf3c65ef3f5f0c5705d534472ecc",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_e578787d2687d0a87da458279bf92af779ea47850956af7758b78d384b84a269",
+          "rea_item_view_evidence_id": "ev_e696ba803bdbb07b0d676a32fa68909a74c1e3ab7f7d280259cc1d8c548b07ff"
+        }
+      ],
+      "boundary": "An external reset or full rebuild may exist; caller lifecycle is unclosed, so this is not a runtime stale-state finding."
+    },
+    {
+      "claim_id": "REL100-C25",
+      "classification": "observed",
+      "claim": "The parent-MAC helper fills a child interface missing a MAC by joining its parent interface name within the snapshot and equal hardware serials across device rows.",
+      "anchors": [
+        {
+          "source_id": "REL100-S06",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/setL2Edge/postgresTaskerSetL2EdgeDataProvider.ts",
+          "source_sha256": "225996728e0c7e556caad386fa9301060b784a1efcf88928593ed393bf5905c0",
+          "start_line": 238,
+          "end_line": 266,
+          "byte_range": [
+            8722,
+            9876
+          ],
+          "slice_sha256": "ec25d397f0e99e29cf30796739bf6b2f09f5aa023e6db5c728828bfe9b83980d",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_e578787d2687d0a87da458279bf92af779ea47850956af7758b78d384b84a269",
+          "rea_item_view_evidence_id": "ev_e696ba803bdbb07b0d676a32fa68909a74c1e3ab7f7d280259cc1d8c548b07ff"
+        }
+      ],
+      "boundary": "This is an identity enrichment query, not a direct cable or unique-parent proof; no explicit parent-row cardinality check appears in this method."
+    },
+    {
+      "claim_id": "REL100-C26",
+      "classification": "design-boundary",
+      "claim": "An Atlas resolver using verified collection-address identity plus an exact peer port is a separate conservative projection. The recovered address branches consult L3 interface-address records, which are not necessarily the device login or collection address.",
+      "anchors": [
+        {
+          "source_id": "REL100-S01",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 27,
+          "end_line": 41,
+          "byte_range": [
+            893,
+            1379
+          ],
+          "slice_sha256": "3f55458acb3283b9dbef8711dd0db1332c7d127a9bd52ffb501f157098c4fb8d",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_item_view_evidence_id": "ev_75ae72f8410b07a205b9de7ddbf05bdc23d73c640d0c028ea0b7d70b9acf5cc5"
+        },
+        {
+          "source_id": "REL100-S01",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 81,
+          "end_line": 111,
+          "byte_range": [
+            2478,
+            3713
+          ],
+          "slice_sha256": "da21c8fa05d1d717f70fe3ae7fc5facc8908910527a6ca2e4fb1eedb072ab777",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_item_view_evidence_id": "ev_75ae72f8410b07a205b9de7ddbf05bdc23d73c640d0c028ea0b7d70b9acf5cc5"
+        },
+        {
+          "source_id": "REL100-S01",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 138,
+          "end_line": 168,
+          "byte_range": [
+            4413,
+            5610
+          ],
+          "slice_sha256": "7ea09e43d7ee3b061b40c75da124ef40a10f84ce0e845dfdb676915847d663d7",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_item_view_evidence_id": "ev_75ae72f8410b07a205b9de7ddbf05bdc23d73c640d0c028ea0b7d70b9acf5cc5"
+        },
+        {
+          "source_id": "REL100-S15",
+          "source_path": "packages/postgres/src/lib/models/postgres/vDevice.ts",
+          "source_sha256": "f1a6df00d5781baa574fe98564f10573c2a56acfcccfd96ca681ce20b94caa1c",
+          "start_line": 47,
+          "end_line": 49,
+          "byte_range": [
+            1118,
+            1206
+          ],
+          "slice_sha256": "e5efc0d54ca929cad263cf221329563d81ddde30a94b36b8b96c1cc7d346c328",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_cc1e31ba7cab312c1ceaa8473396def52a2d5a617ccf5986c487050f4cd5aa64",
+          "rea_item_view_evidence_id": "ev_f3ec2c824c89a616ef89b79fc2c073b12582460dba93817500a7f40fefdd0b62"
+        }
+      ],
+      "boundary": "Atlas may deliberately preserve same-device multi-interface ambiguity that the recovered SQL resolves by name or aggregate selection. Such policy is authored behavior, not vendor equivalence."
+    }
+  ],
+  "independent_review": {
+    "file": "rea-v100/consumer/independent-relationship-review.json",
+    "sha256": "fe046be65b78519a47ed36cf04d2015709b8a161311fa2540d261722a3ce11db",
+    "bytes": 9498,
+    "reviewer": "/root/rea_consumer_100",
+    "blocking_findings": 0,
+    "findings": [
+      {
+        "id": "CON-REL-REVIEW-01",
+        "status": "accepted_with_qualification",
+        "finding": "COUNT(DISTINCT serial)=1 is a serial-cardinality gate, not endpoint uniqueness. Multiple matching interface IDs can survive on that serial; absent database constraints, it is not proof of exactly one device row either. COUNT ignores null serial values, so use one counted distinct serial when describing the literal SQL.",
+        "anchors": [
+          {
+            "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+            "lines": [
+              14,
+              180
+            ],
+            "byte_range": [
+              443,
+              5920
+            ],
+            "slice_sha256": "757be4ce9519cbd0c6bb46ba95971da42b0343edb6a721cea46b915eef476abe"
+          },
+          {
+            "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+            "lines": [
+              319,
+              386
+            ],
+            "byte_range": [
+              10396,
+              12413
+            ],
+            "slice_sha256": "0508e242150e424c36b7b9a42641ffe5118a62dc888e3176dadf944069aaebc4"
+          },
+          {
+            "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+            "lines": [
+              403,
+              477
+            ],
+            "byte_range": [
+              13154,
+              15507
+            ],
+            "slice_sha256": "8e977264997cb1d8b9f2b0ff8ea42e38e8ee1e4ecd41b35d71f878f0b404b5a2"
+          }
+        ]
+      },
+      {
+        "id": "CON-REL-REVIEW-02",
+        "status": "accepted",
+        "finding": "The nonduplicate IPv4 branch requires dev.xdpIdList to contain the neighbor chassis ID at line 95. The IPv6 counterpart has no corresponding chassis condition. Both still have snapshot, unresolved-endpoint, address and interface/state gates. This is a branch-specific source difference, not a general IPv6 identity claim.",
+        "anchors": [
+          {
+            "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+            "lines": [
+              71,
+              180
+            ],
+            "byte_range": [
+              2101,
+              5920
+            ],
+            "slice_sha256": "2a11f179232c9f0f375d497d97ab0f6dd1590847dc605de62994fdff718d6774"
+          }
+        ]
+      },
+      {
+        "id": "CON-REL-REVIEW-03",
+        "status": "accepted_with_qualification",
+        "finding": "L2 and stack paths use ORDER BY l2.name LIMIT 1 after the one-serial gate. This chooses by name; equal-name ties have no explicit ID tie-breaker. IP paths use first array_agg members without aggregate ORDER BY. Method declaration order is not recovered caller order. The unused distincts CTE in the L2 query is not an additional uniqueness predicate.",
+        "anchors": [
+          {
+            "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+            "lines": [
+              14,
+              303
+            ],
+            "byte_range": [
+              443,
+              9983
+            ],
+            "slice_sha256": "5070b97ade3906f2a4667f40043531964abf6133bb191ed536ab537524a6054b"
+          },
+          {
+            "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+            "lines": [
+              336,
+              386
+            ],
+            "byte_range": [
+              11022,
+              12413
+            ],
+            "slice_sha256": "eac7b3ca866a3634a6f311acd734361a1279cce0f35357e8cbb8685c0efec385"
+          },
+          {
+            "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+            "lines": [
+              442,
+              477
+            ],
+            "byte_range": [
+              14589,
+              15507
+            ],
+            "slice_sha256": "3abb978f257593d9247a5b902a8d3083618fe15b5c65110c0ee7309e030c8ee8"
+          }
+        ]
+      },
+      {
+        "id": "CON-REL-REVIEW-04",
+        "status": "accepted_with_qualification",
+        "finding": "createELinksFromECdp selects orientation using an upperfirst-collated serial comparison, casts tuples containing complementary 0/1 literals to edge_links_ecdp, and SUMs the named srcArrow/dstArrow fields per endpoint/interface group. The composite type field layout and collation definition are unavailable; under the intended positional mapping, the sums count selected joined rows, not booleans, certified links or necessarily unique advertisements. No reciprocal prerequisite or netDev filter occurs in this selected query. Inner joins do require resolved matching interface/device rows.",
+        "anchors": [
+          {
+            "source_path": "packages/postgres/src/lib/dataProviders/tasker/saveELinks/postgresTaskerSaveELinksDataProvider.ts",
+            "lines": [
+              13,
+              136
+            ],
+            "byte_range": [
+              430,
+              4671
+            ],
+            "slice_sha256": "f514a29b86ceeb4599129d2563025dfef44321534271c157b1209ae247f52a1d"
+          }
+        ]
+      },
+      {
+        "id": "CON-REL-REVIEW-05",
+        "status": "accepted_with_qualification",
+        "finding": "getXdpEdges retains source and target LEFT JOINs and filters only e.netDev and snapshot in the WHERE clause. It contains no explicit nonnull endpoint guard; a successful evaluation may project null graph endpoint fields. get_graph_edge_hash behavior on null inputs is unclosed, so source joins alone do not prove actual returned rows. The method returns result.rows and contains no eEdge insertion.",
+        "anchors": [
+          {
+            "source_path": "packages/postgres/src/lib/dataProviders/tasker/saveGraphElements/postgresTaskerSaveGraphElementsDataProvider.ts",
+            "lines": [
+              639,
+              694
+            ],
+            "byte_range": [
+              22058,
+              23860
+            ],
+            "slice_sha256": "b5817e869cca50e3d2afced4877d217c649da019dd58a8bc74d617da4077d041"
+          }
+        ]
+      },
+      {
+        "id": "CON-REL-REVIEW-06",
+        "status": "accepted_with_qualification",
+        "finding": "setCdpMismatchHostname updates eCdp.hostname from the assigned target device when COALESCE values differ; it creates no conflict flag or historical advertised-hostname field. The target device INNER JOIN after the L2 LEFT JOIN excludes unmatched targets. It can replace a nonempty hostname with null, while null and empty compare equal and are not changed by this predicate.",
+        "anchors": [
+          {
+            "source_path": "packages/postgres/src/lib/dataProviders/tasker/setCdpMismatchHostname/postgresTaskerSetCdpMismatchHostnameDataProvider.ts",
+            "lines": [
+              14,
+              41
+            ],
+            "byte_range": [
+              485,
+              1349
+            ],
+            "slice_sha256": "afa497118a8e960c644d2b7189b8ea33637d2edca3392d3c3509a9de7ff43cd0"
+          }
+        ]
+      }
+    ],
+    "remaining_limits": [
+      "Caller order and integration are outside these bodies.",
+      "Database functions, collations, constraints and deployed data are not executed or established.",
+      "All consequences are source-derived and conditional on successful query/helper evaluation."
+    ]
+  },
+  "question_status": [
+    {
+      "question": "What does the ingestion placeholder mean?",
+      "status": "partially_answered",
+      "answer": "Writer copies supplied ID; reused provider returns null; indexed caller binding is absent."
+    },
+    {
+      "question": "How can peers be assigned?",
+      "status": "answered_within_selected_bodies",
+      "answer": "Seven SQL candidate predicates and their update fields are reconstructed."
+    },
+    {
+      "question": "How are ambiguous or conflicting identities handled?",
+      "status": "partially_answered",
+      "answer": "Serial-cardinality gates, same-serial interface selection and hostname overwrite are visible; cross-strategy policy and caller order remain unknown."
+    },
+    {
+      "question": "How are relationship records projected into links and graphs?",
+      "status": "partially_answered",
+      "answer": "eLink insert and xdp row projection are recovered; orchestration, custom database definitions and downstream persistence remain open."
+    },
+    {
+      "question": "Do these records prove physical topology?",
+      "status": "not_established",
+      "answer": "They are source-derived model relationships and classifications; no runtime or physical observation was performed."
+    }
+  ],
+  "retained_artifacts": [
+    {
+      "path": "rea-v100/relationships/analysis-evidence.json",
+      "sha256": "5274b555c95125e463652d32c2202132fb7dfd7f3297ba28863cdca1e8dd3f8a",
+      "bytes": 3601765
+    },
+    {
+      "path": "rea-v100/relationships/analysis-execution-receipt.json",
+      "sha256": "1da1ce44f3c99834191ffb61b830efbad28204a39bde055e84debd8e5a32a4f5",
+      "bytes": 628
+    },
+    {
+      "path": "rea-v100/relationships/analysis-request.json",
+      "sha256": "273837a03ae3bae3b7f8941d13adaf50588b4459f804a94414c2a6421eb84a05",
+      "bytes": 1836
+    },
+    {
+      "path": "rea-v100/relationships/analysis-stderr.log",
+      "sha256": "20c4c79d045816bf47ad50c09c655fed0e2d5ef88d441fc92a19cc10dfd8760a",
+      "bytes": 21868
+    },
+    {
+      "path": "rea-v100/relationships/analysis-summary.json",
+      "sha256": "83a28a78ef64c2fd9b1efcf0f9f19089d4dbe6fe87f8f3ce44e2cd7e4c0592ac",
+      "bytes": 11949
+    },
+    {
+      "path": "rea-v100/relationships/fetch_views.py",
+      "sha256": "2c2d5be82a609b8784dd08aa752b6fcf98259dbc42a92ee72cca6fe0095f64d8",
+      "bytes": 4412
+    },
+    {
+      "path": "rea-v100/relationships/graph-caller-search.json",
+      "sha256": "caaced231c856ae0af362bf945277733e43b080caff630113079284db09768ea",
+      "bytes": 3079
+    },
+    {
+      "path": "rea-v100/relationships/module-references.execution.json",
+      "sha256": "d9b2f8683ea92bd63818a9a2776db766badb706f973a161db75fb9284d2f82dc",
+      "bytes": 460
+    },
+    {
+      "path": "rea-v100/relationships/module-references.request.json",
+      "sha256": "96b1d97138c6e398185e625ceb2e78dbb46b4d4e984cae25abeec31e11b608ae",
+      "bytes": 338
+    },
+    {
+      "path": "rea-v100/relationships/module-references.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "rea-v100/relationships/module-references.view.json",
+      "sha256": "bf30ddfdbf10e0d17df3e9b05730c97cc0d0332b4697e17bd567dadc3f9bd01f",
+      "bytes": 49874
+    },
+    {
+      "path": "rea-v100/relationships/prepare_sources.py",
+      "sha256": "f9e3641df705e69959ac3bd8c3b71d92db3d4d4112fa582a69d48507394298bb",
+      "bytes": 5501
+    },
+    {
+      "path": "rea-v100/relationships/selected-paths.json",
+      "sha256": "63875d02d0b8f577adf117808d85eac2eb020f2ed069a97a1ee48af3e8a3b0d1",
+      "bytes": 1376
+    },
+    {
+      "path": "rea-v100/relationships/source-receipts.json",
+      "sha256": "db5c99cf29e001755ab04dc543d607418313d69fbe6ebe95a7599c479e8693c2",
+      "bytes": 22635
+    },
+    {
+      "path": "rea-v100/relationships/source-search.json",
+      "sha256": "da675068075ce83ef4088753ac759709da6d22c1a896b2b30e0093c2346db3b4",
+      "bytes": 3717
+    },
+    {
+      "path": "rea-v100/relationships/verify_delivery.py",
+      "sha256": "7e1e0b1cda7cea080e092e3988b60c6d6583748247faa30a823c3b67621016d6",
+      "bytes": 5316
+    },
+    {
+      "path": "rea-v100/relationships/view-jobs.json",
+      "sha256": "6d1d1d954e5c99ab52c8c94d7593cd914ec9ac354a0afd9d86ce06646b8f286e",
+      "bytes": 13923
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-R01.receipt.json",
+      "sha256": "431baabfa979868a1df16417fea80a372fe8fab4d4c537617ee21d4a42ef3dac",
+      "bytes": 1167
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-R01.request.json",
+      "sha256": "4af9ef91ea044f143546265c75a38982efcba4c43a9adf9fd01f8750366c1d14",
+      "bytes": 327
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-R01.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-R01.view.json",
+      "sha256": "d8a1b73aac8eafb44832c800e4f3199b0e61f6472bf88152415579b6d00406ff",
+      "bytes": 11396
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-R02.receipt.json",
+      "sha256": "0a5b23c39ee8f56be2c5f54a5aabde303b2acd2abea58e17257c16c08b44839a",
+      "bytes": 1154
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-R02.request.json",
+      "sha256": "7b6d82acd913abf34edf49908ee7f39c76f8667cfc047264c2db144e64a9fecf",
+      "bytes": 327
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-R02.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-R02.view.json",
+      "sha256": "3a968dd4fe21312ec069106f528c9cdc7cd30b9a7a857ce704616221bc5073ae",
+      "bytes": 11303
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-S01.receipt.json",
+      "sha256": "d2aae03c32f05ef42bae40186286a567570ba3415972cd8376a771931e15ce95",
+      "bytes": 1180
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-S01.request.json",
+      "sha256": "6d814fda99618576c4d72154fd08b91d5f5913b752371361b4fb90ce598b100b",
+      "bytes": 327
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-S01.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-S01.view.json",
+      "sha256": "bfc85bfd8898e2edd832be5a2e479f0328a482db5b4cac9f4041335b1fef04fb",
+      "bytes": 11198
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-S04.receipt.json",
+      "sha256": "4cc2bafea62b04d5351c0050b7560e99824fa13176e02d2070730c774b774f76",
+      "bytes": 1199
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-S04.request.json",
+      "sha256": "9056c9afd48801fe2b418214ba1f8dec055ac665183fcfa8b920f71d9d1f1571",
+      "bytes": 327
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-S04.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-S04.view.json",
+      "sha256": "fbd14ff8d3fba6e58d29af1c18550af2f76e160e5f5facb7ed243a4cd293de0b",
+      "bytes": 11358
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-S05.receipt.json",
+      "sha256": "df3360ba6069e077b1ca1b5a3769cfd175dbf4f94c8a47f3c75df95163ec896a",
+      "bytes": 1187
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-S05.request.json",
+      "sha256": "bcdbadf66e512cd5164f6ce5d73635d0e994e6da30953140868b3e0dea1e2aa0",
+      "bytes": 327
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-S05.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-S05.view.json",
+      "sha256": "f3a18b508ba156f6b407af6166f26f940963ffc3d395a5860835bf787e9ff0c8",
+      "bytes": 11268
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-S06.receipt.json",
+      "sha256": "ac8e49e3894bc1ad37d1e69314243ab2b39c75b927149a6af68f5aa9f67a468e",
+      "bytes": 1172
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-S06.request.json",
+      "sha256": "f1363b7175bace5d0b91e50219a6763ce5e57b0302110ac212e4b3c026b55422",
+      "bytes": 327
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-S06.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-S06.view.json",
+      "sha256": "270a5d16989d421d3779c88c7f60c81ed6c23adad6670e72b589e5a6d6bef3bd",
+      "bytes": 11126
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-S08.receipt.json",
+      "sha256": "113bf01a0f6fe494294a48371e637eb7973bb9a2baba160a0871adc6009254e2",
+      "bytes": 1175
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-S08.request.json",
+      "sha256": "a2178d7d5adc9c5837819723f87255632eb5d91c92f3e48ff9b33e8b9ddbbff3",
+      "bytes": 327
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-S08.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-S08.view.json",
+      "sha256": "6aba8bfbc6d1c219f7c706b6d21a69e589e73533dbc38eb2eea1925f2dbd76fa",
+      "bytes": 11144
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-S10.receipt.json",
+      "sha256": "11593f2d3975b557353bebecc57c062ae872311bdc61d8021561f5d9d1f19257",
+      "bytes": 1189
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-S10.request.json",
+      "sha256": "93023c515f6dad9a15556401f1dbe9ef702591edb59b2dcc577fbebbde87c97f",
+      "bytes": 327
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-S10.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-S10.view.json",
+      "sha256": "79426fdaa8a1583d85371851964760585b6b43072ee8e68fe6120ec53d0d8649",
+      "bytes": 11272
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-S12.receipt.json",
+      "sha256": "f251b1c79d9e859ac5a0f5e909cc1d52a0d6df60290d56b7d494b81d6a2c22ae",
+      "bytes": 1127
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-S12.request.json",
+      "sha256": "b046a160d146c3f5906fa1f096746a3f573ba34ee597ce1e33ef8b6cc261e758",
+      "bytes": 327
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-S12.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-S12.view.json",
+      "sha256": "0709795ddf9b624e1f99bb6e58166ff2385acbb410a932ea4ea2db0eb172a8bf",
+      "bytes": 10710
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-S15.receipt.json",
+      "sha256": "9e3ad2d50b181e0a7d9615de098be7cf3c789dda9acc66a344dbbcb4168f417e",
+      "bytes": 1129
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-S15.request.json",
+      "sha256": "cfaeb0cfac6e136c39e68f3de9b12285d05ff93464e1abcf79b8f5cb8e059e78",
+      "bytes": 327
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-S15.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "rea-v100/relationships/views/REL100-S15.view.json",
+      "sha256": "4d86115cd4a1e3f7e792d7feef3bd706006696ed546d76a5f9d9737c78e8dd3d",
+      "bytes": 10746
+    }
+  ],
+  "limitations": [
+    "Only exact archive source bytes and indexed identity metadata were reverified. Original carrier and source-map bytes were not rederived.",
+    "Historical emitted snippets are a separate provenance tier handled in the consumer pass and are not fresh sources in this analysis.",
+    "REA parses JavaScript/TypeScript and records inert SQL template strings; SQL predicate interpretations are analyst source reasoning independently reviewed, not SQL execution or a REA database-semantic proof.",
+    "No selected body or exact-name search establishes the complete orchestration, invocation order, transaction, run-completion condition or deployed failure behavior.",
+    "Database constraints, functions, composite types, collations and query plans remain unverified.",
+    "The full graph and 630 semantic unknown records are retained privately. Counts describe analysis coverage, not vulnerabilities.",
+    "Atlas endpoint candidates are an original conservative model with explicitly different identity and ambiguity policy."
+  ]
+}

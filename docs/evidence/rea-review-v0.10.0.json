@@ -1,0 +1,261 @@
+{
+  "schema": "atlas-v100-review-v1",
+  "version": "0.10.0",
+  "date": "2026-12-11",
+  "source_review": {
+    "scope": "Separate source investigators, historical provenance review, focused root control-flow review, focused independent SQL review, and complete identity/anchor audit. Not every interpretation received two independent reviews.",
+    "new_complete_parents": 2,
+    "reused_complete_parents": 2,
+    "counts": {
+      "fresh_distinct_sources": 18,
+      "fresh_distinct_bytes": 125163,
+      "reused_distinct_sources": 4,
+      "reused_distinct_bytes": 98632,
+      "source_memberships": 22,
+      "claims": 46,
+      "anchor_instances": 94,
+      "distinct_source_ranges": 71
+    },
+    "indexed_claim_sources": 19,
+    "historical_nonindexed_claim_sources": 3,
+    "historical_carrier_and_map_bytes_present": false,
+    "target_executed": false,
+    "embedded_sql_executed": false,
+    "source_receipts": [
+      {
+        "path": "docs/evidence/rea-consumer-v0.10.0.json",
+        "bytes": 86215,
+        "sha256": "22c6b0d95dce65567bb37ebc309b31340047869485481c4346c57c96a519cb6a"
+      },
+      {
+        "path": "docs/evidence/rea-relationships-v0.10.0.json",
+        "bytes": 128969,
+        "sha256": "9b772416a319890b8a753ffbefbab4e5aff9f69ce83e90950af1f19043ff5cfc"
+      }
+    ],
+    "aggregate_verification": {
+      "path": "rea-v100/review/aggregate-source-verification.json",
+      "bytes": 69450,
+      "sha256": "de0bff1cbd3340bb566ad2d306d0ffdf07113a4f4e1282b6cf9f4d84e979c0f5"
+    },
+    "unknowns_in_fresh_parents": {
+      "consumer": 765,
+      "relationships": 630
+    }
+  },
+  "implementation_policy": "Independently authored Atlas exact collection-address and exact interface projection; not a port of recovered SQL or proprietary-engine equivalence.",
+  "reviewed_implementation_files": [
+    {
+      "path": "atlas_collector/topology.py",
+      "bytes": 23007,
+      "sha256": "c106d9983ce1528b0b062fcb61c848c1d777038178ae3568444071515433f99a"
+    },
+    {
+      "path": "atlas_collector/evidence.py",
+      "bytes": 11329,
+      "sha256": "eff5374ec2268608ef651f72092ef45c0d31dd1f18c15d27461b6c35ab66b75c"
+    },
+    {
+      "path": "atlas_collector/explain.py",
+      "bytes": 12363,
+      "sha256": "dca6043018f3f3a8ebc5a51133e5ca4a8603a9c47f7dca41ac6d64d4273061e3"
+    },
+    {
+      "path": "atlas_collector/inspector.py",
+      "bytes": 88130,
+      "sha256": "c33a2f523729adc111c76d719bb384bfd38ba25b8512dc6841a27a2329a1491b"
+    },
+    {
+      "path": "atlas_collector/provenance.py",
+      "bytes": 12784,
+      "sha256": "e7c6e315866aad46f50c789cd74440503ac741e77b5ffc81609e786f30480a98"
+    },
+    {
+      "path": "atlas_collector/profiles.py",
+      "bytes": 11038,
+      "sha256": "173d880504f2faa5c60d56689e9204ee1b5bd9df99f7c357de9ba89fe206c5dd"
+    },
+    {
+      "path": "tests/test_topology.py",
+      "bytes": 27561,
+      "sha256": "9b199bdcae02e61c4e05ee9889526d7ffe91c1e2d7a4cfa423259a27cd4e6b96"
+    },
+    {
+      "path": "tests/test_topology_delivery.py",
+      "bytes": 10376,
+      "sha256": "ef0f5e5b93496d9fd6135de684e0e4fd07e26515b9001ae917f2409478db41a5"
+    },
+    {
+      "path": "tests/test_xr_collection.py",
+      "bytes": 21791,
+      "sha256": "dd4286bb654164df8f49644c60d505ef69ba147ccd435c051a4ef75006afb275"
+    }
+  ],
+  "model_review_status": "no_remaining_topology_implementation_blocker",
+  "model_review_findings": [
+    {
+      "id": "TOP-REVIEW-01",
+      "limits": "The original failing integration tool output is described as a root observation, not presented as a separately retained raw log. The later whole-suite logs are retained and hashed below.",
+      "observation": "The initial integration appended topology in Collector.run only. Independent source review found that validate_state_projection rebuilds the report through EvidenceStore.build_report and compares exact JSON bytes. A later resume would therefore reconstruct a report without topology and reject it as seal_state_projection_mismatch. Root separately reported observing exactly that failure in the public XE integration test.",
+      "repair": "derive_topology now runs in EvidenceStore.build_report immediately before return. Publication and read-only finalization preflight therefore use the same deterministic transformation. The exact finalization comparison remains intact; engine.py and finalization.py are unchanged from the v0.9 base.",
+      "status": "resolved_integration_defect",
+      "subject": "Normal publication and finalization reconstruction must share the projection."
+    },
+    {
+      "id": "TOP-REVIEW-02",
+      "limits": "The named API fences and source inspection are evidence for this function and these cases; they are not a universal syscall or runtime attestation. ObservationIndex validates metadata and recorded spans, not raw-file content; saved-file verification is a separate EvidenceStore boundary.",
+      "observation": "The implementation reads report data, uses existing profile resolution, canonical literal IP parsing and ObservationIndex, and returns a new projection. It does not call a transport, parser, file accessor, clock or random ID generator. No parser or network command was added by the integration. Profile changes describe the new capability only.",
+      "status": "reviewed",
+      "subject": "Pure bounded post-collection policy, without extra device commands or parser runs."
+    },
+    {
+      "id": "TOP-REVIEW-03",
+      "limits": "Matching is deliberately limited to canonical collection addresses and exact observed ports. Hostname, serial, chassis and MAC fallback behavior from the recovered SQL is not implemented.",
+      "observation": "The address index counts all valid collection-address records before eligibility filtering. Failed or unsupported duplicate records still make the address ambiguous. Complete advertised-address lists are validated before matching; invalid or over-budget suffixes withhold resolution. The whole-input limits block before any accepted prefix can establish uniqueness.",
+      "status": "reviewed",
+      "subject": "No false unique peer after dropping ineligible or malformed suffix records."
+    },
+    {
+      "id": "TOP-REVIEW-04",
+      "limits": "This enforces the accepted-report metadata contract. It is not proof that unverified external raw bytes match those metadata.",
+      "observation": "Equal duplicate interface rows remain ambiguous; explicit conflicting fields withhold the endpoint. Missing or inline-omitted peer interface captures cannot establish a port. Stale successful facts behind denied commands, foreign attempts or snapshots, wrong capture hashes and wrong capture paths are not promoted.",
+      "status": "reviewed",
+      "subject": "Observed interface identity and provenance remain prerequisites."
+    },
+    {
+      "id": "TOP-REVIEW-05",
+      "limits": "This is a conservative original Atlas policy. It may withhold legitimate shared-medium observations and is not a physical network law inferred from vendor source.",
+      "observation": "The initial outgoing-only policy could admit A:a to B:b and C:c to B:b when B emitted no observation. Root source/code review strengthened the contract to build counterpart sets for both endpoints. The final implementation withholds all incident candidate rows when an endpoint has more than one distinct counterpart.",
+      "status": "resolved_policy_gap",
+      "subject": "Converging incoming observations participate in endpoint conflicts."
+    },
+    {
+      "id": "TOP-REVIEW-06",
+      "limits": "A reciprocal saved observation does not establish a cable, current operational state, forwarding path or synchronized collection times.",
+      "observation": "Accepted pairs group the exact unordered endpoints. Direction count is the number of distinct source endpoints, so repeated rows or CDP plus LLDP from one side cannot manufacture reciprocity. The result explicitly disclaims physical-link certification.",
+      "status": "reviewed",
+      "subject": "Reciprocity counts distinct directions rather than protocol or row counts."
+    },
+    {
+      "id": "TOP-REVIEW-07",
+      "limits": "The XR fixture deliberately left absent LLDP dependencies missing because existing empty/header-only XR grammar is not accepted. The resulting partial status is retained; no fabricated empty-observation success was introduced.",
+      "observation": "IOS XE CDP and LLDP join the splitlines parser set. Existing XR parser names retain the original LF rule. Legacy IOS XE LLDP rows without recorded spans receive the exact command capture plus row index with line_basis=not_recorded; no row line number is invented.",
+      "status": "reviewed",
+      "subject": "Line provenance follows the parser that produced the record."
+    },
+    {
+      "id": "TOP-REVIEW-08",
+      "limits": "The legacy fixture is newly authored and shaped like old data, not a recovered historical application snapshot or execution of old application code.",
+      "observation": "The report keeps the complete bounded projection. compact_topology deep-copies the stored result, limits preview lists and per-link observation IDs, and retains total and omitted counts. It does not rerun derive_topology or parsers. Missing historical topology is reported as not_recorded; compact_report does not add a topology key to an absent saved projection.",
+      "status": "reviewed",
+      "subject": "Full saved projection is separate from bounded previews."
+    },
+    {
+      "id": "TOP-REVIEW-09",
+      "limits": "This is source review and JavaScript semantic testing. No browser rendering, focus traversal or responsive visual certification is claimed.",
+      "observation": "topologySourceTarget requires exactly one matching device address and delegates to existing exact derivedAttempt matching. The source button changes the selected device before opening its exact command attempt. Missing or duplicate targets return unavailable. Preview source selection checks command key, command text, attempt ordinal, snapshot/device attempt, raw path, hash, byte count and successful status.",
+      "status": "reviewed",
+      "subject": "Cross-device evidence navigation resolves exact capture identity."
+    },
+    {
+      "id": "TOP-REVIEW-10",
+      "limits": "No visual browser validation was performed.",
+      "observation": "Independent review found that an invalid interface row could produce a partial projection while no neighbor row existed to display the cause. Root added a bounded Decision details table with reason, address, input, row and detail.",
+      "status": "resolved_display_gap",
+      "subject": "Input diagnostics without neighbor rows remain visible."
+    },
+    {
+      "id": "TOP-REVIEW-11",
+      "limits": "The source factory applies short timeout limits to every session command, so a prior-stage timeout can explain skipped LLDP. The saved failure does not retain the command-stage report, so the exact original timing cause is not established by this review. Any targeted diagnosis, fixture repair and subsequent complete qualification must retain their own evidence. This source review does not declare the optional-SSH run successful.",
+      "observation": "The first complete local suite ran 805 methods with 10 optional AsyncSSH skips and no failure. A distinct run using the already available offline AsyncSSH 2.24.2 and cryptography 51.0.1 ran 805 methods and failed the timeout subcase of XRCollectionTests.test_timeout_or_disconnect_withholds_later_observations: LLDP status was skipped, expected timeout. The package identity was unchanged in both runs.",
+      "status": "qualification_preserved",
+      "subject": "The broader optional-SSH suite failure is retained rather than converted to a pass."
+    }
+  ],
+  "independent_probes": {
+    "model": {
+      "passed": 24,
+      "failed": 0,
+      "implementation_unchanged": true,
+      "scope": "Original Atlas code only. Freshly authored synthetic parser inputs; no vendor code or network device execution. Each derive call fenced against file/network/subprocess/parser execution and checked for nonmutation, deterministic repetition and JSON compatibility."
+    },
+    "legacy": {
+      "status": "pass",
+      "explanation_status": "not_recorded",
+      "projection_added_to_preview": false,
+      "snapshot_file_count": 5,
+      "all_saved_file_hashes_unchanged": true,
+      "derive_parser_network_subprocess_calls": 0,
+      "limits": [
+        "Verifies saved explanation behavior for absent topology; it does not certify browser layout or execute old application code."
+      ]
+    },
+    "counted_as_unittest_methods": false
+  },
+  "xr_timeout_test_repair": {
+    "production_code_changed": false,
+    "original_failure_cause_proved": false,
+    "original_failure_report_retained": false,
+    "four_retained_replay_probes": true,
+    "correction": "Scope short timeout/idle budgets to intended LLDP command, restore normal budgets in finally, require successful preparation; retain timeout/disconnect, later-command withholding and exact execution assertions.",
+    "instrumentation_limit": "Auxiliary metadata writer failed after all four probes; receipt recovered from saved reports, raw captures and stdout without repeating probes.",
+    "independent_review": {
+      "path": "rea-v100/review/topology-consumer-xr-repair-addendum.json",
+      "bytes": 8050,
+      "sha256": "e0ad09a069d65e7b71a315853101c9a709dfb368c6e74ec22d1b8453c1c34fbe"
+    }
+  },
+  "private_review_receipts": [
+    {
+      "path": "rea-v100/review/aggregate-source-verification.json",
+      "bytes": 69450,
+      "sha256": "de0bff1cbd3340bb566ad2d306d0ffdf07113a4f4e1282b6cf9f4d84e979c0f5"
+    },
+    {
+      "path": "rea-v100/review/consumer-root-review.json",
+      "bytes": 3168,
+      "sha256": "003304b6037d88843a4a196714ff615ee0b56f7f53a70205542fbfd88163d362"
+    },
+    {
+      "path": "rea-v100/consumer/independent-relationship-review.json",
+      "bytes": 9498,
+      "sha256": "fe046be65b78519a47ed36cf04d2015709b8a161311fa2540d261722a3ce11db"
+    },
+    {
+      "path": "rea-v100/review/topology-consumer-review.json",
+      "bytes": 19374,
+      "sha256": "b45b8471bd51168d3824152643536bb396e5dcfd1fdd3dcc0e7d6197d0744e4b"
+    },
+    {
+      "path": "rea-v100/review/topology-consumer-probes.json",
+      "bytes": 18281,
+      "sha256": "d58179d9700307233b5ba5e2667bfd1b884401ac45340b569ba66fdbe34c7355"
+    },
+    {
+      "path": "rea-v100/review/topology-consumer-legacy-probe.json",
+      "bytes": 667,
+      "sha256": "2b2d6213c4a92ee4db3cf0df10984375732f0fc3fa116bc80802af4460775ff2"
+    },
+    {
+      "path": "rea-v100/review/topology-consumer-xr-repair-addendum.json",
+      "bytes": 8050,
+      "sha256": "e0ad09a069d65e7b71a315853101c9a709dfb368c6e74ec22d1b8453c1c34fbe"
+    },
+    {
+      "path": "rea-v100/review/xr-timeout-probe/probe-result.json",
+      "bytes": 16641,
+      "sha256": "e6b1d404fa2abc905312fc96a1a076fec73a12b4267ebc0dacd7cdcc991ffdd0"
+    },
+    {
+      "path": "rea-v100/review/xr-timeout-probe/repair-check.json",
+      "bytes": 1954,
+      "sha256": "c59efa420a8015155f84018ef84054859268cc01179c3ef57393b3bea56faa3c"
+    },
+    {
+      "path": "rea-v100/review/xr-timeout-probe/DIAGNOSIS-AND-REPAIR.md",
+      "bytes": 5061,
+      "sha256": "6d7e74b0098501fee459091b853fcf72b24238784922ae593515d8c444e0d131"
+    }
+  ],
+  "qualification": "See ../validation-0.10.0-results.json for qualified local and hosted results. Frozen earlier review observations are preserved, not overwritten as later successes."
+}

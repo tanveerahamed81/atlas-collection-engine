@@ -1,0 +1,2290 @@
+{
+  "schema": "atlas-rea-consumer-evidence-v1",
+  "version": "0.10.0",
+  "date": "2026-12-11",
+  "scope": "Historical retained artifact-application scenario, unresolved registration/alias/ACK boundaries, with separately reused indexed SQL and writer comparison.",
+  "tool": {
+    "name": "rea-agents",
+    "version": "6.10.1",
+    "skill_version": "63"
+  },
+  "execution_policy": {
+    "recovered_code_executed": false,
+    "vendor_database_executed": false,
+    "vendor_broker_contacted": false,
+    "original_carrier_extraction_reproduced": false,
+    "source_bodies_published": false
+  },
+  "archive": {
+    "name": "IP_Fabric_Appliance_Recovery_v20.zip",
+    "sha256": "ed668874d5463ee158de4c19c810e14faff6ef7a4e1c8ce583ef02d20bbf1763",
+    "bytes": 35406091,
+    "member_count": 19031
+  },
+  "source_index": {
+    "sha256": "175473dd40cadb219e683459bed3abcd9e085e6e1df5b511d70e60ec6f7b9a04",
+    "bytes": 19699075
+  },
+  "source_identity_verification": {
+    "indexed_bodies_search_verified": 16913,
+    "indexed_bytes_search_verified": 35456999,
+    "fresh_source_members": 3,
+    "reused_source_members": 2,
+    "canonical_parent_nodes_verified": 5,
+    "exact_anchor_instances_verified": 31
+  },
+  "fresh_analysis": {
+    "parent_evidence_id": "ev_c37306b12748f9f58f5eb72198b864a95c0e58de4cd5099f492e5dd8e047d83b",
+    "summary_evidence_id": "ev_82f82ccf857730a0b1c6ade71c10666abff01daa72e5a6603b8795842c191efe",
+    "artifact_sha256": "2c588de296c26426f4fd62237c9e17d08cbf733f33f25f403c6c00f67a33487d",
+    "statistics": {
+      "relevant_files": 3,
+      "nested_asar_containers": 0,
+      "text_bytes_read": 4908,
+      "invalid_utf8_files": 0,
+      "parsed_javascript_files": 3,
+      "skipped_javascript_files": 0,
+      "visited_ast_nodes": 1335,
+      "findings": 1,
+      "modules": 0,
+      "parse_failures": 0
+    },
+    "coverage": {
+      "static_sources": {
+        "sources": 3,
+        "unmeasured_sources": 0,
+        "syntax": {
+          "complete": 3,
+          "recovered": 0,
+          "failed": 0,
+          "not-examined": 0
+        },
+        "semantics": {
+          "unknown_sources": 0,
+          "unexamined_sources": 0
+        },
+        "examination": {
+          "complete": 3,
+          "limited": 0,
+          "not-examined": 0
+        },
+        "electron_applicability": {
+          "observed": 0,
+          "unknown": 3
+        }
+      },
+      "application": {
+        "status": "complete",
+        "truncated": false,
+        "omitted_count": 0,
+        "limits": []
+      },
+      "semantic": {
+        "status": "unknown",
+        "truncated": false,
+        "omitted_nodes": 0,
+        "omitted_relations": 0,
+        "limits": [],
+        "families": [
+          {
+            "family": "boundary",
+            "status": "partial",
+            "retained_relations": 4,
+            "omitted_relations": 0,
+            "unknown_count": 1
+          },
+          {
+            "family": "call-flow",
+            "status": "partial",
+            "retained_relations": 9,
+            "omitted_relations": 0,
+            "unknown_count": 93
+          },
+          {
+            "family": "child-process",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "closure",
+            "status": "partial",
+            "retained_relations": 45,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "configuration",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "data-flow",
+            "status": "partial",
+            "retained_relations": 540,
+            "omitted_relations": 0,
+            "unknown_count": 501
+          },
+          {
+            "family": "event",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "object-flow",
+            "status": "partial",
+            "retained_relations": 94,
+            "omitted_relations": 0,
+            "unknown_count": 151
+          },
+          {
+            "family": "promise-ownership",
+            "status": "partial",
+            "retained_relations": 21,
+            "omitted_relations": 0,
+            "unknown_count": 19
+          },
+          {
+            "family": "request",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "resource-lifecycle",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "timer",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          }
+        ]
+      },
+      "application_unknowns": 0,
+      "semantic_unknowns": 765
+    },
+    "scope_warning": "Complete application coverage describes only the three selected excerpts; semantic coverage remains unknown.",
+    "request": {
+      "sha256": "263db00910eda7df0ea25f3a843b75472be7d7cbc762773c2e9d748d1ca18359",
+      "bytes": 739
+    },
+    "summary": {
+      "sha256": "a8f7879eeb4d9bf735f8da3bf15c6a76bf08a1d157bb90727c61be29b8ea534e",
+      "bytes": 10745
+    },
+    "execution_receipt": {
+      "sha256": "b4e90fdd84ac5b684374eb395f37718c7002f26157b20c68ad1db3b3784f89a2",
+      "bytes": 1289
+    }
+  },
+  "producers": [
+    {
+      "parent_evidence_id": "ev_c37306b12748f9f58f5eb72198b864a95c0e58de4cd5099f492e5dd8e047d83b",
+      "bundle": {
+        "sha256": "26ee815a1e2e16c16566ea072819909ed4b0a2a3951281e06731f8583b1b26a9",
+        "bytes": 1961361
+      },
+      "bundle_name": "rea-v100/consumer/analysis-evidence.json",
+      "reuse": false,
+      "operation": "analyze_javascript_application"
+    },
+    {
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "bundle": {
+        "sha256": "49f4ac6bcf7c00ac5cd445ac614c1967c93a16bd8f708f16ba5b24e9dcb50e03",
+        "bytes": 21020932
+      },
+      "bundle_name": "rea-v090/ingest/analysis-evidence.json",
+      "reuse": true,
+      "operation": "analyze_javascript_application"
+    }
+  ],
+  "canonical_reference_pages": [
+    {
+      "evidence_id": "ev_4a18a14dd9b9af16351304aac8818c9ef981b0778a493b545bc8ba7407cdc747",
+      "parent_evidence_id": "ev_c37306b12748f9f58f5eb72198b864a95c0e58de4cd5099f492e5dd8e047d83b",
+      "request": {
+        "sha256": "cd21c8e40a374e5ceb1b8794824b87a1c73758c589224c8e5ee36cb6f0a55d5a",
+        "bytes": 338
+      },
+      "retained_view": {
+        "sha256": "080e3bbbb07ed7d5e603ffcf6939862050a676d6884c67acba566502b3a334a8",
+        "bytes": 10037
+      },
+      "coverage": {
+        "status": "page",
+        "examined": 3,
+        "total": 3,
+        "next_offset": null,
+        "exhausted": true
+      }
+    }
+  ],
+  "retained_exact_module_views": [
+    {
+      "source_id": "SRC-CON01",
+      "evidence_id": "ev_503619c19c95fbada944ef11a162d452d8fdebe7912096ad8d93f99c9decb6d6",
+      "node_id": "jag_node_a5a9d9bc225b5c2e255d7425829a1c6e7779147297a18f21f41ad6bb5cb0c74b",
+      "parent_evidence_id": "ev_c37306b12748f9f58f5eb72198b864a95c0e58de4cd5099f492e5dd8e047d83b",
+      "request": {
+        "sha256": "9e58620746167757b17ff58c9f2031eb9bf6d20c7843ccbe90ddd14cdedd7dfc",
+        "bytes": 327
+      },
+      "retained_view": {
+        "sha256": "2ffa9625e41637f5fa840d372210f8ed0167b52874a4e5ee78c21ddd81818023",
+        "bytes": 10687
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "exit_code": 0,
+      "reuse": false
+    },
+    {
+      "source_id": "SRC-CON02",
+      "evidence_id": "ev_0b6c435dce60c73a35505ddf2444cc586ec79bbc5e9458df2f05bb8e2e003725",
+      "node_id": "jag_node_5964142fa3ab3ce926661599b3a8b3b2d3dcb10c45da2f07aeabe0da22a1c96f",
+      "parent_evidence_id": "ev_c37306b12748f9f58f5eb72198b864a95c0e58de4cd5099f492e5dd8e047d83b",
+      "request": {
+        "sha256": "8af13db36683f05834162b29af0fcd9ab0ba808d679e43559c64b4e1d8d1848c",
+        "bytes": 327
+      },
+      "retained_view": {
+        "sha256": "bfd88864e593fd0bca025e30c3612c69395a555b5aaeba42bfed2c3d7957a0ad",
+        "bytes": 10685
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "exit_code": 0,
+      "reuse": false
+    },
+    {
+      "source_id": "SRC-CON03",
+      "evidence_id": "ev_a0ab620ac12c4ee3b6aaebb71da3b13a2b8a589dc37d24d37f1aa624cb413a31",
+      "node_id": "jag_node_0902022b97d8d6fe04f56b37f9080ff71b7d3580b58da53e6d217ca762681d4d",
+      "parent_evidence_id": "ev_c37306b12748f9f58f5eb72198b864a95c0e58de4cd5099f492e5dd8e047d83b",
+      "request": {
+        "sha256": "30559ccb6ea5b788512e5b3b01f3b5685a7e9723c992f232e31a66661a2587dd",
+        "bytes": 327
+      },
+      "retained_view": {
+        "sha256": "1ca8643768a1a4410277be24b3ce5e3a5612996ac053249f551afc7eb781a59b",
+        "bytes": 10687
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "exit_code": 0,
+      "reuse": false
+    },
+    {
+      "source_id": "SRC-CONR01",
+      "evidence_id": "ev_2736888bbe15dccdd6da72ad2306a592592e74deff08cce719f300380d1e8da5",
+      "node_id": "jag_node_b561d7fc1445f810608302693e5257e7713cee2de764613bd25b31d2129edffe",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "request": {
+        "sha256": "4e1d491fa2287caf138719a27ac6727fb6066ec85b23078a35cda2558075ed2d",
+        "bytes": 327
+      },
+      "retained_view": {
+        "sha256": "a728a206bc873fc91379be8fd038b1f382be59264e6a4a19262d1aead02a2402",
+        "bytes": 11218
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "reuse": true,
+      "reuse_boundary": "Exact earlier view and complete parent retained; source producer not repeated."
+    },
+    {
+      "source_id": "SRC-CONR02",
+      "evidence_id": "ev_52614596a0c14548d97362767aad20eb1cc52e151dea0921b2b175441cfb5d37",
+      "node_id": "jag_node_66e9bc46031f149ec34d26549773d53549a3e838cb5e478216ffbe8146d72381",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "request": {
+        "sha256": "9bde0d5f5c3fcdeee545a67fc464dc72f97e223908c1d1b80d952eb27d406585",
+        "bytes": 327
+      },
+      "retained_view": {
+        "sha256": "8dee968d51ae67eaa551117aca2c0aee4ad7cad2a8a58b79c0ce614fec7e7b8a",
+        "bytes": 11118
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "reuse": true,
+      "reuse_boundary": "Exact earlier view and complete parent retained; source producer not repeated."
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "SRC-CON01",
+      "source_path": "ipfabric_v20/relationship/historical_emitted/iFn.js",
+      "source_sha256": "37ffb3b9161047952aff6ffff47bf1b40b2e511308b913e249cd3733c9efcc9c",
+      "source_bytes": 3261,
+      "line_count": 1,
+      "archive_member": "ipfabric_v20/relationship/historical_emitted/iFn.js",
+      "source_class": "retained-historical-emitted-excerpt",
+      "indexed_original_source": false,
+      "node_id": "jag_node_a5a9d9bc225b5c2e255d7425829a1c6e7779147297a18f21f41ad6bb5cb0c74b",
+      "parent_evidence_id": "ev_c37306b12748f9f58f5eb72198b864a95c0e58de4cd5099f492e5dd8e047d83b",
+      "basis": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact"
+        }
+      ],
+      "reuse": false,
+      "historical_carrier_byte_range": [
+        13768817,
+        13772078
+      ],
+      "carrier_range_authority": "recorded historical metadata; original carrier unavailable"
+    },
+    {
+      "source_id": "SRC-CON02",
+      "source_path": "ipfabric_v20/relationship/historical_emitted/iFe.js",
+      "source_sha256": "644216d78a4b19e1a00347f43ceead1a29b95731341100b788dd1f4cce898e64",
+      "source_bytes": 175,
+      "line_count": 1,
+      "archive_member": "ipfabric_v20/relationship/historical_emitted/iFe.js",
+      "source_class": "retained-historical-emitted-excerpt",
+      "indexed_original_source": false,
+      "node_id": "jag_node_5964142fa3ab3ce926661599b3a8b3b2d3dcb10c45da2f07aeabe0da22a1c96f",
+      "parent_evidence_id": "ev_c37306b12748f9f58f5eb72198b864a95c0e58de4cd5099f492e5dd8e047d83b",
+      "basis": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact"
+        }
+      ],
+      "reuse": false,
+      "historical_carrier_byte_range": [
+        13768552,
+        13768727
+      ],
+      "carrier_range_authority": "recorded historical metadata; original carrier unavailable"
+    },
+    {
+      "source_id": "SRC-CON03",
+      "source_path": "ipfabric_v20/relationship/historical_emitted/iDr.js",
+      "source_sha256": "f4937130e1cd8b6143b13cf22708d0e79e45f275f8880d172b12519da772c12a",
+      "source_bytes": 1472,
+      "line_count": 1,
+      "archive_member": "ipfabric_v20/relationship/historical_emitted/iDr.js",
+      "source_class": "retained-historical-emitted-excerpt",
+      "indexed_original_source": false,
+      "node_id": "jag_node_0902022b97d8d6fe04f56b37f9080ff71b7d3580b58da53e6d217ca762681d4d",
+      "parent_evidence_id": "ev_c37306b12748f9f58f5eb72198b864a95c0e58de4cd5099f492e5dd8e047d83b",
+      "basis": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact"
+        }
+      ],
+      "reuse": false,
+      "historical_carrier_byte_range": [
+        13552901,
+        13554373
+      ],
+      "carrier_range_authority": "recorded historical metadata; original carrier unavailable"
+    },
+    {
+      "source_id": "SRC-CONR01",
+      "source_path": "packages/postgres/src/lib/dataProviders/api/postgresApiDataProvider.ts",
+      "source_sha256": "48e4e9f3fcf1f1afe09bcdb63f3f5fb88539a75c263625b44b3c6d4f3b9b4812",
+      "source_bytes": 69271,
+      "line_count": 2219,
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/dataProviders/api/postgresApiDataProvider.ts",
+      "node_id": "jag_node_b561d7fc1445f810608302693e5257e7713cee2de764613bd25b31d2129edffe",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "basis": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact"
+        }
+      ],
+      "reuse": true,
+      "previous_source_id": "SRC-ING06",
+      "source_class": "indexed-recovered-original",
+      "indexed_original_source": true
+    },
+    {
+      "source_id": "SRC-CONR02",
+      "source_path": "packages/update-device/src/scenarios/onPremDeviceMessage.ts",
+      "source_sha256": "28927b739da7e568338a3a734d2f372f9d49572bf735b9275af7ede14c8d0786",
+      "source_bytes": 4708,
+      "line_count": 156,
+      "archive_member": "baseline_v9/original-sources/packages/update-device/src/scenarios/onPremDeviceMessage.ts",
+      "node_id": "jag_node_66e9bc46031f149ec34d26549773d53549a3e838cb5e478216ffbe8146d72381",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "basis": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact"
+        }
+      ],
+      "reuse": true,
+      "previous_source_id": "SRC-ING27",
+      "source_class": "indexed-recovered-original",
+      "indexed_original_source": true
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "CON100-C01",
+      "kind": "source_inventory_observation",
+      "statement": "Fresh contract/data-shape and registration-symbol searches cover all 16,913 indexed bodies, with exact bytes and hashes verified. Searching previously unsearched nonindexed archive member bodies finds a historical DataLoadingScenario excerpt with literal admission and confirmation call sites; the v0.9 indexed-only absence remains correctly scoped.",
+      "anchors": [],
+      "limitation": "Search is bounded to supplied indexed bodies and archive members; no runtime alias evaluation, external package acquisition or deployed execution.",
+      "supporting_receipts": [
+        "discovery-inventory.json",
+        "symbolic-and-nonindexed-search.json"
+      ]
+    },
+    {
+      "claim_id": "CON100-C02",
+      "kind": "recorded_provenance",
+      "statement": "All three selected historical excerpt bytes match SOURCE_SELECTION_ADDENDUM metadata. That record attributes the excerpts to historical ./opt/ipf-api/index.js, SHA256 c20e2e7eb62bbc68981889713cdac9d36d1d27b5c670def60c7d8499dd4baa30, 16,548,398 bytes. The original carrier and its source-map binding are unavailable in this supplied archive.",
+      "anchors": [],
+      "limitation": "Current verification establishes retained excerpt identity and metadata assertions, not independently reproduced carrier extraction, current installed-build identity or runtime reachability.",
+      "supporting_receipts": [
+        "provenance-review/review-receipt.json"
+      ]
+    },
+    {
+      "claim_id": "CON100-C03",
+      "kind": "bounded_absence",
+      "statement": "Exact-token search across every UTF-8 outer member and all seven nested ZIP assets finds iFt only twice inside iFn and iU7/iEX/iEW only once each there. Their definitions are unavailable. Recorded iFe and iFn carrier ranges have a 90-byte intervening interval; its content cannot be identified as the missing accessor.",
+      "anchors": [
+        {
+          "source_id": "SRC-CON01",
+          "label": "subscriptions",
+          "start_line": 1,
+          "end_line": 1,
+          "columns_zero_based": [
+            10,
+            28
+          ],
+          "byte_range": [
+            10,
+            28
+          ],
+          "range_convention": "zero-based start-inclusive end-exclusive",
+          "slice_sha256": "b90d4bf321c783588f1e537330eaa8345a8c8214d26c8be74ce7506aa9cc05f7"
+        },
+        {
+          "source_id": "SRC-CON01",
+          "label": "onBatch",
+          "start_line": 1,
+          "end_line": 1,
+          "columns_zero_based": [
+            292,
+            663
+          ],
+          "byte_range": [
+            292,
+            663
+          ],
+          "range_convention": "zero-based start-inclusive end-exclusive",
+          "slice_sha256": "94306110d7f6161cdba124f6b4e84c0a4e029753c5499c0951999e26f1347089"
+        },
+        {
+          "source_id": "SRC-CON01",
+          "label": "handleArtifactBatch",
+          "start_line": 1,
+          "end_line": 1,
+          "columns_zero_based": [
+            948,
+            1744
+          ],
+          "byte_range": [
+            948,
+            1744
+          ],
+          "range_convention": "zero-based start-inclusive end-exclusive",
+          "slice_sha256": "ebbe8dd2c3f3053dfbcae0d7a21af57e4a6ae91a720f888a86b7c5df818305d0"
+        },
+        {
+          "source_id": "SRC-CON01",
+          "label": "validateArtifactEvent",
+          "start_line": 1,
+          "end_line": 1,
+          "columns_zero_based": [
+            1744,
+            2084
+          ],
+          "byte_range": [
+            1744,
+            2084
+          ],
+          "range_convention": "zero-based start-inclusive end-exclusive",
+          "slice_sha256": "209413ad361a29e3815d11e75b7f3e2acfeb7461ab53ae96212693dc644a1707"
+        }
+      ],
+      "limitation": "Token absence does not exclude an equivalent dynamic implementation, external component or another omitted carrier.",
+      "supporting_receipts": [
+        "provenance-review/review-receipt.json"
+      ]
+    },
+    {
+      "claim_id": "CON100-C04",
+      "kind": "source_observation",
+      "statement": "The historical onBatch method returns unless its supplied topic equals iEW.IPF_ARTIFACTS and its third run argument is defined. It filters event.type against iEX, skips a nonempty selected batch when stopped.has(runId) is true, and otherwise awaits handleArtifactBatch.",
+      "anchors": [
+        {
+          "source_id": "SRC-CON01",
+          "label": "onBatch",
+          "start_line": 1,
+          "end_line": 1,
+          "columns_zero_based": [
+            292,
+            663
+          ],
+          "byte_range": [
+            292,
+            663
+          ],
+          "range_convention": "zero-based start-inclusive end-exclusive",
+          "slice_sha256": "94306110d7f6161cdba124f6b4e84c0a4e029753c5499c0951999e26f1347089"
+        }
+      ],
+      "limitation": "The runner invocation, alias values, stopped-tracker implementation and broker registration remain unavailable; this is callable source behavior.",
+      "supporting_receipts": []
+    },
+    {
+      "claim_id": "CON100-C05",
+      "kind": "source_observation",
+      "statement": "Admission and confirmation take snapshotId/type/name from event.data but use the run argument supplied to the callback chain. The excerpt does not read event.data.runId or validate its equality to that argument.",
+      "anchors": [
+        {
+          "source_id": "SRC-CON01",
+          "label": "onBatch",
+          "start_line": 1,
+          "end_line": 1,
+          "columns_zero_based": [
+            292,
+            663
+          ],
+          "byte_range": [
+            292,
+            663
+          ],
+          "range_convention": "zero-based start-inclusive end-exclusive",
+          "slice_sha256": "94306110d7f6161cdba124f6b4e84c0a4e029753c5499c0951999e26f1347089"
+        },
+        {
+          "source_id": "SRC-CON01",
+          "label": "validateArtifactEvent",
+          "start_line": 1,
+          "end_line": 1,
+          "columns_zero_based": [
+            1744,
+            2084
+          ],
+          "byte_range": [
+            1744,
+            2084
+          ],
+          "range_convention": "zero-based start-inclusive end-exclusive",
+          "slice_sha256": "209413ad361a29e3815d11e75b7f3e2acfeb7461ab53ae96212693dc644a1707"
+        },
+        {
+          "source_id": "SRC-CON01",
+          "label": "handleArtifactEvent",
+          "start_line": 1,
+          "end_line": 1,
+          "columns_zero_based": [
+            2084,
+            2753
+          ],
+          "byte_range": [
+            2084,
+            2753
+          ],
+          "range_convention": "zero-based start-inclusive end-exclusive",
+          "slice_sha256": "cb74f580ab51f134e6556db655850d3ae2f33148cda56be4a318ed6bbf69dac7"
+        }
+      ],
+      "limitation": "An upstream dispatcher may bind and validate run identity; that code is unavailable. No inconsistent event or deployed identity violation is observed.",
+      "supporting_receipts": []
+    },
+    {
+      "claim_id": "CON100-C06",
+      "kind": "source_observation",
+      "statement": "validateArtifactEvent checks stopped.has, awaits tryRecordProcessedArtifact, skips when that call is falsey, then awaits readJson(new URL(objectUri)), obtains schema/label through iFt(type), validates the loaded value, throws if result.ok is falsey, and returns the loaded value.",
+      "anchors": [
+        {
+          "source_id": "SRC-CON01",
+          "label": "validateArtifactEvent",
+          "start_line": 1,
+          "end_line": 1,
+          "columns_zero_based": [
+            1744,
+            2084
+          ],
+          "byte_range": [
+            1744,
+            2084
+          ],
+          "range_convention": "zero-based start-inclusive end-exclusive",
+          "slice_sha256": "209413ad361a29e3815d11e75b7f3e2acfeb7461ab53ae96212693dc644a1707"
+        }
+      ],
+      "limitation": "nWT, ibF, iFt, iAX, schema definitions and their runtime implementations are not resolved by these excerpts. The caller rejects the reported failed validation; schema completeness and returned transformed values are not established.",
+      "supporting_receipts": []
+    },
+    {
+      "claim_id": "CON100-C07",
+      "kind": "source_observation",
+      "statement": "The batch validation mapping supplies concurrency:8 to bH. Successful callback results become one event/msg pair only when the returned loaded value is truthy; otherwise they become an empty array before flattening.",
+      "anchors": [
+        {
+          "source_id": "SRC-CON01",
+          "label": "handleArtifactBatch",
+          "start_line": 1,
+          "end_line": 1,
+          "columns_zero_based": [
+            948,
+            1744
+          ],
+          "byte_range": [
+            948,
+            1744
+          ],
+          "range_convention": "zero-based start-inclusive end-exclusive",
+          "slice_sha256": "ebbe8dd2c3f3053dfbcae0d7a21af57e4a6ae91a720f888a86b7c5df818305d0"
+        }
+      ],
+      "limitation": "The bH implementation and admitted JSON schema are unavailable; concurrency is a call-site option, and no schema-admitted falsey artifact is demonstrated.",
+      "supporting_receipts": []
+    },
+    {
+      "claim_id": "CON100-C08",
+      "kind": "source_observation",
+      "statement": "When no validation errors were recorded and ENABLE_ELT_PIPELINE evaluates truthy, the batch awaits staging.upsertArtifacts for the selected records using snapshotId/type/name/rawData, then logs. A second mapping subsequently calls handleArtifactEvent with iFt(type).handler and concurrency:8.",
+      "anchors": [
+        {
+          "source_id": "SRC-CON01",
+          "label": "handleArtifactBatch",
+          "start_line": 1,
+          "end_line": 1,
+          "columns_zero_based": [
+            948,
+            1744
+          ],
+          "byte_range": [
+            948,
+            1744
+          ],
+          "range_convention": "zero-based start-inclusive end-exclusive",
+          "slice_sha256": "ebbe8dd2c3f3053dfbcae0d7a21af57e4a6ae91a720f888a86b7c5df818305d0"
+        }
+      ],
+      "limitation": "The feature-flag evaluator, staging provider and bH scheduler are unavailable. Staging durability, atomicity and transactional relation to model writes are unestablished.",
+      "supporting_receipts": []
+    },
+    {
+      "claim_id": "CON100-C09",
+      "kind": "static_inference",
+      "statement": "The comma expression still evaluates the second mapping after recorded validation errors suppress staging; each handleArtifactEvent can then return at its stopped.has entry check. A staging upsert rejection or later staging log throw exits before the second mapping. Recorded callback errors cause the final expression to throw the first recorded error after the mapping resolves.",
+      "anchors": [
+        {
+          "source_id": "SRC-CON01",
+          "label": "handleArtifactBatch",
+          "start_line": 1,
+          "end_line": 1,
+          "columns_zero_based": [
+            948,
+            1744
+          ],
+          "byte_range": [
+            948,
+            1744
+          ],
+          "range_convention": "zero-based start-inclusive end-exclusive",
+          "slice_sha256": "ebbe8dd2c3f3053dfbcae0d7a21af57e4a6ae91a720f888a86b7c5df818305d0"
+        },
+        {
+          "source_id": "SRC-CON01",
+          "label": "handleArtifactEvent",
+          "start_line": 1,
+          "end_line": 1,
+          "columns_zero_based": [
+            2084,
+            2753
+          ],
+          "byte_range": [
+            2084,
+            2753
+          ],
+          "range_convention": "zero-based start-inclusive end-exclusive",
+          "slice_sha256": "cb74f580ab51f134e6556db655850d3ae2f33148cda56be4a318ed6bbf69dac7"
+        }
+      ],
+      "limitation": "This follows normal JavaScript sequencing assuming helper calls settle as used. The failure recorder logs before calling stopped.mark and pushing the error, so formatter/logger failure can bypass that state update; absent tracker behavior is not proven.",
+      "supporting_receipts": []
+    },
+    {
+      "claim_id": "CON100-C10",
+      "kind": "source_observation",
+      "statement": "handleArtifactEvent checks stopped.has at entry, awaits snapshot context, assembles handler parameters, awaits the supplied handler with the stored lock, and only then awaits confirmProcessedArtifact for the identity. It supplies no common transaction argument to either named API call.",
+      "anchors": [
+        {
+          "source_id": "SRC-CON01",
+          "label": "validateArtifactEvent",
+          "start_line": 1,
+          "end_line": 1,
+          "columns_zero_based": [
+            1744,
+            2084
+          ],
+          "byte_range": [
+            1744,
+            2084
+          ],
+          "range_convention": "zero-based start-inclusive end-exclusive",
+          "slice_sha256": "209413ad361a29e3815d11e75b7f3e2acfeb7461ab53ae96212693dc644a1707"
+        },
+        {
+          "source_id": "SRC-CON01",
+          "label": "handleArtifactEvent",
+          "start_line": 1,
+          "end_line": 1,
+          "columns_zero_based": [
+            2084,
+            2753
+          ],
+          "byte_range": [
+            2084,
+            2753
+          ],
+          "range_convention": "zero-based start-inclusive end-exclusive",
+          "slice_sha256": "cb74f580ab51f134e6556db655850d3ae2f33148cda56be4a318ed6bbf69dac7"
+        }
+      ],
+      "limitation": "Handler resolution is the visible precondition for confirmation, not proof of complete writes, atomicity, durability, or the actual historical API implementation.",
+      "supporting_receipts": []
+    },
+    {
+      "claim_id": "CON100-C11",
+      "kind": "source_observation",
+      "statement": "The handler/confirmation try has a finally block that attempts emitInfoStatus for on-prem events whose source is not /ipf/discovery. This attempt can follow handler or confirmation rejection. The nested catch logs a warning.",
+      "anchors": [
+        {
+          "source_id": "SRC-CON01",
+          "label": "handleArtifactEvent",
+          "start_line": 1,
+          "end_line": 1,
+          "columns_zero_based": [
+            2084,
+            2753
+          ],
+          "byte_range": [
+            2084,
+            2753
+          ],
+          "range_convention": "zero-based start-inclusive end-exclusive",
+          "slice_sha256": "cb74f580ab51f134e6556db655850d3ae2f33148cda56be4a318ed6bbf69dac7"
+        }
+      ],
+      "limitation": "Status-emission failure is swallowed only when warning/formatting returns normally. Emission is not an application-success indicator or broker acknowledgement.",
+      "supporting_receipts": []
+    },
+    {
+      "claim_id": "CON100-C12",
+      "kind": "source_observation",
+      "statement": "The retained iFe assignment declares on-prem, cloud and aim entries with schema/label/handler references, including on-prem handler iDr. iFn obtains handlers from iFt(type), whose body is not retained, so no closed iFn-to-iDr dispatch edge is claimed.",
+      "anchors": [
+        {
+          "source_id": "SRC-CON02",
+          "label": "iFe",
+          "start_line": 1,
+          "end_line": 1,
+          "columns_zero_based": [
+            0,
+            175
+          ],
+          "byte_range": [
+            0,
+            175
+          ],
+          "range_convention": "zero-based start-inclusive end-exclusive",
+          "slice_sha256": "644216d78a4b19e1a00347f43ceead1a29b95731341100b788dd1f4cce898e64"
+        },
+        {
+          "source_id": "SRC-CON01",
+          "label": "handleArtifactBatch",
+          "start_line": 1,
+          "end_line": 1,
+          "columns_zero_based": [
+            948,
+            1744
+          ],
+          "byte_range": [
+            948,
+            1744
+          ],
+          "range_convention": "zero-based start-inclusive end-exclusive",
+          "slice_sha256": "ebbe8dd2c3f3053dfbcae0d7a21af57e4a6ae91a720f888a86b7c5df818305d0"
+        }
+      ],
+      "limitation": "The lookup accessor, schema aliases, cloud/AIM handler bodies and table registration/selection remain unestablished.",
+      "supporting_receipts": []
+    },
+    {
+      "claim_id": "CON100-C13",
+      "kind": "static_inference",
+      "statement": "The historical iDr function catches outer processing errors and logs them without rethrowing; AP callback errors also have logging catches. When those reporting calls complete normally, a rejected writer can become normal handler resolution. If the missing accessor selects iDr, confirmation after handler resolution need not mean every underlying write succeeded.",
+      "anchors": [
+        {
+          "source_id": "SRC-CON03",
+          "label": "iDr",
+          "start_line": 1,
+          "end_line": 1,
+          "columns_zero_based": [
+            0,
+            1472
+          ],
+          "byte_range": [
+            0,
+            1472
+          ],
+          "range_convention": "zero-based start-inclusive end-exclusive",
+          "slice_sha256": "f4937130e1cd8b6143b13cf22708d0e79e45f275f8880d172b12519da772c12a"
+        },
+        {
+          "source_id": "SRC-CON03",
+          "label": "outer-catch",
+          "start_line": 1,
+          "end_line": 1,
+          "columns_zero_based": [
+            1413,
+            1471
+          ],
+          "byte_range": [
+            1413,
+            1471
+          ],
+          "range_convention": "zero-based start-inclusive end-exclusive",
+          "slice_sha256": "1d6c3706fb175b7d60f2cd35e4c628abb361a598a25a13aaa2aea68bf1570141"
+        },
+        {
+          "source_id": "SRC-CON01",
+          "label": "handleArtifactEvent",
+          "start_line": 1,
+          "end_line": 1,
+          "columns_zero_based": [
+            2084,
+            2753
+          ],
+          "byte_range": [
+            2084,
+            2753
+          ],
+          "range_convention": "zero-based start-inclusive end-exclusive",
+          "slice_sha256": "cb74f580ab51f134e6556db655850d3ae2f33148cda56be4a318ed6bbf69dac7"
+        }
+      ],
+      "limitation": "The conditional dispatch edge is unclosed, underlying helper behavior is unknown, and no runtime false-confirmation event is observed.",
+      "supporting_receipts": []
+    },
+    {
+      "claim_id": "CON100-C14",
+      "kind": "source_observation",
+      "statement": "loadAndCacheSnapshotData keys its Map by the supplied run ID, returns an existing promise when found, stores a new loadSnapshotData promise otherwise, and deletes the run entry when that promise rejects. loadSnapshotData requests L2/L3 void vertices, snapshot settings/job, phone OUIs and enabled OUIs concurrently.",
+      "anchors": [
+        {
+          "source_id": "SRC-CON01",
+          "label": "loadAndCacheSnapshotData",
+          "start_line": 1,
+          "end_line": 1,
+          "columns_zero_based": [
+            2753,
+            2960
+          ],
+          "byte_range": [
+            2753,
+            2960
+          ],
+          "range_convention": "zero-based start-inclusive end-exclusive",
+          "slice_sha256": "3d22b35336b42c12f691a83170ab67453d95b9f7996bf52829e55264d4e90047"
+        },
+        {
+          "source_id": "SRC-CON01",
+          "label": "loadSnapshotData",
+          "start_line": 1,
+          "end_line": 1,
+          "columns_zero_based": [
+            2960,
+            3260
+          ],
+          "byte_range": [
+            2960,
+            3260
+          ],
+          "range_convention": "zero-based start-inclusive end-exclusive",
+          "slice_sha256": "1b73e8e196d79320b56a764fdbf04c5800c4c3bec5a1824bef08068886269dd9"
+        }
+      ],
+      "limitation": "The snapshot-to-run binding and provider implementations are unavailable. No cache collision or incorrect context reuse is observed.",
+      "supporting_receipts": []
+    },
+    {
+      "claim_id": "CON100-C15",
+      "kind": "static_inference",
+      "statement": "onCancel calls stopped.mark. handleArtifactEvent has no second stopped.has check after its awaited snapshot-context load, so a cancellation that occurs after its entry check is not a source-visible fence against the subsequent handler or confirmation.",
+      "anchors": [
+        {
+          "source_id": "SRC-CON01",
+          "label": "onCancel",
+          "start_line": 1,
+          "end_line": 1,
+          "columns_zero_based": [
+            850,
+            883
+          ],
+          "byte_range": [
+            850,
+            883
+          ],
+          "range_convention": "zero-based start-inclusive end-exclusive",
+          "slice_sha256": "416d6b1c4c8384f7928343b6e83b992141fb8723aaa18f9a37b1dfa911d3621d"
+        },
+        {
+          "source_id": "SRC-CON01",
+          "label": "handleArtifactEvent",
+          "start_line": 1,
+          "end_line": 1,
+          "columns_zero_based": [
+            2084,
+            2753
+          ],
+          "byte_range": [
+            2084,
+            2753
+          ],
+          "range_convention": "zero-based start-inclusive end-exclusive",
+          "slice_sha256": "cb74f580ab51f134e6556db655850d3ae2f33148cda56be4a318ed6bbf69dac7"
+        }
+      ],
+      "limitation": "The tracker and runner may impose stronger coordination elsewhere. This is a conditional interleaving allowed by the selected source, not an executed cancellation test.",
+      "supporting_receipts": []
+    },
+    {
+      "claim_id": "CON100-C16",
+      "kind": "source_observation",
+      "statement": "onDone calls stopped.clear and deletes the run cache entry. close calls deviceEventEmitter.close, clears caches and tracker state, awaits storageReader.destroy, then logs. The selected class contains no broker ACK, offset commit, consumer-group registration, run-barrier fold or explicit wait for outstanding batch calls.",
+      "anchors": [
+        {
+          "source_id": "SRC-CON01",
+          "label": "onDone",
+          "start_line": 1,
+          "end_line": 1,
+          "columns_zero_based": [
+            883,
+            948
+          ],
+          "byte_range": [
+            883,
+            948
+          ],
+          "range_convention": "zero-based start-inclusive end-exclusive",
+          "slice_sha256": "22d9deaf97a375ff09435b056a26d13b4897ada98a06213916e35ddeaf17aa13"
+        },
+        {
+          "source_id": "SRC-CON01",
+          "label": "close",
+          "start_line": 1,
+          "end_line": 1,
+          "columns_zero_based": [
+            663,
+            850
+          ],
+          "byte_range": [
+            663,
+            850
+          ],
+          "range_convention": "zero-based start-inclusive end-exclusive",
+          "slice_sha256": "5ddba5fcfd5cdf637d5c0f1d19d965925a59fdc22042470cb4b468966f0233cf"
+        },
+        {
+          "source_id": "SRC-CON01",
+          "label": "iFn",
+          "start_line": 1,
+          "end_line": 1,
+          "columns_zero_based": [
+            0,
+            3261
+          ],
+          "byte_range": [
+            0,
+            3261
+          ],
+          "range_convention": "zero-based start-inclusive end-exclusive",
+          "slice_sha256": "37ffb3b9161047952aff6ffff47bf1b40b2e511308b913e249cd3733c9efcc9c"
+        }
+      ],
+      "limitation": "Absence is scoped to this retained class; no conclusion is drawn about omitted runner or broker code.",
+      "supporting_receipts": []
+    },
+    {
+      "claim_id": "CON100-C17",
+      "kind": "reused_source_observation",
+      "statement": "The separately identified indexed PostgreSQL implementation uses (_ci,runId,type,name), inserts confirmed=false, preserves existing confirmation on conflict, permits new/pending rows and skips confirmed rows, then provides a separate confirmation UPDATE. These SQL facts are reused from the exact v0.9 parent and are not asserted as the historical nWT(api) implementation.",
+      "anchors": [
+        {
+          "source_id": "SRC-CONR01",
+          "start_line": 2077,
+          "end_line": 2119,
+          "byte_range": [
+            65121,
+            66533
+          ],
+          "range_convention": "zero-based start-inclusive end-exclusive",
+          "slice_sha256": "6793c38ed2de87bc57f4e44a9513dfe16807a1e8c3e7c1a55bed83875b6c2012"
+        }
+      ],
+      "limitation": "No recovered historical alias/source-map binding or deployed DDL closes that implementation edge. Pending admission alone is not exclusive ownership.",
+      "supporting_receipts": []
+    },
+    {
+      "claim_id": "CON100-C18",
+      "kind": "correspondence_inference",
+      "statement": "The indexed onPremDeviceMessage body and historical iDr share visible validation, status-ok/controller handling, AP lock/recursion and logging-catch structure. Their source records are attached to different carrier identities, so this supports behavioral correspondence but not exact original-source or same-build identity.",
+      "anchors": [
+        {
+          "source_id": "SRC-CON03",
+          "label": "iDr",
+          "start_line": 1,
+          "end_line": 1,
+          "columns_zero_based": [
+            0,
+            1472
+          ],
+          "byte_range": [
+            0,
+            1472
+          ],
+          "range_convention": "zero-based start-inclusive end-exclusive",
+          "slice_sha256": "f4937130e1cd8b6143b13cf22708d0e79e45f275f8880d172b12519da772c12a"
+        },
+        {
+          "source_id": "SRC-CONR02",
+          "start_line": 66,
+          "end_line": 156,
+          "byte_range": [
+            1741,
+            4708
+          ],
+          "range_convention": "zero-based start-inclusive end-exclusive",
+          "slice_sha256": "b63dc811ff39acb6b9d089feb3ca942eeb03c7f69f560118f43d2d64de95e57b"
+        }
+      ],
+      "limitation": "Different carrier hashes do not by themselves establish different product versions; no source-map identity is supplied.",
+      "supporting_receipts": [
+        "provenance-review/review-receipt.json"
+      ]
+    },
+    {
+      "claim_id": "CON100-C19",
+      "kind": "scope_observation",
+      "statement": "REA parsed all three selected historical excerpts totaling 4,908 bytes, with no parse failure, skipped file or invalid UTF-8 result. Its selected-directory application coverage is complete and semantic coverage unknown with 765 semantic unknowns. This denominator is three snippets, not the appliance.",
+      "anchors": [],
+      "limitation": "Static graph coverage does not prove registration, runtime reachability, behavior or security.",
+      "supporting_receipts": [
+        "analysis-summary.json",
+        "module-references.view.json"
+      ]
+    },
+    {
+      "claim_id": "CON100-C20",
+      "kind": "review_correction",
+      "statement": "The independent provenance review rejected the older FROZEN_ORACLE narrative as authority for a closed iFn-to-iDr chain. The independent control-flow review required explicit staging/logging, cancellation, falsey-value, cache-key and handler-resolution qualifiers; the chapter retains those boundaries.",
+      "anchors": [],
+      "limitation": "Review increases source-accounting precision; it does not supply missing aliases, carrier bytes, runtime observations or database tests.",
+      "supporting_receipts": [
+        "provenance-review/review-receipt.json",
+        "review-resolutions.json"
+      ]
+    }
+  ],
+  "source_anchors": {
+    "receipt": {
+      "sha256": "a6df72fa3d1c2d935c0dcd026d754a9a452aae7a7fe2ba49c6afbfed9e8bafb6",
+      "bytes": 18613
+    },
+    "range_convention": "Source byte ranges are zero-based and end-exclusive; line anchors are one-based and inclusive. Historical carrier ranges are recorded metadata, not rederived from a present carrier.",
+    "parser": "@babel/parser",
+    "target_execution": false
+  },
+  "historical_provenance": {
+    "carrier_record": {
+      "archive_path": "IP_Fabric_Recovery_v12_Evidence.zip",
+      "member": "IP_Fabric_v12_Evidence/carriers/api-index.js",
+      "sha256": "c20e2e7eb62bbc68981889713cdac9d36d1d27b5c670def60c7d8499dd4baa30",
+      "bytes": 16548398,
+      "packaged_member": "./opt/ipf-api/index.js",
+      "source_map_marker_count": 3
+    },
+    "present_carrier_matching_members": [],
+    "source_map_identity_proven": false,
+    "metadata_sources": [
+      {
+        "member": "ipfabric_v20/relationship/SOURCE_SELECTION_ADDENDUM.json",
+        "sha256": "bcb144f43a61a4a14fcea17fb9d5509c0f3dd15a3ab54beef8186ee186434a15",
+        "bytes": 13190,
+        "anchors": [
+          {
+            "purpose": "carrier record",
+            "lines": [
+              155
+            ]
+          },
+          {
+            "purpose": "carrier identity",
+            "lines": [
+              158
+            ]
+          },
+          {
+            "purpose": "historical iFn record",
+            "lines": [
+              275
+            ]
+          },
+          {
+            "purpose": "reuse boundary",
+            "lines": [
+              342
+            ]
+          }
+        ]
+      },
+      {
+        "member": "ipfabric_v20/relationship/prepare_addendum.py",
+        "sha256": "c6cf4466c6747ce42b608e1bd46aaac5e09006763966ad431c6ba2a8456b19a0",
+        "bytes": 4227,
+        "anchors": [
+          {
+            "purpose": "carrier acquisition from prior archive",
+            "lines": [
+              44
+            ]
+          },
+          {
+            "purpose": "carrier digest guard",
+            "lines": [
+              45
+            ]
+          },
+          {
+            "purpose": "byte-range comparison",
+            "lines": [
+              48
+            ]
+          },
+          {
+            "purpose": "explicit non-source-map boundary",
+            "lines": [
+              56
+            ]
+          }
+        ]
+      },
+      {
+        "member": "ipfabric_v20/relationship/STATIC_INTEGRITY.json",
+        "sha256": "d949115d1b96f3dc2800f35bdab8f24a7bbdf09f6c3bb8918a2d7b0a24f192fc",
+        "bytes": 1592,
+        "anchors": [
+          {
+            "purpose": "eight selected snippets",
+            "lines": [
+              34
+            ]
+          },
+          {
+            "purpose": "current gate boundary",
+            "lines": [
+              35
+            ]
+          }
+        ]
+      },
+      {
+        "member": "ipfabric_v20/blind_critic/historical_emitted_integrity.json",
+        "sha256": "914926e4eee772f97c397d27e1aeb25a7740977dc9d00747bb067ba78e887f78",
+        "bytes": 2657,
+        "anchors": [
+          {
+            "purpose": "carrier identity",
+            "lines": [
+              7
+            ]
+          },
+          {
+            "purpose": "iFn check",
+            "lines": [
+              64
+            ]
+          },
+          {
+            "purpose": "no source-map binding",
+            "lines": [
+              94
+            ]
+          }
+        ]
+      },
+      {
+        "member": "ipfabric_v20/blind_critic/FROZEN_ORACLE.json",
+        "sha256": "d2842f324920b62856c8e1c7009ab766dd051e3d3337a671b36ccdd998969979",
+        "bytes": 29698,
+        "anchors": [
+          {
+            "purpose": "historical chain interpretation",
+            "lines": [
+              482
+            ]
+          }
+        ]
+      }
+    ],
+    "selected_slice_checks": [
+      {
+        "symbol": "iDr",
+        "member": "ipfabric_v20/relationship/historical_emitted/iDr.js",
+        "declared_bytes": 1472,
+        "actual_bytes": 1472,
+        "declared_sha256": "f4937130e1cd8b6143b13cf22708d0e79e45f275f8880d172b12519da772c12a",
+        "actual_sha256": "f4937130e1cd8b6143b13cf22708d0e79e45f275f8880d172b12519da772c12a",
+        "matches": true,
+        "historical_carrier_byte_range": [
+          13552901,
+          13554373
+        ],
+        "historical_carrier_utf16_range": [
+          13498607,
+          13500079
+        ],
+        "historical_owner": [
+          "ArrowFunctionExpression",
+          86313
+        ]
+      },
+      {
+        "symbol": "iFe",
+        "member": "ipfabric_v20/relationship/historical_emitted/iFe.js",
+        "declared_bytes": 175,
+        "actual_bytes": 175,
+        "declared_sha256": "644216d78a4b19e1a00347f43ceead1a29b95731341100b788dd1f4cce898e64",
+        "actual_sha256": "644216d78a4b19e1a00347f43ceead1a29b95731341100b788dd1f4cce898e64",
+        "matches": true,
+        "historical_carrier_byte_range": [
+          13768552,
+          13768727
+        ],
+        "historical_carrier_utf16_range": [
+          13701480,
+          13701655
+        ],
+        "historical_owner": [
+          "ArrowFunctionExpression",
+          86313
+        ]
+      },
+      {
+        "symbol": "iFn",
+        "member": "ipfabric_v20/relationship/historical_emitted/iFn.js",
+        "declared_bytes": 3261,
+        "actual_bytes": 3261,
+        "declared_sha256": "37ffb3b9161047952aff6ffff47bf1b40b2e511308b913e249cd3733c9efcc9c",
+        "actual_sha256": "37ffb3b9161047952aff6ffff47bf1b40b2e511308b913e249cd3733c9efcc9c",
+        "matches": true,
+        "historical_carrier_byte_range": [
+          13768817,
+          13772078
+        ],
+        "historical_carrier_utf16_range": [
+          13701745,
+          13705006
+        ],
+        "historical_owner": [
+          "ArrowFunctionExpression",
+          86313
+        ]
+      }
+    ],
+    "indexed_handler_sources": [
+      {
+        "source_path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/updateDevice.ts",
+        "raw_source_path": "webpack://ipfabric/./packages/update-device/src/infrastructure/repositories/on-prem-construct/updateDevice.ts?da63",
+        "kind": "first_party_original",
+        "source_sha256": "e4568504aa2480f481ae52d8aded1e6f93aa356603104ae815452352f147dc5a",
+        "source_bytes": 8448,
+        "source_index": 16628,
+        "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+        "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+        "map_occurrence": 1851,
+        "package": "ipf-discovery",
+        "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+        "occurrences": 2,
+        "packages": [
+          "ipf-discovery"
+        ],
+        "source_uri_path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/updateDevice.ts?da63",
+        "resource_query": "da63"
+      },
+      {
+        "source_path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveNeighbors.ts",
+        "raw_source_path": "webpack://ipfabric/./packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveNeighbors.ts?c4cd",
+        "kind": "first_party_original",
+        "source_sha256": "6ac56c3421e9799e8ce6b77b70284fa2be6e3de0fa4d8ad94cf02351ffda4109",
+        "source_bytes": 1435,
+        "source_index": 16599,
+        "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+        "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+        "map_occurrence": 1851,
+        "package": "ipf-discovery",
+        "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+        "occurrences": 2,
+        "packages": [
+          "ipf-discovery"
+        ],
+        "source_uri_path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveNeighbors.ts?c4cd",
+        "resource_query": "c4cd"
+      },
+      {
+        "source_path": "packages/update-device/src/scenarios/onPremDeviceMessage.ts",
+        "raw_source_path": "webpack://ipfabric/./packages/update-device/src/scenarios/onPremDeviceMessage.ts?94f8",
+        "kind": "first_party_original",
+        "source_sha256": "28927b739da7e568338a3a734d2f372f9d49572bf735b9275af7ede14c8d0786",
+        "source_bytes": 4708,
+        "source_index": 16629,
+        "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+        "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+        "map_occurrence": 1851,
+        "package": "ipf-discovery",
+        "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+        "occurrences": 2,
+        "packages": [
+          "ipf-discovery"
+        ],
+        "source_uri_path": "packages/update-device/src/scenarios/onPremDeviceMessage.ts?94f8",
+        "resource_query": "94f8"
+      }
+    ],
+    "known_unretained_interval": {
+      "bytes": 90,
+      "carrier_byte_range": [
+        13768727,
+        13768817
+      ],
+      "content": "unknown; not identified as iFt"
+    }
+  },
+  "search_receipts": [
+    {
+      "receipt_name": "discovery-inventory.json",
+      "sha256": "7cff1aa01854d28893832ba825c3f280e1d937b37b365441e235a70f3d194f67",
+      "bytes": 349577,
+      "result": {
+        "archive_member_count": 19031,
+        "indexed_source_count": 16913,
+        "indexed_roots": {
+          "packages/api-schemas": 7,
+          "packages/backend-shared": 1006,
+          "packages/backend-utils": 254,
+          "packages/cache": 3,
+          "packages/credential-broker": 6,
+          "packages/discovery-shared": 13412,
+          "packages/event-log": 7,
+          "packages/locks": 6,
+          "packages/logger": 25,
+          "packages/object-storage": 4,
+          "packages/postgres": 836,
+          "packages/rabbitmq": 5,
+          "packages/ssh-telnet-clients": 17,
+          "packages/update-device": 130,
+          "packages/utils": 444,
+          "services/backend-cli-tools": 14,
+          "services/backend-extensions-orchestrator": 36,
+          "services/discovery-afterrestart": 1,
+          "services/discovery-api-worker": 32,
+          "services/discovery-networker": 1,
+          "services/discovery-scanworker": 39,
+          "services/discovery-syslogworker": 2,
+          "services/discovery-tasker": 1,
+          "services/discovery-worker": 2,
+          "services/eol-data": 12,
+          "services/migrations": 576,
+          "services/ssh-telnet-tool": 8,
+          "services/webhook-worker": 27
+        },
+        "nonindexed_member_count": 2118,
+        "nonindexed_bytes": 170458969
+      }
+    },
+    {
+      "receipt_name": "symbolic-and-nonindexed-search.json",
+      "sha256": "5e7d800d5ea5334f0bbb987085a552b4ade823c7c205cceea684204dce151986",
+      "bytes": 506004,
+      "scope": "New exact case-sensitive contract/data-shape and registration symbols across all indexed source bodies; prior event/admission symbols only repeated over previously unsearched nonindexed archive member bodies. Text matching does not resolve runtime aliases or prove absence from unrecovered services.",
+      "result": {
+        "indexed_count": 16913,
+        "indexed_verified_bytes": 35456999,
+        "indexed_terms": {
+          "objectUri": [
+            {
+              "path": "packages/discovery-shared/src/tasker/app.js",
+              "sha256": "b47a9588faac8fa64852820a9a9f7552f7208c75eb9006cad3b92bfd5e0894c2",
+              "bytes": 95457,
+              "lines": [
+                951
+              ]
+            },
+            {
+              "path": "packages/discovery-shared/src/worker/appSyslogWorker.ts",
+              "sha256": "4162e7c0ace11157755abd7ee683546524cbbeda10bd52c68c0b04be17a8832c",
+              "bytes": 40738,
+              "lines": [
+                766
+              ]
+            }
+          ],
+          "ArtifactCreated": [],
+          "ArtifactType": [],
+          "ArtifactMessage": [],
+          "ArtifactData": [],
+          "ARTIFACT_TYPE": [],
+          "ipfabric-contracts/consumer": [
+            {
+              "path": "packages/discovery-shared/src/worker/app.js",
+              "sha256": "e9dbc21821f47c35393e9408d66c735e6f1ba32df24891f4db981a633b0c544f",
+              "bytes": 80325,
+              "lines": [
+                2
+              ]
+            }
+          ],
+          "consumer/schemas/events": [],
+          "/ipf/platform": [
+            {
+              "path": "packages/discovery-shared/src/lib/events/events.ts",
+              "sha256": "93256ce4871780b158df7b14e36bec501bcc92ea7a9ab9300810a01518d0a6dd",
+              "bytes": 2219,
+              "lines": [
+                25
+              ]
+            }
+          ],
+          "EventLogConsumer": [
+            {
+              "path": "packages/backend-shared/src/lib/dependenciesContainer.ts",
+              "sha256": "c96429d8761f01afc44ddf326201e5c41ec48114e9f3863993056568b04c7e75",
+              "bytes": 3135,
+              "lines": [
+                7,
+                33,
+                69
+              ]
+            },
+            {
+              "path": "packages/event-log/src/providers/kafka/consumer.ts",
+              "sha256": "6b73fe8c92febc453f22f8563042ee015a8007f4140acc3f27b7a5604250a6db",
+              "bytes": 7532,
+              "lines": [
+                10,
+                11,
+                30,
+                34
+              ]
+            },
+            {
+              "path": "packages/event-log/src/providers/kafka/index.ts",
+              "sha256": "9d29b1c5b87206f6bcaf72d612595c5ea177ee5fec946b9bef9f9116f8b52907",
+              "bytes": 1753,
+              "lines": [
+                2,
+                3,
+                7,
+                32,
+                42,
+                45,
+                46,
+                47,
+                48
+              ]
+            },
+            {
+              "path": "packages/event-log/src/types/index.ts",
+              "sha256": "41b05b067550a276e3131054aec59de0ce3b0ff32f3ea089916e7e3a03a56fe9",
+              "bytes": 815,
+              "lines": [
+                23,
+                24,
+                25
+              ]
+            }
+          ],
+          "ConsumerConfig": [
+            {
+              "path": "packages/event-log/src/providers/kafka/consumer.ts",
+              "sha256": "6b73fe8c92febc453f22f8563042ee015a8007f4140acc3f27b7a5604250a6db",
+              "bytes": 7532,
+              "lines": [
+                62,
+                71,
+                74,
+                77,
+                94,
+                95,
+                117
+              ]
+            }
+          ],
+          "consumerGroup": [],
+          "eachBatch": [
+            {
+              "path": "packages/event-log/src/providers/kafka/consumer.ts",
+              "sha256": "6b73fe8c92febc453f22f8563042ee015a8007f4140acc3f27b7a5604250a6db",
+              "bytes": 7532,
+              "lines": [
+                28,
+                153,
+                159,
+                160
+              ]
+            }
+          ],
+          "createConsumer": [],
+          "getConsumer": [],
+          "KafkaConsumer": [],
+          "@ipfabric/event-log": [
+            {
+              "path": "packages/discovery-shared/src/lib/events/publisher.ts",
+              "sha256": "076f229c9170dd0fab51867506eb8449801116494c307c8ceaa01468e8e7bb4e",
+              "bytes": 6474,
+              "lines": [
+                2
+              ]
+            },
+            {
+              "path": "packages/discovery-shared/src/tasker/app.js",
+              "sha256": "b47a9588faac8fa64852820a9a9f7552f7208c75eb9006cad3b92bfd5e0894c2",
+              "bytes": 95457,
+              "lines": [
+                18
+              ]
+            },
+            {
+              "path": "packages/discovery-shared/src/worker/appSyslogWorker.ts",
+              "sha256": "4162e7c0ace11157755abd7ee683546524cbbeda10bd52c68c0b04be17a8832c",
+              "bytes": 40738,
+              "lines": [
+                44
+              ]
+            }
+          ],
+          "ipf-artifacts": [
+            {
+              "path": "packages/discovery-shared/src/lib/events/events.ts",
+              "sha256": "93256ce4871780b158df7b14e36bec501bcc92ea7a9ab9300810a01518d0a6dd",
+              "bytes": 2219,
+              "lines": [
+                5
+              ]
+            },
+            {
+              "path": "packages/discovery-shared/src/lib/events/messages.ts",
+              "sha256": "0241f42fc6c582231c6e67c1abaf1f4a25aae7badc5bbe6486ed1b5250a0a2be",
+              "bytes": 2663,
+              "lines": [
+                1
+              ]
+            },
+            {
+              "path": "packages/discovery-shared/src/lib/events/topics.ts",
+              "sha256": "21342f244612bac9cdd7498dd5523c731475b40dbb2628cad16203304fdc37c1",
+              "bytes": 232,
+              "lines": [
+                2
+              ]
+            }
+          ],
+          "ipf-artifacts.schema.json": [
+            {
+              "path": "packages/discovery-shared/src/lib/events/events.ts",
+              "sha256": "93256ce4871780b158df7b14e36bec501bcc92ea7a9ab9300810a01518d0a6dd",
+              "bytes": 2219,
+              "lines": [
+                5
+              ]
+            }
+          ],
+          "ipf.artifact.deleted": [
+            {
+              "path": "packages/discovery-shared/src/lib/events/events.ts",
+              "sha256": "93256ce4871780b158df7b14e36bec501bcc92ea7a9ab9300810a01518d0a6dd",
+              "bytes": 2219,
+              "lines": [
+                55
+              ]
+            }
+          ]
+        },
+        "nonindexed_count": 2118,
+        "nonindexed_utf8_count": 2117,
+        "nonindexed_utf8_bytes": 168760107,
+        "nonindexed_terms": {
+          "objectUri": [
+            {
+              "path": "IP_Fabric_Actual_Recovery_Evidence_v20.json",
+              "sha256": "752e3fe07bfb68549529d77a9cf9ec9f9e5db9f143671004aec9c79c06f7e7e4",
+              "bytes": 9790460,
+              "lines": [
+                1
+              ]
+            },
+            {
+              "path": "IP_Fabric_Actual_Recovery_v20.html",
+              "sha256": "b235078f00871087211bb866efe7019c3e13fca35a1b412cc3ce2905af7eff65",
+              "bytes": 9836232,
+              "lines": [
+                89
+              ]
+            },
+            {
+              "path": "ipfabric_v20/rea/original/packages/discovery-shared/src/tasker/app.js",
+              "sha256": "b47a9588faac8fa64852820a9a9f7552f7208c75eb9006cad3b92bfd5e0894c2",
+              "bytes": 95457,
+              "lines": [
+                951
+              ]
+            },
+            {
+              "path": "ipfabric_v20/relationship/anchors/B012_processTaskerQueue.txt",
+              "sha256": "edd307fcb02ca81132e115639e64a6dc4bce23bfd84b7378d09be9cba3a0b33a",
+              "bytes": 6255,
+              "lines": [
+                24
+              ]
+            },
+            {
+              "path": "ipfabric_v20/relationship/historical_emitted/iFn.js",
+              "sha256": "37ffb3b9161047952aff6ffff47bf1b40b2e511308b913e249cd3733c9efcc9c",
+              "bytes": 3261,
+              "lines": [
+                1
+              ]
+            },
+            {
+              "path": "ipfabric_v20/relationship/original/packages/discovery-shared/src/tasker/app.js",
+              "sha256": "b47a9588faac8fa64852820a9a9f7552f7208c75eb9006cad3b92bfd5e0894c2",
+              "bytes": 95457,
+              "lines": [
+                951
+              ]
+            }
+          ],
+          "ArtifactCreated": [],
+          "ArtifactType": [],
+          "ArtifactMessage": [],
+          "ArtifactData": [],
+          "ARTIFACT_TYPE": [],
+          "ipfabric-contracts/consumer": [],
+          "consumer/schemas/events": [],
+          "/ipf/platform": [],
+          "EventLogConsumer": [],
+          "ConsumerConfig": [],
+          "consumerGroup": [],
+          "eachBatch": [],
+          "createConsumer": [],
+          "getConsumer": [],
+          "KafkaConsumer": [],
+          "@ipfabric/event-log": [
+            {
+              "path": "IP_Fabric_Actual_Recovery_Evidence_v20.json",
+              "sha256": "752e3fe07bfb68549529d77a9cf9ec9f9e5db9f143671004aec9c79c06f7e7e4",
+              "bytes": 9790460,
+              "lines": [
+                1
+              ]
+            },
+            {
+              "path": "IP_Fabric_Actual_Recovery_v20.html",
+              "sha256": "b235078f00871087211bb866efe7019c3e13fca35a1b412cc3ce2905af7eff65",
+              "bytes": 9836232,
+              "lines": [
+                89
+              ]
+            },
+            {
+              "path": "ipfabric_v20/rea/evidence.json",
+              "sha256": "066bea2ebc232748472e14073d0fab02f878fb914822f8a53aee05e788a74be7",
+              "bytes": 21265197,
+              "lines": [
+                1
+              ]
+            },
+            {
+              "path": "ipfabric_v20/rea/original/packages/discovery-shared/src/tasker/app.js",
+              "sha256": "b47a9588faac8fa64852820a9a9f7552f7208c75eb9006cad3b92bfd5e0894c2",
+              "bytes": 95457,
+              "lines": [
+                18
+              ]
+            },
+            {
+              "path": "ipfabric_v20/relationship/original/packages/discovery-shared/src/tasker/app.js",
+              "sha256": "b47a9588faac8fa64852820a9a9f7552f7208c75eb9006cad3b92bfd5e0894c2",
+              "bytes": 95457,
+              "lines": [
+                18
+              ]
+            }
+          ],
+          "ipf-artifacts": [],
+          "ipf-artifacts.schema.json": [],
+          "ipf.artifact.deleted": [],
+          "ipf.artifact.created": [],
+          "ARTIFACTS_EVENT_TYPES": [
+            {
+              "path": "IP_Fabric_Actual_Recovery_Evidence_v20.json",
+              "sha256": "752e3fe07bfb68549529d77a9cf9ec9f9e5db9f143671004aec9c79c06f7e7e4",
+              "bytes": 9790460,
+              "lines": [
+                1
+              ]
+            },
+            {
+              "path": "IP_Fabric_Actual_Recovery_v20.html",
+              "sha256": "b235078f00871087211bb866efe7019c3e13fca35a1b412cc3ce2905af7eff65",
+              "bytes": 9836232,
+              "lines": [
+                89
+              ]
+            },
+            {
+              "path": "ipfabric_v20/rea/evidence.json",
+              "sha256": "066bea2ebc232748472e14073d0fab02f878fb914822f8a53aee05e788a74be7",
+              "bytes": 21265197,
+              "lines": [
+                1
+              ]
+            },
+            {
+              "path": "ipfabric_v20/rea/original/packages/discovery-shared/src/tasker/app.js",
+              "sha256": "b47a9588faac8fa64852820a9a9f7552f7208c75eb9006cad3b92bfd5e0894c2",
+              "bytes": 95457,
+              "lines": [
+                32,
+                947
+              ]
+            },
+            {
+              "path": "ipfabric_v20/relationship/anchors/B012_processTaskerQueue.txt",
+              "sha256": "edd307fcb02ca81132e115639e64a6dc4bce23bfd84b7378d09be9cba3a0b33a",
+              "bytes": 6255,
+              "lines": [
+                20
+              ]
+            },
+            {
+              "path": "ipfabric_v20/relationship/original/packages/discovery-shared/src/tasker/app.js",
+              "sha256": "b47a9588faac8fa64852820a9a9f7552f7208c75eb9006cad3b92bfd5e0894c2",
+              "bytes": 95457,
+              "lines": [
+                32,
+                947
+              ]
+            }
+          ],
+          "IPF_ARTIFACTS": [
+            {
+              "path": "IP_Fabric_Actual_Recovery_Evidence_v20.json",
+              "sha256": "752e3fe07bfb68549529d77a9cf9ec9f9e5db9f143671004aec9c79c06f7e7e4",
+              "bytes": 9790460,
+              "lines": [
+                1
+              ]
+            },
+            {
+              "path": "IP_Fabric_Actual_Recovery_v20.html",
+              "sha256": "b235078f00871087211bb866efe7019c3e13fca35a1b412cc3ce2905af7eff65",
+              "bytes": 9836232,
+              "lines": [
+                89
+              ]
+            },
+            {
+              "path": "ipfabric_v20/rea/original/packages/discovery-shared/src/tasker/app.js",
+              "sha256": "b47a9588faac8fa64852820a9a9f7552f7208c75eb9006cad3b92bfd5e0894c2",
+              "bytes": 95457,
+              "lines": [
+                108,
+                946
+              ]
+            },
+            {
+              "path": "ipfabric_v20/relationship/anchors/B012_processTaskerQueue.txt",
+              "sha256": "edd307fcb02ca81132e115639e64a6dc4bce23bfd84b7378d09be9cba3a0b33a",
+              "bytes": 6255,
+              "lines": [
+                19
+              ]
+            },
+            {
+              "path": "ipfabric_v20/relationship/historical_emitted/iFn.js",
+              "sha256": "37ffb3b9161047952aff6ffff47bf1b40b2e511308b913e249cd3733c9efcc9c",
+              "bytes": 3261,
+              "lines": [
+                1
+              ]
+            },
+            {
+              "path": "ipfabric_v20/relationship/original/packages/discovery-shared/src/tasker/app.js",
+              "sha256": "b47a9588faac8fa64852820a9a9f7552f7208c75eb9006cad3b92bfd5e0894c2",
+              "bytes": 95457,
+              "lines": [
+                108,
+                946
+              ]
+            }
+          ],
+          "tryRecordProcessedArtifact": [
+            {
+              "path": "ipfabric_v20/relationship/historical_emitted/iFn.js",
+              "sha256": "37ffb3b9161047952aff6ffff47bf1b40b2e511308b913e249cd3733c9efcc9c",
+              "bytes": 3261,
+              "lines": [
+                1
+              ]
+            }
+          ],
+          "confirmProcessedArtifact": [
+            {
+              "path": "ipfabric_v20/relationship/historical_emitted/iFn.js",
+              "sha256": "37ffb3b9161047952aff6ffff47bf1b40b2e511308b913e249cd3733c9efcc9c",
+              "bytes": 3261,
+              "lines": [
+                1
+              ]
+            }
+          ],
+          "onPremDeviceMessage": [
+            {
+              "path": "baseline_v9/v9/recovered/source-index.json",
+              "sha256": "175473dd40cadb219e683459bed3abcd9e085e6e1df5b511d70e60ec6f7b9a04",
+              "bytes": 19699075,
+              "lines": [
+                320104,
+                320105,
+                320120
+              ]
+            },
+            {
+              "path": "ipfabric_v20/source_catalog/RECOVERED_SOURCE_CATALOG.json",
+              "sha256": "72e4d331f473d5a3573a9aa74759c9c30a1de23e98aeeb18e92f9965e663e76f",
+              "bytes": 13096349,
+              "lines": [
+                204376,
+                204377
+              ]
+            },
+            {
+              "path": "ipfabric_v20/release/GLOBAL_MEMBER_MANIFEST.json",
+              "sha256": "3a2dbda72c4e15e9287f47d484ae3e749ce291ef82712567cee96014e397397e",
+              "bytes": 6050603,
+              "lines": [
+                94343
+              ]
+            }
+          ],
+          "recordRunBarrier": [],
+          "releaseRun": []
+        }
+      }
+    },
+    {
+      "receipt_name": "provenance-review/bounded-search.json",
+      "sha256": "7f6943341d008005549ac0881d2cae1a55dcfd5f4b44da4d8813eaf3fdfa5f85",
+      "bytes": 5386572,
+      "scope": "Exact byte token boundaries for named aliases, component name and carrier identifiers; all UTF-8 outer members plus all UTF-8 members of the sole nested ZIP, not execution or indirect alias evaluation.",
+      "statistics": {
+        "outer": {
+          "members": 19031,
+          "bytes": 205915968,
+          "utf8_members": 19030,
+          "utf8_bytes": 204217106,
+          "non_utf8_members": [
+            "ipfabric_v20/release/FIRST_READER_DRAFT.zip"
+          ]
+        },
+        "nested-FIRST_READER_DRAFT": {
+          "members": 7,
+          "bytes": 19680665,
+          "utf8_members": 7,
+          "utf8_bytes": 19680665,
+          "non_utf8_members": []
+        }
+      },
+      "unclosed_alias_hits": {
+        "iFt": [
+          {
+            "path": "ipfabric_v20/relationship/historical_emitted/iFn.js",
+            "bytes": 3261,
+            "sha256": "37ffb3b9161047952aff6ffff47bf1b40b2e511308b913e249cd3733c9efcc9c",
+            "utf8": true,
+            "context": "outer",
+            "occurrences": 2,
+            "anchors": [
+              {
+                "byte_range": [
+                  1660,
+                  1663
+                ],
+                "line": 1
+              },
+              {
+                "byte_range": [
+                  1978,
+                  1981
+                ],
+                "line": 1
+              }
+            ]
+          }
+        ],
+        "iU7": [
+          {
+            "path": "ipfabric_v20/relationship/historical_emitted/iFn.js",
+            "bytes": 3261,
+            "sha256": "37ffb3b9161047952aff6ffff47bf1b40b2e511308b913e249cd3733c9efcc9c",
+            "utf8": true,
+            "context": "outer",
+            "occurrences": 1,
+            "anchors": [
+              {
+                "byte_range": [
+                  24,
+                  27
+                ],
+                "line": 1
+              }
+            ]
+          }
+        ],
+        "iEX": [
+          {
+            "path": "ipfabric_v20/relationship/historical_emitted/iFn.js",
+            "bytes": 3261,
+            "sha256": "37ffb3b9161047952aff6ffff47bf1b40b2e511308b913e249cd3733c9efcc9c",
+            "utf8": true,
+            "context": "outer",
+            "occurrences": 1,
+            "anchors": [
+              {
+                "byte_range": [
+                  465,
+                  468
+                ],
+                "line": 1
+              }
+            ]
+          }
+        ],
+        "iEW": [
+          {
+            "path": "ipfabric_v20/relationship/historical_emitted/iFn.js",
+            "bytes": 3261,
+            "sha256": "37ffb3b9161047952aff6ffff47bf1b40b2e511308b913e249cd3733c9efcc9c",
+            "utf8": true,
+            "context": "outer",
+            "occurrences": 1,
+            "anchors": [
+              {
+                "byte_range": [
+                  401,
+                  404
+                ],
+                "line": 1
+              }
+            ]
+          }
+        ]
+      },
+      "carrier_digest_matches": []
+    }
+  ],
+  "source_review": {
+    "provenance": {
+      "receipt": {
+        "sha256": "3f4d48e81426c0e10973392e724b85476f7d82c501f8b7271175ccc9ced44b90",
+        "bytes": 18491
+      },
+      "findings": [
+        {
+          "id": "CON100-REVIEW-P01",
+          "classification": "observed",
+          "finding": "All 8 historical emitted slice members match the exact byte lengths and SHA-256 values declared in SOURCE_SELECTION_ADDENDUM. The present check verifies the saved slice bytes, not their unavailable original carrier.",
+          "supports": [
+            "historical_slice_checks"
+          ]
+        },
+        {
+          "id": "CON100-REVIEW-P02",
+          "classification": "recorded_provenance",
+          "finding": "The addendum and independent historical integrity record attribute the slices to prior ./opt/ipf-api/index.js, carrier SHA256 c20e2e7eb62bbc68981889713cdac9d36d1d27b5c670def60c7d8499dd4baa30, 16548398 bytes, in IP_Fabric_Recovery_v12_Evidence.zip member IP_Fabric_v12_Evidence/carriers/api-index.js. prepare_addendum.py contains explicit carrier and byte-range assertions, but it was read as text and not rerun.",
+          "supports": [
+            "metadata_sources"
+          ]
+        },
+        {
+          "id": "CON100-REVIEW-P03",
+          "classification": "observed_bounded_absence",
+          "finding": "No outer or nested archive member has the recorded historical carrier SHA256. The sole nested ZIP contains 7 report/template assets and no matching carrier. Exact outer/nested filename inventories also omit the named prior archive and carrier member.",
+          "supports": [
+            "search_statistics",
+            "same_carrier_sha_members"
+          ]
+        },
+        {
+          "id": "CON100-REVIEW-P04",
+          "classification": "unknown",
+          "finding": "The indexed original onPremDeviceMessage, updateDevice and saveNeighbors records bind to a different carrier identity, discovery-api-worker.js SHA256 77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76. Visible source structure can support a correspondence inference, but the current archive supplies no source-map binding proving these are the exact original source for the historical API snippets or the same build. Different carriers alone do not prove different product versions.",
+          "supports": [
+            "indexed_handler_sources"
+          ]
+        },
+        {
+          "id": "CON100-REVIEW-P05",
+          "classification": "observed_bounded_absence",
+          "finding": "Exact token search across all UTF-8 outer/nested members finds iFt only twice inside iFn; iU7, iEX and iEW each only once inside iFn. Their definitions are not recovered by this search. iFe has a retained definition, but the edge iFt(type) -> iFe[type] remains unavailable.",
+          "supports": [
+            "unclosed_alias_hits"
+          ]
+        },
+        {
+          "id": "CON100-REVIEW-P06",
+          "classification": "observed",
+          "finding": "Historical metadata puts iFe at carrier bytes [13768552,13768727) and iFn at [13768817,13772078), with an unretained 90-byte interval between them. The interval cannot be identified as iFt without the carrier or another exact record.",
+          "supports": [
+            "historical_slice_checks"
+          ]
+        },
+        {
+          "id": "CON100-REVIEW-P07",
+          "classification": "review_correction",
+          "finding": "The older FROZEN_ORACLE narrative describes iFn -> iDr -> iDi -> iLD as static emitted correspondence. Current source review must preserve the unresolved iFt -> iFe edge and unavailable broker registration/ACK path, rather than promoting that narrative to a closed current call chain.",
+          "supports": [
+            "metadata_sources",
+            "unclosed_alias_hits"
+          ]
+        }
+      ],
+      "remaining_review_questions": [
+        "Does the selected consumer class establish only callable behavior, or is registration/instantiation actually retained?",
+        "Is any chapter arrow from iFn dispatch to iDr labeled inferred/conditional until iFt is recovered?",
+        "Are admission/confirmation calls described as observed in the historical snippet while SQL implementation behavior is explicitly reused from a separately identified original-source parent?",
+        "Does the chapter avoid equating resolved handler promise with durable application, especially when iDr catches writer failures?"
+      ]
+    },
+    "control_flow": {
+      "receipt": {
+        "sha256": "003304b6037d88843a4a196714ff615ee0b56f7f53a70205542fbfd88163d362",
+        "bytes": 3168
+      },
+      "review": {
+        "reviewer": "/root",
+        "review_kind": "independent direct source review before implementation",
+        "source_scope": "Three retained one-line historical emitted excerpts; original carrier absent; no execution",
+        "files": [
+          {
+            "path": "ipfabric_v20/relationship/historical_emitted/iFn.js",
+            "bytes": 3261,
+            "sha256": "37ffb3b9161047952aff6ffff47bf1b40b2e511308b913e249cd3733c9efcc9c"
+          },
+          {
+            "path": "ipfabric_v20/relationship/historical_emitted/iFe.js",
+            "bytes": 175,
+            "sha256": "644216d78a4b19e1a00347f43ceead1a29b95731341100b788dd1f4cce898e64"
+          },
+          {
+            "path": "ipfabric_v20/relationship/historical_emitted/iDr.js",
+            "bytes": 1472,
+            "sha256": "f4937130e1cd8b6143b13cf22708d0e79e45f275f8880d172b12519da772c12a"
+          }
+        ],
+        "questions": [
+          {
+            "id": "ROOT-CONS-01",
+            "question": "Does a validation error skip application mapping, or only staging?",
+            "finding": "The comma expression still invokes the second awaited bH mapping after the validation-error short circuit. Handler entry checks stopped. A rejected staging await or following logger.info exits before that second mapping. Failure recording itself logs before marking stopped and appending the error.",
+            "status": "qualified claim accepted"
+          },
+          {
+            "id": "ROOT-CONS-02",
+            "question": "Does confirmation prove all on-prem writes completed?",
+            "finding": "iFn awaits the selected handler then confirmation, but iDr can log an error and resolve normally. Connecting iFn to iDr is conditional because iFt is unavailable. Logging and formatting must return normally for the swallowed-error inference.",
+            "status": "conditional inference accepted"
+          },
+          {
+            "id": "ROOT-CONS-03",
+            "question": "Does stop prevent every in-flight handler and confirmation?",
+            "finding": "handleArtifactEvent checks stop before awaiting cached snapshot data. A later stop is not rechecked in the visible handler/confirmation sequence. This is a static timing scenario, not an executed cancellation observation.",
+            "status": "scope narrowed"
+          },
+          {
+            "id": "ROOT-CONS-04",
+            "question": "Is the missing dispatch accessor proved to occupy the 90-byte historical gap?",
+            "finding": "No. The gap is recorded and iFt is absent, but its content is unavailable. The agent corrected an earlier overly strong shorthand. Do not infer content from the gap.",
+            "status": "claim repaired"
+          },
+          {
+            "id": "ROOT-CONS-05",
+            "question": "What additional assumptions affect the admission/application boundary?",
+            "finding": "Validated raw data is truth-tested before being retained; valid-but-falsey values would be filtered if the unavailable schema admitted them. Snapshot data cache is keyed by runId, so snapshot/run binding is a required external assumption. Finally status emission has its own catch, whose logger can still throw.",
+            "status": "additional bounded review questions"
+          }
+        ],
+        "limits": [
+          "Minified alias definitions unresolved",
+          "Historical source identity only",
+          "No vendor runtime or Kafka/PostgreSQL incident reproduced"
+        ]
+      }
+    },
+    "resolutions": {
+      "receipt": {
+        "sha256": "a41589b08cc0a440605b8c08725615a70e7c93e7e7f2c8c7b46cf66c146c922b",
+        "bytes": 2302
+      },
+      "result": {
+        "schema": "atlas-consumer-source-review-resolutions-v1",
+        "owner": "/root/rea_consumer_100",
+        "root_review": {
+          "path": "rea-v100/review/consumer-root-review.json",
+          "sha256": "003304b6037d88843a4a196714ff615ee0b56f7f53a70205542fbfd88163d362",
+          "bytes": 3168
+        },
+        "provenance_review": {
+          "path": "rea-v100/consumer/provenance-review/review-receipt.json",
+          "sha256": "3f4d48e81426c0e10973392e724b85476f7d82c501f8b7271175ccc9ced44b90",
+          "bytes": 18491
+        },
+        "claim_ledger": {
+          "sha256": "af18329ddbeb2c77ba5d8cb4c506f8cb8e5674c475d3ace221239656e1918abd",
+          "bytes": 32757
+        },
+        "resolutions": [
+          {
+            "review_id": "ROOT-CONS-01",
+            "claims": [
+              "CON100-C08",
+              "CON100-C09"
+            ],
+            "outcome": "Staging suppression distinguished from second mapping invocation; staging/logging throws and failure-recorder ordering explicitly qualified."
+          },
+          {
+            "review_id": "ROOT-CONS-02",
+            "claims": [
+              "CON100-C10",
+              "CON100-C12",
+              "CON100-C13"
+            ],
+            "outcome": "Confirmation is after handler resolution. The caught-writer-failure consequence is conditional on the unclosed iFt-to-iDr dispatch edge and normal reporting."
+          },
+          {
+            "review_id": "ROOT-CONS-03",
+            "claims": [
+              "CON100-C15"
+            ],
+            "outcome": "Cancellation after the handler entry check remains a permitted static interleaving; no runtime claim."
+          },
+          {
+            "review_id": "ROOT-CONS-04",
+            "claims": [
+              "CON100-C03",
+              "CON100-C20"
+            ],
+            "outcome": "Earlier shorthand placing iFt in the 90-byte gap is withdrawn. Gap contents remain unidentified."
+          },
+          {
+            "review_id": "ROOT-CONS-05",
+            "claims": [
+              "CON100-C07",
+              "CON100-C11",
+              "CON100-C14"
+            ],
+            "outcome": "Falsey loaded-value/schema boundary, run-keyed cache assumption and status-warning exception path retained."
+          },
+          {
+            "review_id": "CON100-REVIEW-P07",
+            "claims": [
+              "CON100-C02",
+              "CON100-C03",
+              "CON100-C12",
+              "CON100-C18",
+              "CON100-C20"
+            ],
+            "outcome": "Historical excerpt identity, indexed source identity, unavailable accessor and older narrative are kept distinct."
+          }
+        ],
+        "outstanding_review_findings": 0
+      }
+    }
+  },
+  "claim_ledger": {
+    "sha256": "af18329ddbeb2c77ba5d8cb4c506f8cb8e5674c475d3ace221239656e1918abd",
+    "bytes": 32757
+  },
+  "limitations": [
+    "Historical carrier is metadata-attested and absent, so extraction and exact installed-build identity were not rederived.",
+    "Subscription table, event/topic aliases, dispatch accessor, scenario runner and broker acknowledgement policy remain unavailable.",
+    "A retained artifact-type table does not close its edge to the missing accessor.",
+    "Historical provider/reader/schema/tracker aliases are not identified with separately indexed originals.",
+    "Handler promise resolution is not proof of complete model writes, durability or common transaction.",
+    "Concurrency options are call-site expressions; the historical mapping helper is unavailable.",
+    "Static cancellation and failure scenarios were not executed.",
+    "Full source bodies and complete graphs remain private."
+  ]
+}
