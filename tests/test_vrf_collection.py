@@ -314,9 +314,19 @@ class NamedVrfCollectionTests(unittest.IsolatedAsyncioTestCase):
                 received.set()
         collector = self.collector(factory=self.factory(data, observed=observed, command_timeout=5, idle_timeout=4))
         running = asyncio.create_task(collector.run())
-        await asyncio.wait_for(received.wait(), 2)
-        await collector.cancel()
-        report = await asyncio.wait_for(running, 2)
+        try:
+            # This bounds readiness of the entire replay journey. It is not
+            # a cancellation-latency assertion; Windows file I/O can consume
+            # more than two seconds before the named command is reached.
+            await asyncio.wait_for(received.wait(), 15)
+            await collector.cancel()
+            report = await asyncio.wait_for(asyncio.shield(running), 15)
+        finally:
+            # A failed readiness assertion must not leave workers using the
+            # evidence store after the fixture closes its database.
+            if not running.done():
+                await collector.cancel()
+            await asyncio.wait_for(asyncio.gather(running, return_exceptions=True), 15)
         device, = report['devices']
         self.assertEqual(device['state'], 'cancelled')
         self.assertIsNone(device.get('artifact'))
