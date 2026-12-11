@@ -2,27 +2,36 @@
 
 An independent implementation of an evidence-led network collection engine, built for the **IP-FABRIC-DECONSTRUCT** project. It discovers permitted devices, identifies a supported platform, resolves a command plan, collects over a trusted SSH session, preserves raw channel bytes, parses a small feature set, and publishes a durable snapshot with an offline browser inspector.
 
-**Current release: 0.6.0, engineering preview.** The core pipeline runs. Initial collection support is Cisco IOS XE 16.x/17.x within the explicit version syntax and output subset described below. Tests use authored synthetic inputs and local SSH emulators. Hardware qualification and full proprietary-engine parity are not established.
+**Current release: 0.7.0, engineering preview.** The core pipeline runs. Collection profiles cover Cisco IOS XE 16.x/17.x and a separate, bounded Cisco IOS XR 7.x slice within the explicit version syntax and output subsets below. Tests use authored synthetic inputs and local SSH emulators. Hardware qualification and full proprietary-engine parity are not established.
 
 ## Start with the offline demo
 
 Requires **Python 3.11 or newer**. The demo and inspector need no third-party Python package, Internet connection, device credentials, PuTTY, or SecureCRT.
 
 ```bash
-python -m atlas_collector demo --output runs/demo-v060
+python -m atlas_collector demo --output runs/demo-v070
 ```
 
 The demo intentionally exits **2**: two devices complete, and one deliberately unknown device remains unsupported. The snapshot is correctly `partial`. This is the expected result.
 
-Open `runs/demo-v060/index.html` directly in your browser, or run:
+Open `runs/demo-v070/index.html` directly in your browser, or run:
 
 ```bash
-python -m atlas_collector inspect --output runs/demo-v060 --port 8765
+python -m atlas_collector inspect --output runs/demo-v070 --port 8765
 ```
 
 Then open **http://127.0.0.1:8765** on the same computer. The listener serves only the saved inspector. It has no network-action endpoint. On Windows, double-click **Start-Demo.cmd** after installing Python 3.11 or newer. This is a Python application, not yet a packaged Windows executable.
 
 A saved synthetic example is included at [examples/demo-inspector.html](examples/demo-inspector.html). It opens directly without a server. It is a result from this engine, not a mock dashboard.
+
+### Run the IOS XR scenario
+
+```bash
+python -m atlas_collector demo --platform iosxr --output runs/demo-xr-v070
+python -m atlas_collector verify --output runs/demo-xr-v070
+```
+
+On Windows, double-click **Start-XR-Demo.cmd**. Open `runs/demo-xr-v070/index.html`, or the saved [XR example](examples/demo-xr-inspector.html). Two synthetic XR devices complete; one deliberately unknown device is unsupported, so exit code **2** is expected. The scenario exercises an XR-shaped prompt, timestamp paging acknowledgement, LLDP/CDP discovery, exact XR interface/inventory commands, and a cycle back to the first device. The selected demo platform is bound to resume metadata. Use a separate output directory for each scenario.
 
 ### What the demo demonstrates
 
@@ -45,7 +54,7 @@ A saved synthetic example is included at [examples/demo-inspector.html](examples
 | Restart | Durable task state; expired work can be reclaimed; identical completed runs open no new session; changed configuration or package-file identity cannot silently resume |
 | Discovery | LLDP management and CDP entry/management addresses with provenance; duplicate/cycle handling; shortest-known-depth relaxation and accepted-observation re-expansion |
 | Identification | Positive family signatures; unknown/conflicting identity remains explicit; recognition is separate from collection qualification |
-| Session preparation | Separate exact command allowlist after qualified identity; empty-body acceptance; visible partial fallback to bounded paging; invalid sessions stop |
+| Session preparation | Separate exact command allowlist after accepted identity; IOS XE empty-body and IOS XR single-timestamp acknowledgement policies; visible partial fallback to bounded paging; invalid sessions stop |
 | Hardware inventory | Complete NAME/DESCR and PID/VID/SN records; unknown values retained; malformed and conflicting observations diagnosed |
 | Switchports | Observed operational mode and encapsulation; separate access/native/voice VLAN values; complete, unknown, all and none allowed-list states |
 | VLANs | IDs 1..4094, observed names and status; wrapped records and unsupported status diagnostics; no port-membership inference |
@@ -58,7 +67,7 @@ A saved synthetic example is included at [examples/demo-inspector.html](examples
 | Limits | Connect, idle, command and device deadlines; output and pager limits; bounded retries |
 | Evidence | Byte-first capture; per-command durable writes, immutable attempt paths, content-derived device identity, frozen manifest and verification |
 | Outcomes | `complete`, `partial`, `unsupported`, `failed`, and `cancelled` remain distinct; failure is not an empty table |
-| Inspector | Fully offline HTML; search, status filters, switchport/VLAN/route/VRF tables with displayed-value filters, raw/decoded/hex views, hashes, facts, neighbors and event history |
+| Inspector | Fully offline HTML; search, status filters, interface/hardware/switchport/VLAN/route/VRF tables with displayed-value filters, raw/decoded/hex views, hashes, facts, neighbors and event history |
 
 ## Actual command scope
 
@@ -84,9 +93,26 @@ After a positive Cisco IOS XE identity with a qualified 16.x/17.x version string
 
 Only an **unsupported-syntax** result permits the next command alternative. Authorization denial, timeout, disconnection, cancellation, or truncation does not. A failed or desynchronized shell stops further commands on that session.
 
-Session preparation has its own exact allowlist and evidence record. A framed, empty response accepts paging setup. Unsupported syntax, authorization denial, or an unexpected response body makes the device partial while allowing collection through the bounded pager handler. A timeout, disconnect, output/page limit, cancellation, or desynchronized shell stops later commands. The pager and byte limits remain active even after successful setup. Terminal-width changes, automatic enable-mode entry, context switching, and persistent configuration changes are outside this release.
+Session preparation has its own exact allowlist and evidence record. A framed, empty response accepts IOS XE paging setup. IOS XR requires one bounded timestamp line, with only blank lines around it; the timestamp is an observed device label, not a verified clock. Empty, repeated, malformed or timestamp-plus-message bodies do not establish XR setup success. Unsupported syntax, authorization denial, or an unexpected response body makes the device partial while allowing collection through the bounded pager handler. A timeout, disconnect, output/page limit, cancellation, or desynchronized shell stops later commands. The pager and byte limits remain active even after successful setup. Terminal-width changes, automatic enable-mode entry, context switching, and persistent configuration changes are outside this release.
 
-IOS, IOS XR, and NX-OS have basic identity recognition only. **They do not have collection profiles.** ACI, FTD, controller APIs, Telnet, credential rotation, IPv6 routing and a complete VRF model, complete topology/graph analysis, and broad vendor support are future work. `python -m atlas_collector capabilities` prints the exact boundary.
+### IOS XR 7.x collection scope
+
+An accepted XR 7.x signature selects these exact commands. Conflicting same-family release banners remain ambiguous; identical repeated banners do not add another identity.
+
+| Feature | Exact command | Interpretation |
+|---|---|---|
+| Identity | `show version` | Positive XR signature and explicit 7.x version policy |
+| Session preparation | `terminal length 0` | One supported timestamp acknowledgement |
+| LLDP | `show lldp neighbors detail` | XR record grammar; discovery only from the supported management-address section |
+| CDP | `show cdp neighbors detail` | XR record grammar; discovery only from the supported entry-address section |
+| Interfaces | `show interface` | Singular literal; XR parser; raw interface names and a declared state/counter subset |
+| Hardware inventory | `show inventory all` | Non-admin literal; shared component parser after a leading timestamp adapter |
+
+This profile contains **four observations plus identity**. It has no XR route, VRF, ARP, MAC, VLAN or switchport observation. If global `collect_vrf_routes` is enabled, an XR device records `platform_not_supported`, becomes partial, collects its supported observations, and generates **zero route commands**. The planner prerequisite is identity, not a nonexistent XR VRF inventory stage. No admin or enable command is sent.
+
+An optional leading timestamp is retained separately with its original line position. A repeated or late timestamp remains visible as a parsing problem. Interface names are preserved; a CDP type/space/path spelling may be joined without applying an IOS XE type alias. Missing values stay unknown. Counter conflicts, incomplete rows and duplicate interfaces are visible in the inspector. The non-admin inventory choice does not claim Cisco Coverage Checker-compatible serial normalization. Read [REA-IOS-XR.md](docs/REA-IOS-XR.md) for source observations, original policies and exclusions.
+
+IOS and NX-OS have basic identity recognition only. **They do not have collection profiles.** ACI, FTD, controller APIs, Telnet, credential rotation, IPv6 routing and a complete VRF model, complete topology/graph analysis, and broad vendor support are future work. `python -m atlas_collector capabilities` prints the exact boundary.
 
 ## Run a permitted live lab
 
@@ -122,7 +148,7 @@ python -m atlas_collector verify --output runs/lab-001
 python -m atlas_collector inspect --output runs/lab-001
 ```
 
-On a restart, invoke the same command and output directory with the identical configuration and package files. A changed parser, profile, code file or package asset requires a new output directory. Existing snapshots remain readable with `verify` and `inspect`. A new 0.6.0 collection needs a new output directory because earlier releases have different package hashes or lack the required identity. Expired attempts are eligible for bounded retry. A cancelled snapshot is terminal; use a new output directory for a new run. Run one collector process per output directory. The queue's claim transactions are independently tested across multiple database connections, but the entire application is not a distributed service.
+On a restart, invoke the same command and output directory with the identical configuration and package files. A changed parser, profile, code file or package asset requires a new output directory. Existing snapshots remain readable with `verify` and `inspect`. A new 0.7.0 collection needs a new output directory because earlier releases have different package hashes or lack the required identity. Expired attempts are eligible for bounded retry. A cancelled snapshot is terminal; use a new output directory for a new run. Run one collector process per output directory. The queue's claim transactions are independently tested across multiple database connections, but the entire application is not a distributed service.
 
 **Exit codes:** `0` = complete/valid; `2` = completed with partial/unsupported/failed device coverage or cancellation; `1` = input/operational error or integrity failure; `130` = terminal interrupt outside managed collection handling.
 
@@ -148,9 +174,9 @@ python -m unittest discover -s tests -v
 python tools/check_repository.py
 ```
 
-Without AsyncSSH, the SSH-dependent tests are explicitly skipped. Install `.[ssh]` to run them. The final local SSH-enabled suite passes **503 tests with zero skips**. Independent review passes **191 distinct checks** across parser, planner, collection/evidence and inspector boundaries. The actual CLI demo verifies 67 manifest files and keeps default, BLUE and GREEN routes separate. The corrected [hosted matrix](https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48679824999) passed all six Ubuntu/Windows Python 3.11–3.13 jobs at commit `1dd2bdca558fb255eb8ff861eb8153d9a2a3a687`: Ubuntu passes all 503 tests; Windows passes 502 and skips one POSIX-specific test. All SSH tests execute. Exact results and the retained initial Windows failure are in [docs/VALIDATION-0.6.0.md](docs/VALIDATION-0.6.0.md). The previous verified matrix remains in [docs/VALIDATION-0.5.0.md](docs/VALIDATION-0.5.0.md).
+Without AsyncSSH, the SSH-dependent tests are explicitly skipped. Install `.[ssh]` to run them. The final local suite passes **608 tests with zero skips**, and independent review passes **264 checks**. Current local and hosted results are recorded in [docs/VALIDATION-0.7.0.md](docs/VALIDATION-0.7.0.md). The XR validation includes a complete profile over a trusted loopback SSH emulator, a mixed XE/XR snapshot, scoped neighbor expansion, command-attribution failures, setup rejection, unsupported VRF planning, resume identity and the offline inspector. These are synthetic/emulator tests, not hardware qualification. The previous six-job verified matrix remains in [docs/VALIDATION-0.6.0.md](docs/VALIDATION-0.6.0.md).
 
-REA was used extensively through retained caller/parser/helper views, a fresh selected dependency-loader analysis, and a separate bounded heading-grammar investigation. An independent reviewer reconciled 29 extracted copies representing 23 distinct source identities against archive/index/local/retained-asset evidence. New source producers selected three files in total; reused views are reported separately. See [docs/REA-NAMED-VRF-ROUTES.md](docs/REA-NAMED-VRF-ROUTES.md), its two metadata-only receipts, and [docs/REVIEW-0.6.0.md](docs/REVIEW-0.6.0.md) for observations, policy differences, repaired findings and unknowns. Earlier analyses remain in [docs/REA-ROUTES-VRFS.md](docs/REA-ROUTES-VRFS.md) and [docs/REA-SWITCHPORT-VLANS.md](docs/REA-SWITCHPORT-VLANS.md). Full analysis outputs remain outside this repository because they can embed recovered source.
+REA was used on selected original source bytes to trace XR command dispatch, identity, paging acknowledgement, neighbor records, interface fields and shared inventory parsing. Three bounded source producers are accompanied by retained source/module views, archive/index/local hash reconciliation, metadata-only public receipts, and independent adversarial review. See [docs/REA-IOS-XR.md](docs/REA-IOS-XR.md) and [docs/REVIEW-0.7.0.md](docs/REVIEW-0.7.0.md). Syntax-complete source analysis is distinct from semantic certainty and from device compatibility. Full analysis outputs stay outside this repository because they can embed recovered source. Earlier analyses remain linked in the roadmap.
 
 The recovered archive and index establish the selected source bytes. Original carrier and source-map bytes were absent from this archive, so their index-declared provenance was not independently rederived. These analyses do not establish a complete 8.2.6 appliance audit or proprietary-engine equivalence. Prior passes remain in [docs/REA-INTERFACES-CDP.md](docs/REA-INTERFACES-CDP.md) and [docs/REA-BEHAVIOR-CONTRACT.md](docs/REA-BEHAVIOR-CONTRACT.md).
 
@@ -194,7 +220,7 @@ All implementation and fixtures in this repository are independently written. Re
 
 - [Architecture and lifecycle](docs/ARCHITECTURE.md)
 - [Behavior contracts and REA limitations](docs/REA-BEHAVIOR-CONTRACT.md)
-- [Current validation and repaired findings](docs/VALIDATION-0.6.0.md)
+- [Current validation and repaired findings](docs/VALIDATION-0.7.0.md)
 - [Named-VRF command binding and REA evidence](docs/REA-NAMED-VRF-ROUTES.md)
 - [Default-route and VRF evidence contracts](docs/REA-ROUTES-VRFS.md)
 - [Switchport and VLAN evidence contracts](docs/REA-SWITCHPORT-VLANS.md)
