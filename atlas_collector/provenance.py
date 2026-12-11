@@ -25,7 +25,7 @@ _ID = re.compile(r'[0-9a-f]{32}')
 _BREAK = re.compile(r'\r\n|[\n\r\v\f\x1c-\x1e\x85\u2028\u2029]')
 # The XR inventory adapter fences non-LF controls before invoking inventory,
 # so its retained source spans refer to the original LF-delimited body.
-_SPLITLINES_PARSERS = {'interfaces', 'inventory'}
+_SPLITLINES_PARSERS = {'interfaces', 'inventory', 'cdp', 'lldp'}
 
 
 def _integer(value, minimum=0, maximum=2 ** 63 - 1):

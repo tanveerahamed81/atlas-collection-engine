@@ -10,7 +10,7 @@ import os
 import tempfile
 from pathlib import Path
 
-from .explain import compact_derivations
+from .explain import compact_derivations, compact_topology
 
 MAX_REPORT_BYTES = 32 * 1024 * 1024
 
@@ -53,12 +53,18 @@ def compact_report(report: dict) -> dict:
         "fact_tables_trimmed": 0, "fact_rows_omitted": 0,
         "planning_lists_trimmed": 0, "planning_entries_omitted": 0,
         "derived_lists_trimmed": 0, "derived_rows_omitted": 0, "derived_features_omitted": 0,
+        "topology_entries_omitted": 0,
         "inline_attempts_omitted": 0, "inline_payload_bytes_omitted": 0,
         "full_evidence": "The complete report.json and artifact files retain the original evidence.",
     }
     result["ui_limits"] = limits
     result["events"] = list(events[:5000])
     result["devices"] = []
+    if 'topology' in report:
+        result['topology'] = compact_topology(report['topology'])
+        limits['topology_entries_omitted'] = sum(
+            result['topology'].get('preview_' + key + '_omitted', 0)
+            for key in ('rows', 'links', 'dependencies', 'diagnostics', 'devices'))
     candidates = []
 
     def compact_plan(value):
@@ -157,7 +163,7 @@ def compact_report(report: dict) -> dict:
             limits["inline_payload_bytes_omitted"] += weight
             if total <= budget:
                 break
-    limits["active"] = bool(len(devices) > 512 or len(events) > 5000 or limits["fact_tables_trimmed"] or limits["planning_lists_trimmed"] or limits["derived_lists_trimmed"] or limits["derived_features_omitted"] or limits["inline_attempts_omitted"])
+    limits["active"] = bool(len(devices) > 512 or len(events) > 5000 or limits["fact_tables_trimmed"] or limits["planning_lists_trimmed"] or limits["derived_lists_trimmed"] or limits["derived_features_omitted"] or limits["inline_attempts_omitted"] or limits["topology_entries_omitted"])
     if serialized_bytes(result) > MAX_REPORT_BYTES:
         raise ValueError("report exceeds inspector limit after preview compaction; full report remains available")
     return result
@@ -231,6 +237,7 @@ _PAGE = r'''<!doctype html>
  <nav class="nav" aria-label="Views">
   <button type="button" data-route="collection" aria-pressed="true" aria-label="Collection overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Collection</span></button>
   <button type="button" data-route="evidence" aria-pressed="false" aria-label="Command evidence"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9l-6-6H8Z"/><path d="M14 3v7h7M7 14h10M7 17h7"/></svg><span>Evidence</span></button>
+  <button type="button" data-route="topology" aria-pressed="false" aria-label="Neighbor relationships"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="5" cy="6" r="3"/><circle cx="19" cy="6" r="3"/><circle cx="12" cy="19" r="3"/><path d="M8 6h8M6.5 8.5l4 8M17.5 8.5l-4 8"/></svg><span>Relationships</span></button>
   <button type="button" data-route="events" aria-pressed="false" aria-label="Event trace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 3v18M10 6h10M10 12h7M10 18h10"/><circle cx="5" cy="6" r="2" fill="currentColor"/><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="5" cy="18" r="2" fill="currentColor"/></svg><span>Event trace</span></button>
  </nav>
  <div class="nav-note"><div class="offline"><span class="dot" aria-hidden="true"></span>Offline inspector</div>One saved snapshot.<br>Every command has a trace.<br>No external requests.<div class="nav-foot">EVIDENCE BEFORE ASSUMPTIONS</div></div>
@@ -253,6 +260,7 @@ _PAGE = r'''<!doctype html>
    <div class="panel fleet-panel"><div class="fleet-heading"><h2>Devices</h2><span class="count-pill" id="device-count"></span></div><div class="search-wrap"><label for="device-search" class="screen-reader">Search devices by address, vendor, operating system, or model</label><input type="search" class="search" id="device-search" placeholder="Search devices…" autocomplete="off"></div><div class="filters" aria-label="Filter devices"><button type="button" class="filter" data-filter="all" aria-pressed="true">All</button><button type="button" class="filter" data-filter="attention" aria-pressed="false">Needs attention</button><button type="button" class="filter" data-filter="complete" aria-pressed="false">Complete</button></div><div class="device-list" id="device-list" aria-label="Choose a device"></div></div>
    <div class="detail" id="device-detail"></div>
   </section>
+  <section id="topology-view" class="detail hidden" aria-label="Recorded neighbor relationships"></section>
   <section id="events-view" class="panel event-panel hidden" aria-label="Snapshot event trace"><div class="panel-head"><div><h2>Event trace</h2><p class="panel-caption">Recorded order, preserved from the collection engine.</p></div><div class="event-controls"><label for="event-search" class="screen-reader">Filter events by kind, address, or detail</label><input type="search" class="search" id="event-search" placeholder="Filter events…" autocomplete="off"><span class="count-pill" id="event-count"></span></div></div><div class="timeline" id="event-list"></div></section>
   <footer class="page-foot"><span>Atlas Collection Engine · Independent implementation · Offline evidence viewer</span><span>Channel bytes preserve the SSH application stream, not a packet capture.</span></footer>
  </main>
@@ -301,6 +309,7 @@ _PAGE = r'''<!doctype html>
  if(number(limits.planning_entries_omitted))limitMessages.push(limits.planning_entries_omitted+' candidate entries omitted across '+limits.planning_lists_trimmed+' planning-list copies (100 entries per list).');
  if(number(limits.derived_rows_omitted))limitMessages.push(limits.derived_rows_omitted+' derived rows or candidates omitted across '+limits.derived_lists_trimmed+' lists (100 entries per list).');
  if(number(limits.derived_features_omitted))limitMessages.push(limits.derived_features_omitted+' derived features omitted (8 features per device).');
+ if(number(limits.topology_entries_omitted))limitMessages.push(limits.topology_entries_omitted+' relationship entries omitted (100 entries per list).');
  if(number(limits.inline_attempts_omitted))limitMessages.push('Inline output omitted from '+limits.inline_attempts_omitted+' attempts to keep this page within its size limit.');
  if(number(data.omitted_inline_bytes))limitMessages.push('Some raw/text payloads were omitted by the report export budget.');
  if(limitMessages.length){$('preview-limits').classList.remove('hidden');$('preview-limits').textContent='Bounded preview. '+limitMessages.join(' ')+' Metrics describe the displayed device subset. The complete report.json and artifact files retain the original evidence.';}
@@ -378,10 +387,30 @@ _PAGE = r'''<!doctype html>
  }
  function derivedInterfaceCells(value){const r=object(value),base=object(r.interface_observation),enrichment=object(r.switchport),sw=object(enrichment.observation);return [observedScalar(r.interface),observedScalar(r.status),'Operational: '+observedScalar(base.oper_state)+' · Protocol: '+observedScalar(base.protocol_state)+' · Admin: '+observedScalar(base.admin_state),observedScalar(enrichment.state)+' · '+observedScalar(enrichment.reason),observedScalar(sw.operational_mode),'Access: '+observedVlan(sw.access_vlan)+' · Native: '+observedVlan(sw.native_vlan)+' · Voice: '+observedVlan(sw.voice_vlan),allowedVlans(sw.trunk_allowed_vlans),asArray(r.diagnostics).length?r.diagnostics.map(str).join(' · '):'No recorded row diagnostic'];}
  function dependencyCells(value){const d=object(value);return [observedScalar(d.requirement),observedScalar(d.key),observedScalar(d.state)+' · '+observedScalar(d.reason),'Command: '+observedScalar(d.command_status),observedScalar(d.row_count)+(d.recognized_empty===true?' · recognized empty':'')];}
+ function topologyEndpoint(value){const e=object(value);return observedScalar(e.address)+' · '+observedScalar(e.interface);}
+ function topologyRowCells(value){const r=object(value);return [observedScalar(r.protocol),topologyEndpoint(r.local),topologyEndpoint(r.remote),observedScalar(r.state),observedScalar(r.reason),asArray(r.advertised_addresses).slice(0,32).map(str).join(', ')||'Not observed'];}
+ function topologyLinkCells(value){const r=object(value),ep=asArray(r.endpoints);return [topologyEndpoint(ep[0]),topologyEndpoint(ep[1]),observedScalar(r.evidence),observedScalar(r.direction_count),str(r.preview_observation_ids_total??asArray(r.observation_ids).length)];}
+ function topologySourceTarget(values,source){const s=object(source),matches=asArray(values).map((d,i)=>[object(d),i]).filter(([d])=>d.address===s.address);if(matches.length!==1)return null;const [d,deviceIndex]=matches[0],target=derivedAttempt(d,s);return target?{deviceIndex,...target}:null;}
  // End observation display helpers.
  const observationFilters=new Map();
  function showSource(index,attempt,title,source=null){commandSelected=index;attemptSelected=attempt;sourceFocus=source;showDevice();$('command-evidence').scrollIntoView({block:'nearest'});announce(title);}
  function derivedSourceButton(host,d,source,label){const s=object(source),target=derivedAttempt(d,s);if(!target){host.append(el('span','small-note',label+': matching capture unavailable. '));return;}const span=object(s.source_span),suffix=Number.isInteger(span.start_line)?' · lines '+observedLines(span):'';host.append(button('filter',label+suffix,()=>showSource(target.commandIndex,target.attemptIndex,'Showing the exact '+label+' capture',s)));}
+ function topologySourceButton(host,source,label){const s=object(source),target=topologySourceTarget(devices,s);if(!target){host.append(el('span','small-note',label+': capture unavailable in this preview. '));return;}host.append(button('filter',label+(s.line_basis==='not_recorded'?' · full command':''),()=>{selected=target.deviceIndex;filter='all';$('device-search').value='';for(const b of document.querySelectorAll('[data-filter]'))b.setAttribute('aria-pressed',String(b.dataset.filter==='all'));listDevices();navigate('evidence');showSource(target.commandIndex,target.attemptIndex,'Showing '+label+' relationship evidence',s);}));}
+ function showTopology(){
+  const host=$('topology-view'),t=object(data.topology),counts=object(t.counts);host.replaceChildren();
+  const intro=el('section','panel identity');intro.append(el('h2','','Neighbor relationships'),el('p','small-note','These saved decisions match advertised addresses to collected devices and exact observed ports. Reciprocal evidence means both directions were recorded. It does not certify a physical cable, current link state or a forwarding path.'));
+  if(!Object.keys(t).length||t.status==='not_recorded'){intro.append(el('div','empty','This snapshot has no saved relationship projection. No current model has been applied to its historical captures.'));host.append(intro);return;}
+  const grid=el('div','identity-grid');grid.append(field('Projection status',t.status),field('Endpoint pairs',str(counts.links??0)),field('Reciprocal pairs',str(counts.reciprocal_links??0)),field('Unresolved / conflicting',str(counts.unresolved_rows??0)+' / '+str(counts.conflicting_rows??0)));intro.append(grid,el('p','small-note','Decision: '+str(t.reason||'Not recorded')+'. Totals refer to the complete saved projection. Collection outcome is recorded separately.'));host.append(intro);
+  function panel(title,caption){const p=el('section','panel identity');p.append(el('h2','',title),el('p','small-note',caption));host.append(p);return p;}
+  const links=asArray(t.links).slice(0,100),linkPanel=panel('Resolved endpoint pairs','Each pair groups exact endpoints. Repeated protocols from one side count as one direction.');
+  if(links.length)derivedTable(linkPanel,['Endpoint A','Endpoint B','Observed evidence','Directions','Supporting observations'],links,topologyLinkCells);else linkPanel.append(el('div','empty','No endpoint pair met this projection policy. Review the observation decisions below.'));
+  const rows=asArray(t.rows).slice(0,100),rowPanel=panel('Observation decisions','One row per retained protocol observation. Source buttons open the exact accepted command capture on the local or remote device.');
+  if(rows.length)derivedTable(rowPanel,['Protocol','Local endpoint','Remote endpoint','Decision','Reason','Advertised addresses','Evidence'],rows,topologyRowCells,(cell,row)=>{const s=object(row.sources);for(const [key,label] of [['neighbor','Neighbor'],['local_interface','Local interface'],['remote_interface','Remote interface']])if(s[key])topologySourceButton(cell,s[key],label);});else rowPanel.append(el('div','empty','No attributed neighbor observations were available for this projection.'));
+  const inputs=asArray(t.devices).slice(0,100),inputPanel=panel('Input coverage','A missing or partial dependency cannot establish an endpoint. Unsupported and duplicate device records remain visible.');
+  if(inputs.length)derivedTable(inputPanel,['Collection address','Input state','Reason','Platform','Observed dependencies'],inputs,value=>{const d=object(value);return [observedScalar(d.address),observedScalar(d.state),observedScalar(d.reason),observedScalar(d.platform),asArray(d.dependencies).slice(0,8).map(v=>{const x=object(v);return str(x.key)+': '+str(x.state)+' ('+str(x.reason)+')';}).join('\n')||'Not available'];});
+  const diagnostics=asArray(t.diagnostics).slice(0,100);if(diagnostics.length){const diagnosticPanel=panel('Decision details','Recorded reasons include interface or dependency problems that may not have a corresponding neighbor row. The diagnostic sample is bounded; totals remain in the complete saved projection.');derivedTable(diagnosticPanel,['Reason','Collection address','Input','Row index','Detail'],diagnostics,value=>{const d=object(value);return [observedScalar(d.code),observedScalar(d.address),observedScalar(d.dependency),observedScalar(d.row_index),observedScalar(d.detail)];});}
+  for(const key of ['rows','links','devices','diagnostics'])if(t['preview_'+key+'_omitted'])intro.append(el('p','preview-note','Showing '+asArray(t[key]).length+' of '+str(t['preview_'+key+'_total'])+' '+key+'. The full report.json retains all saved entries.'));
+ }
  function derivedTable(host,headers,rows,cells,sourceRenderer){const scroll=el('div','observation-scroll');scroll.tabIndex=0;scroll.setAttribute('aria-label',headers.join(', ')+'; scroll horizontally for more columns');const table=el('table','observation-table'),head=el('tr'),thead=el('thead'),body=el('tbody');for(const name of headers){const th=el('th','',name);th.scope='col';head.append(th);}thead.append(head);for(const value of rows){const row=el('tr');for(const valueCell of cells(value)){const td=el('td','',valueCell);td.style.whiteSpace='pre-line';row.append(td);}if(sourceRenderer){const td=el('td');sourceRenderer(td,object(value));row.append(td);}body.append(row);}table.append(thead,body);scroll.append(table);host.append(scroll);}
  function renderDerivations(host,d){
   const model=object(d.derivations),features=asArray(model.features).filter(f=>object(f).status!=='not_applicable');
@@ -473,7 +502,7 @@ _PAGE = r'''<!doctype html>
   for(const value of values){const e=object(value),row=el('div','event'),mid=el('div'),head=el('div');head.append(el('span','event-kind',str(e.kind||'event').replaceAll('_',' ')));if(e.address)head.append(el('span','event-address',e.address));mid.append(head);if(e.detail!==undefined&&e.detail!==null&&str(e.detail)!=='')mid.append(el('div','event-detail',(typeof e.detail==='object'?pretty(e.detail):str(e.detail)).slice(0,12000)));row.append(el('div','event-seq',e.seq??'·'),mid,el('div','event-time',shortDate(e.at)));host.append(row);}
  }
  function showEvents(){const q=$('event-search').value.toLowerCase().trim(),shown=events.filter(v=>{const e=object(v);return !q||[e.kind,e.address,typeof e.detail==='object'?pretty(e.detail):e.detail].map(str).join(' ').toLowerCase().includes(q);});$('event-count').textContent=shown.length+' / '+events.length;renderEvents($('event-list'),shown);}
- function navigate(next){route=next;for(const b of document.querySelectorAll('[data-route]'))b.setAttribute('aria-pressed',String(b.dataset.route===route));$('collection-view').classList.toggle('hidden',route==='events');$('events-view').classList.toggle('hidden',route!=='events');$('breadcrumb-view').textContent=route==='events'?'Event trace':route==='evidence'?'Command evidence':'Collection';$('page-heading').textContent=route==='events'?'Follow every decision.':route==='evidence'?'Evidence, byte by byte.':'Collection, in focus.';$('page-subtitle').textContent=route==='events'?'Trace recorded state changes, command outcomes, and discovery decisions in their original order.':route==='evidence'?'Choose a device and command. Compare fallback attempts, decode the stream, or inspect the original byte values.':'Follow a device from identification to command output. Inspect every recorded attempt and its evidence.';if(route==='events')showEvents();if(route==='evidence'&&$('command-evidence'))$('command-evidence').scrollIntoView({block:'nearest'});announce($('breadcrumb-view').textContent+' view');}
+ function navigate(next){route=next;for(const b of document.querySelectorAll('[data-route]'))b.setAttribute('aria-pressed',String(b.dataset.route===route));$('collection-view').classList.toggle('hidden',!['collection','evidence'].includes(route));$('events-view').classList.toggle('hidden',route!=='events');$('topology-view').classList.toggle('hidden',route!=='topology');$('breadcrumb-view').textContent=route==='topology'?'Relationships':route==='events'?'Event trace':route==='evidence'?'Command evidence':'Collection';$('page-heading').textContent=route==='topology'?'Trace each relationship.':route==='events'?'Follow every decision.':route==='evidence'?'Evidence, byte by byte.':'Collection, in focus.';$('page-subtitle').textContent=route==='topology'?'Compare resolved endpoints with unresolved observations. Follow each decision back to its captured evidence.':route==='events'?'Trace recorded state changes, command outcomes, and discovery decisions in their original order.':route==='evidence'?'Choose a device and command. Compare fallback attempts, decode the stream, or inspect the original byte values.':'Follow a device from identification to command output. Inspect every recorded attempt and its evidence.';if(route==='topology')showTopology();if(route==='events')showEvents();if(route==='evidence'&&$('command-evidence'))$('command-evidence').scrollIntoView({block:'nearest'});announce($('breadcrumb-view').textContent+' view');}
  $('device-search').addEventListener('input',listDevices);$('event-search').addEventListener('input',showEvents);
  for(const b of document.querySelectorAll('[data-filter]'))b.addEventListener('click',()=>{filter=b.dataset.filter;for(const x of document.querySelectorAll('[data-filter]'))x.setAttribute('aria-pressed',String(x.dataset.filter===filter));listDevices();});
  for(const b of document.querySelectorAll('[data-route]'))b.addEventListener('click',()=>navigate(b.dataset.route));

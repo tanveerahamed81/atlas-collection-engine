@@ -68,6 +68,34 @@ def compact_derivations(value: object, *, row_limit=MAX_MODEL_ROWS) -> dict:
     return result
 
 
+def compact_topology(value: object, *, row_limit=MAX_MODEL_ROWS) -> dict:
+    """Copy saved relationships without inferring missing historical results."""
+    if type(row_limit) is not int or not 0 <= row_limit <= MAX_MODEL_ROWS:
+        raise CollectionError('invalid_topology_preview_limit')
+    if type(value) is not dict:
+        return {'schema': 'atlas-neighbor-projection-v1', 'status': 'not_recorded',
+                'reason': 'No relationship projection exists in this saved snapshot.',
+                'rows': [], 'links': [], 'dependencies': []}
+    result = {}
+    for key, item in value.items():
+        if key in ('rows', 'links', 'dependencies', 'diagnostics', 'devices') and type(item) is list:
+            result[key] = deepcopy(item[:row_limit])
+            result['preview_' + key + '_total'] = len(item)
+            result['preview_' + key + '_omitted'] = max(0, len(item) - row_limit)
+        else:
+            result[key] = deepcopy(item)
+    for link in _list(result.get('links')):
+        if type(link) is dict and type(link.get('observation_ids')) is list:
+            ids = link['observation_ids']
+            link['preview_observation_ids_total'] = len(ids)
+            link['preview_observation_ids_omitted'] = max(0, len(ids) - row_limit)
+            link['observation_ids'] = ids[:row_limit]
+    result['preview_notice'] = (f'Stored relationship decisions, limited to {row_limit} entries per list. '
+                                'The complete report.json retains every recorded decision. '
+                                'Reciprocal observations do not certify a physical cable or live state.')
+    return result
+
+
 def _stage(record: object, facts: dict) -> dict:
     c = _object(record)
     key = c.get('key')
@@ -187,6 +215,7 @@ def explain_snapshot(output: Path, *, address: str | None = None) -> dict:
                   'network_connections_opened': 0, 'parsers_rerun': False,
                   'note': 'Stored command and model decisions; no claim about unrecorded reference-product execution.'},
         'devices': [],
+        'topology': compact_topology(report.get('topology')),
     }
     for device in selected[:MAX_DEVICES]:
         commands = _list(device.get('commands'))

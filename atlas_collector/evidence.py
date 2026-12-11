@@ -179,6 +179,10 @@ class EvidenceStore:
                 record['commands'] = []
                 record['reasons'] = [task['error']] if task['error'] else []
             report['devices'].append(record)
+        # Normal publication and read-only finalization recovery share this
+        # deterministic projection of the queue's accepted device evidence.
+        from .topology import derive_topology
+        report['topology'] = derive_topology(report)
         return report
 
     def seal(self, report: dict):
