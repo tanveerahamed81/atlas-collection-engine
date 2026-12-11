@@ -5,7 +5,7 @@ from dataclasses import asdict
 import hashlib
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import tempfile
 from .contracts import CollectionError, CommandResult, InventorySource, Lease, RouteContext
@@ -113,7 +113,10 @@ class EvidenceStore:
             if (inventory_source.snapshot_id != lease.snapshot_id
                     or inventory_source.address != lease.address
                     or inventory_source.device_attempt != lease.attempt
-                    or str(Path(inventory_source.raw_path).parent) != folder.relative_to(self.root).as_posix()):
+                    # Persisted artifact paths use POSIX spelling on every
+                    # host; native Windows separators must not change identity.
+                    or PurePosixPath(inventory_source.raw_path).parent.as_posix()
+                    != folder.relative_to(self.root).as_posix()):
                 raise CollectionError('vrf_inventory_attempt_mismatch')
             record['inventory_source'] = asdict(inventory_source)
         # Persist each command independently, including incomplete output.
