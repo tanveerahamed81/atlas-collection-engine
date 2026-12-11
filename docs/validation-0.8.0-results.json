@@ -1,0 +1,390 @@
+{
+  "ci": {
+    "expected_tests_per_job": 730,
+    "expected_windows_skip": "test_no_overwrite_race_in_non_link_atomic_fallback",
+    "matrix": {
+      "os": [
+        "ubuntu-latest",
+        "windows-latest"
+      ],
+      "python": [
+        "3.11",
+        "3.12",
+        "3.13"
+      ]
+    },
+    "status": "pending"
+  },
+  "date": "2026-12-11",
+  "demos": [
+    {
+      "command_attempts": 31,
+      "counts": {
+        "cancelled": 0,
+        "complete": 2,
+        "failed": 0,
+        "leased": 0,
+        "partial": 0,
+        "queued": 0,
+        "unsupported": 1
+      },
+      "derivations": [
+        {
+          "address": "192.0.2.1",
+          "applicable_models": [
+            {
+              "candidates": 0,
+              "key": "interface_model",
+              "rows": 3,
+              "status": "complete"
+            }
+          ],
+          "derivation_status": "complete",
+          "outcome": "complete"
+        },
+        {
+          "address": "192.0.2.2",
+          "applicable_models": [
+            {
+              "candidates": 0,
+              "key": "interface_model",
+              "rows": 3,
+              "status": "complete"
+            }
+          ],
+          "derivation_status": "complete",
+          "outcome": "complete"
+        },
+        {
+          "address": "192.0.2.3",
+          "applicable_models": [],
+          "derivation_status": "not_applicable",
+          "outcome": "unsupported"
+        }
+      ],
+      "expected_exit_code": 2,
+      "inspector": {
+        "bytes": 197917,
+        "path": "examples/demo-inspector.html",
+        "sha256": "9e118041dbb3de4fe12ebb091f435a2383a6ad8fbe47caca79a4430807f366b8"
+      },
+      "manifest": {
+        "bytes": 19167,
+        "sha256": "c87e773e7b368cd83a4425a3af386fc433e200ea993672fd95762110dbb17de2"
+      },
+      "manifest_verified_files": 67,
+      "platform": "iosxe",
+      "report": {
+        "bytes": 203259,
+        "sha256": "a92350848490ebbc1a59c4f30c88fbefc4c0b30d876bc0f3dc6d2be27afaa6c2"
+      },
+      "snapshot_id": "eff00abe159a49cead76887d97b9996e",
+      "status": "partial"
+    },
+    {
+      "command_attempts": 13,
+      "counts": {
+        "cancelled": 0,
+        "complete": 2,
+        "failed": 0,
+        "leased": 0,
+        "partial": 0,
+        "queued": 0,
+        "unsupported": 1
+      },
+      "derivations": [
+        {
+          "address": "192.0.2.1",
+          "applicable_models": [
+            {
+              "candidates": 1,
+              "key": "identity_refinement",
+              "rows": 0,
+              "status": "complete"
+            }
+          ],
+          "derivation_status": "complete",
+          "outcome": "complete"
+        },
+        {
+          "address": "192.0.2.2",
+          "applicable_models": [
+            {
+              "candidates": 1,
+              "key": "identity_refinement",
+              "rows": 0,
+              "status": "complete"
+            }
+          ],
+          "derivation_status": "complete",
+          "outcome": "complete"
+        },
+        {
+          "address": "192.0.2.3",
+          "applicable_models": [],
+          "derivation_status": "not_applicable",
+          "outcome": "unsupported"
+        }
+      ],
+      "expected_exit_code": 2,
+      "inspector": {
+        "bytes": 122044,
+        "path": "examples/demo-xr-inspector.html",
+        "sha256": "6d3d5b819f3c91c3299f56a60ecf0ecb2ed0736d4c1945ee9e0b9a9e7a23dfb5"
+      },
+      "manifest": {
+        "bytes": 8969,
+        "sha256": "57944f6699ce29bc5f58319189dd43eb0a7d30c631f2c43fd77caf73e0ba42e7"
+      },
+      "manifest_verified_files": 31,
+      "platform": "iosxr",
+      "report": {
+        "bytes": 79068,
+        "sha256": "2012c376712f40db01e0f609982b98d5a2c1368f7b219ad6f95c7d497c2f46da"
+      },
+      "snapshot_id": "2936b1893d9f46f7813817189289f37b",
+      "status": "partial"
+    }
+  ],
+  "focused_counts_included_in_suite": {
+    "derived_collector_journeys": 8,
+    "derived_inspector": 8,
+    "explain": 18,
+    "identity_refinement": 32,
+    "interface_model": 27,
+    "provenance": 29
+  },
+  "historical_snapshot": {
+    "derived_status": "not_recorded",
+    "manifest_verified": true,
+    "parsers_rerun": false,
+    "release": "0.7.0",
+    "snapshot_id": "2c17d4c3e7284432a8279c93414c1ce2"
+  },
+  "implementation": {
+    "files": [
+      {
+        "bytes": 95,
+        "path": "atlas_collector/__init__.py",
+        "sha256": "721d242d12314fb5bb59b87f8cea668dd512aba6c5c01d3f17ea849c44e9edc5"
+      },
+      {
+        "bytes": 47,
+        "path": "atlas_collector/__main__.py",
+        "sha256": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4"
+      },
+      {
+        "bytes": 10955,
+        "path": "atlas_collector/build_identity.py",
+        "sha256": "1fabe8c48b2390d373c910a18897a1a649f943b6eb5d0fbec47ef28123f97c61"
+      },
+      {
+        "bytes": 11991,
+        "path": "atlas_collector/cdp.py",
+        "sha256": "c5a7ea925b5f1433ed3e272d7c30314b675a07fafd5db307db2e16cb28975c5f"
+      },
+      {
+        "bytes": 7875,
+        "path": "atlas_collector/cli.py",
+        "sha256": "50e8680595178825a57a7e37d4c56b6d27b83b2931811590d6578b36e414b071"
+      },
+      {
+        "bytes": 5871,
+        "path": "atlas_collector/config.py",
+        "sha256": "797ebb7f81b91b03b918da6f8291619ff5429ce541957a0f6dfeda39df94440f"
+      },
+      {
+        "bytes": 5471,
+        "path": "atlas_collector/contracts.py",
+        "sha256": "317185672dd0a431ea1dc724b2d93d894644504c89b905c377290cb50abbda38"
+      },
+      {
+        "bytes": 8350,
+        "path": "atlas_collector/demo.py",
+        "sha256": "ec83ef35d67315c10b756a261edabbdeac593b047a9b50d3e4e1408d1c56b215"
+      },
+      {
+        "bytes": 3349,
+        "path": "atlas_collector/demo_xr.py",
+        "sha256": "a7fd672575806bfd4b1fb66f9937a167c82620bd9b4a770972f46eb398f7c2e4"
+      },
+      {
+        "bytes": 23623,
+        "path": "atlas_collector/engine.py",
+        "sha256": "76352825022e2cb9f27339630dc62a6a4bdcef797f70410fd23556dc763579b7"
+      },
+      {
+        "bytes": 11934,
+        "path": "atlas_collector/evidence.py",
+        "sha256": "427815aa3d1c1d2f9a403b76fa067f0354d2ec149237c5889ea370df57ddfa48"
+      },
+      {
+        "bytes": 10651,
+        "path": "atlas_collector/explain.py",
+        "sha256": "538c21be177147b55fd8f15e1da6f698f6799c18096fc894e298ae3dc06401b0"
+      },
+      {
+        "bytes": 7696,
+        "path": "atlas_collector/identity_refinement.py",
+        "sha256": "1fcebdc1afa5d23a62621a6584e45088664c7da1adaaadcc3918d47a3b61a2fc"
+      },
+      {
+        "bytes": 81125,
+        "path": "atlas_collector/inspector.py",
+        "sha256": "a0040bbeb39aa1aaf2077b614dad35c0a8d510c85ed929e963ad208fa56ca0fc"
+      },
+      {
+        "bytes": 16211,
+        "path": "atlas_collector/interface_model.py",
+        "sha256": "247b296c2c2877e3123a214b58389b2fba51c2eb65d0536646f7a61b5ec9eb34"
+      },
+      {
+        "bytes": 9541,
+        "path": "atlas_collector/interfaces.py",
+        "sha256": "a584b784a9c3aca72097b27f205a01012fc7ec11ef9b0c0dcba49e9217b7debd"
+      },
+      {
+        "bytes": 9676,
+        "path": "atlas_collector/inventory.py",
+        "sha256": "8e6f9c6fd5d5f2cb153abc11754bd6a26ff1c6e154c8c90b2900560caa5f604e"
+      },
+      {
+        "bytes": 1801,
+        "path": "atlas_collector/models.py",
+        "sha256": "e81609fde77d05b598b4360fc0e35f2aa046aeef7f2a7d57265544e54c38f21f"
+      },
+      {
+        "bytes": 8670,
+        "path": "atlas_collector/parsers.py",
+        "sha256": "6e02fe02668b339b167f2c363fdf11e768e5e1567dd1f4dcac5d2cb21006624a"
+      },
+      {
+        "bytes": 2688,
+        "path": "atlas_collector/preparation.py",
+        "sha256": "5b927ddef1b088d3da2a210331a4345fe04c65fd474dc23df1d04d8d0a24d879"
+      },
+      {
+        "bytes": 10649,
+        "path": "atlas_collector/profiles.py",
+        "sha256": "adae6c3b819cd11af752a930d66f73e5067ef1c7d29a28d7760d060ee6ac4b3a"
+      },
+      {
+        "bytes": 12769,
+        "path": "atlas_collector/provenance.py",
+        "sha256": "db3273e90286da4a5adccd98c1c31977e9da530df7be9a023f87e5310869fe47"
+      },
+      {
+        "bytes": 23075,
+        "path": "atlas_collector/routes.py",
+        "sha256": "afeca80ce899b7937b559cd8bf0f37103cc84f5690d7a43642dcf1d0f396143e"
+      },
+      {
+        "bytes": 2819,
+        "path": "atlas_collector/scope.py",
+        "sha256": "462cf0c1a325d3e772a4d2588c5ce7e480a78cb056c1e34e2446cbe86e0e13ec"
+      },
+      {
+        "bytes": 13073,
+        "path": "atlas_collector/state.py",
+        "sha256": "6fecfc5d68b78ab10b0c023568157f5319e36a63ab780e7effafc7856838a0ec"
+      },
+      {
+        "bytes": 17387,
+        "path": "atlas_collector/switchport.py",
+        "sha256": "fab3d22f652ec2457bae0f6f61278f6df8485d84190712759516f7206c2bb52f"
+      },
+      {
+        "bytes": 14249,
+        "path": "atlas_collector/terminal.py",
+        "sha256": "a6bd3101de826e08eb35560d041da347db3107c64e87016e1a1642b56c305215"
+      },
+      {
+        "bytes": 10181,
+        "path": "atlas_collector/transport.py",
+        "sha256": "b937b7f92858e04cd206c82293be371e662955b3e9166322381ae222a0526c8c"
+      },
+      {
+        "bytes": 11296,
+        "path": "atlas_collector/vlans.py",
+        "sha256": "a6be3874e4077eac5660a3117e1614be357e94d5830254f8de3675e6264aec78"
+      },
+      {
+        "bytes": 6938,
+        "path": "atlas_collector/vrf_routes.py",
+        "sha256": "b33297d2bbc2ba9d946c2616b027072589bcc9d6b38a3158519e2bd9e5c12ca5"
+      },
+      {
+        "bytes": 18026,
+        "path": "atlas_collector/vrfs.py",
+        "sha256": "5fd3c2f35f435f26a4a62ed48b7693fa345193999786b14d753f106bf2fe7bcf"
+      },
+      {
+        "bytes": 15686,
+        "path": "atlas_collector/xr_interfaces.py",
+        "sha256": "5be941da72db4ff4fcab35980756d8548800563990686c38dea5a31d8d2c19a5"
+      },
+      {
+        "bytes": 20902,
+        "path": "atlas_collector/xr_neighbors.py",
+        "sha256": "34637ab74124acbc816cc572a081bff10122e8cbb77df75ae59ec498ef90971f"
+      },
+      {
+        "bytes": 4465,
+        "path": "atlas_collector/xr_support.py",
+        "sha256": "c10845757a4c463d7b331395f07740a813b2bbca40182be5e489413fa283c100"
+      }
+    ],
+    "scheme": "atlas-package-files-sha256-v1",
+    "scope": "Regular files under atlas_collector, excluding __pycache__ and .pyc/.pyo; exact file bytes and relative paths. Not runtime/dependency attestation.",
+    "sha256": "c6a23c0f9c88a44729796f6a9d3cd50c56992a3a73e870877d94559c1a2e32ad"
+  },
+  "independent_review": {
+    "cases_passed": 63,
+    "receipt": "evidence/rea-review-v0.8.0.json",
+    "scope": "public API, real parsers, authored saved snapshots and full inspector script in minimal DOM",
+    "visual_browser_audit": false
+  },
+  "local_suite": {
+    "command": "python -m unittest discover -s tests -v",
+    "complete_log": {
+      "bytes": 117293,
+      "sha256": "6981903d680619d8e193021bd03967daf35ade1d13f1b37f2e34bbaa9dc4c16c"
+    },
+    "cryptography": "51.0.1",
+    "duration_seconds": 29.052,
+    "optional_ssh": "asyncssh 2.24.2",
+    "passed": 730,
+    "python": "3.12.16",
+    "skipped": 0,
+    "tests_reported": 730
+  },
+  "qualification": "authored synthetic replay and loopback SSH; no hardware qualification",
+  "schema": "atlas-release-validation-v1",
+  "source_scope": {
+    "all_parent_semantic_unknown_record_visits": 32136,
+    "all_referenced_distinct_bytes": 614882,
+    "all_referenced_distinct_identities": 75,
+    "all_retained_parent_scope_distinct_bytes": 624881,
+    "all_retained_parent_scope_distinct_identities": 80,
+    "distinct_fresh_bytes": 605392,
+    "distinct_fresh_path_sha_identities": 70,
+    "fresh_producer_parents": 4,
+    "fresh_semantic_unknown_record_visits": 31224,
+    "fresh_source_visit_bytes": 804262,
+    "fresh_source_visits": 74,
+    "referenced_reused_bytes": 9490,
+    "referenced_reused_identities": 5,
+    "repeated_fresh_visit_bytes": 198870,
+    "repeated_fresh_visits": 4,
+    "reused_additional_bytes": 9490,
+    "reused_additional_identities": 5,
+    "reused_overlap_with_fresh_bytes": 0,
+    "reused_overlap_with_fresh_identities": 0,
+    "reused_parent_count": 1,
+    "reused_retained_parent_scope_bytes": 21144,
+    "reused_retained_parent_scope_identities": 11,
+    "reused_retained_scope_overlap_with_fresh_bytes": 1655,
+    "reused_retained_scope_overlap_with_fresh_identities": 1
+  },
+  "version": "0.8.0"
+}

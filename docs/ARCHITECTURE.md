@@ -1,6 +1,6 @@
 # Architecture and lifecycle
 
-Atlas Collection Engine 0.7.0 implements a working collection path: permitted address → trusted session → device identification → session preparation → command plan → captured evidence → parsed observations → neighbor candidates → saved snapshot. The offline demo uses this path with synthetic device responses. Live mode substitutes an SSH transport.
+Atlas Collection Engine 0.8.0 implements a working collection path: permitted address → trusted session → device identification → session preparation → command plan → captured evidence → parsed observations → attributed derived models → neighbor candidates → saved snapshot. The offline demo uses this path with synthetic device responses. Live mode substitutes an SSH transport. A read-only explanation projects the saved execution after manifest/report/capture verification.
 
 The implemented collection profiles cover a small Cisco IOS XE subset and a separate IOS XR 7.x subset. This is an engineering preview. IOS and NX-OS recognition does not enable collection for those families. The exact operator commands and installation requirements are in the [README](../README.md).
 
@@ -13,6 +13,8 @@ The implemented collection profiles cover a small Cisco IOS XE subset and a sepa
 | Lease | Temporary permission for a worker to process a task. A random token identifies the current owner. |
 | Command attempt | One issued command and its result, raw channel bytes, decoded text, byte count and hash. A fallback creates another command attempt. |
 | Device artifact | An immutable document describing one collection attempt. The queue accepts it only while its lease is valid. |
+| Attributed observation | A parsed input bound to its accepted command alternative, snapshot, address, device attempt and lease namespace. It carries its evidence state and bounded row-source references. |
+| Derived model | An independent post-collection result with explicit required/optional dependencies, selected fields, diagnostics and source references. Applicable partial or blocked results make device coverage partial. |
 | Neighbor candidate | An explicit LLDP management or CDP entry/management address, with the source address, protocol and command recorded. It must pass scope and work limits. |
 | Manifest | An inventory of saved artifact files and the report, with hashes and sizes. It detects changes relative to those recorded values. |
 
@@ -28,7 +30,8 @@ flowchart TD
     D -->|Yes| P["Prepare qualified terminal session"]
     P --> E["Run ordered command plan"]
     D -->|No| F["Record unsupported outcome"]
-    E --> G["Save command and device evidence"]
+    E --> M["Close session and derive attributed models"]
+    M --> G["Save command and device evidence"]
     F --> G
     G --> H{"Current lease still owns task?"}
     H -->|Yes| I["Commit result and neighbor candidates"]
@@ -95,7 +98,7 @@ A completed command is persisted before its parser result can contribute to an a
 
 1. Write the command's raw `.bin` file and flush it.
 2. Write its metadata, including SHA-256, length, outcome and attempt identity.
-3. After collection and transport cleanup, write the immutable device document. Its filename includes the document hash.
+3. After collection and transport cleanup, derive the bounded interface/identity models, then write the immutable device document. Its filename includes the document hash. Model failure states remain explicit; no extra commands are sent.
 4. Begin a SQLite transaction. Check that the snapshot is still running, the task is leased, the token matches, and the lease has not expired.
 5. In that same transaction, accept the device artifact, retain its neighbor observations, and enqueue permitted new candidates. A failure rolls back these database changes together.
 6. Continue collection until no queued or leased work remains. Compute the snapshot outcome.
@@ -127,7 +130,7 @@ An existing address is not collected again merely because another neighbor repor
 Run:
 
 ```bash
-python -m atlas_collector demo --output runs/demo-v050
+python -m atlas_collector demo --output runs/demo-v080
 ```
 
 The fixtures are authored examples in [demo.py](../atlas_collector/demo.py). Replay uses the same terminal reader as live SSH, including echo and prompt handling. No device socket opens. The following is the logical journey; concurrent events can interleave.
@@ -220,3 +223,17 @@ The inventory adapter accepts at most one leading timestamp and leaves its line 
 XR route/VRF support is outside this profile. The planner records platform support separately, requires identity only, and emits no generated commands on XR. Enabling named routes globally produces a visible partial XR result while independent supported observations can proceed. Changing the CLI demo platform changes resume mode even if a configuration could otherwise match.
 
 The inspector now presents interface and hardware observations as tables. Counter conflicts, duplicate interfaces and incomplete supported rows are explicit. Missing administrative state, serials and counters remain unobserved. Counter values are cumulative observations with exact decimal display; no rate, health or redundancy conclusion follows. [REA-IOS-XR.md](REA-IOS-XR.md) records source identities, REA coverage and deliberate policy differences.
+
+## 0.8.0 attributed derivation and saved explanation
+
+After transport cleanup, `models.py` creates an attempt-scoped `ObservationIndex`. It validates the identity capture, command key uniqueness, final alternative and parser binding, snapshot/address/attempt metadata, lease namespace, row counts and decoded source spans. A failed command cannot authorize stale facts. This metadata check is separate from the manifest's raw-byte verification.
+
+The IOS XE interface model has a required base input and an optional switchport input. It joins exact already-normalized names, preserves ambiguous base rows and withholds ambiguous optional enrichment. Every retained row carries separate source references. No input dictionaries are modified. The model records observed, partial, unavailable and invalid dependencies; a recognized empty input is explicitly distinguished from failure.
+
+XR model refinement is a separate post-collection result. It requires qualified XR identity and fully consumed attributed inventory, one supported chassis record and a valid PID. Component names/descriptions, duplicates, malformed provenance, partial output or disagreement with the banner withhold an effective model. The base fingerprint and command plan remain unchanged. Both models issue zero additional commands. Applicable partial/blocked results make the device partial before its immutable artifact is accepted.
+
+`explain` verifies the manifest and report, validates all reported capture references and refuses primary-input changes during verification. It then projects saved command stages and bounded model previews without a device connection or parser rerun. Legacy snapshots retain `not_recorded` for absent models. The explanation's success means verified projection, even when the recorded snapshot status is partial. It does not attest source authenticity, database state or downstream model application.
+
+The offline inspector displays model dependencies, joined rows and XR candidates. Source navigation resolves exact capture metadata; row excerpts follow the declared LF or Python-splitlines convention and identify decoded-body lines rather than byte offsets. It limits copied model lists to 100 entries, source excerpts to 20 lines/20,000 characters and states omissions. The complete saved report retains the model.
+
+The source reasoning and distinct recovered-versus-Atlas policies are in [REA-DEEP-RECONSTRUCTION-0.8.0.md](REA-DEEP-RECONSTRUCTION-0.8.0.md). The report-before-first-manifest crash boundary remains unchanged; its proposed seal-intent recovery is future work.
