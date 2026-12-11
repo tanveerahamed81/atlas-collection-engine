@@ -158,6 +158,7 @@ def parse_lldp(text: str) -> dict:
 
 def parse(kind: str, text: str, *, context: RouteContext | None = None) -> dict:
     from .interfaces import parse_interfaces
+    from .ip_interfaces import parse_ip_interfaces
     from .cdp import parse_cdp
     from .inventory import parse_inventory
     from .switchport import parse_switchport
@@ -172,7 +173,7 @@ def parse(kind: str, text: str, *, context: RouteContext | None = None) -> dict:
     if context is not None:
         raise CollectionError('context_requires_route_parser')
     return {'arp': parse_arp, 'mac': parse_mac, 'lldp': parse_lldp,
-            'interfaces': parse_interfaces, 'cdp': parse_cdp,
+            'interfaces': parse_interfaces, 'ip_interfaces': parse_ip_interfaces, 'cdp': parse_cdp,
             'inventory': parse_inventory, 'switchport': parse_switchport,
             'vlans': parse_vlans, 'vrfs': parse_vrfs,
             'xr_lldp': parse_xr_lldp, 'xr_cdp': parse_xr_cdp,

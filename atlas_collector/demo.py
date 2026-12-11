@@ -40,6 +40,25 @@ Vlan10 is administratively down, line protocol is down
   Description: Explicit shutdown; counters not observed
 '''
 
+# Authored output shapes for the distinct Layer 3 command. A missing VRF
+# marker stays unknown; an unnumbered borrowed reference is not an owned IP.
+IP_INTERFACES = '''GigabitEthernet1/0/1 is up, line protocol is up
+  Internet protocol processing disabled
+GigabitEthernet1/0/24 is up, line protocol is up
+  Internet address is 192.0.2.1/24
+Vlan10 is administratively down, line protocol is down
+  Internet address is 198.51.100.1 255.255.255.0
+  Secondary address 203.0.113.1/24
+  VPN Routing/Forwarding "BLUE"
+Loopback0 is up, line protocol is up
+  Internet address is 192.0.2.200/32
+  VPN Routing/Forwarding "UNDERLAY"
+Tunnel0 is up, line protocol is up
+  Interface is unnumbered. Using address of Loopback0 (192.0.2.200)
+  VPN Routing/Forwarding "BLUE"
+  Tunnel VPN Routing/Forwarding "UNDERLAY"
+'''
+
 INVENTORY = '''NAME: "Switch 1", DESCR: "Synthetic C9300-24T chassis"
 PID: C9300-24T, VID: V01, SN: SYNTHETIC-CHASSIS-01
 
@@ -170,6 +189,7 @@ def fixtures():
                       'show mac address-table': MAC,
                       'show lldp neighbors detail': lldp('192.0.2.2'),
                       'show interfaces': INTERFACES,
+                      'show ip interface': IP_INTERFACES,
                       'show cdp neighbors detail': cdp('192.0.2.2'),
                       'show inventory': INVENTORY,
                       'show interface switchport': SWITCHPORT,
@@ -184,6 +204,7 @@ def fixtures():
                       # A duplicate edge back to A demonstrates cycle control.
                       'show lldp neighbors detail': lldp('192.0.2.1', 'ATLAS-LAB-A'),
                       'show interfaces': INTERFACES,
+                      'show ip interface': IP_INTERFACES.replace('192.0.2.1/24', '192.0.2.2/24'),
                       'show cdp neighbors detail': cdp('192.0.2.1', 'ATLAS-LAB-A'),
                       'show inventory': INVENTORY.replace('SYNTHETIC-CHASSIS-01', 'SYNTHETIC-CHASSIS-02').replace('SYNTHETIC-PSU-01', 'SYNTHETIC-PSU-02'),
                       'show interface switchport': SWITCHPORT,

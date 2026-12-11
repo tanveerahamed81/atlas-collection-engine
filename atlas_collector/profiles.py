@@ -45,6 +45,8 @@ IOSXE = (
     CommandSpec('mac', ('show mac-address', 'show mac address-table'), ('identity',), 'mac', evidence=('SRC-CMD07', 'SRC-C12', 'SRC-C47')),
     CommandSpec('lldp', ('show lldp neighbors detail',), ('identity',), 'lldp', evidence=('SRC-CMD10', 'SRC-C47')),
     CommandSpec('interfaces', ('show interfaces',), ('identity',), 'interfaces', evidence=('SRC-IF01', 'SRC-IF03', 'SRC-IF04')),
+    CommandSpec('ip_interfaces', ('show ip interface',), ('identity',), 'ip_interfaces',
+                evidence=('L3ID110-S01', 'L3ID110-S02', 'L3ID110-S03', 'L3ID110-S04', 'L3ID110-S05')),
     CommandSpec('cdp', ('show cdp neighbors detail',), ('identity',), 'cdp', evidence=('SRC-CDP01', 'SRC-CDP02', 'SRC-CDP03')),
     CommandSpec('inventory', ('show inventory',), ('identity',), 'inventory', evidence=('SRC-INV01', 'SRC-INV02', 'SRC-INV03', 'SRC-INV04')),
     CommandSpec('switchport', ('show interface switchport',), ('identity',), 'switchport', evidence=('SRC-SWP01', 'SRC-SWP02', 'SRC-SWP03', 'SRC-SWP04', 'SRC-SWP05')),
@@ -119,6 +121,8 @@ def order_plan(specs: tuple[CommandSpec, ...], *, satisfied=('identity',)) -> tu
                 raise CollectionError('route_command_context_required')
             if spec.parser in XR_PARSER_COMMANDS and spec.alternatives != XR_PARSER_COMMANDS[spec.parser]:
                 raise CollectionError('xr_command_parser_mismatch')
+            if spec.parser == 'ip_interfaces' and spec.alternatives != ('show ip interface',):
+                raise CollectionError('ip_interfaces_command_parser_mismatch')
             for command in spec.alternatives:
                 # Profiles are code-reviewed literals; forbid interactive/control input.
                 if not command.startswith('show ') or any(ord(c) < 32 for c in command) or any(c in command for c in ';|&`'):
@@ -140,6 +144,7 @@ def capabilities() -> dict:
                   'vrf_policy': 'inventory observations; explicit opt-in may plan bounded validated named IPv4 commands; names never become discovery targets',
                   'route_policy': 'default IPv4 plus explicitly enabled named IPv4 observations; separate immutable contexts and inventory provenance; no forwarding proof',
                   'relationship_policy': 'post-collection exact unique collection-address and observed-port matching; conflicts withheld; reciprocal evidence does not certify physical topology',
+                  'local_address_policy': 'dedicated show ip interface observation; numbered IPv4 addresses retain interface, primary/secondary role, prefix and observed or unknown VRF; unnumbered references stay separate; no topology or discovery promotion',
                   'named_vrf_routes': {'enabled_by_default': False, 'default_limit': 16, 'maximum_limit': 64,
                                        'command': 'show ip route vrf <validated observed name>',
                                        'inventory_policy': 'successful fully supported inventory required; duplicate/casefold-colliding names withheld'},

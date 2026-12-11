@@ -18,10 +18,12 @@ def derive_models(device: dict, *, snapshot_id: str, address: str, device_attemp
         return envelope
     from .interface_model import derive_interface_model
     from .identity_refinement import derive_identity_refinement
+    from .local_addresses import derive_local_addresses
     index = ObservationIndex(device, snapshot_id=snapshot_id, address=address,
                              device_attempt=device_attempt)
     identity = device.get('fingerprint', {})
-    features = [derive_interface_model(identity, index), derive_identity_refinement(identity, index)]
+    features = [derive_interface_model(identity, index), derive_identity_refinement(identity, index),
+                derive_local_addresses(identity, index)]
     if any(type(feature) is not dict or feature.get('status') not in
            ('complete', 'partial', 'blocked', 'not_applicable') for feature in features):
         raise CollectionError('invalid_derived_model_result')

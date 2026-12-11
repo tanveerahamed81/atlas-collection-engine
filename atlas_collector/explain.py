@@ -56,7 +56,33 @@ def compact_derivations(value: object, *, row_limit=MAX_MODEL_ROWS) -> dict:
             continue
         feature = {}
         for key, item in raw.items():
-            if key in ('rows', 'candidates') and type(item) is list:
+            if raw.get('key') == 'local_addresses' and key == 'rows' and type(item) is list:
+                # Address source references can be large. Apply one feature-wide
+                # address budget before copying, as well as the interface budget.
+                feature[key] = []
+                remaining = row_limit
+                total_addresses = sum(len(_list(_object(row).get('addresses'))) for row in item)
+                for row in item[:row_limit]:
+                    if type(row) is not dict:
+                        feature[key].append(deepcopy(row))
+                        continue
+                    copied = {name: deepcopy(value) for name, value in row.items() if name != 'addresses'}
+                    addresses = row.get('addresses')
+                    if type(addresses) is list:
+                        shown = min(remaining, len(addresses))
+                        copied['addresses'] = deepcopy(addresses[:shown])
+                        remaining -= shown
+                        if shown < len(addresses):
+                            copied['preview_addresses_total'] = len(addresses)
+                            copied['preview_addresses_omitted'] = len(addresses) - shown
+                    elif 'addresses' in row:
+                        copied['addresses'] = deepcopy(addresses)
+                    feature[key].append(copied)
+                feature['preview_rows_total'] = len(item)
+                feature['preview_rows_omitted'] = max(0, len(item) - row_limit)
+                feature['preview_addresses_total'] = total_addresses
+                feature['preview_addresses_omitted'] = total_addresses - (row_limit - remaining)
+            elif key in ('rows', 'candidates') and type(item) is list:
                 feature[key] = deepcopy(item[:row_limit])
                 feature['preview_' + key + '_total'] = len(item)
                 feature['preview_' + key + '_omitted'] = max(0, len(item) - row_limit)
