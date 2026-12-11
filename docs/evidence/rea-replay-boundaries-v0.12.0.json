@@ -1,0 +1,2019 @@
+{
+  "schema": "atlas-rea-replay-boundaries-v0.12.0-v1",
+  "version": "0.12.0",
+  "scope": "Indexed staging provider/factory plus separately exposed snapshot cleanup; historical ingestion branch reused without alias/build conflation.",
+  "source_archive": {
+    "bytes": 35406091,
+    "sha256": "ed668874d5463ee158de4c19c810e14faff6ef7a4e1c8ce583ef02d20bbf1763",
+    "members": 19031
+  },
+  "source_index": {
+    "bytes": 19699075,
+    "sha256": "175473dd40cadb219e683459bed3abcd9e085e6e1df5b511d70e60ec6f7b9a04",
+    "sources": 16913
+  },
+  "tool": {
+    "name": "reverse-engineer-anything",
+    "version": "6.10.1",
+    "skill_version": 63,
+    "producer_calls": 1,
+    "fresh_parent_evidence_id": "ev_95b74d09510e74dc9b9cf545576a065242e836fbdaf265bfda07c3c3298c6d77",
+    "application_coverage": {
+      "status": "complete",
+      "truncated": false,
+      "omitted_count": 0,
+      "limits": []
+    },
+    "semantic_coverage": {
+      "status": "unknown",
+      "truncated": false,
+      "omitted_nodes": 0,
+      "omitted_relations": 0,
+      "limits": [],
+      "families": [
+        {
+          "family": "boundary",
+          "status": "partial",
+          "retained_relations": 2,
+          "omitted_relations": 0,
+          "unknown_count": 0
+        },
+        {
+          "family": "call-flow",
+          "status": "partial",
+          "retained_relations": 23,
+          "omitted_relations": 0,
+          "unknown_count": 53
+        },
+        {
+          "family": "child-process",
+          "status": "partial",
+          "retained_relations": 0,
+          "omitted_relations": 0,
+          "unknown_count": 0
+        },
+        {
+          "family": "closure",
+          "status": "partial",
+          "retained_relations": 39,
+          "omitted_relations": 0,
+          "unknown_count": 0
+        },
+        {
+          "family": "configuration",
+          "status": "partial",
+          "retained_relations": 1,
+          "omitted_relations": 0,
+          "unknown_count": 1
+        },
+        {
+          "family": "data-flow",
+          "status": "partial",
+          "retained_relations": 547,
+          "omitted_relations": 0,
+          "unknown_count": 354
+        },
+        {
+          "family": "event",
+          "status": "partial",
+          "retained_relations": 0,
+          "omitted_relations": 0,
+          "unknown_count": 0
+        },
+        {
+          "family": "object-flow",
+          "status": "partial",
+          "retained_relations": 93,
+          "omitted_relations": 0,
+          "unknown_count": 62
+        },
+        {
+          "family": "promise-ownership",
+          "status": "partial",
+          "retained_relations": 14,
+          "omitted_relations": 0,
+          "unknown_count": 12
+        },
+        {
+          "family": "request",
+          "status": "partial",
+          "retained_relations": 0,
+          "omitted_relations": 0,
+          "unknown_count": 0
+        },
+        {
+          "family": "resource-lifecycle",
+          "status": "partial",
+          "retained_relations": 0,
+          "omitted_relations": 0,
+          "unknown_count": 0
+        },
+        {
+          "family": "timer",
+          "status": "partial",
+          "retained_relations": 0,
+          "omitted_relations": 0,
+          "unknown_count": 0
+        }
+      ]
+    },
+    "static_source_coverage": {
+      "sources": 9,
+      "unmeasured_sources": 0,
+      "syntax": {
+        "complete": 9,
+        "recovered": 0,
+        "failed": 0,
+        "not-examined": 0
+      },
+      "semantics": {
+        "unknown_sources": 0,
+        "unexamined_sources": 0
+      },
+      "examination": {
+        "complete": 9,
+        "limited": 0,
+        "not-examined": 0
+      },
+      "electron_applicability": {
+        "observed": 0,
+        "unknown": 9
+      }
+    },
+    "reference_pages": [
+      {
+        "path": "module-references-0.json",
+        "evidence_id": "ev_18ed52e65a97dd87eb47829bc0b20c9efb935a3a4fd6836c985ce5ff1df6c68e",
+        "coverage": {
+          "status": "page",
+          "examined": 128,
+          "total": 228,
+          "next_offset": 128,
+          "exhausted": false
+        },
+        "sha256": "e4178e54067da701032d064ea1acb24c59a9a101157359bef23b18a732aa0fdf"
+      },
+      {
+        "path": "module-references-128.json",
+        "evidence_id": "ev_367c008a59b313e7da08c917251cf8d948bcf1f007cc05ea2d3fa954f42e6737",
+        "coverage": {
+          "status": "page",
+          "examined": 100,
+          "total": 228,
+          "next_offset": null,
+          "exhausted": true
+        },
+        "sha256": "35a6b09b128714a9f87d39c62c1c1107d1ec1bc4456b3c0c4427b92788cd8abb"
+      }
+    ],
+    "reference_row_count": 228
+  },
+  "fresh_sources": 9,
+  "fresh_source_bytes": 23689,
+  "reused_sources": 2,
+  "reused_source_bytes": 12512,
+  "sources": [
+    {
+      "source_id": "REP120-S01",
+      "source_path": "packages/postgres/src/lib/dataProviders/staging/postgresStagingDataProvider.ts",
+      "source_bytes": 1681,
+      "source_sha256": "10abb3201449455bdac28c1ca50702b34e322609a1a9721233666a8018f588cb",
+      "line_count": 50,
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/dataProviders/staging/postgresStagingDataProvider.ts",
+      "fresh": true,
+      "indexed_origin_attribution": {
+        "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/dataProviders/staging/postgresStagingDataProvider.ts?2368",
+        "source_index": 3211,
+        "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+        "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+        "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+        "package": "ipf-backend-extensions-orchestrator"
+      },
+      "rea_parent_evidence_id": "ev_95b74d09510e74dc9b9cf545576a065242e836fbdaf265bfda07c3c3298c6d77",
+      "rea_module_id": "jag_node_ea7005cb735806740df6ededb2724feca948e8f2de19cee800a625c44dca932b",
+      "item_view_evidence_id": "ev_06fda3242f085bfec444e8ed857d5a7e92da58821ccaba10e131412017140fdd",
+      "item_view_sha256": "d12acd203b71efacc2a68ad7e790025b3b752d17da0f8a8c00b48cad323738f0",
+      "item_coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "source_class": "indexed-original-source",
+      "carrier_and_source_map_rederived": false
+    },
+    {
+      "source_id": "REP120-S02",
+      "source_path": "packages/postgres/src/lib/dataProviders/staging/stagingDataProvider.ts",
+      "source_bytes": 327,
+      "source_sha256": "f5898660b9211d5f62b6dfecef894d2696d90046e1c208c9c10ba0d2fe833570",
+      "line_count": 12,
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/dataProviders/staging/stagingDataProvider.ts",
+      "fresh": true,
+      "indexed_origin_attribution": {
+        "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/dataProviders/staging/stagingDataProvider.ts?f289",
+        "source_index": 3210,
+        "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+        "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+        "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+        "package": "ipf-backend-extensions-orchestrator"
+      },
+      "rea_parent_evidence_id": "ev_95b74d09510e74dc9b9cf545576a065242e836fbdaf265bfda07c3c3298c6d77",
+      "rea_module_id": "jag_node_6f56ab401de7e0acce729f1e228c037b44bcf34baee69e3be80630db9ec8d481",
+      "item_view_evidence_id": "ev_43f5c93eb80de092a237938f771337ce7a9025d979fabc1481d1f388d5ee1585",
+      "item_view_sha256": "d8f11601c949b6927cdac46792116f0bd1346df61c2a8268e09f24bd69f1eb05",
+      "item_coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "source_class": "indexed-original-source",
+      "carrier_and_source_map_rederived": false
+    },
+    {
+      "source_id": "REP120-S03",
+      "source_path": "packages/postgres/src/lib/dataProviders/staging/index.ts",
+      "source_bytes": 318,
+      "source_sha256": "6bca12b7a4da282500c8208b7ddfb5f75ddb0679de565ecb3cf418a4c8b8cb0d",
+      "line_count": 11,
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/dataProviders/staging/index.ts",
+      "fresh": true,
+      "indexed_origin_attribution": {
+        "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/dataProviders/staging/index.ts?815e",
+        "source_index": 3212,
+        "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+        "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+        "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+        "package": "ipf-backend-extensions-orchestrator"
+      },
+      "rea_parent_evidence_id": "ev_95b74d09510e74dc9b9cf545576a065242e836fbdaf265bfda07c3c3298c6d77",
+      "rea_module_id": "jag_node_3eff092af18659377cf8ed17b4d9523c739f65cf4e75c6a6574e78364d555527",
+      "item_view_evidence_id": "ev_f045f87b41024fa4961398eabf4be7b3c15732853799769d8be2e0256989caa1",
+      "item_view_sha256": "2ac7653f0496c86174ea13c948be24ef01d8def71db7e7aef97d78d95d5f82f4",
+      "item_coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "source_class": "indexed-original-source",
+      "carrier_and_source_map_rederived": false
+    },
+    {
+      "source_id": "REP120-S04",
+      "source_path": "packages/postgres/src/lib/dataProviders/index.ts",
+      "source_bytes": 15241,
+      "source_sha256": "01e08083001064463d91af63387f5a6e3bb97584bf1f16411c5c2ad41bf54dcf",
+      "line_count": 441,
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/dataProviders/index.ts",
+      "fresh": true,
+      "indexed_origin_attribution": {
+        "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/dataProviders/index.ts?4a32",
+        "source_index": 3414,
+        "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+        "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+        "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+        "package": "ipf-backend-extensions-orchestrator"
+      },
+      "rea_parent_evidence_id": "ev_95b74d09510e74dc9b9cf545576a065242e836fbdaf265bfda07c3c3298c6d77",
+      "rea_module_id": "jag_node_5be44c5a41fb086984441e69f9aa60681ba097b2324bac2a06f77112ec679184",
+      "item_view_evidence_id": "ev_94ea90f890c52cb46e48856256cf6019f93940c126da104de7b139edcffdb1d7",
+      "item_view_sha256": "d375ad707393e2553314230e8ec0f5c220510b530fa1f34807c830f0984151e8",
+      "item_coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "source_class": "indexed-original-source",
+      "carrier_and_source_map_rederived": false
+    },
+    {
+      "source_id": "REP120-S05",
+      "source_path": "packages/postgres/src/lib/dataProviderFactory.ts",
+      "source_bytes": 959,
+      "source_sha256": "e5157398e8b1e48dbc955b2b8e93897f7276f9a289b8bca00b9994a258e5f30b",
+      "line_count": 40,
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/dataProviderFactory.ts",
+      "fresh": true,
+      "indexed_origin_attribution": {
+        "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/dataProviderFactory.ts?1e69",
+        "source_index": 3415,
+        "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+        "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+        "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+        "package": "ipf-backend-extensions-orchestrator"
+      },
+      "rea_parent_evidence_id": "ev_95b74d09510e74dc9b9cf545576a065242e836fbdaf265bfda07c3c3298c6d77",
+      "rea_module_id": "jag_node_41fe52f84fc12bfd276f1409cb01250b0d674ef77a23dd5b3d5b15ad2b0062d8",
+      "item_view_evidence_id": "ev_6dd54b800498e77809de00de91a21a2f695806cb07bbf886676c6a0e0a74fee3",
+      "item_view_sha256": "0b1c3a469ad65b086af7316481fb6d80bf01ededa5f560505c21c7cbc2dc7363",
+      "item_coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "source_class": "indexed-original-source",
+      "carrier_and_source_map_rederived": false
+    },
+    {
+      "source_id": "REP120-S06",
+      "source_path": "packages/postgres/src/lib/dataProviders/dataProviderBase.ts",
+      "source_bytes": 142,
+      "source_sha256": "3d11a646bfcbb375534ea15e9ac5bac3be01d271a006aa470e4167be0f9183c0",
+      "line_count": 5,
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/dataProviders/dataProviderBase.ts",
+      "fresh": true,
+      "indexed_origin_attribution": {
+        "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/dataProviders/dataProviderBase.ts?8728",
+        "source_index": 3193,
+        "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+        "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+        "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+        "package": "ipf-backend-extensions-orchestrator"
+      },
+      "rea_parent_evidence_id": "ev_95b74d09510e74dc9b9cf545576a065242e836fbdaf265bfda07c3c3298c6d77",
+      "rea_module_id": "jag_node_691c2926aba0d671f4d00992052911a1faec689effb6df6c57bbce13a1518c13",
+      "item_view_evidence_id": "ev_18c943a0aea946f3b795ad19d54b03eb04519ea741bb479432668c2caa739bf1",
+      "item_view_sha256": "ea97b5bfa262a496cbcb069e43b77381545b7dab5d62b8fa799611075ab9adce",
+      "item_coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "source_class": "indexed-original-source",
+      "carrier_and_source_map_rederived": false
+    },
+    {
+      "source_id": "REP120-S07",
+      "source_path": "services/migrations/src/migrations/8_1_0/createStagingLayer.ts",
+      "source_bytes": 483,
+      "source_sha256": "bcd14af12c4eb6426f45a4e3753f669bbadd75f152150abf25d23c3e0d9ca198",
+      "line_count": 19,
+      "archive_member": "baseline_v9/original-sources/services/migrations/src/migrations/8_1_0/createStagingLayer.ts",
+      "fresh": true,
+      "indexed_origin_attribution": {
+        "raw_source_path": "webpack://ipfabric/./services/migrations/src/migrations/8_1_0/createStagingLayer.ts?32e4",
+        "source_index": 0,
+        "map_sha256": "f552451290ae94d1ab608c27cfb1fec8bf5e9711ae1e9c65fd8b796025cb9f19",
+        "carrier_sha256": "3a9f2cbdd22cdd9fa5b146f192f7ada6429d84844215cbbcbee7db32c2bf991b",
+        "carrier_path": "./opt/ipf-migrate/lib/standalone.js",
+        "package": "ipf-migrate"
+      },
+      "rea_parent_evidence_id": "ev_95b74d09510e74dc9b9cf545576a065242e836fbdaf265bfda07c3c3298c6d77",
+      "rea_module_id": "jag_node_a50afde2223a4753feed1de65c2e49cf338f9eea96e0d60e35a5414bb9e08467",
+      "item_view_evidence_id": "ev_80382df3b3359c490eae923f53ddc9e9eb6c0dae984db4e777f2220acd5b5e8a",
+      "item_view_sha256": "9c3e7009dee95180707e028b1dcc52817eaa93526f402aee5be5489f3c539b4e",
+      "item_coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "source_class": "indexed-original-source",
+      "carrier_and_source_map_rederived": false
+    },
+    {
+      "source_id": "REP120-S08",
+      "source_path": "packages/backend-shared/src/lib/utils/fs.ts",
+      "source_bytes": 3496,
+      "source_sha256": "8eb4bb526e0483e3481c133273e6efbe002c54b2a8027a30c42f78cfd90124fb",
+      "line_count": 120,
+      "archive_member": "baseline_v9/original-sources/packages/backend-shared/src/lib/utils/fs.ts",
+      "fresh": true,
+      "indexed_origin_attribution": {
+        "raw_source_path": "webpack://ipfabric/./packages/backend-shared/src/lib/utils/fs.ts?c318",
+        "source_index": 3361,
+        "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+        "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+        "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+        "package": "ipf-backend-extensions-orchestrator"
+      },
+      "rea_parent_evidence_id": "ev_95b74d09510e74dc9b9cf545576a065242e836fbdaf265bfda07c3c3298c6d77",
+      "rea_module_id": "jag_node_4d6e86e437d646ec186b3d18bb8a24948626b9b176737d18e5d30068429007a3",
+      "item_view_evidence_id": "ev_2179aa09cf97556a0b7516acfaa8f46c722c80d6a10927aa353127222f55eb07",
+      "item_view_sha256": "56a6b1f9bd14a2b8293a2d0376123c91ac4c1829f1fefefa661927d8544d88b5",
+      "item_coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "source_class": "indexed-original-source",
+      "carrier_and_source_map_rederived": false
+    },
+    {
+      "source_id": "REP120-S09",
+      "source_path": "packages/postgres/src/index.ts",
+      "source_bytes": 1042,
+      "source_sha256": "74e044fed90fc1456b38c17f6bc301dd095d5fb5d9b046e464750aca247bad0b",
+      "line_count": 33,
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/index.ts",
+      "fresh": true,
+      "indexed_origin_attribution": {
+        "raw_source_path": "webpack://ipfabric/./packages/postgres/src/index.ts?e212",
+        "source_index": 3419,
+        "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+        "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+        "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+        "package": "ipf-backend-extensions-orchestrator"
+      },
+      "rea_parent_evidence_id": "ev_95b74d09510e74dc9b9cf545576a065242e836fbdaf265bfda07c3c3298c6d77",
+      "rea_module_id": "jag_node_72a35285d9566735f08186146596eb8a60b1f782a4a0ff4e49374d1c5eee45de",
+      "item_view_evidence_id": "ev_9d8b8fa88be74dcb57d562aa6bf17784ece106ced47db381bdaee117bb250e78",
+      "item_view_sha256": "ef50c40f27366dbb3028bb0772bc3a8ed3ecedf75bd077cda486b11474d3aa59",
+      "item_coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "source_class": "indexed-original-source",
+      "carrier_and_source_map_rederived": false
+    },
+    {
+      "source_id": "REP120-R01",
+      "source_path": "packages/backend-shared/src/lib/services/collect.ts",
+      "source_bytes": 9251,
+      "source_sha256": "df0ce27ec0e11b47767f6ce0726e8953f53e3eee29c391eabc157467d33aa2f4",
+      "line_count": 293,
+      "archive_member": "baseline_v9/original-sources/packages/backend-shared/src/lib/services/collect.ts",
+      "fresh": false,
+      "source_class": "indexed-original-source",
+      "historical_carrier_byte_range": null,
+      "previous_public_receipt": "docs/evidence/rea-completion-v0.11.0.json",
+      "previous_source_id": "SRC-COM10",
+      "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+      "rea_module_id": "jag_node_411e46429b32add7060c10e572e07bc776c8dc9345c235e11bc8a2dae237be2d",
+      "item_view_evidence_id": "ev_a603d0c7adf291266b404839f77188163ecb110c00babd033223dcb319006cbb",
+      "item_view_sha256": "76cc1cdbf66b748ca5161ce4ac86db9ba013e5a309568b7bd4d15a9077a9e69d",
+      "item_coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "carrier_and_source_map_rederived": false
+    },
+    {
+      "source_id": "REP120-R02",
+      "source_path": "ipfabric_v20/relationship/historical_emitted/iFn.js",
+      "source_bytes": 3261,
+      "source_sha256": "37ffb3b9161047952aff6ffff47bf1b40b2e511308b913e249cd3733c9efcc9c",
+      "line_count": 1,
+      "archive_member": "ipfabric_v20/relationship/historical_emitted/iFn.js",
+      "fresh": false,
+      "source_class": "retained-historical-emitted-excerpt",
+      "historical_carrier_byte_range": [
+        13768817,
+        13772078
+      ],
+      "previous_public_receipt": "docs/evidence/rea-consumer-v0.10.0.json",
+      "previous_source_id": "SRC-CON01",
+      "rea_parent_evidence_id": "ev_c37306b12748f9f58f5eb72198b864a95c0e58de4cd5099f492e5dd8e047d83b",
+      "rea_module_id": "jag_node_a5a9d9bc225b5c2e255d7425829a1c6e7779147297a18f21f41ad6bb5cb0c74b",
+      "item_view_evidence_id": "ev_503619c19c95fbada944ef11a162d452d8fdebe7912096ad8d93f99c9decb6d6",
+      "item_view_sha256": "2ffa9625e41637f5fa840d372210f8ed0167b52874a4e5ee78c21ddd81818023",
+      "item_coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "carrier_and_source_map_rederived": false
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "REP120-C01",
+      "kind": "source_observation",
+      "statement": "The indexed package exports its factory and staging contract. Its registry imports staging and maps the staging provider to PostgresStagingDataProvider.",
+      "anchors": [
+        {
+          "source_id": "REP120-S09",
+          "start_line": 7,
+          "end_line": 17,
+          "byte_start": 187,
+          "byte_end_exclusive": 473,
+          "byte_length": 286,
+          "slice_sha256": "4eb15d2901f99a854a08c14a8f04203d36578218bebc5634ab1330b65499c64b",
+          "rea_parent_evidence_id": "ev_95b74d09510e74dc9b9cf545576a065242e836fbdaf265bfda07c3c3298c6d77",
+          "rea_module_id": "jag_node_72a35285d9566735f08186146596eb8a60b1f782a4a0ff4e49374d1c5eee45de"
+        },
+        {
+          "source_id": "REP120-S03",
+          "start_line": 1,
+          "end_line": 11,
+          "byte_start": 0,
+          "byte_end_exclusive": 318,
+          "byte_length": 318,
+          "slice_sha256": "6bca12b7a4da282500c8208b7ddfb5f75ddb0679de565ecb3cf418a4c8b8cb0d",
+          "rea_parent_evidence_id": "ev_95b74d09510e74dc9b9cf545576a065242e836fbdaf265bfda07c3c3298c6d77",
+          "rea_module_id": "jag_node_3eff092af18659377cf8ed17b4d9523c739f65cf4e75c6a6574e78364d555527"
+        },
+        {
+          "source_id": "REP120-S04",
+          "start_line": 11,
+          "end_line": 11,
+          "byte_start": 479,
+          "byte_end_exclusive": 558,
+          "byte_length": 79,
+          "slice_sha256": "613b61fa673665634008c53fac6adeaa72e5ecdec10a9814e4645398398f4475",
+          "rea_parent_evidence_id": "ev_95b74d09510e74dc9b9cf545576a065242e836fbdaf265bfda07c3c3298c6d77",
+          "rea_module_id": "jag_node_5be44c5a41fb086984441e69f9aa60681ba097b2324bac2a06f77112ec679184"
+        },
+        {
+          "source_id": "REP120-S04",
+          "start_line": 323,
+          "end_line": 330,
+          "byte_start": 12323,
+          "byte_end_exclusive": 12432,
+          "byte_length": 109,
+          "slice_sha256": "7690a79f588d02a8e63cebd3738be37a9cbd9b51d9e07d7d3974b3cdc57980f4",
+          "rea_parent_evidence_id": "ev_95b74d09510e74dc9b9cf545576a065242e836fbdaf265bfda07c3c3298c6d77",
+          "rea_module_id": "jag_node_5be44c5a41fb086984441e69f9aa60681ba097b2324bac2a06f77112ec679184"
+        }
+      ],
+      "limitation": "This establishes indexed source wiring, not the identity of a minified historical alias or a deployed initialization call.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "REP120-C02",
+      "kind": "source_observation",
+      "statement": "getDataProvider reads PostgreSQL configuration. getDataProviderInternal obtains models using databaseName and username, obtains a Pg handle from the configuration, then passes models, databaseName, Pg, and provider to getPostgresDataProvider.",
+      "anchors": [
+        {
+          "source_id": "REP120-S05",
+          "start_line": 13,
+          "end_line": 40,
+          "byte_start": 285,
+          "byte_end_exclusive": 959,
+          "byte_length": 674,
+          "slice_sha256": "9bf6b8018eb283695cba1aea0567558b7faced8ecf2a7b986ba0bcb142344b8c",
+          "rea_parent_evidence_id": "ev_95b74d09510e74dc9b9cf545576a065242e836fbdaf265bfda07c3c3298c6d77",
+          "rea_module_id": "jag_node_41fe52f84fc12bfd276f1409cb01250b0d674ef77a23dd5b3d5b15ad2b0062d8"
+        }
+      ],
+      "limitation": "The implementation and effective connection settings of getPg/getModelsPostgres are outside this selected chain.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "REP120-C03",
+      "kind": "source_observation",
+      "statement": "The selected registry caches provider instances under a Postgres-<databaseName> bucket and provider key; it constructs a new instance only when the lookup is falsey. No reset or eviction appears in this module.",
+      "anchors": [
+        {
+          "source_id": "REP120-S04",
+          "start_line": 396,
+          "end_line": 441,
+          "byte_start": 14050,
+          "byte_end_exclusive": 15241,
+          "byte_length": 1191,
+          "slice_sha256": "9208cf51c08de2514d782fce8704c9317857e8eda4d655c5aafb3179d9724111",
+          "rea_parent_evidence_id": "ev_95b74d09510e74dc9b9cf545576a065242e836fbdaf265bfda07c3c3298c6d77",
+          "rea_module_id": "jag_node_5be44c5a41fb086984441e69f9aa60681ba097b2324bac2a06f77112ec679184"
+        }
+      ],
+      "limitation": "This is module-local cache behavior, not proof of process-wide singleton lifetime or credential isolation.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "REP120-C04",
+      "kind": "conditional_static_inference",
+      "statement": "Within the same loaded registry module, a later lookup for the same database-name/provider key returns the first cached truthy instance even if the later caller supplies different model or Pg objects.",
+      "anchors": [
+        {
+          "source_id": "REP120-S04",
+          "start_line": 426,
+          "end_line": 441,
+          "byte_start": 14770,
+          "byte_end_exclusive": 15241,
+          "byte_length": 471,
+          "slice_sha256": "36ac358a4f1d39b4d2f088e263f55eaf306fb809b4daf5e873a9bec3b5a44555",
+          "rea_parent_evidence_id": "ev_95b74d09510e74dc9b9cf545576a065242e836fbdaf265bfda07c3c3298c6d77",
+          "rea_module_id": "jag_node_5be44c5a41fb086984441e69f9aa60681ba097b2324bac2a06f77112ec679184"
+        }
+      ],
+      "limitation": "Conditional on a prior populated entry and unchanged module state. No cross-credential incident or external reachability is observed.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "REP120-C05",
+      "kind": "source_observation",
+      "statement": "StagingArtifact declares snapshotId, type and name as strings and rawData as Record<string, unknown>. The selected abstract base and upsert body show no runtime field validator or preflight deduplication.",
+      "anchors": [
+        {
+          "source_id": "REP120-S02",
+          "start_line": 1,
+          "end_line": 12,
+          "byte_start": 0,
+          "byte_end_exclusive": 327,
+          "byte_length": 327,
+          "slice_sha256": "f5898660b9211d5f62b6dfecef894d2696d90046e1c208c9c10ba0d2fe833570",
+          "rea_parent_evidence_id": "ev_95b74d09510e74dc9b9cf545576a065242e836fbdaf265bfda07c3c3298c6d77",
+          "rea_module_id": "jag_node_6f56ab401de7e0acce729f1e228c037b44bcf34baee69e3be80630db9ec8d481"
+        },
+        {
+          "source_id": "REP120-S06",
+          "start_line": 1,
+          "end_line": 5,
+          "byte_start": 0,
+          "byte_end_exclusive": 142,
+          "byte_length": 142,
+          "slice_sha256": "3d11a646bfcbb375534ea15e9ac5bac3be01d271a006aa470e4167be0f9183c0",
+          "rea_parent_evidence_id": "ev_95b74d09510e74dc9b9cf545576a065242e836fbdaf265bfda07c3c3298c6d77",
+          "rea_module_id": "jag_node_691c2926aba0d671f4d00992052911a1faec689effb6df6c57bbce13a1518c13"
+        },
+        {
+          "source_id": "REP120-S01",
+          "start_line": 21,
+          "end_line": 38,
+          "byte_start": 542,
+          "byte_end_exclusive": 1267,
+          "byte_length": 725,
+          "slice_sha256": "e199f8af64f334702363fe73b1754a57fdb2e3882cd583c18cfc6e3105f5435d",
+          "rea_parent_evidence_id": "ev_95b74d09510e74dc9b9cf545576a065242e836fbdaf265bfda07c3c3298c6d77",
+          "rea_module_id": "jag_node_ea7005cb735806740df6ededb2724feca948e8f2de19cee800a625c44dca932b"
+        }
+      ],
+      "limitation": "TypeScript declarations are not runtime admission evidence; upstream validators may impose additional restrictions.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "REP120-C06",
+      "kind": "source_observation",
+      "statement": "upsertArtifacts awaits connection acquisition before entering try. After acquisition, it awaits preparation, COPY pipeline, insertion and, in finally, connection release.",
+      "anchors": [
+        {
+          "source_id": "REP120-S01",
+          "start_line": 21,
+          "end_line": 49,
+          "byte_start": 542,
+          "byte_end_exclusive": 1679,
+          "byte_length": 1137,
+          "slice_sha256": "4dd288f6514f6dc5825a657cae474b2e643b060522299a3e86171628737ef0cb",
+          "rea_parent_evidence_id": "ev_95b74d09510e74dc9b9cf545576a065242e836fbdaf265bfda07c3c3298c6d77",
+          "rea_module_id": "jag_node_ea7005cb735806740df6ededb2724feca948e8f2de19cee800a625c44dca932b"
+        }
+      ],
+      "limitation": "The source shows call/await order, not observed database execution, driver cleanup guarantees or a transaction boundary.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "REP120-C07",
+      "kind": "conditional_static_inference",
+      "statement": "If acquisition rejects, this method never enters its release finally. If an acquired-connection path rejects and the awaited release then rejects, the release rejection can replace the earlier rejection; it can also turn a previously successful body into rejection.",
+      "anchors": [
+        {
+          "source_id": "REP120-S01",
+          "start_line": 21,
+          "end_line": 24,
+          "byte_start": 542,
+          "byte_end_exclusive": 756,
+          "byte_length": 214,
+          "slice_sha256": "0fb750da46620fcccd5ed675f2d584d2917427bd11b460720b009a1973c0eb21",
+          "rea_parent_evidence_id": "ev_95b74d09510e74dc9b9cf545576a065242e836fbdaf265bfda07c3c3298c6d77",
+          "rea_module_id": "jag_node_ea7005cb735806740df6ededb2724feca948e8f2de19cee800a625c44dca932b"
+        },
+        {
+          "source_id": "REP120-S01",
+          "start_line": 40,
+          "end_line": 49,
+          "byte_start": 1268,
+          "byte_end_exclusive": 1679,
+          "byte_length": 411,
+          "slice_sha256": "ec39ec038eb149e7c7423e545e5b586ef111468060d475d710e9dddbda2c9482",
+          "rea_parent_evidence_id": "ev_95b74d09510e74dc9b9cf545576a065242e836fbdaf265bfda07c3c3298c6d77",
+          "rea_module_id": "jag_node_ea7005cb735806740df6ededb2724feca948e8f2de19cee800a625c44dca932b"
+        }
+      ],
+      "limitation": "These are conditional JavaScript control-flow consequences, not measured pool failures; an external error wrapper may retain other information.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "REP120-C08",
+      "kind": "source_observation",
+      "statement": "The COPY target is the constant pg_temp.artifacts_temp, and preparation calls stage.prepare_artifacts_temp_table with no arguments. Neither visible identifier includes snapshot or run.",
+      "anchors": [
+        {
+          "source_id": "REP120-S01",
+          "start_line": 10,
+          "end_line": 11,
+          "byte_start": 284,
+          "byte_end_exclusive": 360,
+          "byte_length": 76,
+          "slice_sha256": "16689b7c19beac2c6e0b0148005b61bc193759d78b94e1663725e20b8955a996",
+          "rea_parent_evidence_id": "ev_95b74d09510e74dc9b9cf545576a065242e836fbdaf265bfda07c3c3298c6d77",
+          "rea_module_id": "jag_node_ea7005cb735806740df6ededb2724feca948e8f2de19cee800a625c44dca932b"
+        },
+        {
+          "source_id": "REP120-S01",
+          "start_line": 21,
+          "end_line": 29,
+          "byte_start": 542,
+          "byte_end_exclusive": 956,
+          "byte_length": 414,
+          "slice_sha256": "997d6b055b56366921091d5c8bc985bddf23a721edb73995557f0670d3ab5746",
+          "rea_parent_evidence_id": "ev_95b74d09510e74dc9b9cf545576a065242e836fbdaf265bfda07c3c3298c6d77",
+          "rea_module_id": "jag_node_ea7005cb735806740df6ededb2724feca948e8f2de19cee800a625c44dca932b"
+        }
+      ],
+      "limitation": "The missing procedure/DDL prevents claims about table reset, reuse, drop timing, ON COMMIT behavior, isolation, or stale-row contamination.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "REP120-C09",
+      "kind": "source_observation",
+      "statement": "COPY requests CSV with quote byte 0x01 and delimiter byte 0x02. Each generated row interpolates snapshotId, type and name directly, separated by 0x02, then JSON.stringify(rawData), then LF.",
+      "anchors": [
+        {
+          "source_id": "REP120-S01",
+          "start_line": 26,
+          "end_line": 38,
+          "byte_start": 757,
+          "byte_end_exclusive": 1267,
+          "byte_length": 510,
+          "slice_sha256": "84682a2d7c6f376f5648f52238c7cf29c771a43b0ed8bfd65c2cee226c8eaeb8",
+          "rea_parent_evidence_id": "ev_95b74d09510e74dc9b9cf545576a065242e836fbdaf265bfda07c3c3298c6d77",
+          "rea_module_id": "jag_node_ea7005cb735806740df6ededb2724feca948e8f2de19cee800a625c44dca932b"
+        }
+      ],
+      "limitation": "The method does not escape or quote the three metadata fields. Actual admission constraints and the database COPY implementation are not reconstructed.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "REP120-C10",
+      "kind": "conditional_static_inference",
+      "statement": "If metadata contains a literal configured delimiter, quote control or LF, the generator preserves it; ordinary control characters inside JSON string values in rawData are escaped by JSON.stringify. These are different serialization paths.",
+      "anchors": [
+        {
+          "source_id": "REP120-S01",
+          "start_line": 33,
+          "end_line": 35,
+          "byte_start": 1011,
+          "byte_end_exclusive": 1224,
+          "byte_length": 213,
+          "slice_sha256": "274691d2255c63358840e240fb2cf05d493508e2a44f45a534f23884769cf05c",
+          "rea_parent_evidence_id": "ev_95b74d09510e74dc9b9cf545576a065242e836fbdaf265bfda07c3c3298c6d77",
+          "rea_module_id": "jag_node_ea7005cb735806740df6ededb2724feca948e8f2de19cee800a625c44dca932b"
+        }
+      ],
+      "limitation": "This is an encoding-boundary observation, not proof such metadata reaches this method or that database corruption/exploitation occurs.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "REP120-C11",
+      "kind": "source_observation",
+      "statement": "There is no empty-array early return: an empty iterable still reaches acquisition, preparation, COPY pipeline and insertion unless an earlier operation fails. Nonempty artifacts are yielded in iteration order without a local key merge.",
+      "anchors": [
+        {
+          "source_id": "REP120-S01",
+          "start_line": 21,
+          "end_line": 45,
+          "byte_start": 542,
+          "byte_end_exclusive": 1596,
+          "byte_length": 1054,
+          "slice_sha256": "a1e219c530e8a805a3aabb44ef5e2ec999b9a36f59814d35fe2dd591e29aa6b7",
+          "rea_parent_evidence_id": "ev_95b74d09510e74dc9b9cf545576a065242e836fbdaf265bfda07c3c3298c6d77",
+          "rea_module_id": "jag_node_ea7005cb735806740df6ededb2724feca948e8f2de19cee800a625c44dca932b"
+        }
+      ],
+      "limitation": "The SQL effect of an empty or duplicate-key batch depends on the missing temporary-table/procedure and database definitions.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "REP120-C12",
+      "kind": "conditional_static_inference",
+      "statement": "If JSON.stringify throws while the generator is consumed, the subsequent INSERT await is not reached and the acquired connection proceeds through finally. Earlier yielded rows do not prove committed writes.",
+      "anchors": [
+        {
+          "source_id": "REP120-S01",
+          "start_line": 31,
+          "end_line": 49,
+          "byte_start": 965,
+          "byte_end_exclusive": 1679,
+          "byte_length": 714,
+          "slice_sha256": "0ed9070c613966f280e99591ceb88c27534d1af8d63b82fdd3646112aa7cb008",
+          "rea_parent_evidence_id": "ev_95b74d09510e74dc9b9cf545576a065242e836fbdaf265bfda07c3c3298c6d77",
+          "rea_module_id": "jag_node_ea7005cb735806740df6ededb2724feca948e8f2de19cee800a625c44dca932b"
+        }
+      ],
+      "limitation": "A cyclic object is one direct-call counterexample; historical JSON parsing alone cannot create cycles. Stream rollback, cancellation, and database effects remain unknown.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "REP120-C13",
+      "kind": "source_observation",
+      "statement": "The final SQL requests conflict handling on snapshot_id, type and name, replacing raw_data only when the predicate stage.artifacts.raw_data != EXCLUDED.raw_data evaluates true. No run identifier is part of that visible conflict target.",
+      "anchors": [
+        {
+          "source_id": "REP120-S01",
+          "start_line": 40,
+          "end_line": 45,
+          "byte_start": 1268,
+          "byte_end_exclusive": 1596,
+          "byte_length": 328,
+          "slice_sha256": "a28a6b13e359646f1117de48b0dbfdb83be1105518897b13a017b5be6a084c48",
+          "rea_parent_evidence_id": "ev_95b74d09510e74dc9b9cf545576a065242e836fbdaf265bfda07c3c3298c6d77",
+          "rea_module_id": "jag_node_ea7005cb735806740df6ededb2724feca948e8f2de19cee800a625c44dca932b"
+        }
+      ],
+      "limitation": "This is SQL text, not proof of a deployed unique constraint, raw_data type/nullability, NULL admission or observed update. It does not promise append-only history.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "REP120-C14",
+      "kind": "source_observation",
+      "statement": "The upsert method returns void, does not inspect affected-row counts, and shows no explicit BEGIN, COMMIT or ROLLBACK and no transaction argument.",
+      "anchors": [
+        {
+          "source_id": "REP120-S01",
+          "start_line": 21,
+          "end_line": 49,
+          "byte_start": 542,
+          "byte_end_exclusive": 1679,
+          "byte_length": 1137,
+          "slice_sha256": "4dd288f6514f6dc5825a657cae474b2e643b060522299a3e86171628737ef0cb",
+          "rea_parent_evidence_id": "ev_95b74d09510e74dc9b9cf545576a065242e836fbdaf265bfda07c3c3298c6d77",
+          "rea_module_id": "jag_node_ea7005cb735806740df6ededb2724feca948e8f2de19cee800a625c44dca932b"
+        }
+      ],
+      "limitation": "An externally controlled connection, procedure, driver, trigger or caller could change atomicity. Neither all-or-nothing behavior nor partial database commits is established.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "REP120-C15",
+      "kind": "bounded_absence",
+      "statement": "The migration awaits executeSqlFile with ./createStagingLayer.sql and then returns migrated. No outer archive member has that exact basename; the indexed literal search found the preparation procedure name only at its call.",
+      "anchors": [
+        {
+          "source_id": "REP120-S07",
+          "start_line": 12,
+          "end_line": 18,
+          "byte_start": 283,
+          "byte_end_exclusive": 481,
+          "byte_length": 198,
+          "slice_sha256": "8e7df91494dc33a77a37cd4c1920238d74da2631acafa873923b9000b2f90a65",
+          "rea_parent_evidence_id": "ev_95b74d09510e74dc9b9cf545576a065242e836fbdaf265bfda07c3c3298c6d77",
+          "rea_module_id": "jag_node_a50afde2223a4753feed1de65c2e49cf338f9eea96e0d60e35a5414bb9e08467"
+        },
+        {
+          "source_id": "REP120-S01",
+          "start_line": 24,
+          "end_line": 24,
+          "byte_start": 687,
+          "byte_end_exclusive": 756,
+          "byte_length": 69,
+          "slice_sha256": "1dd4047e9cd50496fe38632dd3b846e17db61bf2c9b7617aa8ff536b34d2f38a",
+          "rea_parent_evidence_id": "ev_95b74d09510e74dc9b9cf545576a065242e836fbdaf265bfda07c3c3298c6d77",
+          "rea_module_id": "jag_node_ea7005cb735806740df6ededb2724feca948e8f2de19cee800a625c44dca932b"
+        }
+      ],
+      "limitation": "Bounded to 19,031 outer member names and 16,913 hash-verified indexed bodies. External, omitted or differently named deployment resources remain possible.",
+      "search_receipts": [
+        "source-manifest.json",
+        "refined-source-search.json"
+      ]
+    },
+    {
+      "claim_id": "REP120-C16",
+      "kind": "source_observation",
+      "statement": "The retained historical iFn branch calls its staging alias only when no validation errors have accumulated and the feature-flag expression is truthy. It maps the event snapshotId/type/name and parsed message into the staging call, awaits it, then reaches the artifact-handler mapping; accumulated validation errors are thrown after that mapping.",
+      "anchors": [
+        {
+          "source_id": "REP120-R02",
+          "start_line": 1,
+          "end_line": 1,
+          "byte_start": 1326,
+          "byte_end_exclusive": 1744,
+          "byte_length": 418,
+          "slice_sha256": "63ce786f281ba2c16e30dfd02656406704f0bd5cc0b4c2e4c2810701497de05f",
+          "rea_parent_evidence_id": "ev_c37306b12748f9f58f5eb72198b864a95c0e58de4cd5099f492e5dd8e047d83b",
+          "rea_module_id": "jag_node_a5a9d9bc225b5c2e255d7425829a1c6e7779147297a18f21f41ad6bb5cb0c74b"
+        }
+      ],
+      "limitation": "This restates a bounded v0.10 branch to compare contracts. It does not bind nWT to the newly selected indexed factory or establish the flag value.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "REP120-C17",
+      "kind": "bounded_absence",
+      "statement": "The refined indexed search found upsertArtifacts only at the selected implementation and abstract declaration, and deleteDevicesFromSnapshotFolder/deleteDevicesFromDb only at their definitions. It did not establish an indexed caller or the historical alias-to-factory binding.",
+      "anchors": [
+        {
+          "source_id": "REP120-S01",
+          "start_line": 21,
+          "end_line": 21,
+          "byte_start": 542,
+          "byte_end_exclusive": 613,
+          "byte_length": 71,
+          "slice_sha256": "65d3e4b1bfbf078f3669b360f6d2eb994f16bab83de49d33c0b9ce67e585c2e1",
+          "rea_parent_evidence_id": "ev_95b74d09510e74dc9b9cf545576a065242e836fbdaf265bfda07c3c3298c6d77",
+          "rea_module_id": "jag_node_ea7005cb735806740df6ededb2724feca948e8f2de19cee800a625c44dca932b"
+        },
+        {
+          "source_id": "REP120-S02",
+          "start_line": 11,
+          "end_line": 11,
+          "byte_start": 252,
+          "byte_end_exclusive": 325,
+          "byte_length": 73,
+          "slice_sha256": "c8eb42f8368c824596d512e19e42400e6cef09581677cb04e5b70f4deb5de64b",
+          "rea_parent_evidence_id": "ev_95b74d09510e74dc9b9cf545576a065242e836fbdaf265bfda07c3c3298c6d77",
+          "rea_module_id": "jag_node_6f56ab401de7e0acce729f1e228c037b44bcf34baee69e3be80630db9ec8d481"
+        },
+        {
+          "source_id": "REP120-R01",
+          "start_line": 226,
+          "end_line": 231,
+          "byte_start": 7257,
+          "byte_end_exclusive": 7437,
+          "byte_length": 180,
+          "slice_sha256": "06e9d82145b5351c39459c1769895b43a23faaaa0f85416d8408c64e790dc8ca",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_411e46429b32add7060c10e572e07bc776c8dc9345c235e11bc8a2dae237be2d"
+        },
+        {
+          "source_id": "REP120-R01",
+          "start_line": 282,
+          "end_line": 285,
+          "byte_start": 8897,
+          "byte_end_exclusive": 9006,
+          "byte_length": 109,
+          "slice_sha256": "5ac07a401e646ffb1ac9363f261088252648d60127ad0bd86685dfcbaea69269",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_411e46429b32add7060c10e572e07bc776c8dc9345c235e11bc8a2dae237be2d"
+        }
+      ],
+      "limitation": "Exact case-sensitive symbol searches over all 16,913 indexed bodies do not exclude aliases, generated code, differently named functions or absent artifacts.",
+      "search_receipts": [
+        "refined-source-search.json"
+      ]
+    },
+    {
+      "claim_id": "REP120-C18",
+      "kind": "source_observation",
+      "statement": "deleteDevicesFromSnapshotFolder constructs device and cloud paths through the existing filename helper, checks the device path first, checks cloud only if device does not exist, and returns undefined when neither path is selected.",
+      "anchors": [
+        {
+          "source_id": "REP120-R01",
+          "start_line": 226,
+          "end_line": 258,
+          "byte_start": 7257,
+          "byte_end_exclusive": 8302,
+          "byte_length": 1045,
+          "slice_sha256": "bb1fa8ec06289f7c4466beab2dc232d53c1b8472e884724d8d7c22b38c4ed99d",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_411e46429b32add7060c10e572e07bc776c8dc9345c235e11bc8a2dae237be2d"
+        }
+      ],
+      "limitation": "This is a separate callable; no caller connects it to the staging operation. Filename-helper behavior is previously covered, not newly inferred here.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "REP120-C19",
+      "kind": "source_observation",
+      "statement": "The cleanup helper calls readJsonFile with no sanitize argument. That helper reads UTF-8 and, with its default sanitize=false, applies JSON.parse directly; optional sanitization is a separate branch.",
+      "anchors": [
+        {
+          "source_id": "REP120-R01",
+          "start_line": 36,
+          "end_line": 36,
+          "byte_start": 906,
+          "byte_end_exclusive": 950,
+          "byte_length": 44,
+          "slice_sha256": "fc778ea1943e1b9f0fe1bd733668561012de11d153e22b20b47b21ad19988d22",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_411e46429b32add7060c10e572e07bc776c8dc9345c235e11bc8a2dae237be2d"
+        },
+        {
+          "source_id": "REP120-R01",
+          "start_line": 259,
+          "end_line": 260,
+          "byte_start": 8302,
+          "byte_end_exclusive": 8377,
+          "byte_length": 75,
+          "slice_sha256": "c06cf98ca84cdd2987343fe43d1a5e76fb1d3995dab7cc933e613c0cf21675f2",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_411e46429b32add7060c10e572e07bc776c8dc9345c235e11bc8a2dae237be2d"
+        },
+        {
+          "source_id": "REP120-S08",
+          "start_line": 85,
+          "end_line": 105,
+          "byte_start": 2285,
+          "byte_end_exclusive": 3017,
+          "byte_length": 732,
+          "slice_sha256": "60d76b9178ad690d080cdb40ff6e9fd893ba79cb76f169001b0f9e463123b468",
+          "rea_parent_evidence_id": "ev_95b74d09510e74dc9b9cf545576a065242e836fbdaf265bfda07c3c3298c6d77",
+          "rea_module_id": "jag_node_4d6e86e437d646ec186b3d18bb8a24948626b9b176737d18e5d30068429007a3"
+        }
+      ],
+      "limitation": "The optional sanitization branch is not selected by this cleanup call. No broader artifact normalization policy follows.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "REP120-C20",
+      "kind": "conditional_static_inference",
+      "statement": "If JSON parsing rejects for the selected artifact, cleanup has not yet called fs.remove for that artifact; its catch warns and returns undefined. A selected device artifact does not fall back to cloud after that error.",
+      "anchors": [
+        {
+          "source_id": "REP120-R01",
+          "start_line": 246,
+          "end_line": 272,
+          "byte_start": 7930,
+          "byte_end_exclusive": 8702,
+          "byte_length": 772,
+          "slice_sha256": "96b2ae8f91d2a2f5e4dd7c4d36e5adc93723de9775e208be0f77dbf94bc67ce0",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_411e46429b32add7060c10e572e07bc776c8dc9345c235e11bc8a2dae237be2d"
+        },
+        {
+          "source_id": "REP120-S08",
+          "start_line": 90,
+          "end_line": 98,
+          "byte_start": 2481,
+          "byte_end_exclusive": 2765,
+          "byte_length": 284,
+          "slice_sha256": "407312346109090e24d48ff551a4130202b034aa86c3070772d501f6a6685994",
+          "rea_parent_evidence_id": "ev_95b74d09510e74dc9b9cf545576a065242e836fbdaf265bfda07c3c3298c6d77",
+          "rea_module_id": "jag_node_4d6e86e437d646ec186b3d18bb8a24948626b9b176737d18e5d30068429007a3"
+        }
+      ],
+      "limitation": "Conditional on path selection and warning/error formatting completing. No real filesystem incident is executed.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "REP120-C21",
+      "kind": "conditional_static_inference",
+      "statement": "After JSON reading and destructuring/field extraction both succeed, cleanup awaits artifact removal before computing path.dirname(logFile). If that computation throws for malformed log metadata after removal succeeds, the catch omits the task ID although the artifact has already been removed.",
+      "anchors": [
+        {
+          "source_id": "REP120-R01",
+          "start_line": 259,
+          "end_line": 272,
+          "byte_start": 8302,
+          "byte_end_exclusive": 8702,
+          "byte_length": 400,
+          "slice_sha256": "1c26068bcd966cfb90b1fa6f94cfd65586978c135450f5e15977e856ce42b3f8",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_411e46429b32add7060c10e572e07bc776c8dc9345c235e11bc8a2dae237be2d"
+        }
+      ],
+      "limitation": "This is a callable-path consequence, not proof that malformed metadata is admitted or that the removal primitive executed in production.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "REP120-C22",
+      "kind": "source_observation",
+      "statement": "removeLogs gates the later Promise.all of log-folder removals; it does not gate artifact removal or path.dirname(logFile). Log folders are deduplicated by Set after each successful dirname computation.",
+      "anchors": [
+        {
+          "source_id": "REP120-R01",
+          "start_line": 234,
+          "end_line": 235,
+          "byte_start": 7579,
+          "byte_end_exclusive": 7705,
+          "byte_length": 126,
+          "slice_sha256": "5c7d18c8326464061c36c1a0bee95e3f4311044690c2404f8adad09f7de867b4",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_411e46429b32add7060c10e572e07bc776c8dc9345c235e11bc8a2dae237be2d"
+        },
+        {
+          "source_id": "REP120-R01",
+          "start_line": 259,
+          "end_line": 279,
+          "byte_start": 8302,
+          "byte_end_exclusive": 8894,
+          "byte_length": 592,
+          "slice_sha256": "4478365bd4a3bb6371f54f0f7c5368fb89a52be3d3d6e5c2640ba42abaeca055",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_411e46429b32add7060c10e572e07bc776c8dc9345c235e11bc8a2dae237be2d"
+        }
+      ],
+      "limitation": "Passing false does not bypass malformed log metadata on the earlier path. Runtime containment/validity of logFile is not established.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "REP120-C23",
+      "kind": "source_observation",
+      "statement": "The final task-ID list keeps only values whose type is string. A non-string task ID can be dropped after the artifact is removed and its log folder has been scheduled in the Set.",
+      "anchors": [
+        {
+          "source_id": "REP120-R01",
+          "start_line": 259,
+          "end_line": 263,
+          "byte_start": 8302,
+          "byte_end_exclusive": 8485,
+          "byte_length": 183,
+          "slice_sha256": "091f9560eee8ddcf898692e4a6e4ff79774048db76143e4cee73febb0ef47f3c",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_411e46429b32add7060c10e572e07bc776c8dc9345c235e11bc8a2dae237be2d"
+        },
+        {
+          "source_id": "REP120-R01",
+          "start_line": 274,
+          "end_line": 279,
+          "byte_start": 8708,
+          "byte_end_exclusive": 8894,
+          "byte_length": 186,
+          "slice_sha256": "6e203d881dbcd7dc87b32240700b680b2739cced2775c337030a2e90dbb1021a",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_411e46429b32add7060c10e572e07bc776c8dc9345c235e11bc8a2dae237be2d"
+        }
+      ],
+      "limitation": "The selected helper has no task-ID format validation beyond that final type filter; no wider ID schema is inferred.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "REP120-C24",
+      "kind": "conditional_static_inference",
+      "statement": "The later log-folder Promise.all is outside the per-artifact catch. If one folder-removal promise rejects after prior artifact removals, the helper rejects; no compensating restore is shown.",
+      "anchors": [
+        {
+          "source_id": "REP120-R01",
+          "start_line": 259,
+          "end_line": 279,
+          "byte_start": 8302,
+          "byte_end_exclusive": 8894,
+          "byte_length": 592,
+          "slice_sha256": "4478365bd4a3bb6371f54f0f7c5368fb89a52be3d3d6e5c2640ba42abaeca055",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_411e46429b32add7060c10e572e07bc776c8dc9345c235e11bc8a2dae237be2d"
+        }
+      ],
+      "limitation": "This is a failure-order possibility. It does not assert rollback absence in an external coordinator or which parallel log deletions complete.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "REP120-C25",
+      "kind": "source_observation",
+      "statement": "Both path-existence awaits occur before the per-artifact try. A rejection at that boundary is therefore outside this local catch.",
+      "anchors": [
+        {
+          "source_id": "REP120-R01",
+          "start_line": 246,
+          "end_line": 259,
+          "byte_start": 7930,
+          "byte_end_exclusive": 8312,
+          "byte_length": 382,
+          "slice_sha256": "28baa0149ec43064e60d7fdd6b045b32a38232c2fbbfa9a87fb9714c5a522a2f",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_411e46429b32add7060c10e572e07bc776c8dc9345c235e11bc8a2dae237be2d"
+        }
+      ],
+      "limitation": "The selected fs-extra pathExists implementation is not inspected; this does not assert that a particular filesystem error produces rejection.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "REP120-C26",
+      "kind": "source_observation",
+      "statement": "deleteDevicesFromDb is a separate exported helper that maps serials through Bluebird.mapSeries, constructs the collection ID, and awaits vDevice deletion by serial plus transformed collection identity.",
+      "anchors": [
+        {
+          "source_id": "REP120-R01",
+          "start_line": 282,
+          "end_line": 293,
+          "byte_start": 8897,
+          "byte_end_exclusive": 9251,
+          "byte_length": 354,
+          "slice_sha256": "f7f1fc194b26e828d50431a28bc39a99c39cbbf6cd3e0665f4f805f02a3f1b2c",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_411e46429b32add7060c10e572e07bc776c8dc9345c235e11bc8a2dae237be2d"
+        }
+      ],
+      "limitation": "No shared transaction or caller ordering with folder deletion, staging, or artifact application is established. Bluebird/DB runtime behavior is not executed.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "REP120-C27",
+      "kind": "tool_metadata",
+      "statement": "One new REA producer analyzed 9 selected files totaling 23,689 bytes; all 9 syntax and examination records are complete, with zero parse failures or skipped JavaScript files. Application coverage is complete for this selection; semantic coverage remains unknown with 482 unknowns. Two reference pages exhausted 228 module-role rows, then 9 fresh and 2 reused canonical source-module item views were checked.",
+      "anchors": [],
+      "limitation": "Selected syntax/examination and reference paging are not appliance-wide, all-function, or runtime coverage. services/collect.ts retains its older limited-examination/alias-budget qualification; target code was not executed.",
+      "search_receipts": []
+    }
+  ],
+  "counterexamples": [
+    {
+      "case_id": "REP120-X01",
+      "precondition": "An empty artifact array and successful dependencies",
+      "source_derived_consequence": "Preparation, COPY pipeline and final insertion are still awaited.",
+      "why_it_matters": "Empty input is not a local no-op.",
+      "claim_ids": [
+        "REP120-C11"
+      ],
+      "kind": "conditional_static_counterexample",
+      "vendor_executed": false
+    },
+    {
+      "case_id": "REP120-X02",
+      "precondition": "Connection acquisition rejects",
+      "source_derived_consequence": "The method never enters its local release finally.",
+      "why_it_matters": "A finally block does not cover work before try.",
+      "claim_ids": [
+        "REP120-C06",
+        "REP120-C07"
+      ],
+      "kind": "conditional_static_counterexample",
+      "vendor_executed": false
+    },
+    {
+      "case_id": "REP120-X03",
+      "precondition": "Insertion rejects, then release rejects",
+      "source_derived_consequence": "The awaited finally rejection can replace the insertion rejection.",
+      "why_it_matters": "The surfaced error need not identify the first failed operation.",
+      "claim_ids": [
+        "REP120-C07"
+      ],
+      "kind": "conditional_static_counterexample",
+      "vendor_executed": false
+    },
+    {
+      "case_id": "REP120-X04",
+      "precondition": "A metadata string contains literal 0x02 or LF; rawData contains the same character in a JSON string",
+      "source_derived_consequence": "Metadata is interpolated unchanged; the JSON string takes its escaping path.",
+      "why_it_matters": "The fields do not share one CSV escaping policy.",
+      "claim_ids": [
+        "REP120-C09",
+        "REP120-C10"
+      ],
+      "kind": "conditional_static_counterexample",
+      "vendor_executed": false
+    },
+    {
+      "case_id": "REP120-X05",
+      "precondition": "A conflict exists on the visible snapshot/type/name target and the raw-data comparison evaluates true",
+      "source_derived_consequence": "The SQL requests raw-data replacement for that target.",
+      "why_it_matters": "The visible operation does not provide append-only per-run history.",
+      "claim_ids": [
+        "REP120-C13"
+      ],
+      "kind": "conditional_static_counterexample",
+      "vendor_executed": false
+    },
+    {
+      "case_id": "REP120-X06",
+      "precondition": "A directly supplied cyclic rawData object reaches JSON.stringify during generator consumption",
+      "source_derived_consequence": "Serialization throws before the later INSERT await; acquired connection enters finally.",
+      "why_it_matters": "A direct callable counterexample, not an input generated by historical JSON.parse.",
+      "claim_ids": [
+        "REP120-C12"
+      ],
+      "kind": "conditional_static_counterexample",
+      "vendor_executed": false
+    },
+    {
+      "case_id": "REP120-X07",
+      "precondition": "A cached provider is requested again in the same module with the same database name/provider but a different Pg object",
+      "source_derived_consequence": "The old truthy cached instance is returned.",
+      "why_it_matters": "Changing the argument object does not refresh the provider cache.",
+      "claim_ids": [
+        "REP120-C03",
+        "REP120-C04"
+      ],
+      "kind": "conditional_static_counterexample",
+      "vendor_executed": false
+    },
+    {
+      "case_id": "REP120-X08",
+      "precondition": "Both device and cloud files exist; the selected device file has malformed JSON",
+      "source_derived_consequence": "Device wins selection; parse failure is caught without cloud fallback.",
+      "why_it_matters": "Fallback is based on initial existence, not successful decoding.",
+      "claim_ids": [
+        "REP120-C18",
+        "REP120-C20"
+      ],
+      "kind": "conditional_static_counterexample",
+      "vendor_executed": false
+    },
+    {
+      "case_id": "REP120-X09",
+      "precondition": "The selected artifact has malformed JSON and warning logging completes",
+      "source_derived_consequence": "Its per-item removal is not reached and no task ID is returned.",
+      "why_it_matters": "A caught error can preserve the artifact while omitting its ID.",
+      "claim_ids": [
+        "REP120-C19",
+        "REP120-C20"
+      ],
+      "kind": "conditional_static_counterexample",
+      "vendor_executed": false
+    },
+    {
+      "case_id": "REP120-X10",
+      "precondition": "Artifact JSON is read and removal succeeds, then malformed logFile causes dirname to throw; removeLogs is false",
+      "source_derived_consequence": "The artifact is already removed and its task ID is lost through the catch.",
+      "why_it_matters": "Disabling log deletion does not skip earlier log metadata processing.",
+      "claim_ids": [
+        "REP120-C21",
+        "REP120-C22"
+      ],
+      "kind": "conditional_static_counterexample",
+      "vendor_executed": false
+    },
+    {
+      "case_id": "REP120-X11",
+      "precondition": "Artifact and log metadata are usable, but vTaskId is not a string",
+      "source_derived_consequence": "Artifact removal and folder registration can happen before the ID is filtered out.",
+      "why_it_matters": "Returned task IDs are not a complete ledger of removed artifacts.",
+      "claim_ids": [
+        "REP120-C23"
+      ],
+      "kind": "conditional_static_counterexample",
+      "vendor_executed": false
+    },
+    {
+      "case_id": "REP120-X12",
+      "precondition": "Artifact removals finish and a requested log-folder removal rejects",
+      "source_derived_consequence": "The helper rejects outside the per-artifact catch, after earlier effects.",
+      "why_it_matters": "The helper is not a demonstrated atomic cleanup operation.",
+      "claim_ids": [
+        "REP120-C24"
+      ],
+      "kind": "conditional_static_counterexample",
+      "vendor_executed": false
+    }
+  ],
+  "source_review": {
+    "schema": "atlas.independent-replay-source-review.v0.12.0",
+    "reviewer": "/root/rea_identity_110",
+    "status": "passed_after_corrections",
+    "reviewed_chapter": "docs/reconstruction-replay-boundaries-v0.12.0.md",
+    "reviewed_chapter_sha256": "48e3a812d86ece1146aaf33840e46a8664d837c9c9767e40c57f1cf0fc48a753",
+    "reviewed_candidate_receipt": "docs/evidence/rea-replay-boundaries-v0.12.0.json",
+    "reviewed_candidate_receipt_sha256": "60ad41ea0bad72e10125fef70ed54703310773760b2d56da921926eb905c6b0f",
+    "claims_and_sources_sha256": "cc673bcb711a664092babeaeeaad3af777a64b45bb1a4f705d8e5ed33661bea8",
+    "counterexamples_sha256": "c30ff785087b91b742c1922b9475cc49ed0d6125ef83519c3188f91e963c980a",
+    "claim_count": 27,
+    "claims_semantically_reviewed": [
+      "REP120-C01",
+      "REP120-C02",
+      "REP120-C03",
+      "REP120-C04",
+      "REP120-C05",
+      "REP120-C06",
+      "REP120-C07",
+      "REP120-C08",
+      "REP120-C09",
+      "REP120-C10",
+      "REP120-C11",
+      "REP120-C12",
+      "REP120-C13",
+      "REP120-C14",
+      "REP120-C15",
+      "REP120-C16",
+      "REP120-C17",
+      "REP120-C18",
+      "REP120-C19",
+      "REP120-C20",
+      "REP120-C21",
+      "REP120-C22",
+      "REP120-C23",
+      "REP120-C24",
+      "REP120-C25",
+      "REP120-C26",
+      "REP120-C27"
+    ],
+    "counterexample_count": 12,
+    "source_bytes_independently_rehashed": [
+      {
+        "source_id": "REP120-S01",
+        "source_path": "packages/postgres/src/lib/dataProviders/staging/postgresStagingDataProvider.ts",
+        "bytes": 1681,
+        "sha256": "10abb3201449455bdac28c1ca50702b34e322609a1a9721233666a8018f588cb",
+        "archive_member_verified": true,
+        "source_class": "indexed-original-source"
+      },
+      {
+        "source_id": "REP120-S02",
+        "source_path": "packages/postgres/src/lib/dataProviders/staging/stagingDataProvider.ts",
+        "bytes": 327,
+        "sha256": "f5898660b9211d5f62b6dfecef894d2696d90046e1c208c9c10ba0d2fe833570",
+        "archive_member_verified": true,
+        "source_class": "indexed-original-source"
+      },
+      {
+        "source_id": "REP120-S03",
+        "source_path": "packages/postgres/src/lib/dataProviders/staging/index.ts",
+        "bytes": 318,
+        "sha256": "6bca12b7a4da282500c8208b7ddfb5f75ddb0679de565ecb3cf418a4c8b8cb0d",
+        "archive_member_verified": true,
+        "source_class": "indexed-original-source"
+      },
+      {
+        "source_id": "REP120-S04",
+        "source_path": "packages/postgres/src/lib/dataProviders/index.ts",
+        "bytes": 15241,
+        "sha256": "01e08083001064463d91af63387f5a6e3bb97584bf1f16411c5c2ad41bf54dcf",
+        "archive_member_verified": true,
+        "source_class": "indexed-original-source"
+      },
+      {
+        "source_id": "REP120-S05",
+        "source_path": "packages/postgres/src/lib/dataProviderFactory.ts",
+        "bytes": 959,
+        "sha256": "e5157398e8b1e48dbc955b2b8e93897f7276f9a289b8bca00b9994a258e5f30b",
+        "archive_member_verified": true,
+        "source_class": "indexed-original-source"
+      },
+      {
+        "source_id": "REP120-S06",
+        "source_path": "packages/postgres/src/lib/dataProviders/dataProviderBase.ts",
+        "bytes": 142,
+        "sha256": "3d11a646bfcbb375534ea15e9ac5bac3be01d271a006aa470e4167be0f9183c0",
+        "archive_member_verified": true,
+        "source_class": "indexed-original-source"
+      },
+      {
+        "source_id": "REP120-S07",
+        "source_path": "services/migrations/src/migrations/8_1_0/createStagingLayer.ts",
+        "bytes": 483,
+        "sha256": "bcd14af12c4eb6426f45a4e3753f669bbadd75f152150abf25d23c3e0d9ca198",
+        "archive_member_verified": true,
+        "source_class": "indexed-original-source"
+      },
+      {
+        "source_id": "REP120-S08",
+        "source_path": "packages/backend-shared/src/lib/utils/fs.ts",
+        "bytes": 3496,
+        "sha256": "8eb4bb526e0483e3481c133273e6efbe002c54b2a8027a30c42f78cfd90124fb",
+        "archive_member_verified": true,
+        "source_class": "indexed-original-source"
+      },
+      {
+        "source_id": "REP120-S09",
+        "source_path": "packages/postgres/src/index.ts",
+        "bytes": 1042,
+        "sha256": "74e044fed90fc1456b38c17f6bc301dd095d5fb5d9b046e464750aca247bad0b",
+        "archive_member_verified": true,
+        "source_class": "indexed-original-source"
+      },
+      {
+        "source_id": "REP120-R01",
+        "source_path": "packages/backend-shared/src/lib/services/collect.ts",
+        "bytes": 9251,
+        "sha256": "df0ce27ec0e11b47767f6ce0726e8953f53e3eee29c391eabc157467d33aa2f4",
+        "archive_member_verified": true,
+        "source_class": "indexed-original-source"
+      },
+      {
+        "source_id": "REP120-R02",
+        "source_path": "ipfabric_v20/relationship/historical_emitted/iFn.js",
+        "bytes": 3261,
+        "sha256": "37ffb3b9161047952aff6ffff47bf1b40b2e511308b913e249cd3733c9efcc9c",
+        "archive_member_verified": true,
+        "source_class": "retained-historical-emitted-excerpt"
+      }
+    ],
+    "anchor_memberships_verified": 42,
+    "unique_anchor_ranges_verified": 40,
+    "complete_parent_bundles_verified": [
+      {
+        "evidence_id": "ev_95b74d09510e74dc9b9cf545576a065242e836fbdaf265bfda07c3c3298c6d77",
+        "sha256": "364cb8321b3a760bb82211e9430c68fa7f90cdd502bbca81e2a3021007cfc200",
+        "bytes": 2971847,
+        "operation": "analyze_javascript_application"
+      },
+      {
+        "evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+        "sha256": "48676617956df39f33c12294ddb4d645b84a4cf7a1778d85dd646b728371a00b",
+        "bytes": 13195597,
+        "operation": "analyze_javascript_application"
+      },
+      {
+        "evidence_id": "ev_c37306b12748f9f58f5eb72198b864a95c0e58de4cd5099f492e5dd8e047d83b",
+        "sha256": "26ee815a1e2e16c16566ea072819909ed4b0a2a3951281e06731f8583b1b26a9",
+        "bytes": 1961361,
+        "operation": "analyze_javascript_application"
+      }
+    ],
+    "fresh_canonical_module_bindings_verified": 9,
+    "exact_item_views_verified": 11,
+    "negative_search_independently_reproduced": {
+      "indexed_bodies": 16913,
+      "bytes": 35456999,
+      "terms": [
+        "upsertArtifacts",
+        "prepare_artifacts_temp_table",
+        "stage.artifacts",
+        "deleteDevicesFromSnapshotFolder",
+        "deleteDevicesFromDb",
+        "staging",
+        "deleteDevice",
+        "removeAllSnapshotData"
+      ],
+      "all_matches_equal": true,
+      "outer_archive_members": 19031,
+      "missing_ddl_basename": "createStagingLayer.sql",
+      "ddl_matches": []
+    },
+    "semantic_review_groups": [
+      {
+        "claims": [
+          "REP120-C01",
+          "REP120-C02",
+          "REP120-C03",
+          "REP120-C04",
+          "REP120-C05"
+        ],
+        "outcome": "supported",
+        "reason": "Export/factory/registry paths and module-local key reuse were read directly; TypeScript contract remains separate from runtime admission."
+      },
+      {
+        "claims": [
+          "REP120-C06",
+          "REP120-C07",
+          "REP120-C08",
+          "REP120-C09",
+          "REP120-C10",
+          "REP120-C11",
+          "REP120-C12"
+        ],
+        "outcome": "supported",
+        "reason": "Acquisition precedes try; finally awaits release; metadata interpolation and JSON serialization differ; empty-array path lacks an early return; all failure cases retain explicit preconditions."
+      },
+      {
+        "claims": [
+          "REP120-C13",
+          "REP120-C14",
+          "REP120-C15"
+        ],
+        "outcome": "supported",
+        "reason": "Conflict predicate and target are literal SQL evidence. Missing DDL and external transaction-owner caveats prevent nullability, uniqueness, atomicity and commit-outcome overclaims."
+      },
+      {
+        "claims": [
+          "REP120-C16",
+          "REP120-C17"
+        ],
+        "outcome": "supported",
+        "reason": "The retained historical expression gates staging on no collected validation errors and a feature flag, then runs the handler mapping before the final error check. Alias nWT and common-build binding remain unresolved; exact search absence is correctly bounded."
+      },
+      {
+        "claims": [
+          "REP120-C18",
+          "REP120-C19",
+          "REP120-C20",
+          "REP120-C21",
+          "REP120-C22",
+          "REP120-C23",
+          "REP120-C24",
+          "REP120-C25",
+          "REP120-C26"
+        ],
+        "outcome": "supported-after-precision-correction",
+        "reason": "File preference, read/destructuring/remove/dirname order, task-ID filter, log-removal catch boundary and independent DB helper were inspected. Null-root pre-removal failure is now distinguished from missing-logFile post-removal failure."
+      },
+      {
+        "claims": [
+          "REP120-C27"
+        ],
+        "outcome": "supported",
+        "reason": "Fresh parent summary and exhausted reference pages match 9 files, 23689 bytes, 228 role rows and 482 semantic unknowns; reused limited examination remains qualified."
+      }
+    ],
+    "findings": [
+      {
+        "id": "REPLAY-REVIEW-01",
+        "severity": "precision",
+        "status": "closed",
+        "location": "REP120-C21 and chapter section 4",
+        "issue": "Successful JSON parsing alone does not establish successful destructuring before deletion. A valid JSON null root is a counterexample to that abbreviated precondition.",
+        "resolution": "Claim and prose now require reading and field extraction to succeed; prose explicitly distinguishes a null root failing before removal from an object missing logFile reaching removal and then dirname failure. Existing X10 already required removal to succeed.",
+        "source_anchor": {
+          "source_id": "REP120-R01",
+          "start_line": 260,
+          "end_line": 262
+        },
+        "verified_current_claim": "After JSON reading and destructuring/field extraction both succeed, cleanup awaits artifact removal before computing path.dirname(logFile). If that computation throws for malformed log metadata after removal succeeds, the catch omits the task ID although the artifact has already been removed."
+      },
+      {
+        "id": "REPLAY-REVIEW-02",
+        "severity": "traceability",
+        "status": "closed",
+        "location": "REP120-C19",
+        "issue": "The claim showed the cleanup call and helper body but did not anchor the explicit indexed import connecting them.",
+        "resolution": "Added R01 line 36 as a one-line binding anchor, verified against the selected readJsonFile source. The historical nWT alias remains separately unresolved.",
+        "source_anchor": {
+          "source_id": "REP120-R01",
+          "start_line": 36,
+          "end_line": 36
+        }
+      }
+    ],
+    "open_findings": [],
+    "review_boundary": {
+      "recovered_code_executed": false,
+      "sql_executed": false,
+      "new_REA_producer_invocations": 0,
+      "all_functions_audited": false,
+      "scope": "All 27 public claims, 12 conditional cases and their exact selected-source anchors; not every function in the indexed bodies, external runtime or deployed DB."
+    },
+    "supporting_private_reports": [
+      {
+        "name": "identity-reviews-replay-bytes.json",
+        "sha256": "30d2c9671e382cbe4c0508fbc13d1983740992b11764694f628d76a37143eacf"
+      },
+      {
+        "name": "replay-final-review-checks.json",
+        "sha256": "f7822fb0996cccb6e2074591d3067f98ae70a20ba89e140ca1ab893edc3b3f59"
+      }
+    ],
+    "metadata_followup_rule": "The author may embed this review only if the chapter and canonical claims/sources/counterexample digests still match; replacing pending source_review metadata need not preserve the candidate receipt hash.",
+    "private_review_receipt": {
+      "path": "rea-v120/review/identity-reviews-replay.json",
+      "bytes": 11260,
+      "sha256": "576165f34807cd4f2a6e9644163bb1263d150f355ccd69433bc31f0e345b1d72"
+    }
+  },
+  "private_evidence_files": [
+    {
+      "path": "rea-v120/ingest/REP120-R01.module.execution.json",
+      "bytes": 663,
+      "sha256": "c31f0978956cea8dd787926965cc06f2b490de5736540d7d6dc11bbde4061667"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-R01.module.json",
+      "bytes": 11595,
+      "sha256": "76cc1cdbf66b748ca5161ce4ac86db9ba013e5a309568b7bd4d15a9077a9e69d"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-R01.module.request.json",
+      "bytes": 327,
+      "sha256": "75dc4ca7291a22ca125dc0837c23b5e93d97ad0cb270efddc66490b4a3492f3a"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-R01.module.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-R02.module.execution.json",
+      "bytes": 685,
+      "sha256": "0657c09c5cc8cb5b6ea78f8a652a047770ef663a103b1debe0f6b788cd800293"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-R02.module.json",
+      "bytes": 10687,
+      "sha256": "2ffa9625e41637f5fa840d372210f8ed0167b52874a4e5ee78c21ddd81818023"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-R02.module.request.json",
+      "bytes": 327,
+      "sha256": "9e58620746167757b17ff58c9f2031eb9bf6d20c7843ccbe90ddd14cdedd7dfc"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-R02.module.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-S01.module.execution.json",
+      "bytes": 657,
+      "sha256": "ec42237c498063702fc12f7f197853175306fe2cdc4a4a74919b7ca3d184d024"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-S01.module.json",
+      "bytes": 10951,
+      "sha256": "d12acd203b71efacc2a68ad7e790025b3b752d17da0f8a8c00b48cad323738f0"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-S01.module.request.json",
+      "bytes": 327,
+      "sha256": "9b756f0912df7e0df07502f811e0b895abc2737307a0398e155fbc5e950c2399"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-S01.module.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-S02.module.execution.json",
+      "bytes": 656,
+      "sha256": "f75910cf574f5d989928cfaf925fa15282a239c5da70d77145ed19b68be06ad8"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-S02.module.json",
+      "bytes": 10888,
+      "sha256": "d8f11601c949b6927cdac46792116f0bd1346df61c2a8268e09f24bd69f1eb05"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-S02.module.request.json",
+      "bytes": 327,
+      "sha256": "9aa52a74ece126be4b77a43c34a76275918087338556807fee57dc3b18c1fc17"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-S02.module.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-S03.module.execution.json",
+      "bytes": 657,
+      "sha256": "b028220415f017cb3e523f7417f8b2a4a5a6fd9f5f5bcf6bf57193b270e3c907"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-S03.module.json",
+      "bytes": 10866,
+      "sha256": "2ac7653f0496c86174ea13c948be24ef01d8def71db7e7aef97d78d95d5f82f4"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-S03.module.request.json",
+      "bytes": 327,
+      "sha256": "33e23679724335c9a02e54a3b8a2eb3dc7771486a62acafa1de999379bbb9508"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-S03.module.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-S04.module.execution.json",
+      "bytes": 657,
+      "sha256": "85b7e06b563aa98b2d8a686e0c57d8a0ca85f3acb564529d79a5cc6993bbcdcb"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-S04.module.json",
+      "bytes": 10779,
+      "sha256": "d375ad707393e2553314230e8ec0f5c220510b530fa1f34807c830f0984151e8"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-S04.module.request.json",
+      "bytes": 327,
+      "sha256": "21e715baa609029690d4b5393dcb52f8aa8cca2d3aa15f4ece9695d6bec9350a"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-S04.module.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-S05.module.execution.json",
+      "bytes": 657,
+      "sha256": "989933b3a2628cf94794d7772de4d0bbd228cec470cc276b2a19598f95db0600"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-S05.module.json",
+      "bytes": 10739,
+      "sha256": "0b1c3a469ad65b086af7316481fb6d80bf01ededa5f560505c21c7cbc2dc7363"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-S05.module.request.json",
+      "bytes": 327,
+      "sha256": "14785d4d91961a69ac27c342e83ce1f3a4e775caa90a1df2326e5c8ab1efd0d9"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-S05.module.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-S06.module.execution.json",
+      "bytes": 657,
+      "sha256": "dbb768eee5fff9331a09e3a43458edffe55b24f2526cbbd7f1a27c747fa45147"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-S06.module.json",
+      "bytes": 10775,
+      "sha256": "ea97b5bfa262a496cbcb069e43b77381545b7dab5d62b8fa799611075ab9adce"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-S06.module.request.json",
+      "bytes": 327,
+      "sha256": "ac903459831311b07980f9538f3f112005ff2a34500d954d45854dade40a54fe"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-S06.module.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-S07.module.execution.json",
+      "bytes": 656,
+      "sha256": "92f99d615184e4bbbf56c378194e0f883dfc35082401619cc773674cda09e08c"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-S07.module.json",
+      "bytes": 10805,
+      "sha256": "9c3e7009dee95180707e028b1dcc52817eaa93526f402aee5be5489f3c539b4e"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-S07.module.request.json",
+      "bytes": 327,
+      "sha256": "cc770d82616bdc725e960c1e80542a9903e53d30639d3aa6bf0bb9c68987311a"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-S07.module.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-S08.module.execution.json",
+      "bytes": 657,
+      "sha256": "b5719ecd07030fccbb46d4e74217caf1f4bade00320f6c1dc07711091547b1c5"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-S08.module.json",
+      "bytes": 10915,
+      "sha256": "56a6b1f9bd14a2b8293a2d0376123c91ac4c1829f1fefefa661927d8544d88b5"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-S08.module.request.json",
+      "bytes": 327,
+      "sha256": "b84a8074d169b0759455cd554a6a6d154d2544392438984ed91fcd64b27e52d4"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-S08.module.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-S09.module.execution.json",
+      "bytes": 657,
+      "sha256": "4ced407418e83db4e0689a250a70f075e34dc40f0a2269b8157b3905395d6795"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-S09.module.json",
+      "bytes": 10885,
+      "sha256": "ef50c40f27366dbb3028bb0772bc3a8ed3ecedf75bd077cda486b11474d3aa59"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-S09.module.request.json",
+      "bytes": 327,
+      "sha256": "921bf81a8b7391c84218174e2cbd0b7f25b1e8ac9e9261d0db632a71361c7b6e"
+    },
+    {
+      "path": "rea-v120/ingest/REP120-S09.module.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rea-v120/ingest/analysis-evidence.json",
+      "bytes": 2971847,
+      "sha256": "364cb8321b3a760bb82211e9430c68fa7f90cdd502bbca81e2a3021007cfc200"
+    },
+    {
+      "path": "rea-v120/ingest/analysis-execution-receipt.json",
+      "bytes": 1303,
+      "sha256": "5960ee7a6c200457f1718fa2c0b998082c0626a90d901872bd0ed9c0bdc4a959"
+    },
+    {
+      "path": "rea-v120/ingest/analysis-request.json",
+      "bytes": 848,
+      "sha256": "025316df1b4093853474914c0bc9f5c418533b2851714340d173f24ed02879a3"
+    },
+    {
+      "path": "rea-v120/ingest/analysis-stderr.log",
+      "bytes": 12296,
+      "sha256": "cf0b274b1e1699fc41d254e993e221d287af844156a4a6adb155d02831a1cccb"
+    },
+    {
+      "path": "rea-v120/ingest/analysis-summary.json",
+      "bytes": 11101,
+      "sha256": "e924d61cb3fc6f3697048c683c643542b35635593a0ef0bf943dd89308ce8737"
+    },
+    {
+      "path": "rea-v120/ingest/build_public_receipt.py",
+      "bytes": 20985,
+      "sha256": "0328e965aef6508ee21d5ec841ae98ebdbcaff62906ab437adedeaf2223cd8ab"
+    },
+    {
+      "path": "rea-v120/ingest/initial-source-search.json",
+      "bytes": 46536,
+      "sha256": "519df69a0161c192283feddcf68aa5be44e81b20317ca501dfb3ef354929f251"
+    },
+    {
+      "path": "rea-v120/ingest/module-identities.json",
+      "bytes": 19581,
+      "sha256": "3883a72e3a594004499793b30eef5380200b04903022095f7d5073355ed7b2a3"
+    },
+    {
+      "path": "rea-v120/ingest/module-references-0.execution.json",
+      "bytes": 661,
+      "sha256": "04a23786bb8f87d2f6a4bc586caba8eb681f054dd644fe06b96cd5a3d439eeff"
+    },
+    {
+      "path": "rea-v120/ingest/module-references-0.json",
+      "bytes": 77023,
+      "sha256": "e4178e54067da701032d064ea1acb24c59a9a101157359bef23b18a732aa0fdf"
+    },
+    {
+      "path": "rea-v120/ingest/module-references-0.request.json",
+      "bytes": 282,
+      "sha256": "9dd63607291c2f8219a7bad34861af1f573ae6ab443ff1f9130959fceb1ca9be"
+    },
+    {
+      "path": "rea-v120/ingest/module-references-0.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rea-v120/ingest/module-references-128.execution.json",
+      "bytes": 665,
+      "sha256": "f56cf06abf6f9322ede20a4c2b70807e53c1c75ef0d88adf90a39b5a16e0825a"
+    },
+    {
+      "path": "rea-v120/ingest/module-references-128.json",
+      "bytes": 62373,
+      "sha256": "35a6b09b128714a9f87d39c62c1c1107d1ec1bc4456b3c0c4427b92788cd8abb"
+    },
+    {
+      "path": "rea-v120/ingest/module-references-128.request.json",
+      "bytes": 284,
+      "sha256": "3d7de5ddda43d2353aa8c3727794f589cd8994aebcc5b8623366e8bf80bc63b9"
+    },
+    {
+      "path": "rea-v120/ingest/module-references-128.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rea-v120/ingest/nonindexed-discovery.json",
+      "bytes": 882,
+      "sha256": "e06c54d54ebf315df24660abac7e938c5e073a58b4464d4f510695e0b211c682"
+    },
+    {
+      "path": "rea-v120/ingest/prepare_sources.py",
+      "bytes": 6183,
+      "sha256": "b28e8e4022118c0d64629958791dce9b4165e9116810875e8169994b2043575b"
+    },
+    {
+      "path": "rea-v120/ingest/refined-source-search.json",
+      "bytes": 6373,
+      "sha256": "447ae540a0fd1aeddab4f34d327150404c99b96be53099fe37884c9cbe9cca62"
+    },
+    {
+      "path": "rea-v120/ingest/retained-parent-location-map.json",
+      "bytes": 1096,
+      "sha256": "39fe92bd9e7989427ef186a70946b5e96eb25f4cc3288e7420fcffc60e26c915"
+    },
+    {
+      "path": "rea-v120/ingest/run_analysis.py",
+      "bytes": 1855,
+      "sha256": "592ac3c78241d8b966c6577ec87b8d495bf8081b0097cde253716d076bdf6a16"
+    },
+    {
+      "path": "rea-v120/ingest/run_views.attempt1.py",
+      "bytes": 4532,
+      "sha256": "8ef76f5d8967205246b44729254cd3572ccfc81b30da9cb0052a81e9cf498b47"
+    },
+    {
+      "path": "rea-v120/ingest/run_views.py",
+      "bytes": 4536,
+      "sha256": "2a056c3ef5267feaeac805259194c9aebd1b8f1d2f073a16b6414a3dbb8260fb"
+    },
+    {
+      "path": "rea-v120/ingest/selected-paths.json",
+      "bytes": 551,
+      "sha256": "eb04ccb9f4087d3acd030510eb8672fc876faca3ffbf6bbfbeb89b107bbe170a"
+    },
+    {
+      "path": "rea-v120/ingest/source-manifest.json",
+      "bytes": 13131,
+      "sha256": "9e5cab11ebe91bb934068d70addda93b2b6ea7166689f5b3c0454ff485882ed8"
+    },
+    {
+      "path": "rea-v120/ingest/source-review-outcome.json",
+      "bytes": 11456,
+      "sha256": "e751d1af7d4a45cf91620c59fdd676df69cd6cad0f45298905bc5be410665887"
+    },
+    {
+      "path": "rea-v120/ingest/view-selector-attempt1.json",
+      "bytes": 360,
+      "sha256": "f3a4a53c4307e17f19e81dd9ffdf542f18fb6b78b0f8fd1709f77f9553459b16"
+    }
+  ],
+  "execution_boundary": {
+    "vendor_code_executed": false,
+    "database_executed": false,
+    "broker_executed": false,
+    "device_connected": false,
+    "language_consequences": "Static reasoning; not recovered-runtime experiments."
+  },
+  "unknowns": [
+    "The historical nWT staging alias is not bound to the indexed factory or a common build.",
+    "The stage DDL, raw_data column type/nullability, unique constraints, prepare procedure, triggers and actual temp-table lifetime are missing.",
+    "No shared external transaction owner, rollback behavior, affected-row receipt or real database failure was observed.",
+    "Upstream admission rules for metadata control characters and malformed log/task fields are not established.",
+    "Exact-name searches do not find cleanup helper callers in indexed sources; broader alias and missing-material possibilities remain.",
+    "Deletion helpers are separate callables, not a closed replay/staging/application transaction.",
+    "The original carriers/source maps were not rederived; byte-verified retained source is the authority.",
+    "REA semantic coverage is unknown; 482 unknowns remain in the fresh parent.",
+    "Previously retained collect.ts examination is limited by an alias-selection budget.",
+    "These 12 conditional cases are neither universal path coverage nor appliance-equivalence tests."
+  ]
+}
