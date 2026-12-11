@@ -1,0 +1,740 @@
+{
+  "schema": "atlas-v0120-original-source-census-v1",
+  "version": "0.12.0",
+  "date": "2026-12-11",
+  "purpose": "Separate recovered-source inventory, syntax, selected claim review and runtime evidence with explicit denominators.",
+  "baseline_public_commit": "407bd98d739745f0b404fb145406da79d21f0df0",
+  "source_archive": {
+    "bytes": 35406091,
+    "sha256": "ed668874d5463ee158de4c19c810e14faff6ef7a4e1c8ce583ef02d20bbf1763"
+  },
+  "source_archive_name": "IP_Fabric_Appliance_Recovery_v20.zip",
+  "source_index": {
+    "bytes": 19699075,
+    "sha256": "175473dd40cadb219e683459bed3abcd9e085e6e1df5b511d70e60ec6f7b9a04"
+  },
+  "source_index_schema": "ipfabric.original-source-index.v9",
+  "source_namespace": "baseline_v9/original-sources/",
+  "logical_path_normalization": "Retain raw_source_path/source_uri_path/resource_query; remove resource query after first ? only from logical source_path; content bytes are unchanged; identity is path plus full SHA-256.",
+  "coverage_layers": [
+    {
+      "layer": "source_availability",
+      "status": "verified_for_pinned_index",
+      "source_paths": 16913,
+      "source_bytes": 35456999,
+      "all_indexed_bodies_sha256_verified": true,
+      "whole_appliance_or_dependency_source_completeness": "not_established"
+    },
+    {
+      "layer": "inventory",
+      "status": "complete_within_pinned_index",
+      "logical_package_directories": 15,
+      "logical_service_directories": 13,
+      "carrier_package_labels": 7,
+      "installed_debian_package_inventory": "unavailable",
+      "all_757_packages_reviewed": "not_established"
+    },
+    {
+      "layer": "syntactic_parse",
+      "status": "completed_for_all_indexed_bodies",
+      "logical_files_parsed": 16913,
+      "syntax_failures": 0,
+      "logical_function_nodes_with_body": 58922,
+      "distinct_content_and_grammar_function_nodes": 58314,
+      "function_semantics_reviewed_by_this_census": false
+    },
+    {
+      "layer": "selected_semantic_claim_review",
+      "status": "scoped_carried_forward_snapshot",
+      "scope": "Only the v0.11.0 completion and L3 identity claim ledgers; not every historical Atlas claim and not the new v0.12.0 route chapter.",
+      "counts": {
+        "source_memberships": 36,
+        "distinct_source_path_hash_pairs": 36,
+        "selected_full_source_bytes": 425180,
+        "claims": 54,
+        "claims_with_byte_anchors": 49,
+        "anchor_instances": 111,
+        "distinct_byte_ranges": 102,
+        "merged_anchor_ranges": 79,
+        "union_anchored_bytes_by_logical_path_hash": 60266,
+        "retained_parents": 5,
+        "parent_canonical_module_occurrences": 95,
+        "distinct_indexed_paths_in_parent_source_selections": 95
+      },
+      "whole_file_or_whole_function_semantic_coverage": "not_inferred_from_source_membership_or_anchors",
+      "new_v0120_route_and_replay_claims": "tracked_and_reviewed_in_their_separate_route_application_and_replay_boundary_receipts"
+    },
+    {
+      "layer": "vendor_runtime_execution",
+      "status": "not_performed_in_this_census",
+      "target_code_executed": false,
+      "full_appliance_execution_coverage": "not_established",
+      "historical_archive_reports": "selected pure-function replay reports exist; not rerun or newly qualified here",
+      "atlas_tests": "tests of the original Atlas implementation have a separate validation ledger"
+    }
+  ],
+  "logical_source_counts": {
+    "source_bodies": 16913,
+    "source_bytes": 35456999,
+    "parsed_source_bodies": 16913,
+    "failed_source_bodies": 0,
+    "function_nodes_with_body": 58922,
+    "source_bodies_with_function_nodes": 14511,
+    "function_node_kind_counts": {
+      "ArrowFunctionExpression": 36059,
+      "ClassMethod": 3603,
+      "ClassPrivateMethod": 17,
+      "FunctionDeclaration": 19205,
+      "FunctionExpression": 24,
+      "ObjectMethod": 14
+    },
+    "method_kind_counts": {
+      "constructor": 457,
+      "get": 141,
+      "method": 3030,
+      "set": 6
+    },
+    "excluded_declaration_signature_counts": {
+      "TSCallSignatureDeclaration": 31,
+      "TSConstructSignatureDeclaration": 2,
+      "TSConstructorType": 5,
+      "TSDeclareFunction": 29,
+      "TSDeclareMethod": 659,
+      "TSFunctionType": 441,
+      "TSMethodSignature": 112
+    },
+    "async_function_nodes": 6852,
+    "generator_function_nodes": 19,
+    "static_blocks_not_counted_as_functions": 0,
+    "total_traversed_ast_nodes": 4160034,
+    "inferred_syntax_source_types": {
+      "module": 16912,
+      "script": 1
+    },
+    "grammar_modes": {
+      "js": 9943,
+      "ts": 6970
+    }
+  },
+  "distinct_content_and_grammar_counts": {
+    "source_bodies": 15318,
+    "source_bytes": 35100011,
+    "parsed_source_bodies": 15318,
+    "failed_source_bodies": 0,
+    "function_nodes_with_body": 58314,
+    "source_bodies_with_function_nodes": 14151,
+    "function_node_kind_counts": {
+      "ArrowFunctionExpression": 35991,
+      "ClassMethod": 3602,
+      "ClassPrivateMethod": 17,
+      "FunctionDeclaration": 18666,
+      "FunctionExpression": 24,
+      "ObjectMethod": 14
+    },
+    "method_kind_counts": {
+      "constructor": 457,
+      "get": 141,
+      "method": 3029,
+      "set": 6
+    },
+    "excluded_declaration_signature_counts": {
+      "TSCallSignatureDeclaration": 31,
+      "TSConstructSignatureDeclaration": 2,
+      "TSConstructorType": 5,
+      "TSDeclareFunction": 29,
+      "TSDeclareMethod": 659,
+      "TSFunctionType": 441,
+      "TSMethodSignature": 112
+    },
+    "async_function_nodes": 6604,
+    "generator_function_nodes": 19,
+    "static_blocks_not_counted_as_functions": 0,
+    "total_traversed_ast_nodes": 4116770,
+    "inferred_syntax_source_types": {
+      "module": 15317,
+      "script": 1
+    },
+    "grammar_modes": {
+      "js": 8480,
+      "ts": 6838
+    }
+  },
+  "distinct_raw_body_sha256_count": 15314,
+  "distinct_content_and_grammar_count": 15318,
+  "logical_directory_counts": {
+    "packages": {
+      "api-schemas": 7,
+      "backend-shared": 1006,
+      "backend-utils": 254,
+      "cache": 3,
+      "credential-broker": 6,
+      "discovery-shared": 13412,
+      "event-log": 7,
+      "locks": 6,
+      "logger": 25,
+      "object-storage": 4,
+      "postgres": 836,
+      "rabbitmq": 5,
+      "ssh-telnet-clients": 17,
+      "update-device": 130,
+      "utils": 444
+    },
+    "services": {
+      "backend-cli-tools": 14,
+      "backend-extensions-orchestrator": 36,
+      "discovery-afterrestart": 1,
+      "discovery-api-worker": 32,
+      "discovery-networker": 1,
+      "discovery-scanworker": 39,
+      "discovery-syslogworker": 2,
+      "discovery-tasker": 1,
+      "discovery-worker": 2,
+      "eol-data": 12,
+      "migrations": 576,
+      "ssh-telnet-tool": 8,
+      "webhook-worker": 27
+    }
+  },
+  "index_declared_carrier_provenance": {
+    "primary_package_label_source_counts": {
+      "ipf-backend-cli-tools": 1004,
+      "ipf-backend-extensions-orchestrator": 886,
+      "ipf-discovery": 13623,
+      "ipf-eol": 12,
+      "ipf-migrate": 797,
+      "ipf-ssh-telnet": 559,
+      "ipf-webhook-worker": 32
+    },
+    "all_package_label_source_membership_counts": {
+      "ipf-backend-cli-tools": 3006,
+      "ipf-backend-extensions-orchestrator": 1418,
+      "ipf-discovery": 15637,
+      "ipf-eol": 1389,
+      "ipf-migrate": 2175,
+      "ipf-ssh-telnet": 559,
+      "ipf-webhook-worker": 1418
+    },
+    "primary_carrier_path_count": 14,
+    "primary_carrier_sha256_count": 14,
+    "primary_map_sha256_count": 917,
+    "source_rows_with_multiple_carrier_package_labels": 2039,
+    "declared_source_occurrences_sum": 47599,
+    "declarations_not_independently_recovered_binary_or_map_inventory": true
+  },
+  "parser": {
+    "name": "@babel/parser",
+    "version": "8.0.4",
+    "node_version": "v24.24.0",
+    "options": {
+      "js": {
+        "sourceType": "unambiguous",
+        "errorRecovery": false,
+        "allowReturnOutsideFunction": false,
+        "allowAwaitOutsideFunction": false,
+        "allowNewTargetOutsideFunction": false,
+        "attachComment": false,
+        "tokens": false,
+        "ranges": true,
+        "plugins": [
+          "decorators-legacy",
+          "sourcePhaseImports",
+          "jsx"
+        ]
+      },
+      "ts": {
+        "sourceType": "unambiguous",
+        "errorRecovery": false,
+        "allowReturnOutsideFunction": false,
+        "allowAwaitOutsideFunction": false,
+        "allowNewTargetOutsideFunction": false,
+        "attachComment": false,
+        "tokens": false,
+        "ranges": true,
+        "plugins": [
+          "decorators-legacy",
+          "sourcePhaseImports",
+          [
+            "typescript",
+            {
+              "dts": false
+            }
+          ]
+        ]
+      }
+    },
+    "options_sha256": {
+      "js": "09f9f57953080737f79a7f55345bcbf2604620fd3bf139438bf1ff8afb0a1f98",
+      "ts": "f4ee75985d82357c14e705fb7fbca089b405c877c616136b2549ed3903f87cca"
+    },
+    "function_node_kinds_with_body": [
+      "FunctionDeclaration",
+      "FunctionExpression",
+      "ArrowFunctionExpression",
+      "ObjectMethod",
+      "ClassMethod",
+      "ClassPrivateMethod"
+    ],
+    "declaration_or_signature_kinds_excluded": [
+      "TSDeclareFunction",
+      "TSDeclareMethod",
+      "TSFunctionType",
+      "TSConstructorType",
+      "TSCallSignatureDeclaration",
+      "TSConstructSignatureDeclaration",
+      "TSMethodSignature"
+    ],
+    "range_definition": "Half-open UTF-8 byte offsets in the exact original body; 1-based lines and 0-based UTF-16 columns; Babel node start/end converted without normalization.",
+    "function_definition": "Each listed AST function or method node with a syntactic body counts once, including nested, anonymous, async, generator, getter, setter and constructor nodes. This does not count runtime function objects, reachable functions or type-only signatures."
+  },
+  "carrier_and_map_availability": {
+    "direct_members_compared": 19031,
+    "global_manifest_hashes_verified_for_all_other_members": true,
+    "matching_primary_carrier_members": [],
+    "matching_primary_map_members": [],
+    "standalone_source_maps": [
+      {
+        "member": "baseline_v9/v9/recovered/maps/4e5b8e09bbde07b8eff8405b16c2dd17697f9b57e7b03d6b50fd14d5ae80bb5a.json",
+        "bytes": 15329,
+        "sha256": "4e5b8e09bbde07b8eff8405b16c2dd17697f9b57e7b03d6b50fd14d5ae80bb5a",
+        "source_paths": [
+          "webpack://ipfabric/./node_modules/ip/lib/ip.js?fbcd"
+        ],
+        "source_content_entries": 1,
+        "source_content_sha256": [
+          "dba00bc15fbfd6111ae422ec30dfbba677385f2e851c4869c8d44dbef1655601"
+        ],
+        "in_primary_map_declarations": false,
+        "content_in_original_body_index": [
+          false
+        ]
+      }
+    ]
+  },
+  "package_denominator_757": {
+    "status": "unestablished_in_bounded_available_material",
+    "literal_or_structural_757_is_not_package_evidence": true,
+    "matching_757_row_json_lists": 0,
+    "authoritative_757_package_inventory_found": false,
+    "possible_interpretations_not_resolved": [
+      "installed Debian packages",
+      "shipped Debian artifacts",
+      "application inventory",
+      "other earlier external inventory"
+    ],
+    "not_equal_to_observed_logical_package_directory_count": 15,
+    "not_equal_to_observed_service_directory_count": 13,
+    "not_equal_to_observed_carrier_package_label_count": 7,
+    "negative_search_boundary": {
+      "source_archive_directory_records": 19031,
+      "source_archive_uncompressed_bytes": 205915968,
+      "original_indexed_source_bodies_excluded_from_literal_search": true,
+      "metadata_suffixes": [
+        ".csv",
+        ".html",
+        ".json",
+        ".log",
+        ".md",
+        ".txt"
+      ],
+      "archive_and_nested_text_members_read": 394,
+      "project_source_text_files_read": 10,
+      "nested_zip_members": 1,
+      "zip_recurse_depth": 1,
+      "json_syntax_failures": [],
+      "no_target_execution": true
+    },
+    "archive_text_and_jsonl_members_searched": 404,
+    "jsonl_records_searched": 18603,
+    "project_text_files_searched": 10,
+    "structured_numeric_757_classification_totals": {
+      "source_byte_offset": 129,
+      "source_or_member_byte_length": 27,
+      "source_line_location": 18
+    },
+    "jsonl_files_with_exactly_757_records": [],
+    "package_json_members": [
+      {
+        "member": "ipfabric_v18/validation/exact_dependencies/joi/package.json",
+        "bytes": 765,
+        "sha256": "da52fa652ec7da2d29e48f031a9d1e11eb0c941ead107c4c354c43f3b12918cd",
+        "name": "joi",
+        "version": "17.3.0"
+      },
+      {
+        "member": "ipfabric_v19/capture_replay/runtime_baseline/ipfabric_v18/validation/exact_dependencies/joi/package.json",
+        "bytes": 765,
+        "sha256": "da52fa652ec7da2d29e48f031a9d1e11eb0c941ead107c4c354c43f3b12918cd",
+        "name": "joi",
+        "version": "17.3.0"
+      },
+      {
+        "member": "ipfabric_v19/mac_pipeline/exact_dependencies/joi/package.json",
+        "bytes": 765,
+        "sha256": "da52fa652ec7da2d29e48f031a9d1e11eb0c941ead107c4c354c43f3b12918cd",
+        "name": "joi",
+        "version": "17.3.0"
+      },
+      {
+        "member": "ipfabric_v20/neighbor_pipeline/exact_dependencies/joi/package.json",
+        "bytes": 765,
+        "sha256": "da52fa652ec7da2d29e48f031a9d1e11eb0c941ead107c4c354c43f3b12918cd",
+        "name": "joi",
+        "version": "17.3.0"
+      }
+    ],
+    "deb_or_dpkg_status_filename_candidates": []
+  },
+  "carried_forward_v0110_selected_review": {
+    "scope": "Only the v0.11.0 completion and L3 identity claim ledgers; not every historical Atlas claim and not the new v0.12.0 route chapter.",
+    "counts": {
+      "source_memberships": 36,
+      "distinct_source_path_hash_pairs": 36,
+      "selected_full_source_bytes": 425180,
+      "claims": 54,
+      "claims_with_byte_anchors": 49,
+      "anchor_instances": 111,
+      "distinct_byte_ranges": 102,
+      "merged_anchor_ranges": 79,
+      "union_anchored_bytes_by_logical_path_hash": 60266,
+      "retained_parents": 5,
+      "parent_canonical_module_occurrences": 95,
+      "distinct_indexed_paths_in_parent_source_selections": 95
+    },
+    "documents": [
+      {
+        "path": "docs/evidence/rea-completion-v0.11.0.json",
+        "bytes": 110613,
+        "sha256": "f9a9151d4940a36b57d07fa0bcfb1275650663b6a7786ef3c3525b46b1ee1c4a"
+      },
+      {
+        "path": "docs/evidence/rea-l3-identity-v0.11.0.json",
+        "bytes": 123303,
+        "sha256": "d14829d537ff57b45e6cc3ae2110726f176520289b124193fa64d7979b41901c"
+      }
+    ],
+    "prior_independent_reviews": [
+      {
+        "track": "completion",
+        "status": "passed_after_corrections",
+        "reviewer": "rea_model_110",
+        "claim_and_source_digest": "48a356d5bfe96ee6d95f2cbb1e0ffe130041ab2f7fc81594e272377505a42478",
+        "open_findings": []
+      },
+      {
+        "track": "l3-identity",
+        "status": "passed_after_corrections",
+        "reviewer": "rea_completion_110",
+        "claim_and_source_digest": "3a2fa9dfe99a478170cfd72f1f34854f819bc18f7a45b01caf395f4bd03837a1",
+        "open_findings": 0
+      }
+    ],
+    "retained_parents": [
+      {
+        "path": "rea-v110/completion/analysis.evidence.json",
+        "bytes": 13195597,
+        "sha256": "48676617956df39f33c12294ddb4d645b84a4cf7a1778d85dd646b728371a00b",
+        "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+        "canonical_source_module_occurrences": 11,
+        "semantic_graph_coverage_status": "unknown",
+        "semantic_unknown_records": 3374
+      },
+      {
+        "path": "rea-v110/identity/analysis-evidence.json",
+        "bytes": 37151383,
+        "sha256": "e49bef21021736a66925c46637a8991b527969c4244c09ebc499fea66c642e48",
+        "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+        "canonical_source_module_occurrences": 18,
+        "semantic_graph_coverage_status": "unknown",
+        "semantic_unknown_records": 9103
+      },
+      {
+        "path": "rea-v110/restored-v0100/rea-v090/ingest/analysis-evidence.json",
+        "bytes": 21020932,
+        "sha256": "49f4ac6bcf7c00ac5cd445ac614c1967c93a16bd8f708f16ba5b24e9dcb50e03",
+        "rea_parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+        "canonical_source_module_occurrences": 29,
+        "semantic_graph_coverage_status": "unknown",
+        "semantic_unknown_records": 5340
+      },
+      {
+        "path": "rea-v110/restored-v0100/rea-v080/publication/analysis-evidence.json",
+        "bytes": 38697466,
+        "sha256": "5b54679b49e3be93102c93c0262d9304bc7f27e580106f80c505fb816e8e13a9",
+        "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+        "canonical_source_module_occurrences": 22,
+        "semantic_graph_coverage_status": "unknown",
+        "semantic_unknown_records": 11412
+      },
+      {
+        "path": "rea-v110/restored-v0100/rea-v100/relationships/analysis-evidence.json",
+        "bytes": 3601765,
+        "sha256": "5274b555c95125e463652d32c2202132fb7dfd7f3297ba28863cdca1e8dd3f8a",
+        "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+        "canonical_source_module_occurrences": 15,
+        "semantic_graph_coverage_status": "unknown",
+        "semantic_unknown_records": 630
+      }
+    ],
+    "limits": [
+      "These source-range checks preserve the exact carried-forward review scope; they are not a fresh semantic re-review.",
+      "A selected source body or anchor does not establish review of every function, statement, branch or dependency in that file.",
+      "Merged byte spans include comments, whitespace and surrounding code; they measure evidence geometry, not semantic coverage.",
+      "REA module occurrences are retained producer selections, not unique fully audited modules or functions.",
+      "Semantic graph unknown records remain unresolved even when the independent syntax census parses every indexed source."
+    ]
+  },
+  "independent_record_review": {
+    "file": "root-reviews-census.json",
+    "bytes": 1797,
+    "sha256": "3a9e831e964535f98495c3292d437cc96ec7785d57baca0aaa3f2a6e9aa545f5",
+    "status": "passed",
+    "reviewer": "root",
+    "source_files_verified": 16913,
+    "function_node_records_verified": 58922,
+    "function_and_body_byte_spans_verified": 117844,
+    "scope_limits": [
+      "Independent integrity, line/column, body-range and aggregate verification of retained parser records.",
+      "This does not independently reparse the AST or prove that Babel found every executable function.",
+      "No function semantics, runtime reachability or appliance execution is established."
+    ],
+    "open_findings": []
+  },
+  "owned_helper_correction": {
+    "retained_failed_partial_attempt": "attempt1/attempt-receipt.json",
+    "reason": "An analyst counter inherited Object.prototype.constructor; its nonnumeric value halted aggregation. The accepted run uses null-prototype counters and a constructor-specific fixture.",
+    "accepted_run_replaced_partial_attempt": true,
+    "target_execution_in_either_attempt": false,
+    "partial_attempt_identity": {
+      "file": "attempt-receipt.json",
+      "bytes": 1651,
+      "sha256": "437ec3829df8a23d9a59f8d21242a610bcc5216734f9837d28afe48595172882"
+    }
+  },
+  "retained_private_artifacts": [
+    {
+      "file": "ast_census.mjs",
+      "bytes": 8939,
+      "sha256": "b9dcd38d6d9167f73482261ed54d349fd5010740728b6a1d27acb414f6ef9797"
+    },
+    {
+      "file": "run_census.py",
+      "bytes": 12906,
+      "sha256": "618a448f66ec339a04242810911a59eedad1b444c94870662165830e52919bfc"
+    },
+    {
+      "file": "ast-tool-identity.json",
+      "bytes": 4846,
+      "sha256": "5b36d36c4847cb48af82f3f9fb46c718181898c1778d6101d536393a89bd92c8"
+    },
+    {
+      "file": "ast-census-summary.json",
+      "bytes": 8273,
+      "sha256": "aeff7e7a944986e4acc39782df98ed9e30443fb1a6bf02f6e35fd8a79492a9b7"
+    },
+    {
+      "file": "per-file-ast.jsonl",
+      "bytes": 59459503,
+      "sha256": "0ea9d13daf6b77563687bca14d51846f9d84110bbe14190ea54ef8c1d532a034"
+    },
+    {
+      "file": "per-content-ast-summary.jsonl",
+      "bytes": 15108765,
+      "sha256": "762d2c396e862a912af85c0472f71b932a438f0961ebf03f1531baacc33b0432"
+    },
+    {
+      "file": "source-byte-closure.json",
+      "bytes": 7050997,
+      "sha256": "e4ebdd30fb42fefe3d40729c4b7e0ef6afb72ef29fdae6980cc795a9b61a25a7"
+    },
+    {
+      "file": "syntax-failures.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "file": "by-logical-directory.json",
+      "bytes": 23034,
+      "sha256": "58d7de0ec6654b7a51d2a3e274d91b097add3450ae0cf76d49d24aa94b7339c5"
+    },
+    {
+      "file": "verify_owned_fixtures.py",
+      "bytes": 4292,
+      "sha256": "b4c5df12c35b5c8850178d615ba984b8438fae3e431d6a06284ce982e5d35b0a"
+    },
+    {
+      "file": "owned-parser-fixtures.json",
+      "bytes": 3571,
+      "sha256": "55d9c93a7593c2e689f81ebab69c877f84dd08c3d7a4ef86ca7a4e9707248c9c"
+    },
+    {
+      "file": "metadata_audit.py",
+      "bytes": 8206,
+      "sha256": "dec5c6ee71b6170b776e59f702d4dfd036ac3775122c72c4cec442af07d63a4f"
+    },
+    {
+      "file": "metadata-search-summary.json",
+      "bytes": 81527,
+      "sha256": "f88c1623ee42a54ed89878fb85a71521886fbb7ae3d1c6bb032b565b14e4c8eb"
+    },
+    {
+      "file": "metadata-text-ledger.json",
+      "bytes": 8821981,
+      "sha256": "1ef422b66dd4eca39d31d358ca1ca84afb8fb95ccb68fd4c70e2cd12ea626024"
+    },
+    {
+      "file": "project-metadata-text-ledger.json",
+      "bytes": 2850,
+      "sha256": "6f63a6c1be8cf0bd722d48055395eec1c8daac8a96f7848040a791e2498614f2"
+    },
+    {
+      "file": "archive-member-inventory.json",
+      "bytes": 4834688,
+      "sha256": "37da321f8eebef9cd79b18f77d3fba3e9f4b1cfe4c4e12d7d71298cee6ea7597"
+    },
+    {
+      "file": "nested-archive-inventory.json",
+      "bytes": 873,
+      "sha256": "c0b4d06eaa7c959111fcda3a25bd87c662097da28722a57c10c0ce4b32d22c36"
+    },
+    {
+      "file": "metadata_jsonl_audit.py",
+      "bytes": 3392,
+      "sha256": "aa082f6daad95acd74e7bc983fb416a9bf4823788fd43cf14d7fbaf840615373"
+    },
+    {
+      "file": "jsonl-metadata-ledger.json",
+      "bytes": 139171,
+      "sha256": "dc5d6a26fd842ac438f137c0155cd72483b5a8e70a45fefaeeb19bd5568156cd"
+    },
+    {
+      "file": "inventory_boundaries.py",
+      "bytes": 7673,
+      "sha256": "aeca90c3556874b5c51f07fe38da0ce7fac4a5cced161c109744218417347f65"
+    },
+    {
+      "file": "inventory-boundaries.json",
+      "bytes": 29798,
+      "sha256": "bebb9670b7e8e5a64bdc2b1d500e7d2d75854efc7d5175d83955da4d87f34e13"
+    },
+    {
+      "file": "direct-member-byte-identities.json",
+      "bytes": 4602663,
+      "sha256": "2b40b7ae7dc9b700a79f9923896b75568af25b7ca616af673ba2349bea599d39"
+    },
+    {
+      "file": "coverage_ledger.py",
+      "bytes": 9208,
+      "sha256": "f84bea52dd2457c1dc4d069ebfecadfb61dee62969dff302f11092cfb6b5a3d0"
+    },
+    {
+      "file": "carried-forward-coverage.json",
+      "bytes": 137638,
+      "sha256": "ca2097b968eba8c3224bb19a49dca7be499bf37c44d09cfc6a58fe64679b7f48"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "CEN120-C01",
+      "classification": "byte_verified_inventory",
+      "statement": "The pinned source index closes over 16,913 direct original-source ZIP members containing 35,456,999 bytes; every indexed path, size and SHA-256 matches.",
+      "evidence": [
+        "source-byte-closure.json",
+        "ast-census-summary.json"
+      ]
+    },
+    {
+      "claim_id": "CEN120-C02",
+      "classification": "inventory_observation",
+      "statement": "The index has 15,314 distinct body hashes and 15,318 distinct body-plus-parser-option identities. Four hashes occur in both JS and TS grammar modes.",
+      "evidence": [
+        "per-content-ast-summary.jsonl",
+        "ast-census-summary.json"
+      ]
+    },
+    {
+      "claim_id": "CEN120-C03",
+      "classification": "inventory_observation",
+      "statement": "The indexed paths occupy 15 packages/<name> directories and 13 services/<name> directories. These are logical path groups, not an installed package inventory.",
+      "evidence": [
+        "by-logical-directory.json",
+        "ast-census-summary.json"
+      ]
+    },
+    {
+      "claim_id": "CEN120-C04",
+      "classification": "index_provenance_declaration",
+      "statement": "The index declares seven carrier package labels, 14 primary carrier paths/hashes, 917 primary map hashes and 47,599 source occurrences; 2,039 source rows have multiple carrier package labels.",
+      "evidence": [
+        "ast-census-summary.json"
+      ],
+      "limit": "Primary attribution and occurrence declarations do not reconstruct every original binary/map or establish a common build."
+    },
+    {
+      "claim_id": "CEN120-C05",
+      "classification": "bounded_byte_hash_search",
+      "statement": "No direct ZIP member matches any of the 14 primary carrier hashes or 917 primary map hashes. One standalone source-map JSON is retained for third-party node_modules/ip/lib/ip.js; its map and body are outside those indexed sets.",
+      "evidence": [
+        "inventory-boundaries.json",
+        "direct-member-byte-identities.json"
+      ],
+      "limit": "The comparison covers exact direct member bytes; embedded carriers inside other objects were not reconstructed."
+    },
+    {
+      "claim_id": "CEN120-C06",
+      "classification": "bounded_inventory_unknown",
+      "statement": "The available bounded metadata search does not establish what 757 denotes or recover an authoritative 757-package inventory. All 174 structured numeric occurrences are byte offsets, byte sizes or source-line locations.",
+      "evidence": [
+        "metadata-search-summary.json",
+        "inventory-boundaries.json",
+        "jsonl-metadata-ledger.json"
+      ],
+      "limit": "No claim is made about unprovided operating-system or package-manager inventories."
+    },
+    {
+      "claim_id": "CEN120-C07",
+      "classification": "syntactic_census",
+      "statement": "Babel 8.0.4 with fixed grammar options and syntax recovery disabled parsed all 16,913 indexed files and counted 58,922 body-bearing function/method nodes; deduplicating only identical bytes plus grammar gives 58,314 nodes.",
+      "evidence": [
+        "ast-tool-identity.json",
+        "ast-census-summary.json",
+        "per-file-ast.jsonl",
+        "syntax-failures.json"
+      ],
+      "limit": "Nodes include nested and anonymous syntax; runtime function identity, reachability and semantics are not measured."
+    },
+    {
+      "claim_id": "CEN120-C08",
+      "classification": "carried_forward_review_scope",
+      "statement": "The two v0.11 claim ledgers contain 54 scoped claims, 49 with byte anchors, across 36 selected indexed bodies. Their 111 anchor instances reduce to 102 distinct ranges and 60,266 bytes after overlap union.",
+      "evidence": [
+        "carried-forward-coverage.json"
+      ],
+      "limit": "This is a named baseline review snapshot, not a total of all historical or new v0.12 claims. Anchor byte geometry does not measure fully reviewed functions or files."
+    },
+    {
+      "claim_id": "CEN120-C09",
+      "classification": "retained_rea_coverage_boundary",
+      "statement": "Five retained REA parents used by the v0.11 ledgers select 95 distinct indexed paths. All five retain semantic graph coverage status unknown and nonzero semantic unknown records.",
+      "evidence": [
+        "carried-forward-coverage.json"
+      ],
+      "limit": "Canonical source-module counts describe retained producer selections; successful syntax parsing does not discharge their semantic unknowns."
+    },
+    {
+      "claim_id": "CEN120-C10",
+      "classification": "execution_scope",
+      "statement": "This census executes trusted analyst/parser tooling only. It does not execute recovered vendor modules, brokers, SQL, transport, service bootstrap or the appliance. Earlier selected pure-function replay reports remain historical imported evidence.",
+      "evidence": [
+        "ast_census.mjs",
+        "run_census.py",
+        "carried-forward-coverage.json"
+      ],
+      "limit": "Neither the syntax census nor passing Atlas tests establishes all original appliance code paths."
+    }
+  ],
+  "claims_are_syntax_inventory_or_scoped_evidence_statements": true,
+  "vendor_code_executed_by_this_census": false,
+  "every_original_function_semantically_audited": false,
+  "all_757_packages_audited": false,
+  "all_appliance_code_paths_executed": false
+}
