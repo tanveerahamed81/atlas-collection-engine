@@ -27,10 +27,12 @@ class Config:
     password_env: str = 'ATLAS_SSH_PASSWORD'
     client_keys: tuple[str, ...] = ()
     expand_neighbors: bool = True
+    collect_vrf_routes: bool = False
+    max_vrf_routes: int = 16
 
     def __post_init__(self):
         bounds = {'concurrency': (1, 64), 'max_attempts': (1, 5), 'max_bytes': (256, 16_000_000),
-                  'max_pages': (0, 1000), 'port': (1, 65535)}
+                  'max_pages': (0, 1000), 'port': (1, 65535), 'max_vrf_routes': (1, 64)}
         for name, (low, high) in bounds.items():
             value = getattr(self, name)
             if type(value) is not int or not low <= value <= high:
@@ -56,6 +58,8 @@ class Config:
             raise CollectionError('invalid_client_keys')
         if type(self.expand_neighbors) is not bool:
             raise CollectionError('invalid_expand_neighbors')
+        if type(self.collect_vrf_routes) is not bool:
+            raise CollectionError('invalid_collect_vrf_routes')
         if not isinstance(self.password_env, str) or not self.password_env.replace('_', '').isalnum():
             raise CollectionError('invalid_password_environment_name')
 

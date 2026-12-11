@@ -8,7 +8,7 @@ import os
 from pathlib import Path
 import re
 import tempfile
-from .contracts import CollectionError, CommandResult, Lease
+from .contracts import CollectionError, CommandResult, InventorySource, Lease, RouteContext
 
 
 def digest(data: bytes) -> str:
@@ -78,7 +78,10 @@ class EvidenceStore:
             raise CollectionError('invalid_attempt_identity')
         return safe_path(self.root, f'artifacts/{lease.snapshot_id}/{digest(lease.address.encode())[:24]}/{lease.attempt}-{lease.token}')
 
-    def command(self, lease: Lease, key: str, ordinal: int, result: CommandResult) -> dict:
+    def command(self, lease: Lease, key: str, ordinal: int, result: CommandResult, *,
+                context: RouteContext | None = None,
+                inventory_source: InventorySource | None = None,
+                requested_command: str | None = None) -> dict:
         if not re.fullmatch(r'[a-z][a-z0-9_-]{0,40}', key):
             raise CollectionError('invalid_command_key')
         folder = self.attempt_dir(lease)
@@ -91,6 +94,28 @@ class EvidenceStore:
                   'pages': result.pages, 'error': result.error,
                   'snapshot_id': lease.snapshot_id, 'address': lease.address,
                   'attempt': lease.attempt, 'key': key, 'ordinal': ordinal}
+        if requested_command is not None:
+            if type(requested_command) is not str or not requested_command or any(ord(c) < 32 for c in requested_command):
+                raise CollectionError('invalid_requested_command')
+            record['requested_command'] = requested_command
+        # Capture the actual returned bytes and command even when a session
+        # violates its requested command context. Context metadata cannot
+        # replace authoritative evidence fields.
+        if context is not None:
+            if type(context) is not RouteContext:
+                raise CollectionError('invalid_route_context')
+            context.__post_init__()
+            record['context'] = asdict(context)
+        if inventory_source is not None:
+            if type(inventory_source) is not InventorySource:
+                raise CollectionError('invalid_vrf_inventory_source')
+            inventory_source.__post_init__()
+            if (inventory_source.snapshot_id != lease.snapshot_id
+                    or inventory_source.address != lease.address
+                    or inventory_source.device_attempt != lease.attempt
+                    or str(Path(inventory_source.raw_path).parent) != folder.relative_to(self.root).as_posix()):
+                raise CollectionError('vrf_inventory_attempt_mismatch')
+            record['inventory_source'] = asdict(inventory_source)
         # Persist each command independently, including incomplete output.
         atomic_write(folder / f'{key}-{ordinal}.json', json_bytes(record))
         return record

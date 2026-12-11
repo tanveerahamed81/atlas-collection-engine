@@ -16,8 +16,9 @@ from .profiles import fingerprint, resolve_plan, order_plan
 from .preparation import resolve_preparation, validate_preparation
 from .scope import canonical_address
 from .state import StateStore
+from .vrf_routes import plan_vrf_routes, VRF_ROUTE_EVIDENCE
 
-UNSAFE = {'timeout', 'disconnected', 'limit', 'cancelled', 'desynchronized'}
+UNSAFE = {'timeout', 'disconnected', 'limit', 'cancelled', 'desynchronized', 'command_context_mismatch'}
 
 
 class Collector:
@@ -104,27 +105,61 @@ class Collector:
         session = self.session_factory(lease.address)
         commands, facts, neighbors, reasons = [], {}, [], []
         identity = Fingerprint()
+        planning_done = False
+
+        def add_vrf_plan(inventory_status, parsed=None, attempt=None, attempt_index=None, *, reason=None):
+            nonlocal planning_done
+            if planning_done:
+                raise CollectionError('duplicate_vrf_route_plan')
+            generated, summary = plan_vrf_routes(enabled=self.config.collect_vrf_routes,
+                max_vrf_routes=self.config.max_vrf_routes, inventory_status=inventory_status,
+                inventory=parsed, inventory_attempt=attempt, inventory_attempt_index=attempt_index,
+                unavailable_reason=reason)
+            commands.append({'key': 'vrf_route_plan', 'phase': 'planning',
+                'status': summary['status'], 'attempts': [], 'requires': ['identity', 'vrfs'],
+                'evidence': list(VRF_ROUTE_EVIDENCE), 'planning': summary})
+            facts['vrf_route_plan'] = summary
+            planning_done = True
+            if summary['enabled'] and summary['status'] != 'planned':
+                reasons.append('vrf_route_plan_' + summary['reason'])
+            return generated
+
+        def context_metadata(spec):
+            if spec.context is None:
+                return {}
+            return {'context': asdict(spec.context), 'inventory_source': asdict(spec.inventory_source)}
+
         try:
             await session.open()
             self._check_run_continuity(metadata=False)
             probe = await session.execute('show version')
-            first = self.evidence.command(lease, 'identity', 0, probe)
+            first = self.evidence.command(lease, 'identity', 0, probe,
+                requested_command='show version' if probe.command != 'show version' else None)
             # Preserve the received bytes before refusing changed parsing code.
             self._check_run_continuity(metadata=False)
-            commands.append({'key': 'identity', 'status': probe.status, 'attempts': [first],
+            probe_status = probe.status if probe.command == 'show version' else 'command_context_mismatch'
+            commands.append({'key': 'identity', 'status': probe_status, 'attempts': [first],
                              'evidence': ['SRC-C16', 'SRC-showVersion', 'REA-identification']})
-            if probe.status != 'success':
+            if probe_status != 'success':
+                reasons.append('identity_' + probe_status)
+                add_vrf_plan('not_collected', reason='identity_' + probe_status)
                 return {'fingerprint': asdict(identity), 'outcome': 'partial', 'commands': commands,
-                        'facts': facts, 'neighbors': [], 'reasons': ['identity_' + probe.status]}
+                        'facts': facts, 'neighbors': [], 'reasons': reasons}
             identity = fingerprint(probe.text)
             try:
                 # Validate both stages before changing even session-local state.
                 plan = order_plan(resolve_plan(identity))
+                if any(spec.key == 'vrf_route_plan' or spec.key.startswith('routes_vrf_') for spec in plan):
+                    raise CollectionError('reserved_vrf_command_key')
                 preparation = validate_preparation(resolve_preparation(identity),
                     reserved=('identity', *(spec.key for spec in plan)))
+                if any(spec.key == 'vrf_route_plan' or spec.key.startswith('routes_vrf_') for spec in preparation):
+                    raise CollectionError('reserved_vrf_command_key')
             except CollectionError as exc:
+                reasons.append(exc.reason)
+                add_vrf_plan('not_collected', reason=exc.reason)
                 return {'fingerprint': asdict(identity), 'outcome': 'unsupported', 'commands': commands,
-                        'facts': {}, 'neighbors': [], 'reasons': [exc.reason]}
+                        'facts': facts, 'neighbors': [], 'reasons': reasons}
             succeeded, session_valid = {'identity'}, True
             for spec in preparation:
                 if self.cancelled.is_set():
@@ -142,10 +177,11 @@ class Collector:
                     reasons.append(spec.key + '_skipped')
                     continue
                 result = await session.execute(spec.command)
-                record['attempts'].append(self.evidence.command(lease, spec.key, 0, result))
+                record['attempts'].append(self.evidence.command(lease, spec.key, 0, result,
+                    requested_command=spec.command if result.command != spec.command else None))
                 # Capture bytes before applying the source-derived empty-response rule.
                 self._check_run_continuity(metadata=False)
-                status = result.status
+                status = result.status if result.command == spec.command else 'command_context_mismatch'
                 if status == 'success' and result.text.strip():
                     status = 'preparation_unexpected_output'
                 if status in UNSAFE:
@@ -160,7 +196,10 @@ class Collector:
                 # Atlas policy: optional unsupported/denied/unconfirmed setup
                 # remains visible as partial, using the existing bounded pager.
                 # No fallback CLI, enable attempt, or credential change is made.
-            for spec in plan:
+            # Extend this same loop with immutable, bounded specs only after
+            # the exact inventory attempt has been parsed and recorded.
+            pending = list(plan)
+            for spec in pending:
                 if self.cancelled.is_set():
                     reasons.append('cancelled')
                     break
@@ -168,20 +207,29 @@ class Collector:
                 if missing or not session_valid:
                     commands.append({'key': spec.key, 'status': 'skipped', 'attempts': [],
                                      'reason': 'dependency_failed' if missing else 'session_invalid',
-                                     'requires': list(spec.requires)})
+                                     'requires': list(spec.requires), **context_metadata(spec)})
                     reasons.append(spec.key + '_skipped')
+                    if spec.key == 'vrfs':
+                        add_vrf_plan('skipped', reason='inventory_dependency_failed' if missing else 'session_invalid')
                     continue
                 attempts, status, parsed = [], 'unsupported', None
                 for ordinal, command in enumerate(spec.alternatives):
+                    self._check_run_continuity(metadata=False)
                     result = await session.execute(command)
-                    attempts.append(self.evidence.command(lease, spec.key, ordinal, result))
+                    attempts.append(self.evidence.command(lease, spec.key, ordinal, result,
+                        context=spec.context, inventory_source=spec.inventory_source,
+                        requested_command=command if result.command != command else None))
                     self._check_run_continuity(metadata=False)
                     status = result.status
+                    if result.command != command:
+                        status = 'command_context_mismatch'
+                        session_valid = False
                     if status in UNSAFE:
                         session_valid = False
                     if status == 'success':
                         if spec.parser:
-                            parsed = parse(spec.parser, result.text)
+                            parsed = (parse(spec.parser, result.text, context=spec.context) if spec.context is not None
+                                      else parse(spec.parser, result.text))
                             if not parsed['recognized']:
                                 status = 'parse_unknown'
                             elif parsed['unparsed_count']:
@@ -192,7 +240,8 @@ class Collector:
                     if status != 'unsupported':
                         break
                 record = {'key': spec.key, 'status': status, 'attempts': attempts,
-                          'requires': list(spec.requires), 'evidence': list(spec.evidence)}
+                          'requires': list(spec.requires), 'evidence': list(spec.evidence),
+                          **context_metadata(spec)}
                 if parsed is not None:
                     # A rejected parse is still useful evidence. Keep its bounded
                     # explanation without admitting rows or satisfying dependencies.
@@ -207,6 +256,10 @@ class Collector:
                 if status in ('success', 'partial_parse'):
                     succeeded.add(spec.key)
                     if parsed is not None:
+                        if spec.inventory_source is not None:
+                            parsed['inventory_source'] = asdict(spec.inventory_source)
+                            for row in parsed['rows']:
+                                row['inventory_source'] = asdict(spec.inventory_source)
                         facts[spec.key] = parsed
                     if spec.parser == 'lldp' and parsed and self.config.expand_neighbors:
                         neighbors.extend(asdict(n) for n in neighbors_from_lldp(parsed))
@@ -214,6 +267,15 @@ class Collector:
                         neighbors.extend(asdict(n) for n in neighbors_from_cdp(parsed))
                 if status != 'success':
                     reasons.append(spec.key + '_' + status)
+                if spec.key == 'vrfs':
+                    generated = add_vrf_plan(status, parsed, attempts[-1] if attempts else None,
+                                             len(attempts) - 1 if attempts else None)
+                    # Generated identifiers cannot collide with reviewed
+                    # static keys, preparation keys, or prior observations.
+                    generated = order_plan(generated, satisfied=('identity', *(item.key for item in plan)))
+                    pending.extend(generated)
+            if not planning_done:
+                add_vrf_plan('not_collected', reason='cancelled' if self.cancelled.is_set() else 'inventory_not_collected')
             return {'fingerprint': asdict(identity), 'outcome': 'partial' if reasons else 'complete',
                     'commands': commands, 'facts': facts, 'neighbors': neighbors, 'reasons': reasons}
         finally:

@@ -6,7 +6,7 @@ reported, and unknown output is never silently reported as an empty table.
 from __future__ import annotations
 import ipaddress
 import re
-from .contracts import Neighbor
+from .contracts import CollectionError, Neighbor, RouteContext
 from .scope import canonical_address
 
 
@@ -156,7 +156,7 @@ def parse_lldp(text: str) -> dict:
     return {'rows': rows, 'recognized': recognized, 'unparsed_lines': [v[:512] for v in ignored[:100]], 'unparsed_count': len(ignored)}
 
 
-def parse(kind: str, text: str) -> dict:
+def parse(kind: str, text: str, *, context: RouteContext | None = None) -> dict:
     from .interfaces import parse_interfaces
     from .cdp import parse_cdp
     from .inventory import parse_inventory
@@ -164,10 +164,14 @@ def parse(kind: str, text: str) -> dict:
     from .vlans import parse_vlans
     from .vrfs import parse_vrfs
     from .routes import parse_routes
+    if kind == 'routes':
+        return parse_routes(text, context=context)
+    if context is not None:
+        raise CollectionError('context_requires_route_parser')
     return {'arp': parse_arp, 'mac': parse_mac, 'lldp': parse_lldp,
             'interfaces': parse_interfaces, 'cdp': parse_cdp,
             'inventory': parse_inventory, 'switchport': parse_switchport,
-            'vlans': parse_vlans, 'vrfs': parse_vrfs, 'routes': parse_routes}[kind](text)
+            'vlans': parse_vlans, 'vrfs': parse_vrfs}[kind](text)
 
 
 def neighbors_from_lldp(parsed: dict, *, limit=1000) -> list[Neighbor]:

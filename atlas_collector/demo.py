@@ -109,6 +109,25 @@ Address family IPV4 Unicast (Table ID = 13):
     RT:64512:120
 '''
 
+# Separate authored command responses deliberately share a prefix with each
+# other and the default RIB. No route is merged across these namespaces.
+ROUTES_BLUE = '''Routing Table: BLUE
+Codes: C - connected, O - OSPF
+Gateway of last resort is not set
+
+C 192.0.2.0/24 is directly connected, GigabitEthernet1/0/1
+O 198.51.100.0/24 [110/20] via 192.0.2.2, 00:03:12, GigabitEthernet1/0/1
+                     [110/20] via 192.0.2.3, 00:03:12, GigabitEthernet1/0/1
+'''
+
+ROUTES_GREEN = '''Routing Table: GREEN
+Codes: C - connected, S - static
+Gateway of last resort is not set
+
+C 192.0.2.0/24 is directly connected, Vlan120
+S 198.51.100.0/24 [1/0] via 192.0.2.4, Vlan120
+'''
+
 
 def cdp(address, name='ATLAS-LAB-B'):
     return f'''-------------------------
@@ -156,7 +175,9 @@ def fixtures():
                       'show interface switchport': SWITCHPORT,
                       'show vlan brief': VLANS,
                       'show vrf detail': VRFS,
-                      'show ip route': ROUTES},
+                      'show ip route': ROUTES,
+                      'show ip route vrf BLUE': ROUTES_BLUE,
+                      'show ip route vrf GREEN': ROUTES_GREEN},
         '192.0.2.2': {'show version': VERSION, 'terminal length 0': '', 'show ip arp': ARP.splitlines()[0] + '\n',
                       'show mac-address': "% Invalid input detected at '^' marker.\n",
                       'show mac address-table': MAC,
@@ -168,15 +189,18 @@ def fixtures():
                       'show interface switchport': SWITCHPORT,
                       'show vlan brief': VLANS,
                       'show vrf detail': VRFS,
-                      'show ip route': ROUTES},
+                      'show ip route': ROUTES,
+                      'show ip route vrf BLUE': ROUTES_BLUE,
+                      'show ip route vrf GREEN': ROUTES_GREEN},
         '192.0.2.3': {'show version': 'ExampleOS release 3.1\nThis is a deliberately unsupported synthetic device.\n'},
     }
 
 
-def demo_config():
+def demo_config(*, collect_vrf_routes=False):
     return Config(seeds=('192.0.2.1', '192.0.2.3'),
                   scope=Scope(('192.0.2.0/24',), max_devices=8, max_depth=3),
-                  concurrency=2, lease_seconds=5, command_timeout=2, idle_timeout=1)
+                  concurrency=2, lease_seconds=5, command_timeout=2, idle_timeout=1,
+                  collect_vrf_routes=collect_vrf_routes)
 
 
 def session_factory(address):

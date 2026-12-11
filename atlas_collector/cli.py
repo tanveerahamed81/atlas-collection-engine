@@ -92,7 +92,7 @@ def main(argv=None):
         if args.command == 'demo':
             from .demo import demo_config, session_factory
             # Expected demo outcome is partial: one deliberately unsupported device.
-            return asyncio.run(run_collector(demo_config(), args.output, session_factory, 'synthetic-replay'))
+            return asyncio.run(run_collector(demo_config(collect_vrf_routes=True), args.output, session_factory, 'synthetic-replay'))
         if args.command == 'capabilities':
             print(json.dumps(capabilities(), indent=2))
             return 0

@@ -5,7 +5,7 @@ its commands. Probe order is bounded; an unrecognized output stops collection.
 """
 from __future__ import annotations
 import re
-from .contracts import CollectionError, CommandSpec, Fingerprint
+from .contracts import CollectionError, CommandSpec, Fingerprint, InventorySource, RouteContext
 
 FINGERPRINT_EVIDENCE = ('SRC-C16', 'SRC-showVersion', 'REA-identification')
 
@@ -76,6 +76,22 @@ def order_plan(specs: tuple[CommandSpec, ...], *, satisfied=('identity',)) -> tu
         for spec in ready:
             if not spec.alternatives:
                 raise CollectionError('empty_command_alternatives')
+            if spec.context is not None:
+                if type(spec.context) is not RouteContext:
+                    raise CollectionError('invalid_route_context')
+                spec.context.__post_init__()
+                if (spec.parser != 'routes' or spec.alternatives != (spec.context.command,)
+                        or spec.context.routing_table != 'vrf'
+                        or type(spec.inventory_source) is not InventorySource
+                        or not {'identity', 'vrfs'} <= set(spec.requires)):
+                    raise CollectionError('invalid_vrf_route_spec')
+                spec.inventory_source.__post_init__()
+            elif spec.inventory_source is not None:
+                raise CollectionError('invalid_vrf_route_spec')
+            elif spec.parser == 'routes' and spec.alternatives != ('show ip route',):
+                # A context-free route parser is bound solely to the default
+                # literal. A profile cannot label a named response as default.
+                raise CollectionError('route_command_context_required')
             for command in spec.alternatives:
                 # Profiles are code-reviewed literals; forbid interactive/control input.
                 if not command.startswith('show ') or any(ord(c) < 32 for c in command) or any(c in command for c in ';|&`'):
@@ -94,8 +110,11 @@ def capabilities() -> dict:
                   'preparation_policy': 'qualified identity first; exact command allowlist; framed empty body accepts paging setup',
                   'switchport_policy': 'separate observed operational mode and encapsulation; no configured-mode or port-membership inference',
                   'vlan_policy': 'IDs 1..4094; observed name/status only; no VLAN-to-port membership claim',
-                  'vrf_policy': 'inventory observations only; names never become generated commands or discovery targets',
-                  'route_policy': 'default IPv4 routing table only; source-scoped partial observations; no named-VRF collection or forwarding proof',
+                  'vrf_policy': 'inventory observations; explicit opt-in may plan bounded validated named IPv4 commands; names never become discovery targets',
+                  'route_policy': 'default IPv4 plus explicitly enabled named IPv4 observations; separate immutable contexts and inventory provenance; no forwarding proof',
+                  'named_vrf_routes': {'enabled_by_default': False, 'default_limit': 16, 'maximum_limit': 64,
+                                       'command': 'show ip route vrf <validated observed name>',
+                                       'inventory_policy': 'successful fully supported inventory required; duplicate/casefold-colliding names withheld'},
                   'commands': ['show version'] + [c for s in IOSXE for c in s.alternatives]},
         'ios': {'qualification': 'fingerprint only; no collection profile'},
         'iosxr': {'qualification': 'fingerprint only; no collection profile'},

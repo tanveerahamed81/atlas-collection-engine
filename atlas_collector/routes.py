@@ -1,15 +1,19 @@
-"""Independent, bounded observations from IOS XE's default IPv4 RIB.
+"""Independent, bounded observations from one commanded IOS XE IPv4 RIB.
 
-This contract is tied to the literal ``show ip route`` command. It does not
-resolve forwarding, discover peers, execute per-VRF commands, or synthesize
-routes from gateway summaries. Explicit local routes are retained. Missing
-fields stay None; an incomplete path cannot become an empty complete route.
+The caller binds the exact default or named-VRF command before parsing. Output
+never selects a namespace or a new command. This does not resolve forwarding,
+discover peers, or synthesize routes from gateway summaries. Explicit local
+routes are retained. Missing fields stay None; an incomplete path cannot become
+an empty complete route.
 """
 from __future__ import annotations
 
+from copy import deepcopy
+from dataclasses import asdict
 from ipaddress import IPv4Address, IPv4Network
 import re
 
+from .contracts import CollectionError, RouteContext
 from .parsers import canonical_interface
 
 
@@ -47,6 +51,7 @@ _INTERFACE = re.compile(
 _CONTEXT_HEADER = re.compile(
     r'^(?:Routing\s+Table\b|VRF\b|IP(?:v[46])?\s+(?:Route|Routing)\s+Table\b|'
     r'IPv6\b|Address\s+Family\b)', re.I)
+_NAMED_CONTEXT_HEADER = re.compile(r'Routing Table: ([A-Za-z0-9][A-Za-z0-9_.:-]{0,63})')
 _GATEWAY = re.compile(
     r'^Gateway of last resort is (?P<address>' + _IP_TOKEN + r') to network '
     r'(?P<destination>' + _IP_TOKEN + r'(?:/[0-9]+)?)$')
@@ -152,22 +157,43 @@ def _hop(body: str, raw: str, number: int) -> dict:
     return result
 
 
-def parse_routes(text: str) -> dict:
-    """Parse default IPv4 RIB observations with explicit context and bounds.
+def parse_routes(text: str, *, context: RouteContext | None = None) -> dict:
+    """Parse one command-bound IPv4 RIB with explicit context and bounds.
 
     A bare prefix obtains a mask only from an adjacent, explicitly masked,
     non-variable subnet heading. That heading's slash describes its children,
     not a containing supernet. Blank lines, malformed records and unknown text
     clear mask and continuation ownership. Any table/VRF/address-family header
-    fences the rest of this fixed-command output, including a VRF named default.
+    fences the rest of default-command output, including a VRF named default.
     Oversize or control-bearing lines also fence the rest: their context cannot
     be trusted. Ordinary CRLF separators remain supported and raw CR is kept.
+
+    A named context must be a validated RouteContext for the exact planned
+    command. Headerless rows carry that requested context with a planned-command
+    provenance basis; the body does not independently prove the namespace.
+    One exact "Routing Table: <name>" heading may precede any route, prefix,
+    path or gateway data, with case-sensitive agreement to the bound name.
+    Its raw text is retained as concordant output, never as a context authority.
+    Duplicate, late, mismatched or unsupported context headings fence the rest.
+    Otherwise unclassified text fences named output, since it could conceal
+    an unrecognized or wrapped context heading. Recognized legend, gateway,
+    subnet, route and path forms retain their bounded diagnostic behavior.
 
     Valid paths survive a malformed sibling with complete=False. A route with
     no valid path is omitted. Identical and conflicting duplicates remain
     separate observations and produce diagnostics. No empty-success grammar
     is claimed; recognized requires at least one usable route observation.
     """
+    if context is None:
+        requested_context = dict(_CONTEXT)
+    else:
+        if type(context) is not RouteContext:
+            raise CollectionError('invalid_route_context')
+        # Revalidate a fresh immutable snapshot, including against deliberate
+        # bypasses of frozen dataclass assignment at a caller boundary.
+        requested_context = asdict(RouteContext(
+            context.address_family, context.routing_table, context.vrf, context.command))
+    named_context = requested_context['routing_table'] == 'vrf'
     rows: list[dict] = []
     diagnostics: list[str] = []
     diagnostic_count = 0
@@ -175,6 +201,9 @@ def parse_routes(text: str) -> dict:
     inherited_mask: int | None = None
     mask_span: dict | None = None
     blocked_context = False
+    fenced_from_line: int | None = None
+    observed_context: dict | None = None
+    route_data_seen = False
     legend = False
     gateways: list[dict] = []
     previous: dict[str, dict] = {}
@@ -185,10 +214,16 @@ def parse_routes(text: str) -> dict:
         if len(diagnostics) < 100:
             diagnostics.append(f'Line {number}: {message}'[:512])
 
+    def provenance() -> dict:
+        return {'basis': 'planned_command', 'observed_context': deepcopy(observed_context)}
+
     def envelope() -> dict:
-        return {'rows': rows, 'recognized': bool(rows), 'context': dict(_CONTEXT),
-                'gateway_observations': gateways, 'unparsed_lines': diagnostics,
-                'unparsed_count': diagnostic_count}
+        result = {'rows': rows, 'recognized': bool(rows), 'context': dict(requested_context),
+                  'gateway_observations': gateways, 'unparsed_lines': diagnostics,
+                  'unparsed_count': diagnostic_count}
+        if named_context:
+            result['context_provenance'] = {**provenance(), 'fenced_from_line': fenced_from_line}
+        return result
 
     def signature(row: dict) -> tuple:
         return (row['protocol_code'], row['protocol_detail'], row['candidate_default'],
@@ -226,6 +261,13 @@ def parse_routes(text: str) -> dict:
         legend = False
         note(message, number)
 
+    def fence(number: int, message: str) -> None:
+        nonlocal blocked_context, fenced_from_line
+        barrier(number, message)
+        blocked_context = True
+        if fenced_from_line is None:
+            fenced_from_line = number
+
     def add_path(body: str, raw: str, number: int) -> None:
         assert current is not None
         if len(current['next_hops']) >= _MAX_HOPS:
@@ -259,6 +301,15 @@ def parse_routes(text: str) -> dict:
         return envelope()
 
     for number, raw in enumerate(lines, 1):
+        # Inspect lines before strip(): control-only and overlong
+        # whitespace lines must not look like harmless record separators.
+        checked = raw[:-1] if raw.endswith('\r') else raw
+        if len(raw) > _MAX_LINE or any(ord(c) < 32 or ord(c) == 127 for c in checked):
+            fence(number, 'Unsupported route line length or control character; subsequent context unknown')
+            continue
+        if named_context and not checked.isascii():
+            fence(number, 'Non-ASCII named-VRF route line; subsequent context unknown')
+            continue
         line = raw.strip()
         if not line:
             finish()
@@ -266,15 +317,23 @@ def parse_routes(text: str) -> dict:
             legend = False
             continue
         if _CONTEXT_HEADER.match(line):
-            barrier(number, 'Unexpected table/VRF/address-family header in default IPv4 output: ' + line)
-            blocked_context = True
-            continue
-        # A terminal CR is allowed as part of CRLF. An uninspectable line may
-        # contain a table switch, so it also blocks all following observations.
-        checked = raw[:-1] if raw.endswith('\r') else raw
-        if len(raw) > _MAX_LINE or any(ord(c) < 32 or ord(c) == 127 for c in checked):
-            barrier(number, 'Unsupported route line length or control character; subsequent context unknown')
-            blocked_context = True
+            # Cisco's exact single-table heading is concordant only when it
+            # precedes all route data and agrees with the planned command.
+            # No later heading, including a matching one, can clear a fence.
+            heading = _NAMED_CONTEXT_HEADER.fullmatch(checked) if named_context else None
+            if (heading and not blocked_context and observed_context is None
+                    and not route_data_seen and heading[1] == requested_context['vrf']):
+                finish()
+                inherited_mask = mask_span = None
+                legend = False
+                observed_context = {
+                    'routing_table': 'vrf', 'vrf': heading[1],
+                    'source_span': {'start_line': number, 'end_line': number},
+                    'raw_lines': [raw],
+                }
+                continue
+            scope = 'named-VRF' if named_context else 'default'
+            fence(number, f'Unexpected table/VRF/address-family header in {scope} IPv4 output: ' + line)
             continue
         if blocked_context:
             note('Line fenced by an unexpected routing context: ' + line, number)
@@ -292,6 +351,7 @@ def parse_routes(text: str) -> dict:
 
         gateway_match = _GATEWAY.fullmatch(line) or _DEFAULT_GATEWAY.fullmatch(line)
         if gateway_match or line == 'Gateway of last resort is not set':
+            route_data_seen = True
             finish()
             inherited_mask = mask_span = None
             try:
@@ -321,6 +381,7 @@ def parse_routes(text: str) -> dict:
 
         subnet = _SUBNET.fullmatch(line)
         if subnet:
+            route_data_seen = True
             finish()
             inherited_mask = mask_span = None
             try:
@@ -338,6 +399,7 @@ def parse_routes(text: str) -> dict:
 
         heading = _HEADING.fullmatch(line)
         if heading:
+            route_data_seen = True
             finish()
             if len(rows) >= _MAX_ROWS:
                 note('Route record limit 4096 reached; remaining input omitted', number)
@@ -373,7 +435,9 @@ def parse_routes(text: str) -> dict:
                         if mask is None:
                             raise ValueError('Route has no explicit or active subnet-header mask')
                 network = IPv4Network(f'{_ip(ip)}/{mask}', strict=True)
-                current = {'address_family': 'ipv4', 'routing_table': 'default', 'vrf': None,
+                current = {'address_family': requested_context['address_family'],
+                           'routing_table': requested_context['routing_table'],
+                           'vrf': requested_context['vrf'],
                            'prefix': str(network), 'prefix_raw': prefix_raw,
                            'prefix_length': mask, 'mask_source': mask_source,
                            'protocol': _PROTOCOLS[code], 'protocol_code': code,
@@ -381,6 +445,9 @@ def parse_routes(text: str) -> dict:
                            'next_hops': [], 'complete': True,
                            'source_span': {'start_line': number, 'end_line': number},
                            'raw_lines': [raw]}
+                if named_context:
+                    current['command'] = requested_context['command']
+                    current['context_provenance'] = provenance()
                 if mask_source == 'subnet_header':
                     current['mask_source_span'] = dict(mask_span)
                 if heading['body']:
@@ -390,6 +457,7 @@ def parse_routes(text: str) -> dict:
             continue
 
         if raw[:1].isspace() and (line.startswith('[') or line.startswith('is ')):
+            route_data_seen = True
             if current is None:
                 barrier(number, 'Orphan route continuation: ' + line)
             else:
@@ -398,9 +466,13 @@ def parse_routes(text: str) -> dict:
                 except ValueError as exc:
                     barrier(number, 'Malformed route continuation: ' + str(exc))
             continue
-        barrier(number, 'Unsupported route output: ' + line)
+        if named_context:
+            fence(number, 'Unsupported named-VRF route output; subsequent context unknown: ' + line)
+        else:
+            barrier(number, 'Unsupported route output: ' + line)
 
     finish()
     if not rows and diagnostic_count == 0:
-        note('No complete default IPv4 route record established; empty state is unknown', 1)
+        scope = 'named-VRF' if named_context else 'default'
+        note(f'No complete {scope} IPv4 route record established; empty state is unknown', 1)
     return envelope()

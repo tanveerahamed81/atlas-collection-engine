@@ -31,7 +31,8 @@ def _browser_numbers(value):
 def compact_report(report: dict) -> dict:
     """Copy and bound the HTML preview without changing the complete report.
 
-    Retain at most 512 device records, 5,000 events and 100 rows per fact table.
+    Retain at most 512 device records, 5,000 events, 100 rows per fact table
+    and 100 candidate entries per planning list.
     If necessary, remove inline raw/text payloads from the largest attempts.
     Every removal is declared in ``ui_limits`` and on the affected record.
     Original ``report.json`` and the artifact files are outside this function.
@@ -48,6 +49,7 @@ def compact_report(report: dict) -> dict:
         "version": 1, "devices_total": len(devices), "devices_shown": min(len(devices), 512),
         "events_total": len(events), "events_shown": min(len(events), 5000),
         "fact_tables_trimmed": 0, "fact_rows_omitted": 0,
+        "planning_lists_trimmed": 0, "planning_entries_omitted": 0,
         "inline_attempts_omitted": 0, "inline_payload_bytes_omitted": 0,
         "full_evidence": "The complete report.json and artifact files retain the original evidence.",
     }
@@ -55,6 +57,22 @@ def compact_report(report: dict) -> dict:
     result["events"] = list(events[:5000])
     result["devices"] = []
     candidates = []
+
+    def compact_plan(value):
+        if not isinstance(value, dict) or not isinstance(value.get("candidate_outcomes"), list):
+            return value
+        entries = value["candidate_outcomes"]
+        if len(entries) <= 100:
+            return value
+        plan = dict(value)
+        plan["candidate_outcomes"] = entries[:100]
+        plan["ui_candidates_total"] = len(entries)
+        plan["ui_candidates_omitted"] = len(entries) - 100
+        plan["ui_notice"] = "Planning list limited to 100 entries in this HTML preview; full report.json retains every recorded decision."
+        limits["planning_lists_trimmed"] += 1
+        limits["planning_entries_omitted"] += len(entries) - 100
+        return plan
+
     for original in devices[:512]:
         if not isinstance(original, dict):
             result["devices"].append(original)
@@ -65,6 +83,8 @@ def compact_report(report: dict) -> dict:
         if isinstance(facts, dict):
             device["facts"] = dict(facts)
             for name, value in facts.items():
+                if name == "vrf_route_plan":
+                    device["facts"][name] = compact_plan(value)
                 if isinstance(value, dict) and isinstance(value.get("rows"), list) and len(value["rows"]) > 100:
                     table = dict(value)
                     omitted = len(value["rows"]) - 100
@@ -83,6 +103,8 @@ def compact_report(report: dict) -> dict:
                     device["commands"].append(original_command)
                     continue
                 command = dict(original_command)
+                if command.get("phase") == "planning" and "planning" in command:
+                    command["planning"] = compact_plan(command["planning"])
                 device["commands"].append(command)
                 original_attempts = original_command.get("attempts", [])
                 if not isinstance(original_attempts, list):
@@ -122,7 +144,7 @@ def compact_report(report: dict) -> dict:
             limits["inline_payload_bytes_omitted"] += weight
             if total <= budget:
                 break
-    limits["active"] = bool(len(devices) > 512 or len(events) > 5000 or limits["fact_tables_trimmed"] or limits["inline_attempts_omitted"])
+    limits["active"] = bool(len(devices) > 512 or len(events) > 5000 or limits["fact_tables_trimmed"] or limits["planning_lists_trimmed"] or limits["inline_attempts_omitted"])
     if serialized_bytes(result) > MAX_REPORT_BYTES:
         raise ValueError("report exceeds inspector limit after preview compaction; full report remains available")
     return result
@@ -238,8 +260,8 @@ _PAGE = r'''<!doctype html>
  const number = value => typeof value==='number' && Number.isFinite(value) ? value : 0;
  const pretty = value => { try { return JSON.stringify(value === undefined ? null : value,null,2); } catch (_) { return 'Unavailable'; } };
  const good = new Set(['complete','completed','success','ok']);
- const warn = new Set(['partial','partial_parse','parse_unknown','preparation_unexpected_output','unsupported','skipped','expired','timeout','cancelled','canceled','retry','rejected']);
- const bad = new Set(['failed','error','denied','authentication_failed','host_key_rejected']);
+ const warn = new Set(['partial','partial_parse','parse_unknown','preparation_unexpected_output','unsupported','skipped','expired','timeout','cancelled','canceled','retry','rejected','blocked']);
+ const bad = new Set(['failed','error','denied','authentication_failed','host_key_rejected','command_context_mismatch']);
  const statusClass = value => good.has(str(value).toLowerCase())?'good':warn.has(str(value).toLowerCase())?'warn':bad.has(str(value).toLowerCase())?'bad':['queued','leased','running'].includes(str(value).toLowerCase())?'info':'neutral';
  const badge = value => el('span','badge '+statusClass(value),str(value||'unknown').replaceAll('_',' '));
  const stateOf = device => str(object(device).state || object(device).outcome || 'unknown').toLowerCase();
@@ -263,6 +285,7 @@ _PAGE = r'''<!doctype html>
  if(number(limits.devices_total)>number(limits.devices_shown))limitMessages.push('Showing '+limits.devices_shown+' of '+limits.devices_total+' device records.');
  if(number(limits.events_total)>number(limits.events_shown))limitMessages.push('Showing '+limits.events_shown+' of '+limits.events_total+' events.');
  if(number(limits.fact_rows_omitted))limitMessages.push(limits.fact_rows_omitted+' fact rows omitted from '+limits.fact_tables_trimmed+' tables (100 rows per table).');
+ if(number(limits.planning_entries_omitted))limitMessages.push(limits.planning_entries_omitted+' candidate entries omitted across '+limits.planning_lists_trimmed+' planning-list copies (100 entries per list).');
  if(number(limits.inline_attempts_omitted))limitMessages.push('Inline output omitted from '+limits.inline_attempts_omitted+' attempts to keep this page within its size limit.');
  if(number(data.omitted_inline_bytes))limitMessages.push('Some raw/text payloads were omitted by the report export budget.');
  if(limitMessages.length){$('preview-limits').classList.remove('hidden');$('preview-limits').textContent='Bounded preview. '+limitMessages.join(' ')+' Metrics describe the displayed device subset. The complete report.json and artifact files retain the original evidence.';}
@@ -298,21 +321,32 @@ _PAGE = r'''<!doctype html>
  function switchportCells(value){const r=object(value),raw=str(r.operational_mode_raw),mode=str(r.operational_mode);return [r.interface||'Not recorded',mode?(raw&&raw!==mode?mode+' · '+raw:mode):'Not observed',r.encapsulation?str(r.encapsulation)+' ('+str(r.encapsulation_source||'source unknown')+')':'Not observed',observedVlan(r.access_vlan,r.access_vlan_raw),observedVlan(r.native_vlan,r.native_vlan_raw),observedVlan(r.voice_vlan,r.voice_vlan_raw),allowedVlans(r.trunk_allowed_vlans),asArray(r.conflicting_fields).length?'Conflict: '+r.conflicting_fields.map(str).join(', '):'No recorded conflict',observedLines(r.source_span)];}
  function vlanCells(value){const r=object(value);return [observedVlan(r.vlan_id),r.name===null||r.name===undefined?'Not observed':str(r.name),r.status||'Not observed',r.status_normalized||'Unknown',observedLines(r.source_span)];}
  function observedScalar(value){return value===null||value===undefined||value===''?'Not observed':str(value);}
- function routeContext(value){const r=object(value);if(r.routing_table==='default'&&r.address_family==='ipv4'&&r.vrf===null)return 'Default · IPv4';return 'Unqualified context · '+[r.routing_table,r.address_family,r.vrf].filter(v=>v!==null&&v!==undefined&&v!=='').map(str).join(' / ');}
+ function namedRouteContext(value){const r=object(value);return r.routing_table==='vrf'&&r.address_family==='ipv4'&&typeof r.vrf==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$/.test(r.vrf)&&r.vrf.toLowerCase()!=='all'&&r.command==='show ip route vrf '+r.vrf;}
+ function sameRouteContext(left,right){return ['address_family','routing_table','vrf','command'].every(key=>object(left)[key]===object(right)[key]);}
+ function routeContext(value){const r=object(value);if(r.routing_table==='default'&&r.address_family==='ipv4'&&r.vrf===null)return 'Default · IPv4';if(namedRouteContext(r)&&object(r.context_provenance).basis==='planned_command')return 'VRF '+r.vrf+' · IPv4 · issued command';return 'Unqualified context · '+[r.routing_table,r.address_family,r.vrf].filter(v=>v!==null&&v!==undefined&&v!=='').map(str).join(' / ');}
  function routePaths(value){const hops=asArray(value);if(!hops.length)return 'No accepted path observation';const shown=hops.slice(0,8).map((value,i)=>{const h=object(value),parts=[str(i+1)+'. '+observedScalar(h.kind),'Next hop: '+observedScalar(h.address),'Interface: '+observedScalar(h.interface),'AD: '+observedScalar(h.administrative_distance)+' · Metric: '+observedScalar(h.metric)];if(h.age_raw!==null&&h.age_raw!==undefined)parts.push('Age: '+str(h.age_raw));if(h.next_hop_vrf!==null&&h.next_hop_vrf!==undefined)parts.push('Next-hop VRF: '+str(h.next_hop_vrf));return parts.join(' · ');});if(hops.length>8)shown.push(str(hops.length-8)+' additional paths in the full report');return shown.join('\n');}
  function routeCells(value){const r=object(value);return [routeContext(r),observedScalar(r.prefix),[observedScalar(r.protocol_code),r.protocol_detail,r.candidate_default===true?'candidate default':null].filter(Boolean).map(str).join(' · '),routePaths(r.next_hops),r.complete===true?'Supported row parsed':'Incomplete / unknown',observedLines(r.source_span)];}
  function observedCollection(value){const v=object(value);if(v.state==='unobserved')return 'Not observed';if(v.complete!==true)return 'Unknown / incomplete'+(Number.isInteger(v.observed_count)?' ('+str(v.observed_count)+' token observations)':'');if(v.state==='explicit_none'&&Array.isArray(v.values)&&!v.values.length)return 'None (explicit)';if(v.state!=='observed'||!Array.isArray(v.values)||!v.values.length)return 'Unknown / incomplete';return v.values.slice(0,12).map(str).join(', ')+(v.values.length>12?' … ('+str(v.values.length)+' values; see full report)':'');}
  function vrfFamilies(value){const families=asArray(value);if(!families.length)return 'No address-family section observed';const shown=families.slice(0,8).map(value=>{const af=object(value),label=af.family==='ipv4'?'IPv4':af.family==='ipv6'?'IPv6':af.family==='unspecified'?'AF not specified':'Unknown AF';return label+' · Import: '+observedCollection(af.import_targets)+' · Export: '+observedCollection(af.export_targets);});if(families.length>8)shown.push(str(families.length-8)+' additional AF sections in the full report');return shown.join('\n');}
  function vrfCells(value){const r=object(value);return [observedScalar(r.name),observedScalar(r.vrf_id),observedScalar(r.route_distinguisher),observedCollection(r.interfaces),vrfFamilies(r.address_families),asArray(r.conflicting_fields).length?'Conflict: '+r.conflicting_fields.map(str).join(', '):'No recorded conflict',observedLines(r.source_span)];}
  function filterObservationRows(rows,cells,query){const needle=str(query).trim().toLowerCase();return asArray(rows).map(row=>cells(row)).filter(values=>!needle||values.map(str).join(' ').toLowerCase().includes(needle));}
+ function commandLabel(value){const c=object(value);if(c.key==='vrf_route_plan')return 'VRF route plan';if(/^routes_vrf_[0-9]{4}$/.test(str(c.key))&&namedRouteContext(c.context))return 'Routes · VRF '+c.context.vrf;return c.key||'Unnamed command';}
+ function namedRouteTables(value){const d=object(value),facts=object(d.facts),seen=new Set();return asArray(d.commands).filter(value=>{const c=object(value);if(!/^routes_vrf_[0-9]{4}$/.test(str(c.key))||seen.has(c.key)||!namedRouteContext(c.context)||!Object.prototype.hasOwnProperty.call(facts,c.key))return false;seen.add(c.key);const fact=object(facts[c.key]);return sameRouteContext(fact.context,c.context)&&object(fact.context_provenance).basis==='planned_command';});}
+ function boundRouteCells(value,context){const cells=routeCells(value);if(!sameRouteContext(value,context))cells[0]='Context does not match this command';return cells;}
+ function inventoryAttempt(value,source){const d=object(value),s=object(source);if(s.command_key!=='vrfs'||!Number.isInteger(s.attempt_index)||s.attempt_index<0)return null;const commands=asArray(d.commands),commandIndex=commands.findIndex(c=>object(c).key===s.command_key);if(commandIndex<0)return null;const a=object(asArray(object(commands[commandIndex]).attempts)[s.attempt_index]);if(a.key!=='vrfs'||a.ordinal!==s.attempt_index||a.command!==s.command||a.raw_path!==s.raw_path||a.sha256!==s.sha256||a.snapshot_id!==s.snapshot_id||a.address!==s.address||a.attempt!==s.device_attempt)return null;return {commandIndex,attemptIndex:s.attempt_index};}
+ function planningCells(value){const r=object(value);return [observedScalar(r.name),observedScalar(r.status),observedScalar(r.reason),observedScalar(object(r.context).command),observedLines(r.source_span)];}
  // End observation display helpers.
  const observationFilters=new Map();
+ function showSource(index,attempt,title){commandSelected=index;attemptSelected=attempt;showDevice();$('command-evidence').scrollIntoView({block:'nearest'});announce(title);}
+ function appendInventorySource(host,d,source){const s=object(source);if(!Object.keys(s).length)return;const target=inventoryAttempt(d,s),note=el('div','small-note');note.append(el('span','','Inventory source: '+str(s.command)+' · attempt '+(Number.isInteger(s.attempt_index)?s.attempt_index+1:'unknown')+(s.start_line?' · lines '+s.start_line+'–'+s.end_line:'')+'. '));if(target)note.append(button('filter','View inventory source',()=>showSource(target.commandIndex,target.attemptIndex,'Showing the exact VRF inventory attempt')));else note.append(el('span','','Matching inventory attempt is unavailable in this preview.'));note.append(el('div','hash','Inventory SHA-256  '+str(s.sha256||'Not recorded')));host.append(note);}
+ function renderVrfPlan(host,d,value){const p=object(value);host.append(el('h3','','Named-VRF collection plan'),el('p','small-note','This plan covers only the accepted inventory response. Planned commands can still fail or be skipped; inspect their recorded outcomes.'));const grid=el('div','identity-grid');grid.append(field('Policy',p.enabled===true?'Enabled':'Disabled'),field('Plan status',p.status),field('Inventory outcome',p.inventory_status),field('Command budget',p.max_vrf_routes));host.append(grid,el('p','small-note','Observed candidates: '+str(p.candidate_count??'unknown')+' · Planned: '+str(p.planned_count??'unknown')+' · Omitted: '+str(p.omitted_count??'unknown')+'. Reason: '+str(p.reason||'not recorded')+'.'));appendInventorySource(host,d,p.inventory_source);const rows=asArray(p.candidate_outcomes);if(rows.length){const scroll=el('div','observation-scroll');scroll.tabIndex=0;scroll.setAttribute('aria-label','VRF planning decisions');const table=el('table','observation-table'),thead=el('thead'),head=el('tr');for(const name of ['Inventory name','Decision','Reason','Requested command','Inventory lines','Outcome']){const cell=el('th','',name);cell.scope='col';head.append(cell);}thead.append(head);table.append(thead);const body=el('tbody');for(const value of rows){const r=object(value),tr=el('tr');for(const text of planningCells(r))tr.append(el('td','',text));const cell=el('td'),index=asArray(d.commands).findIndex(c=>object(c).key===r.command_key);if(index>=0)cell.append(button('filter','View '+str(object(d.commands[index]).status||'outcome'),()=>showSource(index,-1,'Showing planned VRF command outcome')));else cell.textContent=r.status==='planned'?'No execution record':'Not selected';tr.append(cell);body.append(tr);}table.append(body);scroll.append(table);host.append(scroll);}if(p.ui_candidates_omitted)host.append(el('p','preview-note','Showing '+rows.length+' of '+p.ui_candidates_total+' recorded planning decisions. Read report.json for the full list.'));if(p.unlisted_candidate_count)host.append(el('p','preview-note',str(p.unlisted_candidate_count)+' additional inventory candidates exceeded the planner record limit.'));}
  function observationTable(host,d,key,title,caption,headers,cells){
   const facts=object(d.facts);if(!Object.prototype.hasOwnProperty.call(facts,key))return;
   const fact=object(facts[key]),rows=asArray(fact.rows),total=Number.isInteger(fact.ui_rows_total)&&fact.ui_rows_total>=rows.length?fact.ui_rows_total:rows.length,cs=asArray(d.commands),index=cs.findIndex(c=>object(c).key===key),command=object(cs[index]);
   const panel=el('section','panel');panel.setAttribute('aria-label',title);const head=el('div','panel-head'),label=el('div');label.append(el('h2','',title),el('p','panel-caption',caption));const controls=el('div','observation-head'),count=el('span','count-pill',rows.length+' displayed rows');count.setAttribute('aria-live','polite');controls.append(badge(command.status||'unknown'),count);
   if(index>=0)controls.append(button('download','View source command',()=>{commandSelected=index;attemptSelected=-1;showDevice();$('command-evidence').scrollIntoView({block:'nearest'});announce('Showing source command for '+title);}));
   head.append(label,controls);panel.append(head);
+  if(namedRouteContext(fact.context))appendInventorySource(panel,d,fact.inventory_source);
   if(!rows.length)panel.append(el('div','empty','No accepted observations. Check the command outcome and raw evidence.'));
   else{
    const filterKey=selected+':'+key,searchWrap=el('div','search-wrap'),searchLabel=el('label','field-label','Filter displayed values'),search=el('input','search');search.type='search';search.id='observations-filter-'+key;searchLabel.htmlFor=search.id;search.placeholder='Search these '+rows.length+' displayed rows';search.value=observationFilters.get(filterKey)||'';searchWrap.append(searchLabel,search);panel.append(searchWrap);
@@ -334,16 +368,18 @@ _PAGE = r'''<!doctype html>
   const reasons=asArray(d.reasons).map(r=>typeof r==='object'?pretty(r):str(r));
   if(attention(d)||reasons.length){let explanation=reasons.length?reasons.join('\n'):stateOf(d)==='unsupported'?'Collection stopped because no qualified device profile was selected.':stateOf(d)==='partial'?'Some collection stages did not complete. Inspect each command and the event trace.':'Inspect the recorded outcome and event trace for this device.';const box=el('div','attention-box '+(bad.has(stateOf(d))?'bad':''),explanation);identity.append(box);}
   host.append(identity);
-  const cp=el('section','panel command-panel');cp.id='command-evidence';cp.setAttribute('aria-label','Command evidence');const ph=el('div','panel-head'),ht=el('div');ht.append(el('h2','','Command evidence'),el('p','panel-caption','Each fallback attempt keeps its own output and integrity hash.'));ph.append(ht,el('span','count-pill',cs.length+' commands'));cp.append(ph);
+  const cp=el('section','panel command-panel');cp.id='command-evidence';cp.setAttribute('aria-label','Command evidence');const ph=el('div','panel-head'),ht=el('div');ht.append(el('h2','','Command evidence'),el('p','panel-caption','Each fallback attempt keeps its own output and integrity hash.'));ph.append(ht,el('span','count-pill',cs.length+' stage records'));cp.append(ph);
   if(!cs.length){cp.append(el('div','empty','No command records. Review the device status and event trace.'));host.append(cp);}else{
    commandSelected=Math.min(commandSelected,cs.length-1);const cl=el('div','command-layout'),menu=el('div','command-list');menu.setAttribute('aria-label','Choose a command');
-   cs.forEach((v,i)=>{const c=object(v);const b=button('command-item','',()=>{commandSelected=i;attemptSelected=-1;showDevice();announce('Selected command '+str(c.key));});b.setAttribute('aria-pressed',String(i===commandSelected));b.append(el('div','command-key',c.key||'Unnamed command'));const sub=el('div','command-count');sub.append(badge(c.status),el('span','',asArray(c.attempts).length+' attempts'));b.append(sub);menu.append(b);});
+   cs.forEach((v,i)=>{const c=object(v);const b=button('command-item','',()=>{commandSelected=i;attemptSelected=-1;showDevice();announce('Selected '+commandLabel(c));});b.setAttribute('aria-pressed',String(i===commandSelected));b.append(el('div','command-key',commandLabel(c)));const sub=el('div','command-count');sub.append(badge(c.status),el('span','',c.phase==='planning'?'Inventory decisions':asArray(c.attempts).length+' attempts'));b.append(sub);menu.append(b);});
    const detail=el('div','command-detail');cl.append(menu,detail);cp.append(cl);host.append(cp);showCommand(detail,object(cs[commandSelected]));
   }
   observationTable(host,d,'switchport','Switchport observations','Operational state, VLAN values, and allowed-list evidence. Configured mode is not inferred.',['Interface','Operational mode','Encapsulation','Access VLAN','Native VLAN','Voice VLAN','Trunk allowed VLANs','Conflicts','Output lines'],switchportCells);
   observationTable(host,d,'vlans','VLAN observations','Observed VLAN IDs, names, and status. Port membership is not established by this table.',['VLAN ID','Name','Observed status','Normalized status','Output lines'],vlanCells);
   observationTable(host,d,'routes','Default IPv4 route observations','Each next hop keeps its own distance, metric, interface and VRF evidence. These are RIB observations; a working forwarding path is not established.',['Context','Prefix','Protocol','Next-hop observations','Row parsing','Output lines'],routeCells);
   observationTable(host,d,'vrfs','VRF inventory observations','Interfaces and route targets remain scoped to their observed VRF and address family. Missing sections remain unobserved.',['VRF name','VRF ID','Route distinguisher','Interfaces','Address-family route targets','Conflicts','Output lines'],vrfCells);
+  if(Object.prototype.hasOwnProperty.call(object(d.facts),'vrf_route_plan')){const pp=el('section','panel identity');pp.setAttribute('aria-label','Named-VRF collection plan');renderVrfPlan(pp,d,d.facts.vrf_route_plan);host.append(pp);}
+  for(const c of namedRouteTables(d))observationTable(host,d,c.key,'VRF '+c.context.vrf+' · IPv4 routes','The VRF name is bound to the issued command. A matching output heading is recorded separately. These RIB observations do not prove packet forwarding.',['Context','Prefix','Protocol','Next-hop observations','Row parsing','Output lines'],row=>boundRouteCells(row,c.context));
   const fp=el('section','panel facts-panel');fp.setAttribute('aria-label','Parsed collection facts');const fh=el('div','panel-head'),ft=el('div');ft.append(el('h2','','Facts & neighbor candidates'),el('p','panel-caption','Collector output. A candidate is not proof of a physical link.'));fh.append(ft);fp.append(fh);const fg=el('div','facts-grid');
   for(const [label,value] of [['Collected facts',d.facts??{}],['Neighbor candidates',d.neighbors??[]]]){const col=el('div','facts-column');col.append(el('div','field-label',label),el('pre','json-output',pretty(value).slice(0,previewLimit)));fg.append(col);}fp.append(fg);host.append(fp);
   const ownEvents=events.filter(e=>str(object(e).address)===str(d.address));const ep=el('section','panel event-panel');ep.setAttribute('aria-label','Device events');const eh=el('div','panel-head');eh.append(el('h2','','Device trace'),el('span','count-pill',ownEvents.length));ep.append(eh);const tl=el('div','timeline');renderEvents(tl,ownEvents);ep.append(tl);host.append(ep);
@@ -353,12 +389,15 @@ _PAGE = r'''<!doctype html>
  function hex(bytes){if(!bytes)return 'No valid raw byte record was supplied.';let lines=[];const limit=Math.min(bytes.length,65536);for(let i=0;i<limit;i+=16){const part=bytes.slice(i,i+16),h=Array.from(part,b=>b.toString(16).padStart(2,'0')).join(' ').padEnd(47,' '),a=Array.from(part,b=>b>=32&&b<127?String.fromCharCode(b):'.').join('');lines.push(i.toString(16).padStart(8,'0')+'  '+h+'  '+a);}if(bytes.length>limit)lines.push('\nHex preview is limited to 64 KiB. Download raw bytes for the full record.');return lines.join('\n');}
  function downloadRaw(){if(!currentRaw)return;const blob=new Blob([currentRaw],{type:'application/octet-stream'}),url=URL.createObjectURL(blob),link=el('a');const d=object(devices[selected]);link.href=url;link.download=(str(d.address)+'-'+currentCommand).replace(/[^a-zA-Z0-9_.-]/g,'_').slice(0,120)+'.bin';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);announce('Raw channel bytes downloaded.');}
  function showCommand(host,c){
-  host.replaceChildren();const aa=asArray(c.attempts);if(!aa.length){host.append(el('div','empty','This command has no execution attempt. Its status is '+str(c.status||'unknown')+'.'));return;}
+  host.replaceChildren();currentRaw=null;currentCommand='';const d=object(devices[selected]);if(c.phase==='planning'){renderVrfPlan(host,d,c.planning);return;}
+  if(namedRouteContext(c.context)){host.append(el('p','small-note','Requested namespace: VRF '+c.context.vrf+' · IPv4. Bound to '+c.context.command+'.'));appendInventorySource(host,d,c.inventory_source);const fact=object(object(d.facts)[c.key]),provenance=object(fact.context_provenance),observed=object(provenance.observed_context);if(provenance.basis==='planned_command')host.append(el('p','small-note',observed.vrf===c.context.vrf?'Matching output heading recorded at lines '+observedLines(observed.source_span)+'. The issued command remains the namespace binding.':'No matching output heading recorded. The issued command supplies the namespace binding.'));}
+  const aa=asArray(c.attempts);if(!aa.length){host.append(el('div','empty','This command has no execution attempt. Its status is '+str(c.status||'unknown')+'.'));return;}
   if(attemptSelected<0||attemptSelected>=aa.length)attemptSelected=aa.length-1;
   const a=object(aa[attemptSelected]);currentRaw=rawBytes(a);currentCommand=str(a.command||c.key);
   const top=el('div','command-top');top.append(el('div','command-title',a.command||c.key||'Command not recorded'));
   const select=el('select','attempt-select');select.setAttribute('aria-label','Choose command attempt');aa.forEach((value,i)=>{const v=object(value),o=el('option','','Attempt '+(i+1)+' · '+str(v.status||'unknown'));o.value=String(i);o.selected=i===attemptSelected;select.append(o);});select.addEventListener('change',()=>{attemptSelected=Number(select.value);showCommand(host,c);announce('Showing attempt '+(attemptSelected+1));});top.append(select);host.append(top);
   const meta=el('div','evidence-meta');meta.append(badge(a.status),el('span','',size(a.bytes)),el('span','',number(a.duration_ms).toFixed(1)+' ms'),el('span','',number(a.pages)+' paging continuations'));host.append(meta);
+  if(a.requested_command&&a.requested_command!==a.command)host.append(el('div','attention-box bad','Requested command: '+str(a.requested_command)+'. Returned command metadata differs; these bytes were withheld from parsing.'));
   if(c.phase==='session_preparation'){const message=c.applied?'Paging setup was accepted. The bounded pager handler remains active.':c.continuation==='session_invalid'?'Paging setup could not complete. The session was stopped.':'Paging setup was not accepted. Collection continued with the bounded pager handler.';host.append(el('div','small-note','Session preparation: '+str(c.status||'unknown').replaceAll('_',' ')+'. '+message));}
   const pd=parseDiagnosticsForAttempt(c,attemptSelected);if(pd){const count=number(pd.unparsed_count);if(pd.recognized!==true||count){const box=el('div','attention-box');box.append(el('div','',pd.recognized===true?'Parser accepted observations with '+count+' diagnostic(s).':'Parser did not recognize an accepted result. '+count+' diagnostic(s) recorded.'));if(asArray(pd.unparsed_lines).length)box.append(el('pre','json-output',asArray(pd.unparsed_lines).map(str).join('\n')));host.append(box);}}
   const toolbar=el('div','code-toolbar'),tabs=el('div','view-tabs'),pre=el('pre','code-output');pre.tabIndex=0;pre.setAttribute('aria-label','Command output');
