@@ -181,8 +181,11 @@ def parse_routes(text: str, *, context: RouteContext | None = None) -> dict:
 
     Valid paths survive a malformed sibling with complete=False. A route with
     no valid path is omitted. Identical and conflicting duplicates remain
-    separate observations and produce diagnostics. No empty-success grammar
-    is claimed; recognized requires at least one usable route observation.
+    separate observations and produce diagnostics. Once a retained identity
+    group conflicts, every earlier and later member carries that conflict;
+    input order must not select an apparently unconflicted duplicate. Omitted
+    paths do not establish new facts. No empty-success grammar is claimed;
+    recognized requires at least one usable route observation.
     """
     if context is None:
         requested_context = dict(_CONTEXT)
@@ -206,7 +209,7 @@ def parse_routes(text: str, *, context: RouteContext | None = None) -> dict:
     route_data_seen = False
     legend = False
     gateways: list[dict] = []
-    previous: dict[str, dict] = {}
+    prefix_groups: dict[str, dict] = {}
 
     def note(message: str, number: int) -> None:
         nonlocal diagnostic_count
@@ -240,17 +243,25 @@ def parse_routes(text: str, *, context: RouteContext | None = None) -> dict:
         if not current['next_hops']:
             note('Incomplete route: no valid adjacent path', current['source_span']['start_line'])
         else:
-            prior = previous.get(current['prefix'])
-            if prior is not None:
-                prior['duplicate_prefix'] = current['duplicate_prefix'] = True
+            group = prefix_groups.get(current['prefix'])
+            if group is not None:
+                group['rows'][0]['duplicate_prefix'] = current['duplicate_prefix'] = True
                 note('Duplicate route prefix retained: ' + current['prefix'],
                      current['source_span']['start_line'])
-                if signature(prior) != signature(current):
-                    prior['conflicting_observation'] = current['conflicting_observation'] = True
+                if not group['conflict'] and group['signature'] != signature(current):
+                    # Only the first contradiction needs a walk over the
+                    # earlier members. Future members inherit the group flag.
+                    group['conflict'] = True
+                    for old in group['rows']:
+                        old['conflicting_observation'] = True
+                if group['conflict']:
+                    current['conflicting_observation'] = True
                     note('Conflicting route observations retained: ' + current['prefix'],
                          current['source_span']['start_line'])
+                group['rows'].append(current)
             else:
-                previous[current['prefix']] = current
+                prefix_groups[current['prefix']] = {
+                    'rows': [current], 'signature': signature(current), 'conflict': False}
             rows.append(current)
         current = None
 
@@ -275,16 +286,24 @@ def parse_routes(text: str, *, context: RouteContext | None = None) -> dict:
             note('Route path limit 64 reached; further paths omitted', number)
             return
         path = _hop(body, raw, number)
-        for old in current['next_hops']:
-            identity = ('kind', 'address', 'interface', 'next_hop_vrf')
-            if all(old[k] == path[k] for k in identity):
-                old['duplicate_path'] = path['duplicate_path'] = True
-                current['complete'] = False
-                note('Duplicate next-hop identity retained', number)
-                if any(old[k] != path[k] for k in ('administrative_distance', 'metric')):
-                    old['conflicting_observation'] = path['conflicting_observation'] = True
-                    note('Conflicting distance/metric for next-hop identity', number)
-                break
+        identity = ('kind', 'address', 'interface', 'next_hop_vrf')
+        matches = [old for old in current['next_hops']
+                   if all(old[k] == path[k] for k in identity)]
+        if matches:
+            # A first-match comparison loses earlier equal duplicates when a
+            # later observation contradicts them. The path budget bounds this
+            # group scan to at most 63 retained observations.
+            conflict = any(old.get('conflicting_observation') or
+                           any(old[k] != path[k] for k in ('administrative_distance', 'metric'))
+                           for old in matches)
+            for member in (*matches, path):
+                member['duplicate_path'] = True
+                if conflict:
+                    member['conflicting_observation'] = True
+            current['complete'] = False
+            note('Duplicate next-hop identity retained', number)
+            if conflict:
+                note('Conflicting distance/metric for next-hop identity', number)
         current['next_hops'].append(path)
         if number != current['source_span']['start_line']:
             current['raw_lines'].append(raw)
