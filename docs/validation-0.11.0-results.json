@@ -1,0 +1,376 @@
+{
+  "schema": "atlas-v0110-public-validation-v1",
+  "date": "2026-12-11",
+  "release": "0.11.0",
+  "baseline_sha": "5dea282e4fdf223d240ee32de3e943f522887d50",
+  "tested_sha": null,
+  "final_sha": null,
+  "package_identity": {
+    "files": [
+      {
+        "bytes": 96,
+        "path": "atlas_collector/__init__.py",
+        "sha256": "5084177fc8f4dfbb82cb58aecb14d5e8895aa0f8a648a87185415eff8e75ccbb"
+      },
+      {
+        "bytes": 47,
+        "path": "atlas_collector/__main__.py",
+        "sha256": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4"
+      },
+      {
+        "bytes": 11639,
+        "path": "atlas_collector/build_identity.py",
+        "sha256": "4feb4568968cf6594da042a1f0694e57fd2c79bdbf3170502c055bed71bb3fd3"
+      },
+      {
+        "bytes": 11991,
+        "path": "atlas_collector/cdp.py",
+        "sha256": "c5a7ea925b5f1433ed3e272d7c30314b675a07fafd5db307db2e16cb28975c5f"
+      },
+      {
+        "bytes": 7875,
+        "path": "atlas_collector/cli.py",
+        "sha256": "50e8680595178825a57a7e37d4c56b6d27b83b2931811590d6578b36e414b071"
+      },
+      {
+        "bytes": 5871,
+        "path": "atlas_collector/config.py",
+        "sha256": "797ebb7f81b91b03b918da6f8291619ff5429ce541957a0f6dfeda39df94440f"
+      },
+      {
+        "bytes": 5471,
+        "path": "atlas_collector/contracts.py",
+        "sha256": "317185672dd0a431ea1dc724b2d93d894644504c89b905c377290cb50abbda38"
+      },
+      {
+        "bytes": 9311,
+        "path": "atlas_collector/demo.py",
+        "sha256": "444c0ddd59c8e2893337e95fa0bb84b9f3a5068c18c23e447c984056f7c48a01"
+      },
+      {
+        "bytes": 3349,
+        "path": "atlas_collector/demo_xr.py",
+        "sha256": "a7fd672575806bfd4b1fb66f9937a167c82620bd9b4a770972f46eb398f7c2e4"
+      },
+      {
+        "bytes": 23623,
+        "path": "atlas_collector/engine.py",
+        "sha256": "76352825022e2cb9f27339630dc62a6a4bdcef797f70410fd23556dc763579b7"
+      },
+      {
+        "bytes": 11329,
+        "path": "atlas_collector/evidence.py",
+        "sha256": "eff5374ec2268608ef651f72092ef45c0d31dd1f18c15d27461b6c35ab66b75c"
+      },
+      {
+        "bytes": 14043,
+        "path": "atlas_collector/explain.py",
+        "sha256": "bb606a378e4ef9d4b6514300ee32783aa499d20a5b7fce431cb3f266032c6e14"
+      },
+      {
+        "bytes": 16321,
+        "path": "atlas_collector/finalization.py",
+        "sha256": "15bac02a176b74e3b4cec099dc01d32dabd2e3ddcd86b87313d8b93b5bce4494"
+      },
+      {
+        "bytes": 7696,
+        "path": "atlas_collector/identity_refinement.py",
+        "sha256": "1fcebdc1afa5d23a62621a6584e45088664c7da1adaaadcc3918d47a3b61a2fc"
+      },
+      {
+        "bytes": 91335,
+        "path": "atlas_collector/inspector.py",
+        "sha256": "af99fc032d079991c930a4a402d7c699eddc32e5086f85accbdf3d0a360d9121"
+      },
+      {
+        "bytes": 16211,
+        "path": "atlas_collector/interface_model.py",
+        "sha256": "247b296c2c2877e3123a214b58389b2fba51c2eb65d0536646f7a61b5ec9eb34"
+      },
+      {
+        "bytes": 9541,
+        "path": "atlas_collector/interfaces.py",
+        "sha256": "a584b784a9c3aca72097b27f205a01012fc7ec11ef9b0c0dcba49e9217b7debd"
+      },
+      {
+        "bytes": 9676,
+        "path": "atlas_collector/inventory.py",
+        "sha256": "8e6f9c6fd5d5f2cb153abc11754bd6a26ff1c6e154c8c90b2900560caa5f604e"
+      },
+      {
+        "bytes": 12604,
+        "path": "atlas_collector/ip_interfaces.py",
+        "sha256": "0311eba5951f6da72e3bd6a1af166575bcddad340f7f6018c7b7a66dbac1d44f"
+      },
+      {
+        "bytes": 15140,
+        "path": "atlas_collector/local_addresses.py",
+        "sha256": "bc2c21cdae7c13e49342e43723a6242ab1f24912c12370b20922e7c20edf979e"
+      },
+      {
+        "bytes": 1914,
+        "path": "atlas_collector/models.py",
+        "sha256": "46f26c0e3ce8e76088d512c305b4780259ddcfeb13e072b996cd0f6302505db3"
+      },
+      {
+        "bytes": 8759,
+        "path": "atlas_collector/parsers.py",
+        "sha256": "5b5a9eeaa7d02c96049b96fab1d806ec798da2cd19b17ed6b1eda34fb36ae9a3"
+      },
+      {
+        "bytes": 2688,
+        "path": "atlas_collector/preparation.py",
+        "sha256": "5b927ddef1b088d3da2a210331a4345fe04c65fd474dc23df1d04d8d0a24d879"
+      },
+      {
+        "bytes": 11664,
+        "path": "atlas_collector/profiles.py",
+        "sha256": "58719b7e0ec9306b25aac1376d2c690ebe92b0486e5e2a1a6eba44f2fe5cbe50"
+      },
+      {
+        "bytes": 12784,
+        "path": "atlas_collector/provenance.py",
+        "sha256": "e7c6e315866aad46f50c789cd74440503ac741e77b5ffc81609e786f30480a98"
+      },
+      {
+        "bytes": 23075,
+        "path": "atlas_collector/routes.py",
+        "sha256": "afeca80ce899b7937b559cd8bf0f37103cc84f5690d7a43642dcf1d0f396143e"
+      },
+      {
+        "bytes": 2819,
+        "path": "atlas_collector/scope.py",
+        "sha256": "462cf0c1a325d3e772a4d2588c5ce7e480a78cb056c1e34e2446cbe86e0e13ec"
+      },
+      {
+        "bytes": 13073,
+        "path": "atlas_collector/state.py",
+        "sha256": "6fecfc5d68b78ab10b0c023568157f5319e36a63ab780e7effafc7856838a0ec"
+      },
+      {
+        "bytes": 17387,
+        "path": "atlas_collector/switchport.py",
+        "sha256": "fab3d22f652ec2457bae0f6f61278f6df8485d84190712759516f7206c2bb52f"
+      },
+      {
+        "bytes": 14249,
+        "path": "atlas_collector/terminal.py",
+        "sha256": "a6bd3101de826e08eb35560d041da347db3107c64e87016e1a1642b56c305215"
+      },
+      {
+        "bytes": 23007,
+        "path": "atlas_collector/topology.py",
+        "sha256": "c106d9983ce1528b0b062fcb61c848c1d777038178ae3568444071515433f99a"
+      },
+      {
+        "bytes": 10181,
+        "path": "atlas_collector/transport.py",
+        "sha256": "b937b7f92858e04cd206c82293be371e662955b3e9166322381ae222a0526c8c"
+      },
+      {
+        "bytes": 11296,
+        "path": "atlas_collector/vlans.py",
+        "sha256": "a6be3874e4077eac5660a3117e1614be357e94d5830254f8de3675e6264aec78"
+      },
+      {
+        "bytes": 6938,
+        "path": "atlas_collector/vrf_routes.py",
+        "sha256": "b33297d2bbc2ba9d946c2616b027072589bcc9d6b38a3158519e2bd9e5c12ca5"
+      },
+      {
+        "bytes": 18026,
+        "path": "atlas_collector/vrfs.py",
+        "sha256": "5fd3c2f35f435f26a4a62ed48b7693fa345193999786b14d753f106bf2fe7bcf"
+      },
+      {
+        "bytes": 15686,
+        "path": "atlas_collector/xr_interfaces.py",
+        "sha256": "5be941da72db4ff4fcab35980756d8548800563990686c38dea5a31d8d2c19a5"
+      },
+      {
+        "bytes": 20902,
+        "path": "atlas_collector/xr_neighbors.py",
+        "sha256": "34637ab74124acbc816cc572a081bff10122e8cbb77df75ae59ec498ef90971f"
+      },
+      {
+        "bytes": 4465,
+        "path": "atlas_collector/xr_support.py",
+        "sha256": "c10845757a4c463d7b331395f07740a813b2bbca40182be5e489413fa283c100"
+      }
+    ],
+    "scheme": "atlas-package-files-sha256-v1",
+    "scope": "Regular files under atlas_collector, excluding __pycache__ and .pyc/.pyo; exact file bytes and relative paths. Not runtime/dependency attestation.",
+    "sha256": "bba44445536f2721770a21eb7b49a0b5eb05a24ad4abd2745bc732e512465309"
+  },
+  "local": {
+    "passed": true,
+    "tests_run": 859,
+    "skip_count": 0,
+    "ssh_method_count": 10,
+    "duration_seconds": 78.131,
+    "reported_test_seconds": 77.501,
+    "dependencies": {
+      "asyncssh": "2.24.2",
+      "cryptography": "51.0.1"
+    },
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "inputs_unchanged": true,
+    "log": {
+      "path": "rea-v110/qualification/full-unittest.log",
+      "bytes": 161403,
+      "sha256": "be3a7adb88279e13970438de891352fb3a98e9f3b2bf99d5ee7582271aad0e28"
+    },
+    "receipt_correction": {
+      "field": "ssh_method_lines/ssh_method_count",
+      "reason": "The wrapper initially matched an incorrect XR class and omitted the transport class. Recounted all three explicitly AsyncSSH-gated classes from the same retained full log; no tests were rerun for this receipt correction.",
+      "original_count": 3,
+      "intermediate_count": 4
+    }
+  },
+  "new_tests": {
+    "parser": 21,
+    "model": 26,
+    "delivery": 7,
+    "total": 54
+  },
+  "hosted": {
+    "status": "pending_publication",
+    "expected_matrix": {
+      "os": [
+        "ubuntu-latest",
+        "windows-latest"
+      ],
+      "python": [
+        "3.11",
+        "3.12",
+        "3.13"
+      ]
+    },
+    "expected_tests_per_job": 859,
+    "expected_optional_ssh_methods_per_job": 10,
+    "allowed_windows_skip": "test_no_overwrite_race_in_non_link_atomic_fallback: models POSIX rename replacement semantics"
+  },
+  "source_audit": {
+    "passed": true,
+    "counts": {
+      "fresh_distinct_sources": 29,
+      "fresh_distinct_source_bytes": 299709,
+      "reused_distinct_sources": 7,
+      "reused_distinct_source_bytes": 125471,
+      "source_memberships": 36,
+      "anchor_instances": 111,
+      "distinct_byte_ranges": 102,
+      "claims": 54,
+      "anchored_claims": 49,
+      "exact_item_views": 16
+    },
+    "tracks": {
+      "completion": {
+        "claims": 28,
+        "anchored_claims": 26,
+        "unanchored_claims": 2,
+        "anchors": 42,
+        "source_memberships": 14
+      },
+      "l3-identity": {
+        "claims": 26,
+        "anchored_claims": 23,
+        "unanchored_claims": 3,
+        "anchors": 69,
+        "source_memberships": 22
+      }
+    },
+    "vendor_code_executed": false
+  },
+  "demos": [
+    {
+      "platform": "iosxe",
+      "passed": true,
+      "capture_count": 33,
+      "local_address_features": [
+        {
+          "status": "complete",
+          "counts": {
+            "addresses": 4,
+            "ambiguous_candidates": 0,
+            "interfaces": 5,
+            "primary": 3,
+            "secondary": 1,
+            "unknown_context": 2,
+            "unnumbered": 1
+          }
+        },
+        {
+          "status": "complete",
+          "counts": {
+            "addresses": 4,
+            "ambiguous_candidates": 0,
+            "interfaces": 5,
+            "primary": 3,
+            "secondary": 1,
+            "unknown_context": 2,
+            "unnumbered": 1
+          }
+        }
+      ],
+      "topology_counts": {
+        "conflicting_rows": 0,
+        "devices": 3,
+        "diagnostic_count": 1,
+        "eligible_devices": 2,
+        "input_interface_rows": 6,
+        "input_neighbor_rows": 4,
+        "links": 1,
+        "neighbor_rows": 4,
+        "one_sided_links": 0,
+        "reciprocal_links": 1,
+        "resolved_rows": 4,
+        "unresolved_rows": 0
+      },
+      "example": {
+        "path": "examples/demo-inspector.html",
+        "bytes": 258677,
+        "sha256": "cf2ce7d32e65bb944c8a238775c05ff0cc6c589b0d7b8007afe2a5560540f8fe"
+      },
+      "network_connections_opened": 0
+    },
+    {
+      "platform": "iosxr",
+      "passed": true,
+      "capture_count": 13,
+      "local_address_features": [],
+      "topology_counts": {
+        "conflicting_rows": 0,
+        "devices": 3,
+        "diagnostic_count": 1,
+        "eligible_devices": 2,
+        "input_interface_rows": 6,
+        "input_neighbor_rows": 4,
+        "links": 1,
+        "neighbor_rows": 4,
+        "one_sided_links": 0,
+        "reciprocal_links": 1,
+        "resolved_rows": 4,
+        "unresolved_rows": 0
+      },
+      "example": {
+        "path": "examples/demo-xr-inspector.html",
+        "bytes": 148442,
+        "sha256": "48422026625551e6c940020366961c92a70f6c6d349bf7529f9213d1f9b24c9d"
+      },
+      "network_connections_opened": 0
+    }
+  ],
+  "legacy": {
+    "snapshots": 2,
+    "unchanged_files": 108,
+    "capture_references": 44,
+    "invented_features": false
+  },
+  "limits": [
+    "Synthetic/emulator qualification, not device hardware qualification.",
+    "No complete proprietary-engine or 8.2.6 runtime equivalence claim.",
+    "No browser visual certification of the locally generated inspector; helper and JavaScript syntax tests passed.",
+    "Raw captures are decrypted SSH channel bytes, and manifests are unsigned."
+  ]
+}
