@@ -12,7 +12,20 @@ The machine-readable [validation receipt](validation-0.6.0-results.json) records
 
 ## Hosted matrix
 
-The corrected build is awaiting a fresh six-job Ubuntu/Windows Python 3.11–3.13 matrix. The initial [run 48678178653](https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48678178653) at commit `80d907b7ed87128e728b54c0ba0542c2f5479b0c` passed its three Ubuntu jobs but failed all three Windows jobs. Each Windows job ran 502 tests with five failures, ten errors and one POSIX-only skip. The path-separator repair described below is included in the current source. Initial failures and full logs remain retained; they are not reported as successful validation.
+The corrected [run 48679824999](https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48679824999) completed successfully at tested commit `1dd2bdca558fb255eb8ff861eb8153d9a2a3a687`. All six jobs passed. The package, tests, workflow, release guard, project configuration, pinned SSH dependencies and launcher match that tested commit; subsequent publication changes only validation documentation.
+
+| OS | Python | Run | Passed | Skipped | Test duration |
+|---|---|---:|---:|---:|---:|
+| ubuntu-latest | 3.11 | 503 | 503 | 0 | 23.169 s |
+| ubuntu-latest | 3.12 | 503 | 503 | 0 | 28.630 s |
+| ubuntu-latest | 3.13 | 503 | 503 | 0 | 22.845 s |
+| windows-latest | 3.11 | 503 | 502 | 1 | 117.039 s |
+| windows-latest | 3.12 | 503 | 502 | 1 | 133.491 s |
+| windows-latest | 3.13 | 503 | 502 | 1 | 103.105 s |
+
+All six jobs reported zero failures and errors. Every SSH test executed. The one Windows skip is `test_no_overwrite_race_in_non_link_atomic_fallback`, whose exact reason is `models POSIX rename replacement semantics`. Each job independently checked 91 intended Git files with zero release-guard findings. Run/head identity, job identity, complete decoded log bytes, test summaries and guard results were verified against retained GitHub metadata. The machine-readable receipt includes each job URL, duration and log SHA-256.
+
+The initial [run 48678178653](https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48678178653) at commit `80d907b7ed87128e728b54c0ba0542c2f5479b0c` passed its three Ubuntu jobs but failed all three Windows jobs. Each Windows job ran 502 tests with five failures, ten errors and one POSIX-only skip. Those results remain retained. The corrected matrix above verifies the subsequent path-separator repair and added regression.
 
 ## Independent review
 
@@ -36,7 +49,7 @@ The final 19-journey replay ran on the final package identity and passed in 4.46
 4. The first whole-suite run exposed two legacy tests that assumed the last command was a consumer and that device facts had no planning stage. The tests now select their target by key and assert the new disabled planning record. Collection behavior did not need a change for these failures.
 5. A final wording review narrowed the unclassified-text fence description. Recognized malformed legend/gateway/subnet forms retain their diagnostic behavior; they are not all unconditional scope fences. This changed documentation only.
 
-6. The first hosted matrix exposed Windows path separators in inventory-source validation. A native `Path` string was compared with a persisted POSIX path. The repair interprets the stored path as `PurePosixPath` and compares POSIX representations on both sides. The added real evidence-assembly regression and 15 independent path-model cases accept a valid attempt and continue to reject a different lease. The corrected hosted matrix is still required; path models alone are not a Windows runtime result.
+6. The first hosted matrix exposed Windows path separators in inventory-source validation. A native `Path` string was compared with a persisted POSIX path. The repair interprets the stored path as `PurePosixPath` and compares POSIX representations on both sides. The added real evidence-assembly regression and 15 independent path-model cases accept a valid attempt and continue to reject a different lease. The corrected hosted matrix above confirms the repaired path on Windows Python 3.11, 3.12 and 3.13; the path-model checks remain separately identified.
 
 The retained review also records one corrected reviewer expectation about interface canonicalization and one corrected isolated test fixture. Neither is counted as a product defect.
 
