@@ -47,7 +47,20 @@ An earlier new-feature integration test also exposed `seal_state_projection_mism
 
 ## Hosted matrix
 
-The new v0.10 hosted matrix is **pending publication and execution** at this candidate. Local success is not presented as hosted success. The existing workflow runs Ubuntu and Windows on Python 3.11, 3.12 and 3.13 with SSH dependencies installed. This section and the result receipt will record the actual tested commit, run and logs after that matrix finishes.
+[All six hosted jobs](https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48710913036) passed at exact commit **`dc6788494a5c45dd6f67919970c8aaae8910022c`**. The saved run, job metadata and full decoded logs were independently checked against the six required OS/Python combinations, exact checkout, test totals, named skip policy and publication guard.
+
+| Runner | Python runtime | Methods | Passed | Skipped | Test duration |
+|---|---|---:|---:|---:|---:|
+| ubuntu-latest | 3.11.18 | 805 | 805 | 0 | 44.775 s |
+| ubuntu-latest | 3.12.16 | 805 | 805 | 0 | 62.720 s |
+| ubuntu-latest | 3.13.18 | 805 | 805 | 0 | 49.115 s |
+| windows-latest | 3.11.9 | 805 | 804 | 1 | 336.427 s |
+| windows-latest | 3.12.10 | 805 | 804 | 1 | 372.655 s |
+| windows-latest | 3.13.17 | 805 | 804 | 1 | 522.077 s |
+
+Every job executed all **ten AsyncSSH-gated methods** and passed the publication guard: **159 intended Git files, zero findings**. Windows skips only `test_no_overwrite_race_in_non_link_atomic_fallback`, which models POSIX rename replacement semantics. No SSH method was skipped. Exact job IDs, durations, runtime versions, step results, named skip details and decoded-log hashes are retained in [validation-0.10.0-results.json](validation-0.10.0-results.json).
+
+The final release documentation records these observed results after the tested candidate. Package, tests, workflows, tools, examples, packaging and launchers must remain byte-identical to that tested tree; the final checkout is verified against this boundary before packaging. A later metadata commit is not represented as a separately executed test tree.
 
 ## Source-review qualification and limits
 
