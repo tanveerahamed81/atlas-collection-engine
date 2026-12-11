@@ -86,6 +86,9 @@ def main(argv=None):
     commands.add_parser('capabilities', help='Show exact implemented and unqualified platform boundaries')
     verify = commands.add_parser('verify', help='Check artifact hashes against the frozen manifest')
     verify.add_argument('--output', type=Path, required=True)
+    explain = commands.add_parser('explain', help='Verify a saved snapshot and explain recorded command/model decisions; no network')
+    explain.add_argument('--output', type=Path, required=True)
+    explain.add_argument('--address', help='Select one literal device address from the saved snapshot')
     inspect = commands.add_parser('inspect', help='Open the saved offline inspector on loopback')
     inspect.add_argument('--output', type=Path, required=True)
     inspect.add_argument('--port', type=int, default=8765)
@@ -130,6 +133,10 @@ def main(argv=None):
             result = EvidenceStore(args.output).verify()
             print(json.dumps(result, indent=2))
             return 0 if result['ok'] else 1
+        if args.command == 'explain':
+            from .explain import explain_snapshot
+            print(json.dumps(explain_snapshot(args.output, address=args.address), indent=2))
+            return 0
         if args.command == 'inspect':
             if not 0 <= args.port <= 65535:
                 raise CollectionError('invalid_port')

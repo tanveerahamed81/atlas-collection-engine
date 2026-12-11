@@ -10,6 +10,8 @@ import os
 import tempfile
 from pathlib import Path
 
+from .explain import compact_derivations
+
 MAX_REPORT_BYTES = 32 * 1024 * 1024
 
 
@@ -50,6 +52,7 @@ def compact_report(report: dict) -> dict:
         "events_total": len(events), "events_shown": min(len(events), 5000),
         "fact_tables_trimmed": 0, "fact_rows_omitted": 0,
         "planning_lists_trimmed": 0, "planning_entries_omitted": 0,
+        "derived_lists_trimmed": 0, "derived_rows_omitted": 0, "derived_features_omitted": 0,
         "inline_attempts_omitted": 0, "inline_payload_bytes_omitted": 0,
         "full_evidence": "The complete report.json and artifact files retain the original evidence.",
     }
@@ -79,6 +82,16 @@ def compact_report(report: dict) -> dict:
             continue
         device = dict(original)
         result["devices"].append(device)
+        if "derivations" in original:
+            derived = compact_derivations(original["derivations"])
+            device["derivations"] = derived
+            limits["derived_features_omitted"] += derived.get("preview_features_omitted", 0)
+            for feature in derived["features"]:
+                for key in ("rows", "candidates"):
+                    omitted = feature.get("preview_" + key + "_omitted", 0)
+                    if omitted:
+                        limits["derived_lists_trimmed"] += 1
+                        limits["derived_rows_omitted"] += omitted
         facts = original.get("facts")
         if isinstance(facts, dict):
             device["facts"] = dict(facts)
@@ -144,7 +157,7 @@ def compact_report(report: dict) -> dict:
             limits["inline_payload_bytes_omitted"] += weight
             if total <= budget:
                 break
-    limits["active"] = bool(len(devices) > 512 or len(events) > 5000 or limits["fact_tables_trimmed"] or limits["planning_lists_trimmed"] or limits["inline_attempts_omitted"])
+    limits["active"] = bool(len(devices) > 512 or len(events) > 5000 or limits["fact_tables_trimmed"] or limits["planning_lists_trimmed"] or limits["derived_lists_trimmed"] or limits["derived_features_omitted"] or limits["inline_attempts_omitted"])
     if serialized_bytes(result) > MAX_REPORT_BYTES:
         raise ValueError("report exceeds inspector limit after preview compaction; full report remains available")
     return result
@@ -270,7 +283,7 @@ _PAGE = r'''<!doctype html>
  const size = value => { const n=number(value); return n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(1)+' MB'; };
  const previewLimit = 180000;
  let selected=devices.length?0:-1,commandSelected=0,attemptSelected=-1,displayMode='decoded',filter='all',route='collection';
- let currentRaw=null,currentCommand='';
+ let currentRaw=null,currentCommand='',sourceFocus=null;
  const announce = text => {$('status-message').textContent=text;};
  $('snapshot-status').append(badge(snapshot.status));
  $('snapshot-id').textContent=str(snapshot.id||'Snapshot identifier not recorded');
@@ -286,6 +299,8 @@ _PAGE = r'''<!doctype html>
  if(number(limits.events_total)>number(limits.events_shown))limitMessages.push('Showing '+limits.events_shown+' of '+limits.events_total+' events.');
  if(number(limits.fact_rows_omitted))limitMessages.push(limits.fact_rows_omitted+' fact rows omitted from '+limits.fact_tables_trimmed+' tables (100 rows per table).');
  if(number(limits.planning_entries_omitted))limitMessages.push(limits.planning_entries_omitted+' candidate entries omitted across '+limits.planning_lists_trimmed+' planning-list copies (100 entries per list).');
+ if(number(limits.derived_rows_omitted))limitMessages.push(limits.derived_rows_omitted+' derived rows or candidates omitted across '+limits.derived_lists_trimmed+' lists (100 entries per list).');
+ if(number(limits.derived_features_omitted))limitMessages.push(limits.derived_features_omitted+' derived features omitted (8 features per device).');
  if(number(limits.inline_attempts_omitted))limitMessages.push('Inline output omitted from '+limits.inline_attempts_omitted+' attempts to keep this page within its size limit.');
  if(number(data.omitted_inline_bytes))limitMessages.push('Some raw/text payloads were omitted by the report export budget.');
  if(limitMessages.length){$('preview-limits').classList.remove('hidden');$('preview-limits').textContent='Bounded preview. '+limitMessages.join(' ')+' Metrics describe the displayed device subset. The complete report.json and artifact files retain the original evidence.';}
@@ -307,7 +322,7 @@ _PAGE = r'''<!doctype html>
   const q=$('device-search').value.toLowerCase().trim(); let shown=0;
   devices.forEach((value,i)=>{const d=object(value),f=object(d.fingerprint); const hay=[d.address,f.vendor,f.os,f.version,f.model,d.state].map(str).join(' ').toLowerCase();
    if(q&&!hay.includes(q))return; if(filter==='attention'&&!attention(d))return;if(filter==='complete'&&!good.has(stateOf(d)))return;
-   shown++;const b=button('device-row','',()=>{selected=i;commandSelected=0;attemptSelected=-1;listDevices();showDevice();announce('Selected device '+str(d.address));});b.setAttribute('aria-pressed',String(selected===i));b.setAttribute('aria-label',str(d.address)+' — '+stateOf(d));
+   shown++;const b=button('device-row','',()=>{selected=i;commandSelected=0;attemptSelected=-1;sourceFocus=null;listDevices();showDevice();announce('Selected device '+str(d.address));});b.setAttribute('aria-pressed',String(selected===i));b.setAttribute('aria-label',str(d.address)+' — '+stateOf(d));
    const first=el('div','device-first');first.append(el('span','device-address',d.address||'Address unavailable'),badge(stateOf(d)));b.append(first,el('div','device-sub',[f.vendor,f.os].filter(Boolean).join(' · ')||'Identity not established'));list.append(b);
   });
   $('device-count').textContent=shown+' / '+devices.length;
@@ -340,9 +355,46 @@ _PAGE = r'''<!doctype html>
  function boundRouteCells(value,context){const cells=routeCells(value);if(!sameRouteContext(value,context))cells[0]='Context does not match this command';return cells;}
  function inventoryAttempt(value,source){const d=object(value),s=object(source);if(s.command_key!=='vrfs'||!Number.isInteger(s.attempt_index)||s.attempt_index<0)return null;const commands=asArray(d.commands),commandIndex=commands.findIndex(c=>object(c).key===s.command_key);if(commandIndex<0)return null;const a=object(asArray(object(commands[commandIndex]).attempts)[s.attempt_index]);if(a.key!=='vrfs'||a.ordinal!==s.attempt_index||a.command!==s.command||a.raw_path!==s.raw_path||a.sha256!==s.sha256||a.snapshot_id!==s.snapshot_id||a.address!==s.address||a.attempt!==s.device_attempt)return null;return {commandIndex,attemptIndex:s.attempt_index};}
  function planningCells(value){const r=object(value);return [observedScalar(r.name),observedScalar(r.status),observedScalar(r.reason),observedScalar(object(r.context).command),observedLines(r.source_span)];}
+ function derivedAttempt(value,source){
+  const d=object(value),s=object(source),commands=asArray(d.commands);
+  if(typeof s.command_key!=='string'||!/^[a-z][a-z0-9_-]{0,40}$/.test(s.command_key)||!Number.isInteger(s.attempt_index)||s.attempt_index<0||s.attempt_index>7||!Number.isInteger(s.device_attempt)||s.device_attempt<1||s.device_attempt>5||!Number.isInteger(s.bytes)||s.bytes<0||typeof s.sha256!=='string'||!/^[0-9a-f]{64}$/.test(s.sha256)||typeof s.snapshot_id!=='string'||!/^[0-9a-f]{32}$/.test(s.snapshot_id)||typeof s.raw_path!=='string'||!s.raw_path||typeof s.command!=='string'||!s.command)return null;
+  if(d.snapshot_id!==s.snapshot_id||d.address!==s.address||d.attempt!==s.device_attempt)return null;
+  const matches=commands.map((c,i)=>[object(c),i]).filter(([c])=>c.key===s.command_key);if(matches.length!==1)return null;
+  const [c,commandIndex]=matches[0],a=object(asArray(c.attempts)[s.attempt_index]);
+  if(!['success','partial_parse'].includes(c.status)||a.status!=='success'||a.key!==s.command_key||a.ordinal!==s.attempt_index||a.command!==s.command||a.raw_path!==s.raw_path||a.sha256!==s.sha256||a.bytes!==s.bytes||a.snapshot_id!==s.snapshot_id||a.address!==s.address||a.attempt!==s.device_attempt||(a.requested_command!==undefined&&a.requested_command!==s.command))return null;
+  return {commandIndex,attemptIndex:s.attempt_index};
+ }
+ function decodedSourceLines(text,rule){
+  if(typeof text!=='string'||text.length>16000000||!['lf','splitlines'].includes(rule))return null;
+  const lines=[],pattern=rule==='lf'?/\n/g:/\r\n|[\n\r\v\f\x1c-\x1e\x85\u2028\u2029]/g;let last=0,match;
+  while((match=pattern.exec(text))!==null){lines.push(text.slice(last,match.index));last=pattern.lastIndex;if(lines.length>50000)return null;}
+  if(rule==='lf'||last<text.length)lines.push(text.slice(last));return lines.length<=50000?lines:null;
+ }
+ function derivedExcerpt(attempt,source){
+  const a=object(attempt),s=object(source),span=object(s.source_span);if(s.line_basis!=='decoded_command_body'||!Number.isInteger(span.start_line)||!Number.isInteger(span.end_line)||span.start_line<1||span.end_line<span.start_line||a.inline_omitted||a.ui_payload_omitted)return null;
+  const lines=decodedSourceLines(a.text,s.line_rule);if(!lines||span.end_line>lines.length)return null;
+  const shownEnd=Math.min(span.end_line,span.start_line+19),full=lines.slice(span.start_line-1,shownEnd).map((line,i)=>str(span.start_line+i)+'  '+line).join('\n');
+  return {text:full.slice(0,20000),start:span.start_line,end:span.end_line,shownEnd,omittedLines:span.end_line-shownEnd,charactersOmitted:full.length>20000};
+ }
+ function derivedInterfaceCells(value){const r=object(value),base=object(r.interface_observation),enrichment=object(r.switchport),sw=object(enrichment.observation);return [observedScalar(r.interface),observedScalar(r.status),'Operational: '+observedScalar(base.oper_state)+' · Protocol: '+observedScalar(base.protocol_state)+' · Admin: '+observedScalar(base.admin_state),observedScalar(enrichment.state)+' · '+observedScalar(enrichment.reason),observedScalar(sw.operational_mode),'Access: '+observedVlan(sw.access_vlan)+' · Native: '+observedVlan(sw.native_vlan)+' · Voice: '+observedVlan(sw.voice_vlan),allowedVlans(sw.trunk_allowed_vlans),asArray(r.diagnostics).length?r.diagnostics.map(str).join(' · '):'No recorded row diagnostic'];}
+ function dependencyCells(value){const d=object(value);return [observedScalar(d.requirement),observedScalar(d.key),observedScalar(d.state)+' · '+observedScalar(d.reason),'Command: '+observedScalar(d.command_status),observedScalar(d.row_count)+(d.recognized_empty===true?' · recognized empty':'')];}
  // End observation display helpers.
  const observationFilters=new Map();
- function showSource(index,attempt,title){commandSelected=index;attemptSelected=attempt;showDevice();$('command-evidence').scrollIntoView({block:'nearest'});announce(title);}
+ function showSource(index,attempt,title,source=null){commandSelected=index;attemptSelected=attempt;sourceFocus=source;showDevice();$('command-evidence').scrollIntoView({block:'nearest'});announce(title);}
+ function derivedSourceButton(host,d,source,label){const s=object(source),target=derivedAttempt(d,s);if(!target){host.append(el('span','small-note',label+': matching capture unavailable. '));return;}const span=object(s.source_span),suffix=Number.isInteger(span.start_line)?' · lines '+observedLines(span):'';host.append(button('filter',label+suffix,()=>showSource(target.commandIndex,target.attemptIndex,'Showing the exact '+label+' capture',s)));}
+ function derivedTable(host,headers,rows,cells,sourceRenderer){const scroll=el('div','observation-scroll');scroll.tabIndex=0;scroll.setAttribute('aria-label',headers.join(', ')+'; scroll horizontally for more columns');const table=el('table','observation-table'),head=el('tr'),thead=el('thead'),body=el('tbody');for(const name of headers){const th=el('th','',name);th.scope='col';head.append(th);}thead.append(head);for(const value of rows){const row=el('tr');for(const valueCell of cells(value)){const td=el('td','',valueCell);td.style.whiteSpace='pre-line';row.append(td);}if(sourceRenderer){const td=el('td');sourceRenderer(td,object(value));row.append(td);}body.append(row);}table.append(thead,body);scroll.append(table);host.append(scroll);}
+ function renderDerivations(host,d){
+  const model=object(d.derivations),features=asArray(model.features).filter(f=>object(f).status!=='not_applicable');
+  if(!features.length){if(!Object.keys(model).length)host.append(el('p','observation-note','Derived models were not recorded for this saved device result.'));return;}
+  for(const value of features){const f=object(value),isInterface=f.key==='interface_model',isIdentity=f.key==='identity_refinement';if(!isInterface&&!isIdentity)continue;const panel=el('section','panel'),head=el('div','panel-head'),title=el('div');const label=isInterface?'Derived interface model':'XR identity refinement';panel.setAttribute('aria-label',label);title.append(el('h2','',label),el('p','panel-caption','Derived from attributed observations after collection. No additional device commands.'));head.append(title,badge(f.status));panel.append(head);
+   panel.append(el('p','observation-note',isInterface?'Names must match exactly and uniquely. Missing or failed optional input remains visible. No administrative-up, VLAN-membership, health or forwarding inference.':'The admitted banner identity stays unchanged. An effective model is an inventory-based observation; it does not establish hardware qualification.'));
+   if(asArray(f.dependencies).length)derivedTable(panel,['Requirement','Input','Evidence state','Collection outcome','Rows','Source'],f.dependencies,dependencyCells,(cell,dep)=>{if(dep.capture)derivedSourceButton(cell,d,dep.capture,'View '+str(dep.key));else cell.append(el('span','','No accepted capture'));});
+   if(isInterface){const rows=asArray(f.rows);if(rows.length)derivedTable(panel,['Interface','Result','Observed states','Switchport evidence','Mode','VLAN observations','Allowed VLANs','Row diagnostics','Source captures'],rows,derivedInterfaceCells,(cell,row)=>{const sources=object(row.sources);derivedSourceButton(cell,d,sources.interfaces,'Interfaces');if(sources.switchport)derivedSourceButton(cell,d,sources.switchport,'Switchport');const candidates=asArray(object(row.switchport).candidate_sources);for(const source of candidates.slice(0,4))derivedSourceButton(cell,d,source,'Ambiguous candidate');if(candidates.length>4||object(row.switchport).candidate_sources_omitted)cell.append(el('p','small-note','Additional ambiguous source references remain in report.json.'));});else panel.append(el('div','empty','No attributed interface model rows. Review the dependency state.'));panel.append(el('p','observation-note','Model reason: '+observedScalar(f.reason)+'. Recorded diagnostics: '+str(f.diagnostic_count??0)+'.'));}
+   else{const content=el('div','identity'),grid=el('div','identity-grid');grid.append(field('Banner model',observedScalar(f.base_model)),field('Effective model',observedScalar(f.effective_model)),field('Basis',observedScalar(f.basis)),field('Candidate count',str(f.candidate_count??0)));content.append(grid);if(asArray(f.reasons).length)content.append(el('p','small-note','Reasons: '+f.reasons.map(str).join(' · ')));panel.append(content);if(asArray(f.candidates).length)derivedTable(panel,['Inventory record','Observed PID','Source'],f.candidates,row=>[observedScalar(object(row).name),observedScalar(object(row).product_id)],(cell,row)=>derivedSourceButton(cell,d,row.source,'Inventory'));if(f.omitted_candidates)panel.append(el('p','observation-note',str(f.omitted_candidates)+' additional candidates were not retained in the model preview. The recorded policy checked all admitted input rows.'));}
+   for(const key of ['rows','candidates'])if(f['preview_'+key+'_omitted'])panel.append(el('p','observation-note','Showing '+asArray(f[key]).length+' of '+str(f['preview_'+key+'_total'])+' derived '+key+'. Read report.json for the full saved model.'));
+   host.append(panel);
+  }
+ }
  function appendInventorySource(host,d,source){const s=object(source);if(!Object.keys(s).length)return;const target=inventoryAttempt(d,s),note=el('div','small-note');note.append(el('span','','Inventory source: '+str(s.command)+' · attempt '+(Number.isInteger(s.attempt_index)?s.attempt_index+1:'unknown')+(s.start_line?' · lines '+s.start_line+'–'+s.end_line:'')+'. '));if(target)note.append(button('filter','View inventory source',()=>showSource(target.commandIndex,target.attemptIndex,'Showing the exact VRF inventory attempt')));else note.append(el('span','','Matching inventory attempt is unavailable in this preview.'));note.append(el('div','hash','Inventory SHA-256  '+str(s.sha256||'Not recorded')));host.append(note);}
  function renderVrfPlan(host,d,value){const p=object(value);host.append(el('h3','','Named-VRF collection plan'),el('p','small-note',vrfPlanExplanation(p)));const grid=el('div','identity-grid');grid.append(field('Policy',p.enabled===true?'Enabled':'Disabled'),field('Plan status',p.status),field('Inventory outcome',p.inventory_status),field('Command budget',p.max_vrf_routes));host.append(grid,el('p','small-note','Observed candidates: '+str(p.candidate_count??'unknown')+' · Planned: '+str(p.planned_count??'unknown')+' · Omitted: '+str(p.omitted_count??'unknown')+'. Reason: '+str(p.reason||'not recorded')+'.'));appendInventorySource(host,d,p.inventory_source);const rows=asArray(p.candidate_outcomes);if(rows.length){const scroll=el('div','observation-scroll');scroll.tabIndex=0;scroll.setAttribute('aria-label','VRF planning decisions');const table=el('table','observation-table'),thead=el('thead'),head=el('tr');for(const name of ['Inventory name','Decision','Reason','Requested command','Inventory lines','Outcome']){const cell=el('th','',name);cell.scope='col';head.append(cell);}thead.append(head);table.append(thead);const body=el('tbody');for(const value of rows){const r=object(value),tr=el('tr');for(const text of planningCells(r))tr.append(el('td','',text));const cell=el('td'),index=asArray(d.commands).findIndex(c=>object(c).key===r.command_key);if(index>=0)cell.append(button('filter','View '+str(object(d.commands[index]).status||'outcome'),()=>showSource(index,-1,'Showing planned VRF command outcome')));else cell.textContent=r.status==='planned'?'No execution record':'Not selected';tr.append(cell);body.append(tr);}table.append(body);scroll.append(table);host.append(scroll);}if(p.ui_candidates_omitted)host.append(el('p','preview-note','Showing '+rows.length+' of '+p.ui_candidates_total+' recorded planning decisions. Read report.json for the full list.'));if(p.unlisted_candidate_count)host.append(el('p','preview-note',str(p.unlisted_candidate_count)+' additional inventory candidates exceeded the planner record limit.'));}
  function observationTable(host,d,key,title,caption,headers,cells){
@@ -376,9 +428,10 @@ _PAGE = r'''<!doctype html>
   const cp=el('section','panel command-panel');cp.id='command-evidence';cp.setAttribute('aria-label','Command evidence');const ph=el('div','panel-head'),ht=el('div');ht.append(el('h2','','Command evidence'),el('p','panel-caption','Each fallback attempt keeps its own output and integrity hash.'));ph.append(ht,el('span','count-pill',cs.length+' stage records'));cp.append(ph);
   if(!cs.length){cp.append(el('div','empty','No command records. Review the device status and event trace.'));host.append(cp);}else{
    commandSelected=Math.min(commandSelected,cs.length-1);const cl=el('div','command-layout'),menu=el('div','command-list');menu.setAttribute('aria-label','Choose a command');
-   cs.forEach((v,i)=>{const c=object(v);const b=button('command-item','',()=>{commandSelected=i;attemptSelected=-1;showDevice();announce('Selected '+commandLabel(c));});b.setAttribute('aria-pressed',String(i===commandSelected));b.append(el('div','command-key',commandLabel(c)));const sub=el('div','command-count');sub.append(badge(c.status),el('span','',c.phase==='planning'?'Inventory decisions':asArray(c.attempts).length+' attempts'));b.append(sub);menu.append(b);});
+   cs.forEach((v,i)=>{const c=object(v);const b=button('command-item','',()=>{commandSelected=i;attemptSelected=-1;sourceFocus=null;showDevice();announce('Selected '+commandLabel(c));});b.setAttribute('aria-pressed',String(i===commandSelected));b.append(el('div','command-key',commandLabel(c)));const sub=el('div','command-count');sub.append(badge(c.status),el('span','',c.phase==='planning'?'Inventory decisions':asArray(c.attempts).length+' attempts'));b.append(sub);menu.append(b);});
    const detail=el('div','command-detail');cl.append(menu,detail);cp.append(cl);host.append(cp);showCommand(detail,object(cs[commandSelected]));
   }
+  renderDerivations(host,d);
   observationTable(host,d,'interfaces','Interface observations','Observed state and cumulative counters. Missing values stay unobserved; counters do not establish rates or link health.',['Interface','Observed states','Description','Hardware MAC','MTU · bytes','Bandwidth · Kbit/s','Counter observations','Record status','Output lines'],interfaceCells);
   observationTable(host,d,'inventory','Hardware inventory observations','Component labels and serials as observed. A component record does not replace the device identity.',['Component','Description','Product ID','Version ID','Serial number','Output lines'],hardwareCells);
   observationTable(host,d,'switchport','Switchport observations','Operational state, VLAN values, and allowed-list evidence. Configured mode is not inferred.',['Interface','Operational mode','Encapsulation','Access VLAN','Native VLAN','Voice VLAN','Trunk allowed VLANs','Conflicts','Output lines'],switchportCells);
@@ -402,11 +455,12 @@ _PAGE = r'''<!doctype html>
   if(attemptSelected<0||attemptSelected>=aa.length)attemptSelected=aa.length-1;
   const a=object(aa[attemptSelected]);currentRaw=rawBytes(a);currentCommand=str(a.command||c.key);
   const top=el('div','command-top');top.append(el('div','command-title',a.command||c.key||'Command not recorded'));
-  const select=el('select','attempt-select');select.setAttribute('aria-label','Choose command attempt');aa.forEach((value,i)=>{const v=object(value),o=el('option','','Attempt '+(i+1)+' · '+str(v.status||'unknown'));o.value=String(i);o.selected=i===attemptSelected;select.append(o);});select.addEventListener('change',()=>{attemptSelected=Number(select.value);showCommand(host,c);announce('Showing attempt '+(attemptSelected+1));});top.append(select);host.append(top);
+  const select=el('select','attempt-select');select.setAttribute('aria-label','Choose command attempt');aa.forEach((value,i)=>{const v=object(value),o=el('option','','Attempt '+(i+1)+' · '+str(v.status||'unknown'));o.value=String(i);o.selected=i===attemptSelected;select.append(o);});select.addEventListener('change',()=>{attemptSelected=Number(select.value);sourceFocus=null;showCommand(host,c);announce('Showing attempt '+(attemptSelected+1));});top.append(select);host.append(top);
   const meta=el('div','evidence-meta');meta.append(badge(a.status),el('span','',size(a.bytes)),el('span','',number(a.duration_ms).toFixed(1)+' ms'),el('span','',number(a.pages)+' paging continuations'));host.append(meta);
   if(a.requested_command&&a.requested_command!==a.command)host.append(el('div','attention-box bad','Requested command: '+str(a.requested_command)+'. Returned command metadata differs; these bytes were withheld from parsing.'));
   if(c.phase==='session_preparation'){const message=c.applied?'Paging setup was accepted. The bounded pager handler remains active.':c.continuation==='session_invalid'?'Paging setup could not complete. The session was stopped.':'Paging setup was not accepted. Collection continued with the bounded pager handler.';host.append(el('div','small-note','Session preparation: '+str(c.status||'unknown').replaceAll('_',' ')+'. '+message));}
   const pd=parseDiagnosticsForAttempt(c,attemptSelected);if(pd){const count=number(pd.unparsed_count);if(pd.recognized!==true||count){const box=el('div','attention-box');box.append(el('div','',pd.recognized===true?'Parser accepted observations with '+count+' diagnostic(s).':'Parser did not recognize an accepted result. '+count+' diagnostic(s) recorded.'));if(asArray(pd.unparsed_lines).length)box.append(el('pre','json-output',asArray(pd.unparsed_lines).map(str).join('\n')));host.append(box);}}
+  if(sourceFocus){const target=derivedAttempt(d,sourceFocus);if(target&&target.commandIndex===commandSelected&&target.attemptIndex===attemptSelected){const excerpt=derivedExcerpt(a,sourceFocus),box=el('div','provenance');const content=el('div');content.append(el('strong','','Selected model source'));if(excerpt){content.append(el('p','','Decoded body lines '+excerpt.start+'–'+excerpt.end+'. These are text lines, not raw byte offsets.'),el('pre','json-output',excerpt.text));if(excerpt.omittedLines||excerpt.charactersOmitted)content.append(el('p','preview-note','Excerpt bounded to 20 lines and 20,000 characters. Full decoded output remains below.'));}else content.append(el('p','','This reference selects the exact recorded capture. A row excerpt is unavailable in this preview.'));box.append(content);host.append(box);}}
   const toolbar=el('div','code-toolbar'),tabs=el('div','view-tabs'),pre=el('pre','code-output');pre.tabIndex=0;pre.setAttribute('aria-label','Command output');
   const note=el('div','preview-note');
   function draw(){let output='';if(displayMode==='hex')output=hex(currentRaw);else if(displayMode==='raw')output=currentRaw?new TextDecoder('utf-8',{fatal:false}).decode(currentRaw):'No valid raw byte record was supplied.';else output=str(a.text??'No decoded output was supplied.');const truncated=output.length>previewLimit;pre.textContent=output.slice(0,previewLimit);note.textContent=truncated?'Text preview limited to '+previewLimit.toLocaleString()+' characters. Download raw bytes for the full record.':displayMode==='raw'?'Raw channel bytes are displayed as UTF-8 with replacement for invalid sequences. Hex and download preserve byte values.':displayMode==='decoded'?'Decoded output is supplied by the collector. Raw bytes remain available separately.':'';for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.mode===displayMode));}

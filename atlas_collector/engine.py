@@ -315,6 +315,17 @@ class Collector:
                         result = await self._collect(lease)
                 except asyncio.TimeoutError:
                     raise CollectionError('device_deadline') from None
+                self._check_run_continuity()
+                # Derived features consume existing captures only. Preserve the
+                # base fingerprint, facts and command order in their own fields.
+                from .models import derive_models
+                result['derivations'] = derive_models(result, snapshot_id=lease.snapshot_id,
+                    address=lease.address, device_attempt=lease.attempt)
+                if result['derivations']['status'] == 'partial':
+                    result['outcome'] = 'partial'
+                    result['reasons'].extend('derived_' + feature['key'] + '_' + feature['status']
+                        for feature in result['derivations']['features']
+                        if feature['status'] in ('partial', 'blocked'))
                 if time.monotonic() - started >= self.config.device_timeout:
                     result['outcome'] = 'partial'
                     result['reasons'].append('device_deadline')
