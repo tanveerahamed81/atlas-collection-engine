@@ -49,8 +49,8 @@
     },
     {
       "path": "tests/test_finalization.py",
-      "bytes": 14667,
-      "sha256": "5cfe40d3c620dae304c4d85a9d49735ab57f2368a0b9cd79da5c341ce450295a"
+      "bytes": 15072,
+      "sha256": "16b85f20e3a008066132ef718739882c28b2d02b01609408e792954e1dc4f2fe"
     },
     {
       "path": "tests/test_delivery.py",
@@ -283,20 +283,56 @@
       "sha256": "3086f36f7f1811a15857b7ee683ea730462324773c02363926fa2f24d1827187"
     },
     "recovery/implementation-validation.json": {
-      "bytes": 3362,
-      "sha256": "c12174b4414326c33414997d98c61321349e33e64d7fe0acc710853c708c4f7d"
+      "bytes": 6388,
+      "sha256": "d2f2bb5e5a56c1ecfe18df7705ca96e2e79b62598c98b295f26f4baaa5dec80c"
     },
     "review/aggregate-source-verification.json": {
       "bytes": 130591,
       "sha256": "20ae47ff35b82875d3e1465da56a2e468bffb2f4f2fd423e8178705f1b123381"
     },
     "ingest/protocol-guide-review.json": {
-      "bytes": 2724,
-      "sha256": "f5ce58e5d2ffbfcfb6b7504becd1ac09498c8e58f16eba78d047f404851edad6"
+      "bytes": 3469,
+      "sha256": "ab8d8b0fe444ee7e3485ef1794e5c12992aee04b43dd16fba7fa31874d346e1e"
     },
     "review/release-document-review.json": {
       "bytes": 6956,
       "sha256": "876d358b98723ec7b3ba281e0d1e8ecffa6446867086170f29630d2666aedd80"
+    },
+    "recovery/implementation-validation-pre-windows-correction.json": {
+      "bytes": 3362,
+      "sha256": "c12174b4414326c33414997d98c61321349e33e64d7fe0acc710853c708c4f7d"
+    },
+    "recovery/windows-harness-correction.json": {
+      "bytes": 3091,
+      "sha256": "926652ca5d945faf905b9a524888c2339a51ba387af44a34bc11150da18d9df7"
+    },
+    "review/windows-finalization-review.json": {
+      "bytes": 13846,
+      "sha256": "2dfb8be0a72217904dda9518c261dcced16bfebf09f088654a05c7f0808ec952"
+    },
+    "review/windows-finalization-bounded-probes.json": {
+      "bytes": 1208,
+      "sha256": "860f2c5b07e5f023cd9fe5f49eeae9e12967b50dc55752b8fbc0f9974f53e1e6"
+    },
+    "ci/initial-run-results.json": {
+      "bytes": 84342,
+      "sha256": "190f688808c8cd2d99afc00a1c3f43d13cb6e4bd66d2f4564300178ae4fa7027"
+    },
+    "review/pending-wal-malformed-event-probe.json": {
+      "bytes": 4924,
+      "sha256": "d9177ff7e37803af0f4254e21c25836aa9f742e49d09d061615647aa2e9ba7af"
+    },
+    "review/pending_wal_malformed_event_probe.py": {
+      "bytes": 8125,
+      "sha256": "2aa58b7b813298d3404ccf67dcb5db2944caea74d638dc9c7658bb8efdb2cea3"
+    },
+    "ci/corrected/ci-results.json": {
+      "bytes": 38282,
+      "sha256": "a4ab6a4a25af4f0fe6e34d32cc8571ae4cf3d77a91c960e3221e7a3ea31ca5e7"
+    },
+    "review/checkpoint-builder-independent-review.json": {
+      "bytes": 5032,
+      "sha256": "6f6be65805dc5896475bdbb83cefbda44ba9a65b6bfc12e4ff80b3f9abbf6c12"
     }
   },
   "limits": [
@@ -310,5 +346,75 @@
     "protocol_guide_correction": "Distinguish manifest identity preflight refusal from a later identity-passing byte conflict.",
     "release_overview_corrections": "Precisely characterize original draft omissions, correct validation claim references and bound recovery wording.",
     "unresolved_findings": 0
+  },
+  "pre_hosted_reviewed_files": [
+    {
+      "path": "atlas_collector/finalization.py",
+      "bytes": 16321,
+      "sha256": "15bac02a176b74e3b4cec099dc01d32dabd2e3ddcd86b87313d8b93b5bce4494"
+    },
+    {
+      "path": "atlas_collector/evidence.py",
+      "bytes": 11078,
+      "sha256": "db0e31ed614a97d87a90dae2727ffb2b557e32bb8c5da51ddb1f3c1fc30ee474"
+    },
+    {
+      "path": "atlas_collector/build_identity.py",
+      "bytes": 11639,
+      "sha256": "4feb4568968cf6594da042a1f0694e57fd2c79bdbf3170502c055bed71bb3fd3"
+    },
+    {
+      "path": "tests/test_finalization.py",
+      "bytes": 14667,
+      "sha256": "5cfe40d3c620dae304c4d85a9d49735ab57f2368a0b9cd79da5c341ce450295a"
+    },
+    {
+      "path": "tests/test_delivery.py",
+      "bytes": 5191,
+      "sha256": "ae8d1fa04858f7e6cc1147e42aca57b22ca0b500de944e65f217e97cc6eff596"
+    },
+    {
+      "path": "tests/test_engine_integration.py",
+      "bytes": 37403,
+      "sha256": "5ea4f3cd11a2f5a99878f3ee79efaa4a7627c9cdab37f9f0b9df32c458c0845f"
+    }
+  ],
+  "test_harness_repairs": {
+    "production_package_unchanged": true,
+    "test_sha256": "16b85f20e3a008066132ef718739882c28b2d02b01609408e792954e1dc4f2fe",
+    "changes": [
+      "Close mutation connections after transaction commit, rather than relying on transaction context exit for closure.",
+      "Canonicalize the temporary root to match Collector path resolution; retain an explicit no-payload-open assertion."
+    ],
+    "windows_311_additional_mismatch": "Malformed-event expected seal_state_projection_invalid but received resume_state_unreadable; lower-level cause was suppressed in log. Exact assertion retained for corrected hosted qualification.",
+    "independent_probes": 3,
+    "source_or_runtime_product_defects_added": 0,
+    "corrected_hosted_qualification": "All six jobs passed; malformed-event exact diagnostic assertion passed on Windows3.11. Earlier suppressed underlying cause remains unknown."
+  },
+  "pending_wal_ownership_probe": {
+    "runtime": "Linux Python 3.12.16",
+    "pending_wal_bytes": 4152,
+    "copied_database_fds_before_close": 3,
+    "copied_database_fds_after_close": 0,
+    "live_cursors_at_cleanup": 0,
+    "temporary_cleanup_succeeded": true,
+    "refusal": "seal_state_projection_invalid",
+    "original_run_unchanged": true,
+    "new_writer_or_session": false,
+    "windows_311_underlying_exception": "unknown; not established by this runtime",
+    "counted_in_eight_cli_cases": false
+  },
+  "hosted_qualification": {
+    "head_sha": "374584fcb635e4fafaf836761fc89768c9638419",
+    "run_id": 48703475635,
+    "run_url": "https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48703475635",
+    "all_six_jobs_passed": true,
+    "tests_per_job": 763,
+    "ubuntu_passed": 763,
+    "windows_passed": 762,
+    "windows_skipped": 1,
+    "all_ssh_methods_executed": true,
+    "publication_guard_files": 146,
+    "publication_guard_findings": 0
   }
 }
