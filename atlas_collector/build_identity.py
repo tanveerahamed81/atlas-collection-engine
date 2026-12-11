@@ -128,7 +128,7 @@ def read_run_metadata(output: Path) -> dict:
     return value
 
 
-def _validate_state_binding(path: Path, sid: str, binding: str, mode: str) -> None:
+def _validate_state_binding(path: Path, sid: str, binding: str, mode: str, *, validate_projection=None) -> None:
     """Read the queue binding without creating SQLite sidecars in the run folder.
 
     Immutable reads are safe for a checkpointed database. A pending WAL is read
@@ -151,7 +151,16 @@ def _validate_state_binding(path: Path, sid: str, binding: str, mode: str) -> No
         uri = database.as_uri() + '?mode=ro' + ('&immutable=1' if immutable else '')
         connection = sqlite3.connect(uri, uri=True)
         try:
-            return connection.execute('SELECT config_hash,mode FROM snapshots WHERE id=?', (sid,)).fetchone()
+            row = connection.execute('SELECT config_hash,mode FROM snapshots WHERE id=?', (sid,)).fetchone()
+            if row != (binding, mode):
+                raise CollectionError('resume_state_binding_mismatch_use_new_directory')
+            if validate_projection is not None:
+                connection.row_factory = sqlite3.Row
+                try:
+                    validate_projection(connection)
+                except (ValueError, KeyError, TypeError, RecursionError):
+                    raise CollectionError('seal_state_projection_invalid') from None
+            return row
         finally:
             connection.close()
     try:
@@ -195,17 +204,18 @@ def validate_resume(output: Path, saved: dict, current: dict, *, config_sha256: 
     if not state_path.is_file() or state_path.is_symlink():
         raise CollectionError('resume_state_missing_use_new_directory')
     manifest_path = output / 'manifest.json'
-    if (output / 'report.json').exists() and not manifest_path.exists():
-        raise CollectionError('resume_manifest_missing_use_new_directory')
-    if manifest_path.exists():
+    from .finalization import inspect_finalization, validate_state_projection, _read
+    if manifest_path.exists() or manifest_path.is_symlink():
         try:
-            if manifest_path.is_symlink() or manifest_path.stat().st_size > 64 * 1024 * 1024:
-                raise CollectionError('resume_manifest_identity_invalid_use_new_directory')
-            manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
-        except (OSError, ValueError):
+            manifest = json.loads(_read(output, 'manifest.json'))
+        except (CollectionError, OSError, ValueError):
             raise CollectionError('resume_manifest_identity_invalid_use_new_directory') from None
         if (not isinstance(manifest, dict) or manifest.get('snapshot_id') != sid
                 or manifest.get('implementation_sha256') != identity['sha256']):
             raise CollectionError('resume_manifest_identity_invalid_use_new_directory')
-    _validate_state_binding(state_path, sid, saved['binding_sha256'], mode)
+    inspected = inspect_finalization(output, saved=saved)
+    if (output / 'report.json').exists() and not manifest_path.exists() and inspected is None:
+        raise CollectionError('resume_manifest_missing_use_new_directory')
+    projection = (lambda connection: validate_state_projection(output, saved, inspected, connection)) if inspected else None
+    _validate_state_binding(state_path, sid, saved['binding_sha256'], mode, validate_projection=projection)
     return sid

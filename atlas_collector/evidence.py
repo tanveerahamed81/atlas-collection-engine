@@ -69,9 +69,10 @@ def atomic_write(path: Path, data: bytes, *, replace=False):
 
 
 class EvidenceStore:
-    def __init__(self, root: Path):
+    def __init__(self, root: Path, *, create=True):
         self.root = Path(root).resolve()
-        self.root.mkdir(parents=True, exist_ok=True)
+        if create:
+            self.root.mkdir(parents=True, exist_ok=True)
 
     def attempt_dir(self, lease: Lease) -> Path:
         if not re.fullmatch(r'[a-f0-9]{32}', lease.snapshot_id) or not re.fullmatch(r'[a-f0-9]{32}', lease.token):
@@ -181,32 +182,19 @@ class EvidenceStore:
         return report
 
     def seal(self, report: dict):
-        # Include incomplete and stale attempts for forensic access, never as accepted devices.
-        records = []
-        for path in sorted((self.root / 'artifacts').rglob('*')) if (self.root / 'artifacts').exists() else []:
-            if path.is_file():
-                relative = path.relative_to(self.root).as_posix()
-                data = safe_path(self.root, relative).read_bytes()
-                records.append({'path': relative, 'sha256': digest(data), 'bytes': len(data)})
-        run_path = self.root / 'run.json'
-        if run_path.exists():
-            run_data = safe_path(self.root, 'run.json').read_bytes()
-            records.append({'path': 'run.json', 'sha256': digest(run_data), 'bytes': len(run_data)})
-        report_data = json_bytes(report)
-        atomic_write(self.root / 'report.json', report_data, replace=True)
-        records.append({'path': 'report.json', 'sha256': digest(report_data), 'bytes': len(report_data)})
-        manifest = {'schema_version': 1, 'snapshot_id': report['snapshot']['id'],
-                    'status': report['snapshot']['status'], 'mode': report['mode'],
-                    'files': records,
-                    'integrity_note': 'SHA-256 detects changes against this manifest; it is not a digital signature.'}
-        if 'implementation' in report:
-            manifest['implementation_sha256'] = report['implementation']['sha256']
-        atomic_write(self.root / 'manifest.json', json_bytes(manifest), replace=True)
-        return manifest
+        # Incomplete and stale artifacts remain inventoried for forensic access;
+        # the report still contains only the queue's accepted device results.
+        from .finalization import publish_report
+        return publish_report(self.root, report)
 
     def verify(self) -> dict:
-        manifest_path = safe_path(self.root, 'manifest.json')
-        manifest = json.loads(manifest_path.read_text())
+        from .finalization import inspect_finalization, _read
+        finalization_failure = None
+        try:
+            inspect_finalization(self.root)
+        except (CollectionError, OSError) as error:
+            finalization_failure = getattr(error, 'reason', 'finalization_evidence_unreadable')
+        manifest = json.loads(_read(self.root, 'manifest.json'))
         failures, verified = [], 0
         seen = set()
         for record in manifest['files']:
@@ -216,7 +204,7 @@ class EvidenceStore:
                 continue
             seen.add(relative)
             try:
-                data = safe_path(self.root, relative).read_bytes()
+                data = _read(self.root, relative)
                 if digest(data) != record['sha256'] or len(data) != record['bytes']:
                     failures.append({'path': relative, 'reason': 'hash_or_size_mismatch'})
                 else:
@@ -226,5 +214,7 @@ class EvidenceStore:
         actual = {p.relative_to(self.root).as_posix() for p in (self.root / 'artifacts').rglob('*') if p.is_file()}
         for extra in sorted(actual - seen):
             failures.append({'path': extra, 'reason': 'unlisted_artifact'})
+        if finalization_failure:
+            failures.append({'path': 'seal-intent.json', 'reason': finalization_failure})
         return {'ok': not failures, 'verified_files': verified, 'failures': failures,
                 'snapshot_id': manifest['snapshot_id'], 'manifest_signed': False}
