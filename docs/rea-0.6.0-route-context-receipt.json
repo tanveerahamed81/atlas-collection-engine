@@ -1,0 +1,407 @@
+{
+  "schema": "atlas.rea.route-context-receipt.v1",
+  "release": "0.6.0",
+  "recorded_utc": "2026-12-10T23:49:36.372592+00:00",
+  "scope": "Independent default/named IPv4 route parser extension and bounded static context-grammar investigation",
+  "privacy": "Metadata only: no recovered vendor source bodies, full analysis graphs, lab captures, or credentials",
+  "archive": {
+    "name": "IP_Fabric_Appliance_Recovery_v20.zip",
+    "sha256": "ed668874d5463ee158de4c19c810e14faff6ef7a4e1c8ce583ef02d20bbf1763",
+    "sha256_basis": "Release audit supplied whole-archive identity; this parser task verified the archived index and selected member bytes",
+    "source_index_member": "baseline_v9/v9/recovered/source-index.json",
+    "source_index_sha256": "175473dd40cadb219e683459bed3abcd9e085e6e1df5b511d70e60ec6f7b9a04",
+    "source_index_records": 16913
+  },
+  "rea": {
+    "package": "rea-agents",
+    "version": "6.10.1",
+    "cli_entry_sha256": "029dbe9918c9af46f724915f255c94712b53afb8707a829fea35527a4d6a5576",
+    "static_only": true,
+    "vendor_code_executed": false,
+    "devices_contacted": false,
+    "fresh_analyze_javascript_application_runs": 1,
+    "fresh_syntax_selected_files": 2,
+    "fresh_followup_view_calls": 7
+  },
+  "sources": [
+    {
+      "id": "SRC-RTE02",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/routingTable/parse/ios.js",
+      "sha256": "7372df134e272a28c01e1e5838b48a7e206bd2ed19593163b4fe9f4cbb749d08",
+      "bytes": 12632,
+      "source_index": 6121,
+      "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/worker/configuration/commands/cisco/routingTable/parse/ios.js",
+      "index_map_occurrence": 1851,
+      "index_carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "index_map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "archive_index_extracted_agree": true
+    },
+    {
+      "id": "SRC-RCTX01",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/routingProtocols/ipRouteSummary/parse/ios.js",
+      "sha256": "08437dd862b34ec2ecab05ae2e2e3443caf30454bcc563008bb4630ba3a1dc80",
+      "bytes": 3287,
+      "source_index": 6114,
+      "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/worker/configuration/commands/cisco/routingProtocols/ipRouteSummary/parse/ios.js",
+      "index_map_occurrence": 1851,
+      "index_carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "index_map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "archive_index_extracted_agree": true
+    },
+    {
+      "id": "SRC-RCTX02",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/routingTableSpecificRoute/parse.ts",
+      "sha256": "1f01f163f9a2c564268304868805665a8434289d48e17444b65138072d851498",
+      "bytes": 718,
+      "source_index": 6263,
+      "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/worker/configuration/commands/cisco/routingTableSpecificRoute/parse.ts",
+      "index_map_occurrence": 1851,
+      "index_carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "index_map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "archive_index_extracted_agree": true
+    }
+  ],
+  "source_anchors": [
+    {
+      "source_id": "SRC-RTE02",
+      "start_line": 175,
+      "end_line": 176,
+      "observation": "The original IOS parser selects vrf from args.vrfName, otherwise the native VRF value."
+    },
+    {
+      "source_id": "SRC-RTE02",
+      "start_line": 126,
+      "end_line": 171,
+      "observation": "The original per-route parser assigns that supplied vrf to each route; next-hop leak annotations are separate fields."
+    },
+    {
+      "source_id": "SRC-RTE02",
+      "start_line": 233,
+      "end_line": 266,
+      "observation": "Selected route/subnet/gateway/redirect section grammar contains no routing-table-name heading rule."
+    },
+    {
+      "source_id": "SRC-RTE02",
+      "start_line": 316,
+      "end_line": 317,
+      "observation": "The original other-section branch ignores that section; it does not independently confirm a VRF namespace."
+    },
+    {
+      "source_id": "SRC-RCTX01",
+      "start_line": 6,
+      "end_line": 97,
+      "observation": "Bounded neighboring IOS route-summary parser review found protocol/count parsing and native-VRF assignment, not a Routing Table heading grammar."
+    },
+    {
+      "source_id": "SRC-RCTX02",
+      "start_line": 5,
+      "end_line": 18,
+      "observation": "Bounded neighboring specific-route parser review found known-via BGP recognition, not a Routing Table heading grammar."
+    }
+  ],
+  "retained_parent_reuse": {
+    "evidence_id": "ev_40276712072c739c147a44b3a51537104c78871d4788d30975720effe519050e",
+    "origin_release": "0.5.0",
+    "new_syntax_analysis": false,
+    "selected_parent_files": 12,
+    "parent_application_status": "partial",
+    "parent_semantic_status": "unknown",
+    "parent_semantic_unknown_count": 6986,
+    "new_views": 3,
+    "view_paging": "IOS module-reference pages cover 19 matching records across offsets 0 and 16; source-module item is individually exhausted."
+  },
+  "targeted_new_analysis": {
+    "question": "Do the selected neighboring IOS parsers establish an exact named routing-table heading grammar?",
+    "answer": "No such rule was observed in these two selected sources; this is a bounded negative finding, not an appliance-wide absence claim.",
+    "parent_evidence_id": "ev_ad8877071002ce8d491eba6892027697045420d8edc97302be8a9f83dac733af",
+    "summary_evidence_id": "ev_bcc749e614ce8e3d3de39ff8c5e7465e323c85e3ffcc55967b4178c30b20bf53",
+    "retained_bundle_sha256": "78dea634febcaa807b34087ad6c9494bf4250eec743f58b47fb75de7804eccc3",
+    "source_selection": {
+      "requested_paths": [
+        "packages/discovery-shared/src/worker/configuration/commands/cisco/routingProtocols/ipRouteSummary/parse/ios.js",
+        "packages/discovery-shared/src/worker/configuration/commands/cisco/routingTableSpecificRoute/parse.ts"
+      ],
+      "unselected_files": 0
+    },
+    "statistics": {
+      "relevant_files": 2,
+      "nested_asar_containers": 0,
+      "text_bytes_read": 4005,
+      "invalid_utf8_files": 0,
+      "parsed_javascript_files": 2,
+      "skipped_javascript_files": 0,
+      "visited_ast_nodes": 557,
+      "findings": 15,
+      "modules": 0,
+      "parse_failures": 0
+    },
+    "syntax": {
+      "complete": 2,
+      "recovered": 0,
+      "failed": 0,
+      "not-examined": 0
+    },
+    "application_coverage": {
+      "status": "complete",
+      "truncated": false,
+      "omitted_count": 0,
+      "limits": []
+    },
+    "application_coverage_scope": "Only the two extracted selected source files; no whole-appliance completeness claim.",
+    "semantic_coverage": "unknown",
+    "semantic_unknown_count": 228,
+    "new_views": 4
+  },
+  "followup_views": [
+    {
+      "retained_file": "parser-module-view.json",
+      "file_sha256": "0b470596365042580904063f4a40c734fcd1acaa345ab53788bf0d0277b041aa",
+      "evidence_id": "ev_74ef3e0a809ca5cb87331e9223c8c42272f017c5446c4ba05b72f8e1e7121d80",
+      "parent_evidence_id": "ev_40276712072c739c147a44b3a51537104c78871d4788d30975720effe519050e",
+      "view": {
+        "kind": "javascript",
+        "collection": "modules",
+        "projection": "references",
+        "where": {
+          "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/routingTable/parse/ios.js",
+          "kind": "javascript-module"
+        },
+        "offset": 0,
+        "limit": 16
+      },
+      "coverage": {
+        "status": "page",
+        "examined": 16,
+        "total": 19,
+        "next_offset": 16,
+        "exhausted": false
+      }
+    },
+    {
+      "retained_file": "parser-module-rest-view.json",
+      "file_sha256": "5fb62a7d20370d52b3b8aa7edf866721d72c10db49f8bf1c75735c25cdf54030",
+      "evidence_id": "ev_d3882216479f7b8e7b5eb2ac3ada973dc3ad2bec72ad3770ee04f16e79b59527",
+      "parent_evidence_id": "ev_40276712072c739c147a44b3a51537104c78871d4788d30975720effe519050e",
+      "view": {
+        "kind": "javascript",
+        "collection": "modules",
+        "projection": "references",
+        "where": {
+          "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/routingTable/parse/ios.js",
+          "kind": "javascript-module"
+        },
+        "offset": 16,
+        "limit": 16
+      },
+      "coverage": {
+        "status": "page",
+        "examined": 3,
+        "total": 19,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "retained_file": "parser-source-item-view.json",
+      "file_sha256": "c53fada43ccdd36e000258d8d49793b2c29d1bbd89751cedd96c1efea72052fa",
+      "evidence_id": "ev_7ddcdfad5dbd074b5b6c5d8c33038526053eef6c4b4971cbac3d1d8f55b14904",
+      "parent_evidence_id": "ev_40276712072c739c147a44b3a51537104c78871d4788d30975720effe519050e",
+      "view": {
+        "kind": "item",
+        "collection": "modules",
+        "selector": {
+          "node_id": "jag_node_6ac7329aab8748bd52ddf6c7c28f5f8287a2c9bab35315a375e49ab194ce804e"
+        }
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "retained_file": "summary-source-view.json",
+      "file_sha256": "2e517f52d89c7240d495e164fca6464eb60a06ba9a00cca75f04c29fef78a9b5",
+      "evidence_id": "ev_cc95dd7df1bf9eddee05d07243576dbf8dd8d5d66ee0e7b86faf9ddda6fb1b90",
+      "parent_evidence_id": "ev_ad8877071002ce8d491eba6892027697045420d8edc97302be8a9f83dac733af",
+      "view": {
+        "kind": "javascript",
+        "collection": "modules",
+        "projection": "references",
+        "where": {
+          "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/routingProtocols/ipRouteSummary/parse/ios.js",
+          "kind": "javascript-module"
+        },
+        "offset": 0,
+        "limit": 64
+      },
+      "coverage": {
+        "status": "page",
+        "examined": 9,
+        "total": 9,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "retained_file": "specific-source-view.json",
+      "file_sha256": "f0994cd326e58fd3810832fbcac05986a1dc0d8e721d8e21409684f407e3382c",
+      "evidence_id": "ev_ab88481ce61f78d94fa99e057fe55c13afa9d8dc427322db3055ea2ee916fb95",
+      "parent_evidence_id": "ev_ad8877071002ce8d491eba6892027697045420d8edc97302be8a9f83dac733af",
+      "view": {
+        "kind": "javascript",
+        "collection": "modules",
+        "projection": "references",
+        "where": {
+          "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/routingTableSpecificRoute/parse.ts",
+          "kind": "javascript-module"
+        },
+        "offset": 0,
+        "limit": 64
+      },
+      "coverage": {
+        "status": "page",
+        "examined": 3,
+        "total": 3,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "retained_file": "summary-source-item-view.json",
+      "file_sha256": "6f5147e000b173cc0969748f57f9dcf8ddade602822b3388a3964f3d49a3d7e3",
+      "evidence_id": "ev_976cd50a97457f6c7001199033764727fff59c633f1eaa7c77b30d020e2e67c2",
+      "parent_evidence_id": "ev_ad8877071002ce8d491eba6892027697045420d8edc97302be8a9f83dac733af",
+      "view": {
+        "kind": "item",
+        "collection": "modules",
+        "selector": {
+          "node_id": "jag_node_4dfca8a1233fe07216ba18ffe7ee45708fcc071e577e77dc926250e050811ff7"
+        }
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "retained_file": "specific-source-item-view.json",
+      "file_sha256": "40096964067543d21b1c34137ad307da8bb3db4611d7df8e227374789eebd48e",
+      "evidence_id": "ev_adfac4b0a0c96f584757eb789297a366c162f543c1e557fa23bd7a29ca44b65e",
+      "parent_evidence_id": "ev_ad8877071002ce8d491eba6892027697045420d8edc97302be8a9f83dac733af",
+      "view": {
+        "kind": "item",
+        "collection": "modules",
+        "selector": {
+          "node_id": "jag_node_975f25bb4be8feaa24dbdefb2b7afe29c8716e5414aef1e6bc6aae248b88787e"
+        }
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      }
+    }
+  ],
+  "primary_heading_references": [
+    {
+      "url": "https://www.cisco.com/c/en/us/support/docs/ip/ip-routing/216541-vrf-configuration-examples-on-ios-xe.pdf",
+      "basis": "Cisco example pairs the named A route command with the Routing Table: A heading; separately inspected by the release root."
+    },
+    {
+      "url": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/evn/configuration/xe-16-11/evn-xe-16-11-book.pdf",
+      "page": 64,
+      "basis": "Cisco IOS XE 16.11 example pairs the named RED route command with Routing Table: RED; separately inspected by the release root."
+    }
+  ],
+  "atlas_contract": {
+    "api": "parse_routes(text, *, context: RouteContext | None = None)",
+    "context_authority": "Frozen validated exact planned command; parser revalidates a fresh snapshot and rejects dicts, subclasses and tampered command/name pairs.",
+    "default_schema": "The default envelope and rows keep their 0.5.0 fields. Explicit default RouteContext has the same result shape as omitted/None context.",
+    "default_fence": "Any table, VRF or address-family heading fences all following observations, including a literal default heading.",
+    "named_context_fields": {
+      "address_family": "ipv4",
+      "routing_table": "vrf",
+      "vrf": "Exact case-sensitive requested name",
+      "command": "show ip route vrf <exact name>"
+    },
+    "named_provenance": {
+      "basis_enum": [
+        "planned_command"
+      ],
+      "observed_context": "null, or {routing_table: vrf, vrf: exact name, source_span: inclusive 1-based lines, raw_lines: exact heading line}",
+      "envelope_only": "fenced_from_line is null or the first sticky context fence line"
+    },
+    "named_header_policy": "Admit one raw exact Routing Table: <safe requested name> heading, permitting only a terminal CR, before any route, subnet-prefix, continuation or gateway data. Match names case-sensitively. Concordance never replaces planned-command authority.",
+    "named_header_rejection": "Mismatch, case mismatch, malformed, indented, extra-spaced, Unicode/control, overlong, duplicate or late headings fence all subsequent rows. A later matching heading cannot clear the fence.",
+    "headerless_policy": "Accepted usable named rows retain basis planned_command and observed_context null. Their output body is not independent proof of namespace or forwarding state.",
+    "named_unknown_text_policy": "Otherwise unclassified text is a sticky scope fence because it may conceal an unknown or wrapped header. Recognized legend, gateway, subnet, route and path forms retain their bounded diagnostic behavior.",
+    "next_hop_vrf": "A separate path annotation; it cannot change requested routing-table context.",
+    "empty_output": "Unknown, including blank, legend-only, exact-header-only and gateway-only output.",
+    "inventory_provenance": "Engine attaches inventory_source independently; parser does not infer or fabricate it.",
+    "fixture_origin": "Original synthetic test fixtures; no recovered vendor source or recorded device output copied into tests."
+  },
+  "budget_policy": {
+    "input_characters": 2000000,
+    "line_records": 50000,
+    "line_characters": 4096,
+    "route_rows": 4096,
+    "paths_per_route": 64,
+    "gateway_observations": 16,
+    "retained_diagnostics": 100,
+    "diagnostic_characters": 512,
+    "matching_context_headers": 1,
+    "command_vrf_name_characters": 64
+  },
+  "bug_fix": {
+    "issue": "Blank handling previously preceded raw line admission, allowing control-only and oversized whitespace lines to bypass the context fence.",
+    "baseline_observation": "Each of vertical tab, form feed and 4097 spaces between two distinct synthetic routes yielded two rows with zero diagnostics.",
+    "change": "Length and ASCII-control admission now precede strip/blank handling for default and named modes.",
+    "retained_baseline_repro": "baseline-blank-admission-repro.json"
+  },
+  "validation": {
+    "focused_command": "python -m unittest tests.test_routes tests.test_route_context -v",
+    "focused_exit_code": 0,
+    "focused_tests_passed": 67,
+    "legacy_route_tests": 42,
+    "new_context_tests": 25,
+    "independent_parser_cases_passed": 74,
+    "independent_parser_failures": 0,
+    "independent_review_note": "Reviewer corrected one canonical-interface expectation before final 74/74 run; no implementation change required for that suite.",
+    "diff_check": "passed",
+    "python_ast_parse": "passed",
+    "focused_parser_sha256": "5ac67a8f0570cb7c7d1af91316dee7741660472320f0d9d137c46fabb9943033",
+    "final_root_suite": {
+      "tests": 502,
+      "failures": 0,
+      "skipped": 0,
+      "duration_seconds": 20.792,
+      "receipt": "validation-0.6.0-results.json"
+    }
+  },
+  "implementation_sha256": {
+    "atlas_collector/routes.py": "afeca80ce899b7937b559cd8bf0f37103cc84f5690d7a43642dcf1d0f396143e",
+    "tests/test_route_context.py": "19bf4747ae2237cda145a17aa850ff7428f8b354e1e489235ca94ea8bc206d82"
+  },
+  "limitations": [
+    "Selected original source establishes argument-bound VRF assignment, not a trusted observed-header grammar. Header examples are grounded separately in primary Cisco references; admission policy is independently authored Atlas behavior.",
+    "The parent route graph remains application-partial and semantics-unknown; the new two-file graph has unknown semantics. Exhausted views do not establish application or runtime completeness.",
+    "Index-declared carrier and source-map hashes were not independently derived from absent executable/map bytes.",
+    "No target JavaScript was executed, no device was contacted, and no hardware qualification, all-VRF wildcard, IPv6 route parsing, FIB verification, reachability, or proprietary-product parity is claimed."
+  ],
+  "final_docstring_correction": {
+    "kind": "docstring_only",
+    "path": "atlas_collector/routes.py",
+    "before_sha256": "5ac67a8f0570cb7c7d1af91316dee7741660472320f0d9d137c46fabb9943033",
+    "after_sha256": "afeca80ce899b7937b559cd8bf0f37103cc84f5690d7a43642dcf1d0f396143e",
+    "ast_equal_excluding_docstrings": true,
+    "reason": "Qualify recognized metadata record diagnostics versus otherwise unclassified context-fence text."
+  }
+}

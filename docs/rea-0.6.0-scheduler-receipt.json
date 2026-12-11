@@ -1,0 +1,743 @@
+{
+  "schema": "atlas-rea-vrf-scheduler-receipt-v1",
+  "date": "2026-12-10",
+  "release": "0.6.0",
+  "status": "implementation_frozen_awaiting_independent_review",
+  "scope": "Explicitly enabled bounded named-VRF IPv4 route scheduling with exact context and inventory-source provenance",
+  "archive": {
+    "name": "IP_Fabric_Appliance_Recovery_v20.zip",
+    "sha256": "ed668874d5463ee158de4c19c810e14faff6ef7a4e1c8ce583ef02d20bbf1763",
+    "source_index_member": "baseline_v9/v9/recovered/source-index.json",
+    "source_index_sha256": "175473dd40cadb219e683459bed3abcd9e085e6e1df5b511d70e60ec6f7b9a04"
+  },
+  "tool": {
+    "name": "rea-agents",
+    "version": "6.10.1",
+    "entry_sha256": "029dbe9918c9af46f724915f255c94712b53afb8707a829fea35527a4d6a5576",
+    "vendor_code_execution": false
+  },
+  "sources": [
+    {
+      "id": "SRC-VRFSCHED01",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/loadDependencies.ts",
+      "sha256": "80e4814e5b125ef74c368194431ba8201aaa0f07eef0559eb06e7cf8fb631c2f",
+      "bytes": 4453,
+      "index_source_index": 2691,
+      "index_map_occurrence": 1851,
+      "index_carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "index_map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "index_carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "index_package": "ipf-discovery",
+      "archive_index_extracted_verified": true,
+      "retained_source_item_verified": true,
+      "previous_extracted_bytes_agree": false
+    },
+    {
+      "id": "SRC-RTE05",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/routingTableInVrf/index.js",
+      "sha256": "954ea5d55962896c42b7b79b0c95816920712c603aeedc50a1e9242d070670a9",
+      "bytes": 10351,
+      "index_source_index": 6211,
+      "index_map_occurrence": 1851,
+      "index_carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "index_map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "index_carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "index_package": "ipf-discovery",
+      "archive_index_extracted_verified": true,
+      "retained_source_item_verified": true,
+      "previous_extracted_bytes_agree": true
+    },
+    {
+      "id": "SRC-RTE06",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/helpers.js",
+      "sha256": "84b50f0165587a8223d2c0089746354818e2140ef5e4ab15a3f3e4d9deb76dac",
+      "bytes": 15539,
+      "index_source_index": 3402,
+      "index_map_occurrence": 1851,
+      "index_carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "index_map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "index_carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "index_package": "ipf-discovery",
+      "archive_index_extracted_verified": true,
+      "retained_source_item_verified": true,
+      "previous_extracted_bytes_agree": true
+    },
+    {
+      "id": "SRC-RTE07",
+      "logical_path": "packages/discovery-shared/src/lib/helpers/general.ts",
+      "sha256": "8fde8ea9042e6b8a7ba241cbcaefeae3334a073b77290ff530ba700ecee5eb00",
+      "bytes": 62769,
+      "index_source_index": 0,
+      "index_map_occurrence": 4039,
+      "index_carrier_sha256": "3a9f2cbdd22cdd9fa5b146f192f7ada6429d84844215cbbcbee7db32c2bf991b",
+      "index_map_sha256": "16e8adfae36a53ee56fc3da994290c376ade41159c6f93bb5f180d264e50aa90",
+      "index_carrier_path": "./opt/ipf-migrate/lib/standalone.js",
+      "index_package": "ipf-migrate",
+      "archive_index_extracted_verified": true,
+      "retained_source_item_verified": true,
+      "previous_extracted_bytes_agree": true
+    },
+    {
+      "id": "SRC-RTE01",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/routingTable/index.js",
+      "sha256": "47fc70cdf0698da61c8ac9929e9b92e081bea4d1ec0e6d0a63cf482bf8d3b22b",
+      "bytes": 11303,
+      "index_source_index": 6124,
+      "index_map_occurrence": 1851,
+      "index_carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "index_map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "index_carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "index_package": "ipf-discovery",
+      "archive_index_extracted_verified": true,
+      "retained_source_item_verified": true,
+      "previous_extracted_bytes_agree": true
+    }
+  ],
+  "fresh_producer": {
+    "purpose": "Resolve the specific newly inspected original dependency-loader selection and fatal/default failure question",
+    "operation": "analyze_javascript_application",
+    "evidence_id": "ev_99646d2437579b22983d3557bcf983cff6e5e4c778ccd9d22afb62d9e7348913",
+    "summary_evidence_id": "ev_2b6c2df6b41c33aa7b5403dc2c17156b7f2b410e9d3bf88f48a676e5bb5c8e8e",
+    "source_selection": {
+      "requested_paths": [
+        "packages/discovery-shared/src/worker/configuration/commands/loadDependencies.ts"
+      ],
+      "unselected_files": 4
+    },
+    "statistics": {
+      "relevant_files": 5,
+      "nested_asar_containers": 0,
+      "text_bytes_read": 4453,
+      "invalid_utf8_files": 0,
+      "parsed_javascript_files": 1,
+      "skipped_javascript_files": 0,
+      "visited_ast_nodes": 436,
+      "findings": 24,
+      "modules": 0,
+      "parse_failures": 0
+    },
+    "coverage": {
+      "static_sources": {
+        "sources": 5,
+        "unmeasured_sources": 0,
+        "syntax": {
+          "complete": 1,
+          "recovered": 0,
+          "failed": 0,
+          "not-examined": 4
+        },
+        "semantics": {
+          "unknown_sources": 0,
+          "unexamined_sources": 4
+        },
+        "examination": {
+          "complete": 1,
+          "limited": 0,
+          "not-examined": 4
+        },
+        "electron_applicability": {
+          "observed": 0,
+          "unknown": 5
+        }
+      },
+      "application": {
+        "status": "partial",
+        "truncated": false,
+        "omitted_count": null,
+        "limits": []
+      },
+      "semantic": {
+        "status": "partial",
+        "truncated": false,
+        "omitted_nodes": null,
+        "omitted_relations": null,
+        "limits": [],
+        "families": [
+          {
+            "family": "boundary",
+            "status": "partial",
+            "retained_relations": 1,
+            "omitted_relations": null,
+            "unknown_count": 4
+          },
+          {
+            "family": "call-flow",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": null,
+            "unknown_count": 32
+          },
+          {
+            "family": "child-process",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": null,
+            "unknown_count": 4
+          },
+          {
+            "family": "closure",
+            "status": "partial",
+            "retained_relations": 35,
+            "omitted_relations": null,
+            "unknown_count": 4
+          },
+          {
+            "family": "configuration",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": null,
+            "unknown_count": 4
+          },
+          {
+            "family": "data-flow",
+            "status": "partial",
+            "retained_relations": 252,
+            "omitted_relations": null,
+            "unknown_count": 96
+          },
+          {
+            "family": "event",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": null,
+            "unknown_count": 4
+          },
+          {
+            "family": "object-flow",
+            "status": "partial",
+            "retained_relations": 16,
+            "omitted_relations": null,
+            "unknown_count": 38
+          },
+          {
+            "family": "promise-ownership",
+            "status": "partial",
+            "retained_relations": 2,
+            "omitted_relations": null,
+            "unknown_count": 6
+          },
+          {
+            "family": "request",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": null,
+            "unknown_count": 4
+          },
+          {
+            "family": "resource-lifecycle",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": null,
+            "unknown_count": 4
+          },
+          {
+            "family": "timer",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": null,
+            "unknown_count": 4
+          }
+        ]
+      },
+      "application_unknowns": 4,
+      "semantic_unknowns": 204
+    }
+  },
+  "reused_producer": {
+    "evidence_id": "ev_40276712072c739c147a44b3a51537104c78871d4788d30975720effe519050e",
+    "source_release": "0.5.0",
+    "source_receipt": "rea-0.5.0-routes-receipt.json",
+    "selected_reused_source_module_count": 4,
+    "new_producer_rerun": false
+  },
+  "retained_views": [
+    {
+      "name": "caller-helper-source.view.json",
+      "evidence_id": "ev_57f170f84f2f29b6cca152e43cac34fe936d6def85e9ae4bcdff73ffd6de9b87",
+      "parent_evidence_id": "ev_40276712072c739c147a44b3a51537104c78871d4788d30975720effe519050e",
+      "view": {
+        "kind": "item",
+        "collection": "modules",
+        "selector": {
+          "node_id": "jag_node_d7b2b6f191f00c77cb495c68d59300482008570dc07cfdfee833b64eb1ccbf5d"
+        }
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "node_id": "jag_node_d7b2b6f191f00c77cb495c68d59300482008570dc07cfdfee833b64eb1ccbf5d",
+      "logical_path": "packages/discovery-shared/src/lib/helpers/general.ts",
+      "sha256": "8fde8ea9042e6b8a7ba241cbcaefeae3334a073b77290ff530ba700ecee5eb00"
+    },
+    {
+      "name": "caller-helper.view.json",
+      "evidence_id": "ev_654129a5de370284ea71c033d86329690e85e017e84b1b4b5db0592ff5dfc951",
+      "parent_evidence_id": "ev_40276712072c739c147a44b3a51537104c78871d4788d30975720effe519050e",
+      "view": {
+        "kind": "javascript",
+        "collection": "modules",
+        "projection": "references",
+        "where": {
+          "path": "packages/discovery-shared/src/lib/helpers/general.ts",
+          "kind": "javascript-module"
+        },
+        "offset": 0,
+        "limit": 64
+      },
+      "coverage": {
+        "status": "page",
+        "examined": 19,
+        "total": 19,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "name": "loader-source.view.json",
+      "evidence_id": "ev_0895fbef800502f978ab2c2c9eaf483d8684051648f0bd821a3f64c7915c1975",
+      "parent_evidence_id": "ev_99646d2437579b22983d3557bcf983cff6e5e4c778ccd9d22afb62d9e7348913",
+      "view": {
+        "kind": "item",
+        "collection": "modules",
+        "selector": {
+          "node_id": "jag_node_f5a303cd9b98eb1db44882b44b76d495d6cf39d220cda9fadc7961e528dcb878"
+        }
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "node_id": "jag_node_f5a303cd9b98eb1db44882b44b76d495d6cf39d220cda9fadc7961e528dcb878",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/loadDependencies.ts",
+      "sha256": "80e4814e5b125ef74c368194431ba8201aaa0f07eef0559eb06e7cf8fb631c2f"
+    },
+    {
+      "name": "loader.view.json",
+      "evidence_id": "ev_87fd4d5ea39358cb54271ed9376f91b5c19117d809f886e7f5115719863b2e46",
+      "parent_evidence_id": "ev_99646d2437579b22983d3557bcf983cff6e5e4c778ccd9d22afb62d9e7348913",
+      "view": {
+        "kind": "javascript",
+        "collection": "modules",
+        "projection": "references",
+        "where": {
+          "path": "packages/discovery-shared/src/worker/configuration/commands/loadDependencies.ts",
+          "kind": "javascript-module"
+        },
+        "offset": 0,
+        "limit": 64
+      },
+      "coverage": {
+        "status": "page",
+        "examined": 17,
+        "total": 17,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "name": "named-builder-source.view.json",
+      "evidence_id": "ev_7758ca7422470a57580e0b0114199b20158a1c0c48b17d9170a81718cb5deae5",
+      "parent_evidence_id": "ev_40276712072c739c147a44b3a51537104c78871d4788d30975720effe519050e",
+      "view": {
+        "kind": "item",
+        "collection": "modules",
+        "selector": {
+          "node_id": "jag_node_16d8fcfba00c43b137246f70ef6174ed51e3bfab8f0e0e38de74c746af79c7a1"
+        }
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "node_id": "jag_node_16d8fcfba00c43b137246f70ef6174ed51e3bfab8f0e0e38de74c746af79c7a1",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/routingTableInVrf/index.js",
+      "sha256": "954ea5d55962896c42b7b79b0c95816920712c603aeedc50a1e9242d070670a9"
+    },
+    {
+      "name": "named-builder.view.json",
+      "evidence_id": "ev_0a68b18b6382b272fddf3dbe9ab24a9fcf1d1952618592f7d557721eb9cbf386",
+      "parent_evidence_id": "ev_40276712072c739c147a44b3a51537104c78871d4788d30975720effe519050e",
+      "view": {
+        "kind": "javascript",
+        "collection": "modules",
+        "projection": "references",
+        "where": {
+          "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/routingTableInVrf/index.js",
+          "kind": "javascript-module"
+        },
+        "offset": 0,
+        "limit": 64
+      },
+      "coverage": {
+        "status": "page",
+        "examined": 27,
+        "total": 27,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "name": "native-filter-source.view.json",
+      "evidence_id": "ev_1f178afb52b994e875472dc11704bc581549d61af6f7d908850aad4c1343eb87",
+      "parent_evidence_id": "ev_40276712072c739c147a44b3a51537104c78871d4788d30975720effe519050e",
+      "view": {
+        "kind": "item",
+        "collection": "modules",
+        "selector": {
+          "node_id": "jag_node_a38e6981cd75efab2dcd414dd3cc630cd4ed12390d807ffdc65a4d77c13cfc93"
+        }
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "node_id": "jag_node_a38e6981cd75efab2dcd414dd3cc630cd4ed12390d807ffdc65a4d77c13cfc93",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/helpers.js",
+      "sha256": "84b50f0165587a8223d2c0089746354818e2140ef5e4ab15a3f3e4d9deb76dac"
+    },
+    {
+      "name": "native-filter.view.json",
+      "evidence_id": "ev_fcc75fc366e6cc58fc9fd66db24e4b2a1303effed90b7f87519f0d591a18cbcc",
+      "parent_evidence_id": "ev_40276712072c739c147a44b3a51537104c78871d4788d30975720effe519050e",
+      "view": {
+        "kind": "javascript",
+        "collection": "modules",
+        "projection": "references",
+        "where": {
+          "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/helpers.js",
+          "kind": "javascript-module"
+        },
+        "offset": 0,
+        "limit": 64
+      },
+      "coverage": {
+        "status": "page",
+        "examined": 13,
+        "total": 13,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "name": "parser-caller-source.view.json",
+      "evidence_id": "ev_ecd33a9e867baee0af223a79ab26945013a68c5369792d7813c02cc10ca2527c",
+      "parent_evidence_id": "ev_40276712072c739c147a44b3a51537104c78871d4788d30975720effe519050e",
+      "view": {
+        "kind": "item",
+        "collection": "modules",
+        "selector": {
+          "node_id": "jag_node_c69a38978325a81d766d60121ce5bd23a6104e5fcd0c35cbe621b709693d93f4"
+        }
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "node_id": "jag_node_c69a38978325a81d766d60121ce5bd23a6104e5fcd0c35cbe621b709693d93f4",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/routingTable/index.js",
+      "sha256": "47fc70cdf0698da61c8ac9929e9b92e081bea4d1ec0e6d0a63cf482bf8d3b22b"
+    },
+    {
+      "name": "parser-caller.view.json",
+      "evidence_id": "ev_3cc5efcee5e58ca3806006a3680691a7e5994fca5ae64815114a61e998696386",
+      "parent_evidence_id": "ev_40276712072c739c147a44b3a51537104c78871d4788d30975720effe519050e",
+      "view": {
+        "kind": "javascript",
+        "collection": "modules",
+        "projection": "references",
+        "where": {
+          "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/routingTable/index.js",
+          "kind": "javascript-module"
+        },
+        "offset": 0,
+        "limit": 64
+      },
+      "coverage": {
+        "status": "page",
+        "examined": 37,
+        "total": 37,
+        "next_offset": null,
+        "exhausted": true
+      }
+    }
+  ],
+  "totals": {
+    "verified_distinct_source_identities": 5,
+    "fresh_syntax_selected_sources": 1,
+    "fresh_ast_nodes": 436,
+    "successful_retained_views": 10,
+    "fresh_selected_parse_failures": 0
+  },
+  "ledger": {
+    "observed": [
+      {
+        "id": "OBS-VRFSCHED01",
+        "claim": "The selected named IOS/IOS XE command builder requires a nonempty vrfName. With destination and protocol absent and pipe disabled, its exact command is show ip route vrf followed by that name. No wildcard-all literal is established by this branch.",
+        "anchors": [
+          {
+            "source_id": "SRC-RTE05",
+            "start_line": 57,
+            "end_line": 96
+          }
+        ],
+        "evidence_id": "ev_7758ca7422470a57580e0b0114199b20158a1c0c48b17d9170a81718cb5deae5"
+      },
+      {
+        "id": "OBS-VRFSCHED02",
+        "claim": "The original named-route entry obtains VRF observations from vrfDetail and its IOS/IOS XE dependency declaration also marks ipRouteSummaryVrf and sn fatal. Destination, BGP threshold and community branches may expand different argument lists.",
+        "anchors": [
+          {
+            "source_id": "SRC-RTE05",
+            "start_line": 29,
+            "end_line": 43
+          },
+          {
+            "source_id": "SRC-RTE05",
+            "start_line": 100,
+            "end_line": 120
+          },
+          {
+            "source_id": "SRC-RTE05",
+            "start_line": 208,
+            "end_line": 292
+          }
+        ],
+        "evidence_id": "ev_7758ca7422470a57580e0b0114199b20158a1c0c48b17d9170a81718cb5deae5"
+      },
+      {
+        "id": "OBS-VRFSCHED03",
+        "claim": "The selected helper retains unique non-native names in encountered order, comparing exact name values to the native helper result and prior values. This does not establish CLI case sensitivity or safe interpolation of every inventory spelling.",
+        "anchors": [
+          {
+            "source_id": "SRC-RTE06",
+            "start_line": 427,
+            "end_line": 435
+          }
+        ],
+        "evidence_id": "ev_1f178afb52b994e875472dc11704bc581549d61af6f7d908850aad4c1343eb87"
+      },
+      {
+        "id": "OBS-VRFSCHED04",
+        "claim": "The selected command-output helper reduces argument objects serially and retains each returned text with its argument object. The route mapping helper then passes text, version and arguments to parseText. These are static syntax observations, not observed executions.",
+        "anchors": [
+          {
+            "source_id": "SRC-RTE07",
+            "start_line": 1797,
+            "end_line": 1835
+          },
+          {
+            "source_id": "SRC-RTE01",
+            "start_line": 235,
+            "end_line": 250
+          }
+        ],
+        "evidence_ids": [
+          "ev_57f170f84f2f29b6cca152e43cac34fe936d6def85e9ae4bcdff73ffd6de9b87",
+          "ev_ecd33a9e867baee0af223a79ab26945013a68c5369792d7813c02cc10ca2527c"
+        ]
+      },
+      {
+        "id": "OBS-VRFSCHED05",
+        "claim": "The separately selected dependency loader chooses serial mapping unless both its parallel-processing parameter and isApiTask are truthy. It validates dependency definitions, invokes the supplied dataloader, propagates fatal or command-timeout errors, and otherwise substitutes a cloned default value. Excluded tasks have a separate default-return branch.",
+        "anchors": [
+          {
+            "source_id": "SRC-VRFSCHED01",
+            "start_line": 34,
+            "end_line": 77
+          },
+          {
+            "source_id": "SRC-VRFSCHED01",
+            "start_line": 80,
+            "end_line": 118
+          }
+        ],
+        "evidence_id": "ev_0895fbef800502f978ab2c2c9eaf483d8684051648f0bd821a3f64c7915c1975"
+      }
+    ],
+    "inferred": [
+      {
+        "id": "POLICY-VRFSCHED01",
+        "claim": "Atlas deliberately collects one full named IPv4 observation per admitted inventory name without the original ipRouteSummaryVrf/sn, protocol/BGP/destination scheduler. This is a bounded independent design, not a claim of original scheduler equivalence."
+      },
+      {
+        "id": "POLICY-VRFSCHED02",
+        "claim": "Explicit opt-in, default budget16, hard maximum64, ASCII name policy, casefold ambiguity rejection, no wildcard command, and success-only inventory expansion are Atlas admission policies."
+      },
+      {
+        "id": "POLICY-VRFSCHED03",
+        "claim": "Frozen command context and exact inventory-attempt/row provenance preserve separate default and named namespaces. Opaque ordinal keys protect artifact paths from inventory-controlled names."
+      },
+      {
+        "id": "POLICY-VRFSCHED04",
+        "claim": "Every executor response is compared to its issued command after bytes are persisted. Mismatches invalidate the session and cannot be parsed as accepted facts. Identity and session-preparation stages use the same attribution rule."
+      }
+    ],
+    "unknown": [
+      "No vendor JavaScript was executed and no real network device was contacted. Live IOS XE hardware behavior, release-wide compatibility and runtime scheduler behavior remain unqualified.",
+      "The fresh loader producer analyzed one of five inventoried files; four are deliberately unexamined in that producer. Reused v0.5.0 views do not turn the fresh producer into a five-source analysis.",
+      "Fresh application and semantic coverage remain partial, with4 application unknowns and204 semantic unknowns. Reused main routing evidence has its own recorded incomplete coverage. Exhausted views describe only the selected view.",
+      "The selected source import and loader path are consistent static evidence, not a proof of runtime module resolution or dataloader/cache behavior. Dynamic calls, third-party implementations and application-wide caller reachability remain unproven.",
+      "Original carrier and source-map bytes are absent; their source-index hash declarations are preserved but not independently rederived.",
+      "No accepted empty-inventory or empty-route-table success grammar is established. A planned context and successful row parse never establish complete device inventory, complete RIB coverage, forwarding installation or packet reachability.",
+      "IPv6, wildcard/all-VRF commands, unbounded names, other platform families and complete proprietary-engine parity remain outside this extension."
+    ]
+  },
+  "public_contract": {
+    "configuration": {
+      "collect_vrf_routes": {
+        "default": false,
+        "type": "exact boolean"
+      },
+      "max_vrf_routes": {
+        "default": 16,
+        "minimum": 1,
+        "maximum": 64,
+        "type": "exact integer, booleans rejected"
+      }
+    },
+    "name_policy": {
+      "pattern": "[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}",
+      "case_preserved": true,
+      "reserved_case_insensitive": [
+        "all"
+      ],
+      "all_members_of_duplicate_or_casefold_collision_withheld": true,
+      "literal_default": "a named VRF, never the default namespace"
+    },
+    "context": {
+      "type": "frozen RouteContext",
+      "fields": [
+        "address_family",
+        "routing_table",
+        "vrf",
+        "command"
+      ],
+      "named_values": {
+        "address_family": "ipv4",
+        "routing_table": "vrf",
+        "vrf": "validated observed name",
+        "command": "show ip route vrf <same name>"
+      }
+    },
+    "inventory_source": {
+      "type": "frozen InventorySource",
+      "fields": [
+        "command_key",
+        "attempt_index",
+        "command",
+        "raw_path",
+        "sha256",
+        "row_index",
+        "start_line",
+        "end_line",
+        "snapshot_id",
+        "address",
+        "device_attempt"
+      ],
+      "row_index": "zero-based inventory row index",
+      "line_span": "inclusive one-based inventory response lines",
+      "attempt_index": "zero-based actual inventory command alternative"
+    },
+    "facts": "Each named result is stored under its own routes_vrf_NNNN key. Its envelope and every accepted row carry inventory_source; parser supplies command and route context. Existing default route facts retain their schema.",
+    "planning": {
+      "fact_key": "vrf_route_plan",
+      "command_record_phase": "planning",
+      "statuses": [
+        "disabled",
+        "blocked",
+        "planned",
+        "partial"
+      ],
+      "coverage": "observed_inventory_only",
+      "candidate_outcome_limit": 4096,
+      "unlisted_excess": "explicit unlisted_candidate_count",
+      "disabled_policy": "visible planning envelope with no generated commands; omitted candidates say policy_disabled"
+    },
+    "capture": "Optional typed context and inventory_source are assembled once in command metadata after raw bytes are persisted, before parsing. Absent optional arguments retain existing default capture shape. requested_command appears only for executor attribution mismatch.",
+    "guards": [
+      "scope checked before device connection",
+      "device timeout and existing terminal byte/page limits",
+      "cancellation prevents accepted completion",
+      "stale lease cannot commit result",
+      "implementation/resume identity checked before run and collection boundaries",
+      "returned-command equality for identity, preparation and every observation",
+      "no name or route-next-hop discovery targets"
+    ],
+    "command_order": "After successful vrfs parsing, generated immutable specs are appended to the same observation loop and run after the default route observation. No second collector loop or all-VRF command is introduced."
+  },
+  "verification": {
+    "focused_command": "PYTHONPATH=<optional-test-deps>:tests python -m unittest test_vrf_collection test_vrf_planning -v",
+    "focused_tests": 48,
+    "planner_tests": 23,
+    "capture_tests": 3,
+    "engine_journeys": 22,
+    "result": "passed",
+    "duration_seconds": 5.376,
+    "log_sha256": "9db956f7a703317229f9f3aa334057b7e13acaa8fb2d597e9a0743563663f850",
+    "initial_test_fixture_correction": "First47-test run failed only because an isolated implementation-identity fixture omitted __init__.py; test fixture corrected before final passing run.",
+    "independent_review": {
+      "status": "passed",
+      "receipt": "rea-0.6.0-review-receipt.json",
+      "distinct_checks": 176
+    }
+  },
+  "implementation_files": [
+    {
+      "path": "atlas_collector/config.py",
+      "bytes": 5871,
+      "sha256": "797ebb7f81b91b03b918da6f8291619ff5429ce541957a0f6dfeda39df94440f"
+    },
+    {
+      "path": "atlas_collector/contracts.py",
+      "bytes": 5471,
+      "sha256": "317185672dd0a431ea1dc724b2d93d894644504c89b905c377290cb50abbda38"
+    },
+    {
+      "path": "atlas_collector/engine.py",
+      "bytes": 21930,
+      "sha256": "fa4af4fda8df37606bae7a8430151d0044231cddb8d70b846e57dcb766434ea5"
+    },
+    {
+      "path": "atlas_collector/evidence.py",
+      "bytes": 11729,
+      "sha256": "53cb648c25d9b4cfeb85b454e1d9e99c2aa7941f938d125758dcbd49f489aae4"
+    },
+    {
+      "path": "atlas_collector/profiles.py",
+      "bytes": 7937,
+      "sha256": "6641a33bd55c9c0f30cb7d43b7cf21b7c166e9473b4415e197a171e758336693"
+    },
+    {
+      "path": "atlas_collector/vrf_routes.py",
+      "bytes": 6938,
+      "sha256": "b33297d2bbc2ba9d946c2616b027072589bcc9d6b38a3158519e2bd9e5c12ca5"
+    },
+    {
+      "path": "tests/test_vrf_planning.py",
+      "bytes": 14105,
+      "sha256": "a11c40589fdad3474f0e2b6ed984d0ec912ff74f0ce64ec44fd0b43efc4b7a5e"
+    },
+    {
+      "path": "tests/test_vrf_collection.py",
+      "bytes": 25531,
+      "sha256": "da957fea2f2adf015edbbc10437df977207c590153d161fa09a10a6b98165557"
+    }
+  ],
+  "publication_boundary": "Publish only this metadata receipt and independently authored Atlas code/tests. Recovered source bodies, source-index payloads and complete REA graphs remain outside the repository."
+}

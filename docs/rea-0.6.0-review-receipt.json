@@ -1,0 +1,1474 @@
+{
+  "schema": "atlas-independent-review-v1",
+  "release": "0.6.0",
+  "status": "passed_with_review_findings_repaired",
+  "scope": "Opt-in bounded IOS XE named-VRF IPv4 collection, parser context, inventory admission, immutable provenance and offline inspector",
+  "privacy": "Metadata and authored check labels only; no recovered source bodies, full REA graphs, credentials or device recordings.",
+  "constraints": {
+    "vendor_source_executed": false,
+    "production_devices_contacted": 0,
+    "browser_used": false,
+    "reviewer_changed_package_or_public_tests": false
+  },
+  "final_package_identity": {
+    "scheme": "atlas-package-files-sha256-v1",
+    "scope": "Regular files under atlas_collector, excluding __pycache__ and .pyc/.pyo; exact file bytes and relative paths. Not runtime/dependency attestation.",
+    "files": [
+      {
+        "path": "atlas_collector/__init__.py",
+        "bytes": 95,
+        "sha256": "5b9c3bd80ca7b677b856a45c85ddc978a50a8605e96c59beee80935859c378f4"
+      },
+      {
+        "path": "atlas_collector/__main__.py",
+        "bytes": 47,
+        "sha256": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4"
+      },
+      {
+        "path": "atlas_collector/build_identity.py",
+        "bytes": 10955,
+        "sha256": "1fabe8c48b2390d373c910a18897a1a649f943b6eb5d0fbec47ef28123f97c61"
+      },
+      {
+        "path": "atlas_collector/cdp.py",
+        "bytes": 11991,
+        "sha256": "c5a7ea925b5f1433ed3e272d7c30314b675a07fafd5db307db2e16cb28975c5f"
+      },
+      {
+        "path": "atlas_collector/cli.py",
+        "bytes": 6803,
+        "sha256": "066b47bf836098a33c90939f318bf25def3fdc8719ed398d1ace22627367d6bb"
+      },
+      {
+        "path": "atlas_collector/config.py",
+        "bytes": 5871,
+        "sha256": "797ebb7f81b91b03b918da6f8291619ff5429ce541957a0f6dfeda39df94440f"
+      },
+      {
+        "path": "atlas_collector/contracts.py",
+        "bytes": 5471,
+        "sha256": "317185672dd0a431ea1dc724b2d93d894644504c89b905c377290cb50abbda38"
+      },
+      {
+        "path": "atlas_collector/demo.py",
+        "bytes": 8350,
+        "sha256": "ec83ef35d67315c10b756a261edabbdeac593b047a9b50d3e4e1408d1c56b215"
+      },
+      {
+        "path": "atlas_collector/engine.py",
+        "bytes": 21930,
+        "sha256": "fa4af4fda8df37606bae7a8430151d0044231cddb8d70b846e57dcb766434ea5"
+      },
+      {
+        "path": "atlas_collector/evidence.py",
+        "bytes": 11729,
+        "sha256": "53cb648c25d9b4cfeb85b454e1d9e99c2aa7941f938d125758dcbd49f489aae4"
+      },
+      {
+        "path": "atlas_collector/inspector.py",
+        "bytes": 67786,
+        "sha256": "7d22824007cbb62f9eacc5f7f9a0af8aa7a96fe43194a1209437a36ce207bd1c"
+      },
+      {
+        "path": "atlas_collector/interfaces.py",
+        "bytes": 9541,
+        "sha256": "a584b784a9c3aca72097b27f205a01012fc7ec11ef9b0c0dcba49e9217b7debd"
+      },
+      {
+        "path": "atlas_collector/inventory.py",
+        "bytes": 9676,
+        "sha256": "8e6f9c6fd5d5f2cb153abc11754bd6a26ff1c6e154c8c90b2900560caa5f604e"
+      },
+      {
+        "path": "atlas_collector/parsers.py",
+        "bytes": 8375,
+        "sha256": "27857b226f057eff2e65ac606782bd6ad7f82d8267f618c38301a117fb31f41d"
+      },
+      {
+        "path": "atlas_collector/preparation.py",
+        "bytes": 2104,
+        "sha256": "69c65e1622f208e14850ed7d0e71bca5919495ebde171ba86862cba89a10b0c5"
+      },
+      {
+        "path": "atlas_collector/profiles.py",
+        "bytes": 7937,
+        "sha256": "6641a33bd55c9c0f30cb7d43b7cf21b7c166e9473b4415e197a171e758336693"
+      },
+      {
+        "path": "atlas_collector/routes.py",
+        "bytes": 23075,
+        "sha256": "afeca80ce899b7937b559cd8bf0f37103cc84f5690d7a43642dcf1d0f396143e"
+      },
+      {
+        "path": "atlas_collector/scope.py",
+        "bytes": 2819,
+        "sha256": "462cf0c1a325d3e772a4d2588c5ce7e480a78cb056c1e34e2446cbe86e0e13ec"
+      },
+      {
+        "path": "atlas_collector/state.py",
+        "bytes": 13073,
+        "sha256": "6fecfc5d68b78ab10b0c023568157f5319e36a63ab780e7effafc7856838a0ec"
+      },
+      {
+        "path": "atlas_collector/switchport.py",
+        "bytes": 17387,
+        "sha256": "fab3d22f652ec2457bae0f6f61278f6df8485d84190712759516f7206c2bb52f"
+      },
+      {
+        "path": "atlas_collector/terminal.py",
+        "bytes": 14249,
+        "sha256": "a6bd3101de826e08eb35560d041da347db3107c64e87016e1a1642b56c305215"
+      },
+      {
+        "path": "atlas_collector/transport.py",
+        "bytes": 10181,
+        "sha256": "b937b7f92858e04cd206c82293be371e662955b3e9166322381ae222a0526c8c"
+      },
+      {
+        "path": "atlas_collector/vlans.py",
+        "bytes": 11296,
+        "sha256": "a6be3874e4077eac5660a3117e1614be357e94d5830254f8de3675e6264aec78"
+      },
+      {
+        "path": "atlas_collector/vrf_routes.py",
+        "bytes": 6938,
+        "sha256": "b33297d2bbc2ba9d946c2616b027072589bcc9d6b38a3158519e2bd9e5c12ca5"
+      },
+      {
+        "path": "atlas_collector/vrfs.py",
+        "bytes": 18026,
+        "sha256": "5fd3c2f35f435f26a4a62ed48b7693fa345193999786b14d753f106bf2fe7bcf"
+      }
+    ],
+    "sha256": "81c6bf149cc45ca3effcf7fef38cf01c698337fdc6b052a7d4e84fa3504db6c5"
+  },
+  "final_replay": {
+    "cases": 19,
+    "passed": 19,
+    "elapsed_seconds": 4.027,
+    "package_identity_unchanged": true,
+    "repeated_after_docstring_only_correction": true
+  },
+  "distinct_independent_checks": 176,
+  "checks": [
+    {
+      "category": "parser",
+      "count": 74,
+      "passed": 74,
+      "failed": 0,
+      "evidence_sha256": "54afe14dc831a9857fcec8686db3278ba41b16577b68ee84ce847cdbd6f537e7",
+      "cases": [
+        {
+          "case": "default-shape-and-explicit-context-equivalence",
+          "passed": true
+        },
+        {
+          "case": "headerless-planned-command-attribution",
+          "passed": true
+        },
+        {
+          "case": "literal-default-is-a-named-vrf",
+          "passed": true
+        },
+        {
+          "case": "case-preserving-name",
+          "passed": true
+        },
+        {
+          "case": "numeric-name-is-only-a-namespace",
+          "passed": true
+        },
+        {
+          "case": "same-prefix-across-three-contexts",
+          "passed": true
+        },
+        {
+          "case": "next-hop-vrf-stays-path-scoped",
+          "passed": true
+        },
+        {
+          "case": "wrapped-path-fields-and-spans",
+          "passed": true
+        },
+        {
+          "case": "context-snapshot-and-tamper-revalidation",
+          "passed": true
+        },
+        {
+          "case": "subclass-context-rejected",
+          "passed": true
+        },
+        {
+          "case": "dictionary-context-rejected",
+          "passed": true
+        },
+        {
+          "case": "invalid-name-''",
+          "passed": true
+        },
+        {
+          "case": "invalid-name-'all'",
+          "passed": true
+        },
+        {
+          "case": "invalid-name-'ALL'",
+          "passed": true
+        },
+        {
+          "case": "invalid-name-'All'",
+          "passed": true
+        },
+        {
+          "case": "invalid-name-'*'",
+          "passed": true
+        },
+        {
+          "case": "invalid-name-'blue;show'",
+          "passed": true
+        },
+        {
+          "case": "invalid-name-'blue|show'",
+          "passed": true
+        },
+        {
+          "case": "invalid-name-'blue&show'",
+          "passed": true
+        },
+        {
+          "case": "invalid-name-'blue`x'",
+          "passed": true
+        },
+        {
+          "case": "invalid-name-'blue x'",
+          "passed": true
+        },
+        {
+          "case": "invalid-name-'blue\\tx'",
+          "passed": true
+        },
+        {
+          "case": "invalid-name-'blu\u00e9'",
+          "passed": true
+        },
+        {
+          "case": "invalid-name-'\uff42\uff4c\uff55\uff45'",
+          "passed": true
+        },
+        {
+          "case": "invalid-name-'blue\\u202e'",
+          "passed": true
+        },
+        {
+          "case": "invalid-name-'blue/../red'",
+          "passed": true
+        },
+        {
+          "case": "invalid-name-'_blue'",
+          "passed": true
+        },
+        {
+          "case": "invalid-name-':blue'",
+          "passed": true
+        },
+        {
+          "case": "invalid-name-'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'",
+          "passed": true
+        },
+        {
+          "case": "name-length-64-boundary",
+          "passed": true
+        },
+        {
+          "case": "invalid-context-('ipv6', 'vrf', 'blue', 'show ip route vrf blue')",
+          "passed": true
+        },
+        {
+          "case": "invalid-context-('ipv4', 'default', 'blue', 'show ip route')",
+          "passed": true
+        },
+        {
+          "case": "invalid-context-('ipv4', 'vrf', 'blue', 'show ip route')",
+          "passed": true
+        },
+        {
+          "case": "invalid-context-('ipv4', 'vrf', 'blue', 'show ip route vrf Blue')",
+          "passed": true
+        },
+        {
+          "case": "invalid-context-('ipv4', 'vrf', 'blue', 'show ip route vrf blue ')",
+          "passed": true
+        },
+        {
+          "case": "invalid-context-('ipv4', 'vrf', None, 'show ip route')",
+          "passed": true
+        },
+        {
+          "case": "invalid-context-('ipv4', 'other', None, 'show ip route')",
+          "passed": true
+        },
+        {
+          "case": "exact-initial-matching-header",
+          "passed": true
+        },
+        {
+          "case": "matching-header-after-supported-legend",
+          "passed": true
+        },
+        {
+          "case": "literal-default-matching-header",
+          "passed": true
+        },
+        {
+          "case": "default-header-does-not-confirm-default-table",
+          "passed": true
+        },
+        {
+          "case": "wrong-case-header-fences",
+          "passed": true
+        },
+        {
+          "case": "foreign-header-cannot-recover",
+          "passed": true
+        },
+        {
+          "case": "duplicate-initial-matching-header-fences",
+          "passed": true
+        },
+        {
+          "case": "late-matching-header-preserves-earlier-route-only",
+          "passed": true
+        },
+        {
+          "case": "header-after-gateway-is-late",
+          "passed": true
+        },
+        {
+          "case": "header-after-subnet-group-is-late",
+          "passed": true
+        },
+        {
+          "case": "malformed-or-unsupported-context-'Routing\\nTable: tenant-red'",
+          "passed": true
+        },
+        {
+          "case": "malformed-or-unsupported-context-'\uff32\uff4f\uff55\uff54\uff49\uff4e\uff47 \uff34\uff41\uff42\uff4c\uff45: tenant-red'",
+          "passed": true
+        },
+        {
+          "case": "malformed-or-unsupported-context-'Routing Table: tenant-blue extra'",
+          "passed": true
+        },
+        {
+          "case": "malformed-or-unsupported-context-'Routing Table : tenant-blue'",
+          "passed": true
+        },
+        {
+          "case": "malformed-or-unsupported-context-'VRF: tenant-blue'",
+          "passed": true
+        },
+        {
+          "case": "malformed-or-unsupported-context-'Address Family: IPv6'",
+          "passed": true
+        },
+        {
+          "case": "malformed-or-unsupported-context-'Routing\\tTable: tenant-blue'",
+          "passed": true
+        },
+        {
+          "case": "malformed-or-unsupported-context-'Routing Table: tenant-blue\\x00'",
+          "passed": true
+        },
+        {
+          "case": "named-line-guard-overlong-space",
+          "passed": true
+        },
+        {
+          "case": "default-line-guard-overlong-space",
+          "passed": true
+        },
+        {
+          "case": "named-line-guard-vertical-tab",
+          "passed": true
+        },
+        {
+          "case": "default-line-guard-vertical-tab",
+          "passed": true
+        },
+        {
+          "case": "named-line-guard-form-feed",
+          "passed": true
+        },
+        {
+          "case": "default-line-guard-form-feed",
+          "passed": true
+        },
+        {
+          "case": "named-line-guard-delete",
+          "passed": true
+        },
+        {
+          "case": "default-line-guard-delete",
+          "passed": true
+        },
+        {
+          "case": "named-line-guard-nul",
+          "passed": true
+        },
+        {
+          "case": "default-line-guard-nul",
+          "passed": true
+        },
+        {
+          "case": "named-line-guard-unicode-space",
+          "passed": true
+        },
+        {
+          "case": "crlf-is-supported",
+          "passed": true
+        },
+        {
+          "case": "trailing-control-before-crlf-fences",
+          "passed": true
+        },
+        {
+          "case": "unknown-line-is-sticky-in-named-context",
+          "passed": true
+        },
+        {
+          "case": "late-unknown-preserves-earlier-route",
+          "passed": true
+        },
+        {
+          "case": "input-and-diagnostic-bounds",
+          "passed": true
+        },
+        {
+          "case": "path-budget-is-visible",
+          "passed": true
+        },
+        {
+          "case": "gateway-only-is-not-empty-success",
+          "passed": true
+        },
+        {
+          "case": "blank-is-not-empty-success",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "category": "planner",
+      "count": 59,
+      "passed": 59,
+      "failed": 0,
+      "evidence_sha256": "b0617dbfbcc4b064bdb854d4900b78d6339d5385f7369d5b07a2b3ae53f6913f",
+      "cases": [
+        {
+          "case": "exact-context-and-fallback-provenance",
+          "passed": true
+        },
+        {
+          "case": "mixed-unsafe-and-case-collision-inventory",
+          "passed": true
+        },
+        {
+          "case": "case-collision-after-budget-cutoff",
+          "passed": true
+        },
+        {
+          "case": "observed-order-budget-determinism",
+          "passed": true
+        },
+        {
+          "case": "punctuation-names-have-distinct-ordinal-keys",
+          "passed": true
+        },
+        {
+          "case": "disabled-policy-is-explicit",
+          "passed": true
+        },
+        {
+          "case": "inventory-status-partial_parse",
+          "passed": true
+        },
+        {
+          "case": "inventory-status-parse_unknown",
+          "passed": true
+        },
+        {
+          "case": "inventory-status-unsupported",
+          "passed": true
+        },
+        {
+          "case": "inventory-status-denied",
+          "passed": true
+        },
+        {
+          "case": "inventory-status-timeout",
+          "passed": true
+        },
+        {
+          "case": "inventory-status-disconnected",
+          "passed": true
+        },
+        {
+          "case": "inventory-status-cancelled",
+          "passed": true
+        },
+        {
+          "case": "inventory-status-limit",
+          "passed": true
+        },
+        {
+          "case": "inventory-status-skipped",
+          "passed": true
+        },
+        {
+          "case": "inventory-admission-recognized-False",
+          "passed": true
+        },
+        {
+          "case": "inventory-admission-recognized-1",
+          "passed": true
+        },
+        {
+          "case": "inventory-admission-unparsed_count-1",
+          "passed": true
+        },
+        {
+          "case": "inventory-admission-unparsed_count--1",
+          "passed": true
+        },
+        {
+          "case": "inventory-admission-unparsed_count-False",
+          "passed": true
+        },
+        {
+          "case": "inventory-admission-unparsed_count-None",
+          "passed": true
+        },
+        {
+          "case": "inventory-admission-skipped_internal_count-1",
+          "passed": true
+        },
+        {
+          "case": "inventory-admission-skipped_internal_count-True",
+          "passed": true
+        },
+        {
+          "case": "unknown-empty-inventory-is-blocked",
+          "passed": true
+        },
+        {
+          "case": "missing-provenance-is-blocked",
+          "passed": true
+        },
+        {
+          "case": "invalid-attempt-key-'routes'",
+          "passed": true
+        },
+        {
+          "case": "invalid-attempt-command-'show vrf detail'",
+          "passed": true
+        },
+        {
+          "case": "invalid-attempt-ordinal-0",
+          "passed": true
+        },
+        {
+          "case": "invalid-attempt-status-'denied'",
+          "passed": true
+        },
+        {
+          "case": "invalid-attempt-sha256-'000000000000000000000000000000000000000000000000000000000000000'",
+          "passed": true
+        },
+        {
+          "case": "invalid-attempt-snapshot_id-'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'",
+          "passed": true
+        },
+        {
+          "case": "invalid-attempt-attempt-0",
+          "passed": true
+        },
+        {
+          "case": "invalid-attempt-address-'host.example'",
+          "passed": true
+        },
+        {
+          "case": "invalid-attempt-raw_path-'../../bad'",
+          "passed": true
+        },
+        {
+          "case": "invalid-attempt-raw_path-'/absolute'",
+          "passed": true
+        },
+        {
+          "case": "invalid-attempt-raw_path-'C:\\\\bad'",
+          "passed": true
+        },
+        {
+          "case": "boolean-attempt-index-is-rejected",
+          "passed": true
+        },
+        {
+          "case": "same-case-duplicate-with-untrusted-flags-blocked",
+          "passed": true
+        },
+        {
+          "case": "row-ambiguity-duplicate_name",
+          "passed": true
+        },
+        {
+          "case": "row-ambiguity-conflicting_fields",
+          "passed": true
+        },
+        {
+          "case": "invalid-row-spans-with-valid-sibling",
+          "passed": true
+        },
+        {
+          "case": "inventory-row-limit-is-explicit",
+          "passed": true
+        },
+        {
+          "case": "oversized-name-outcome-is-bounded",
+          "passed": true
+        },
+        {
+          "case": "generated-spec-admission",
+          "passed": true
+        },
+        {
+          "case": "named-command-needs-context",
+          "passed": true
+        },
+        {
+          "case": "invalid-command-cap-0",
+          "passed": true
+        },
+        {
+          "case": "invalid-command-cap-65",
+          "passed": true
+        },
+        {
+          "case": "invalid-command-cap--1",
+          "passed": true
+        },
+        {
+          "case": "invalid-command-cap-True",
+          "passed": true
+        },
+        {
+          "case": "invalid-command-cap-False",
+          "passed": true
+        },
+        {
+          "case": "invalid-command-cap-1.0",
+          "passed": true
+        },
+        {
+          "case": "invalid-command-cap-'16'",
+          "passed": true
+        },
+        {
+          "case": "invalid-command-cap-None",
+          "passed": true
+        },
+        {
+          "case": "invalid-opt-in-0",
+          "passed": true
+        },
+        {
+          "case": "invalid-opt-in-1",
+          "passed": true
+        },
+        {
+          "case": "invalid-opt-in-'true'",
+          "passed": true
+        },
+        {
+          "case": "invalid-opt-in-None",
+          "passed": true
+        },
+        {
+          "case": "invalid-opt-in-[]",
+          "passed": true
+        },
+        {
+          "case": "maximum-cap-is-exact",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "category": "combined_replay",
+      "count": 19,
+      "passed": 19,
+      "failed": 0,
+      "evidence_sha256": "1a3e7f217d31958841a6827ae353c7e414b6461d234eb01822dd8ad7d2e0cfab",
+      "cases": [
+        {
+          "case": "combined-context-budget-provenance-resume",
+          "passed": true
+        },
+        {
+          "case": "default-disabled-compatibility",
+          "passed": true
+        },
+        {
+          "case": "continuation-unsupported",
+          "passed": true
+        },
+        {
+          "case": "continuation-denied",
+          "passed": true
+        },
+        {
+          "case": "continuation-parse_unknown",
+          "passed": true
+        },
+        {
+          "case": "continuation-timeout",
+          "passed": true
+        },
+        {
+          "case": "continuation-disconnected",
+          "passed": true
+        },
+        {
+          "case": "continuation-cancelled",
+          "passed": true
+        },
+        {
+          "case": "continuation-limit",
+          "passed": true
+        },
+        {
+          "case": "continuation-desynchronized",
+          "passed": true
+        },
+        {
+          "case": "inventory-denial-no-fallback",
+          "passed": true
+        },
+        {
+          "case": "partial-inventory-blocked",
+          "passed": true
+        },
+        {
+          "case": "command-mismatch-identity",
+          "passed": true
+        },
+        {
+          "case": "command-mismatch-preparation",
+          "passed": true
+        },
+        {
+          "case": "command-mismatch-default",
+          "passed": true
+        },
+        {
+          "case": "command-mismatch-named",
+          "passed": true
+        },
+        {
+          "case": "command-mismatch-inventory",
+          "passed": true
+        },
+        {
+          "case": "retry-new-inventory-attempt",
+          "passed": true
+        },
+        {
+          "case": "stale-lease-named-evidence-fence",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "category": "offline_ui",
+      "count": 24,
+      "passed": 24,
+      "failed": 0,
+      "evidence_sha256": "c87b77b48dfcffae1e124a63e57cf8e974c7ac82142f62fce2b82d657edf8c1b",
+      "cases": [
+        {
+          "case": "complete-report-not-mutated",
+          "passed": true
+        },
+        {
+          "case": "named-context-table-compaction",
+          "passed": true
+        },
+        {
+          "case": "both-planning-lists-bounded-and-declared",
+          "passed": true
+        },
+        {
+          "case": "inventory-and-route-names-remain-inert-data",
+          "passed": true
+        },
+        {
+          "case": "literal-default-named-label",
+          "passed": true
+        },
+        {
+          "case": "same-prefix-separated-command-tables",
+          "passed": true
+        },
+        {
+          "case": "envelope-command-mismatch-not-grouped",
+          "passed": true
+        },
+        {
+          "case": "unproven-envelope-not-grouped",
+          "passed": true
+        },
+        {
+          "case": "row-mismatch-visibly-unqualified",
+          "passed": true
+        },
+        {
+          "case": "named-label-needs-command-provenance",
+          "passed": true
+        },
+        {
+          "case": "unsafe-name-context-not-qualified",
+          "passed": true
+        },
+        {
+          "case": "case-preserved-in-command-label",
+          "passed": true
+        },
+        {
+          "case": "duplicate-key-does-not-render-twice",
+          "passed": true
+        },
+        {
+          "case": "bounded-path-preview-retains-hop-values",
+          "passed": true
+        },
+        {
+          "case": "inventory-link-exact-fallback-attempt",
+          "passed": true
+        },
+        {
+          "case": "inventory-link-rejects-command",
+          "passed": true
+        },
+        {
+          "case": "inventory-link-rejects-attempt_index",
+          "passed": true
+        },
+        {
+          "case": "inventory-link-rejects-raw_path",
+          "passed": true
+        },
+        {
+          "case": "inventory-link-rejects-sha256",
+          "passed": true
+        },
+        {
+          "case": "inventory-link-rejects-snapshot_id",
+          "passed": true
+        },
+        {
+          "case": "inventory-link-rejects-address",
+          "passed": true
+        },
+        {
+          "case": "inventory-link-rejects-device_attempt",
+          "passed": true
+        },
+        {
+          "case": "inventory-link-rejects-command_key",
+          "passed": true
+        },
+        {
+          "case": "filter-only-displayed-context-values",
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "root_full_suite": {
+    "tests": 502,
+    "passed": 502,
+    "skips": 0,
+    "elapsed_seconds": 20.792,
+    "optional_ssh_dependency_active": true,
+    "log_sha256": "c618987441065834afe53c026238b483a3db91526ce36b04c22d5817c7e816a6",
+    "result_log_read_by_reviewer": true,
+    "not_hardware_qualification": true
+  },
+  "findings": [
+    {
+      "id": "REV060-01",
+      "kind": "reproduced_contract_defect",
+      "title": "Blank/control-only route lines bypassed admission guard",
+      "status": "repaired",
+      "before_evidence_sha256": "86736c7fe1617873ec1877c7dd428299a23caaf9ca1ee13aea950066e4bd9442",
+      "after_category": "parser",
+      "default_schema_preserved": true
+    },
+    {
+      "id": "REV060-02",
+      "kind": "reproduced_plan_validation_defect",
+      "title": "Named route command admitted without explicit route context",
+      "status": "repaired",
+      "before_evidence_sha256": "15d87b9be93d479496a20904b5da970ab302f3c0e836df3991704d49a5a1a134",
+      "after_category": "planner"
+    },
+    {
+      "id": "REV060-03",
+      "kind": "static_attribution_review_finding",
+      "title": "Actual requested-command equality incomplete for default route and other execution paths",
+      "status": "repaired",
+      "post_fix_cases": [
+        "command-mismatch-identity",
+        "command-mismatch-preparation",
+        "command-mismatch-default",
+        "command-mismatch-named",
+        "command-mismatch-inventory"
+      ]
+    }
+  ],
+  "harness_correction": {
+    "description": "One initial parser expectation used raw Gi spelling instead of existing GigabitEthernet canonicalization; corrected to check raw and canonical fields independently. No implementation change resulted.",
+    "initial_evidence_sha256": "f297b7f0b7c72fa20190dfea217b93cf2af6a6ed44ff80c69ecdd778124df1b2"
+  },
+  "docstring_only_correction": {
+    "kind": "docstring_only",
+    "path": "atlas_collector/routes.py",
+    "before_sha256": "5ac67a8f0570cb7c7d1af91316dee7741660472320f0d9d137c46fabb9943033",
+    "after_sha256": "afeca80ce899b7937b559cd8bf0f37103cc84f5690d7a43642dcf1d0f396143e",
+    "ast_equal_excluding_docstrings": true,
+    "reason": "Qualify recognized metadata record diagnostics versus otherwise unclassified context-fence text."
+  },
+  "source_identity": {
+    "archive_sha256": "ed668874d5463ee158de4c19c810e14faff6ef7a4e1c8ce583ef02d20bbf1763",
+    "archive_expected_match": true,
+    "source_index_sha256": "175473dd40cadb219e683459bed3abcd9e085e6e1df5b511d70e60ec6f7b9a04",
+    "source_index_expected_match": true,
+    "source_index_records": 16913,
+    "checked_source_copies": 29,
+    "distinct_path_digest_identities": 23,
+    "tool_entry_sha256": "029dbe9918c9af46f724915f255c94712b53afb8707a829fea35527a4d6a5576",
+    "all_passed": true
+  },
+  "source_identity_views": [
+    {
+      "group": "routes-reused",
+      "bundle_sha256": "34c46fc634bbe8226df1716164d56185f016b49983f43b57d1c959d285c329bb",
+      "view_sha256": "563828563a50658f5417aa1db9d347a18c161019351e18d8961ffe8acb56fb00",
+      "evidence_id": "ev_9c79f72bfc533c3aa6f5d78df02ead6709fa20e325fb51ec57e351d4cb05c7f7",
+      "parent_evidence_id": "ev_40276712072c739c147a44b3a51537104c78871d4788d30975720effe519050e",
+      "source_copies": 12,
+      "retained_identities": 12,
+      "exact_path_digest_set_match": true,
+      "exhausted": true,
+      "passed": true
+    },
+    {
+      "group": "vrfs-reused",
+      "bundle_sha256": "07b9183e8aac7e1ee052e3323ada869a9abfc7c3ad9f191e46351c6a8ed44bec",
+      "view_sha256": "dcf9a2c9232edf32787299aee71003be7fbd18e6132b86e7731887742d40d534",
+      "evidence_id": "ev_60b5e74b264e96938ef80371daeff50aa0e7a764c03ad11d321a6c786054650b",
+      "parent_evidence_id": "ev_e2a80987361541d484e83bd56ac5a986e7bc9b9a3f704c4fdf2fee87f51d1ee3",
+      "source_copies": 9,
+      "retained_identities": 9,
+      "exact_path_digest_set_match": true,
+      "exhausted": true,
+      "passed": true
+    },
+    {
+      "group": "native-context-reused",
+      "bundle_sha256": "920bdfc866c06b59e469437a560eae16505fc2aa91f7385743d5a8527f09afc4",
+      "view_sha256": "a6a40173a1f0be2b71f2d8a36834d0ef80d16c14b2233f8fa6e1588543cb1058",
+      "evidence_id": "ev_d1e82760b093932da1f006367cf597101e6770e7c4d7ccf808ac96af91de7c9d",
+      "parent_evidence_id": "ev_59a96d4072658f0704ff69b675ec246ca7b05d5fcd8ff7f2052a3f49bcc1e89d",
+      "source_copies": 1,
+      "retained_identities": 1,
+      "exact_path_digest_set_match": true,
+      "exhausted": true,
+      "passed": true
+    },
+    {
+      "group": "scheduler-v060",
+      "bundle_sha256": "ce7f79d6ad8d04ab4a04a6a60c72c6a2cc9dfb9183c842eeaeb9080f5686f103",
+      "view_sha256": "37e7cfcc2c5296f1e5b758539113eee25ae7c9a3574af07b9e75633d5143dcbb",
+      "evidence_id": "ev_d03919565e59de5cb70e656de2027c70915b21b6911342235879c82a4fa17a51",
+      "parent_evidence_id": "ev_99646d2437579b22983d3557bcf983cff6e5e4c778ccd9d22afb62d9e7348913",
+      "source_copies": 5,
+      "retained_identities": 5,
+      "exact_path_digest_set_match": true,
+      "exhausted": true,
+      "passed": true
+    },
+    {
+      "group": "parser-header-v060",
+      "bundle_sha256": "78dea634febcaa807b34087ad6c9494bf4250eec743f58b47fb75de7804eccc3",
+      "view_sha256": "f438cefc136e766a3c5a898cb6e960353471fc41f373a582ce9b18764afd767e",
+      "evidence_id": "ev_e5b45fe986aa43dae0ed11dfdd193522f7d6d537c9ab666c02b772463251530c",
+      "parent_evidence_id": "ev_ad8877071002ce8d491eba6892027697045420d8edc97302be8a9f83dac733af",
+      "source_copies": 2,
+      "retained_identities": 2,
+      "exact_path_digest_set_match": true,
+      "exhausted": true,
+      "passed": true
+    }
+  ],
+  "source_identities": [
+    {
+      "group": "routes-reused",
+      "logical_path": "packages/discovery-shared/src/lib/helpers/commandOrTasks/getSupportedProtocols.ts",
+      "bytes": 1155,
+      "local_sha256": "9b714c275d9035a58a4f3b8c2b1f842044bfe0c0dd12471a3cd04e4639b407ec",
+      "archive_member_sha256": "9b714c275d9035a58a4f3b8c2b1f842044bfe0c0dd12471a3cd04e4639b407ec",
+      "index_sha256s": [
+        "9b714c275d9035a58a4f3b8c2b1f842044bfe0c0dd12471a3cd04e4639b407ec"
+      ],
+      "matching_source_indices": [
+        6108
+      ],
+      "passed": true
+    },
+    {
+      "group": "routes-reused",
+      "logical_path": "packages/discovery-shared/src/lib/helpers/general.ts",
+      "bytes": 62769,
+      "local_sha256": "8fde8ea9042e6b8a7ba241cbcaefeae3334a073b77290ff530ba700ecee5eb00",
+      "archive_member_sha256": "8fde8ea9042e6b8a7ba241cbcaefeae3334a073b77290ff530ba700ecee5eb00",
+      "index_sha256s": [
+        "8fde8ea9042e6b8a7ba241cbcaefeae3334a073b77290ff530ba700ecee5eb00"
+      ],
+      "matching_source_indices": [
+        0
+      ],
+      "passed": true
+    },
+    {
+      "group": "routes-reused",
+      "logical_path": "packages/discovery-shared/src/lib/helpers/ip.ts",
+      "bytes": 10852,
+      "local_sha256": "95c6a5830dbfeca69bacbe248badbd11c274e25f85fdd6b4824313752e7ade00",
+      "archive_member_sha256": "95c6a5830dbfeca69bacbe248badbd11c274e25f85fdd6b4824313752e7ade00",
+      "index_sha256s": [
+        "95c6a5830dbfeca69bacbe248badbd11c274e25f85fdd6b4824313752e7ade00"
+      ],
+      "matching_source_indices": [
+        0
+      ],
+      "passed": true
+    },
+    {
+      "group": "routes-reused",
+      "logical_path": "packages/discovery-shared/src/lib/ipv4Long.ts",
+      "bytes": 2593,
+      "local_sha256": "8530d7641bb7cfd3e19bd512e5ecc56451ee31c4231f17d967c1acdd77b37c24",
+      "archive_member_sha256": "8530d7641bb7cfd3e19bd512e5ecc56451ee31c4231f17d967c1acdd77b37c24",
+      "index_sha256s": [
+        "8530d7641bb7cfd3e19bd512e5ecc56451ee31c4231f17d967c1acdd77b37c24"
+      ],
+      "matching_source_indices": [
+        0
+      ],
+      "passed": true
+    },
+    {
+      "group": "routes-reused",
+      "logical_path": "packages/discovery-shared/src/lib/zodSchemasV4.ts",
+      "bytes": 11457,
+      "local_sha256": "7386e41d35381cbab2d780638a88d0b068862af1f8c1093a4fd64e1c8d5f76e9",
+      "archive_member_sha256": "7386e41d35381cbab2d780638a88d0b068862af1f8c1093a4fd64e1c8d5f76e9",
+      "index_sha256s": [
+        "7386e41d35381cbab2d780638a88d0b068862af1f8c1093a4fd64e1c8d5f76e9"
+      ],
+      "matching_source_indices": [
+        2652
+      ],
+      "passed": true
+    },
+    {
+      "group": "routes-reused",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/helpers.js",
+      "bytes": 15539,
+      "local_sha256": "84b50f0165587a8223d2c0089746354818e2140ef5e4ab15a3f3e4d9deb76dac",
+      "archive_member_sha256": "84b50f0165587a8223d2c0089746354818e2140ef5e4ab15a3f3e4d9deb76dac",
+      "index_sha256s": [
+        "84b50f0165587a8223d2c0089746354818e2140ef5e4ab15a3f3e4d9deb76dac"
+      ],
+      "matching_source_indices": [
+        3402
+      ],
+      "passed": true
+    },
+    {
+      "group": "routes-reused",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/routingTable/index.js",
+      "bytes": 11303,
+      "local_sha256": "47fc70cdf0698da61c8ac9929e9b92e081bea4d1ec0e6d0a63cf482bf8d3b22b",
+      "archive_member_sha256": "47fc70cdf0698da61c8ac9929e9b92e081bea4d1ec0e6d0a63cf482bf8d3b22b",
+      "index_sha256s": [
+        "47fc70cdf0698da61c8ac9929e9b92e081bea4d1ec0e6d0a63cf482bf8d3b22b"
+      ],
+      "matching_source_indices": [
+        6124
+      ],
+      "passed": true
+    },
+    {
+      "group": "routes-reused",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/routingTable/parse/ios.js",
+      "bytes": 12632,
+      "local_sha256": "7372df134e272a28c01e1e5838b48a7e206bd2ed19593163b4fe9f4cbb749d08",
+      "archive_member_sha256": "7372df134e272a28c01e1e5838b48a7e206bd2ed19593163b4fe9f4cbb749d08",
+      "index_sha256s": [
+        "7372df134e272a28c01e1e5838b48a7e206bd2ed19593163b4fe9f4cbb749d08"
+      ],
+      "matching_source_indices": [
+        6121
+      ],
+      "passed": true
+    },
+    {
+      "group": "routes-reused",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/routingTable/parse/joinLines.js",
+      "bytes": 412,
+      "local_sha256": "a2edacbd9fd45e1c45f64db5abe1c29d0839bb626de686d872a237b33db07e3e",
+      "archive_member_sha256": "a2edacbd9fd45e1c45f64db5abe1c29d0839bb626de686d872a237b33db07e3e",
+      "index_sha256s": [
+        "a2edacbd9fd45e1c45f64db5abe1c29d0839bb626de686d872a237b33db07e3e"
+      ],
+      "matching_source_indices": [
+        6119
+      ],
+      "passed": true
+    },
+    {
+      "group": "routes-reused",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/routingTable/validate.ts",
+      "bytes": 1945,
+      "local_sha256": "4ee8b119bf4718d88f8cfeb6495e491ce356432cf56abd4c46140460cb588f1d",
+      "archive_member_sha256": "4ee8b119bf4718d88f8cfeb6495e491ce356432cf56abd4c46140460cb588f1d",
+      "index_sha256s": [
+        "4ee8b119bf4718d88f8cfeb6495e491ce356432cf56abd4c46140460cb588f1d"
+      ],
+      "matching_source_indices": [
+        6118
+      ],
+      "passed": true
+    },
+    {
+      "group": "routes-reused",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/routingTableInVrf/index.js",
+      "bytes": 10351,
+      "local_sha256": "954ea5d55962896c42b7b79b0c95816920712c603aeedc50a1e9242d070670a9",
+      "archive_member_sha256": "954ea5d55962896c42b7b79b0c95816920712c603aeedc50a1e9242d070670a9",
+      "index_sha256s": [
+        "954ea5d55962896c42b7b79b0c95816920712c603aeedc50a1e9242d070670a9"
+      ],
+      "matching_source_indices": [
+        6211
+      ],
+      "passed": true
+    },
+    {
+      "group": "routes-reused",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/tasks/_helpers/validation.ts",
+      "bytes": 26721,
+      "local_sha256": "7474360f05a0eb558f28afd07a634c90dfc9fda162570072314b32400d6820f4",
+      "archive_member_sha256": "7474360f05a0eb558f28afd07a634c90dfc9fda162570072314b32400d6820f4",
+      "index_sha256s": [
+        "7474360f05a0eb558f28afd07a634c90dfc9fda162570072314b32400d6820f4"
+      ],
+      "matching_source_indices": [
+        2900
+      ],
+      "passed": true
+    },
+    {
+      "group": "vrfs-reused",
+      "logical_path": "packages/discovery-shared/src/lib/helpers/general.ts",
+      "bytes": 62769,
+      "local_sha256": "8fde8ea9042e6b8a7ba241cbcaefeae3334a073b77290ff530ba700ecee5eb00",
+      "archive_member_sha256": "8fde8ea9042e6b8a7ba241cbcaefeae3334a073b77290ff530ba700ecee5eb00",
+      "index_sha256s": [
+        "8fde8ea9042e6b8a7ba241cbcaefeae3334a073b77290ff530ba700ecee5eb00"
+      ],
+      "matching_source_indices": [
+        0
+      ],
+      "passed": true
+    },
+    {
+      "group": "vrfs-reused",
+      "logical_path": "packages/discovery-shared/src/lib/helpers/transform/index.ts",
+      "bytes": 31639,
+      "local_sha256": "6fc406d7cd2c5e1ed760d9744ec6be83ab3b50f3bf076da71779951b1443e7f6",
+      "archive_member_sha256": "6fc406d7cd2c5e1ed760d9744ec6be83ab3b50f3bf076da71779951b1443e7f6",
+      "index_sha256s": [
+        "6fc406d7cd2c5e1ed760d9744ec6be83ab3b50f3bf076da71779951b1443e7f6"
+      ],
+      "matching_source_indices": [
+        2708
+      ],
+      "passed": true
+    },
+    {
+      "group": "vrfs-reused",
+      "logical_path": "packages/discovery-shared/src/lib/joiSchemas.ts",
+      "bytes": 6174,
+      "local_sha256": "4cb95862ed83ef0ff3583fdea312cc2d7e68d51abdb5360e900bf412e14ad9e8",
+      "archive_member_sha256": "4cb95862ed83ef0ff3583fdea312cc2d7e68d51abdb5360e900bf412e14ad9e8",
+      "index_sha256s": [
+        "4cb95862ed83ef0ff3583fdea312cc2d7e68d51abdb5360e900bf412e14ad9e8"
+      ],
+      "matching_source_indices": [
+        2653
+      ],
+      "passed": true
+    },
+    {
+      "group": "vrfs-reused",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commandProps.js",
+      "bytes": 24379,
+      "local_sha256": "6f8e3f6631198b47fee595ad107a7ba10cba0440f112f72463f11f05c961ac3e",
+      "archive_member_sha256": "6f8e3f6631198b47fee595ad107a7ba10cba0440f112f72463f11f05c961ac3e",
+      "index_sha256s": [
+        "6f8e3f6631198b47fee595ad107a7ba10cba0440f112f72463f11f05c961ac3e"
+      ],
+      "matching_source_indices": [
+        0
+      ],
+      "passed": true
+    },
+    {
+      "group": "vrfs-reused",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/helpers.js",
+      "bytes": 15539,
+      "local_sha256": "84b50f0165587a8223d2c0089746354818e2140ef5e4ab15a3f3e4d9deb76dac",
+      "archive_member_sha256": "84b50f0165587a8223d2c0089746354818e2140ef5e4ab15a3f3e4d9deb76dac",
+      "index_sha256s": [
+        "84b50f0165587a8223d2c0089746354818e2140ef5e4ab15a3f3e4d9deb76dac"
+      ],
+      "matching_source_indices": [
+        3402
+      ],
+      "passed": true
+    },
+    {
+      "group": "vrfs-reused",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/vrfDetail/index.js",
+      "bytes": 2767,
+      "local_sha256": "c059721b0d4f23fe0d0b60bbad7b337fbebd08aebbf76cfc19edfc4e6e9dbf9c",
+      "archive_member_sha256": "c059721b0d4f23fe0d0b60bbad7b337fbebd08aebbf76cfc19edfc4e6e9dbf9c",
+      "index_sha256s": [
+        "c059721b0d4f23fe0d0b60bbad7b337fbebd08aebbf76cfc19edfc4e6e9dbf9c"
+      ],
+      "matching_source_indices": [
+        4649
+      ],
+      "passed": true
+    },
+    {
+      "group": "vrfs-reused",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/vrfDetail/ios/parse.js",
+      "bytes": 6051,
+      "local_sha256": "ed8976199a2aa4ac695f3c890a633e25196111110cf8232d5b1003092283261d",
+      "archive_member_sha256": "ed8976199a2aa4ac695f3c890a633e25196111110cf8232d5b1003092283261d",
+      "index_sha256s": [
+        "ed8976199a2aa4ac695f3c890a633e25196111110cf8232d5b1003092283261d"
+      ],
+      "matching_source_indices": [
+        4646
+      ],
+      "passed": true
+    },
+    {
+      "group": "vrfs-reused",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/vrfDetail/validate.js",
+      "bytes": 768,
+      "local_sha256": "d1dfe08c820f400ce59c36b8f2c0fe2f0a655432fd740b639a8ee28e6cc91768",
+      "archive_member_sha256": "d1dfe08c820f400ce59c36b8f2c0fe2f0a655432fd740b639a8ee28e6cc91768",
+      "index_sha256s": [
+        "d1dfe08c820f400ce59c36b8f2c0fe2f0a655432fd740b639a8ee28e6cc91768"
+      ],
+      "matching_source_indices": [
+        2943
+      ],
+      "passed": true
+    },
+    {
+      "group": "vrfs-reused",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/validation.js",
+      "bytes": 193,
+      "local_sha256": "8542162f735ee2f14b0463cb19df9420ec27377cf554ccf74604d979005e6bab",
+      "archive_member_sha256": "8542162f735ee2f14b0463cb19df9420ec27377cf554ccf74604d979005e6bab",
+      "index_sha256s": [
+        "8542162f735ee2f14b0463cb19df9420ec27377cf554ccf74604d979005e6bab"
+      ],
+      "matching_source_indices": [
+        2757
+      ],
+      "passed": true
+    },
+    {
+      "group": "native-context-reused",
+      "logical_path": "packages/discovery-shared/src/lib/helpers/consts.ts",
+      "bytes": 29618,
+      "local_sha256": "4c5728e7dc3773cf5fe8e679da03800109b9553ee3011ebe106564d6e1fddbab",
+      "archive_member_sha256": "4c5728e7dc3773cf5fe8e679da03800109b9553ee3011ebe106564d6e1fddbab",
+      "index_sha256s": [
+        "4c5728e7dc3773cf5fe8e679da03800109b9553ee3011ebe106564d6e1fddbab"
+      ],
+      "matching_source_indices": [
+        0
+      ],
+      "passed": true
+    },
+    {
+      "group": "scheduler-v060",
+      "logical_path": "packages/discovery-shared/src/lib/helpers/general.ts",
+      "bytes": 62769,
+      "local_sha256": "8fde8ea9042e6b8a7ba241cbcaefeae3334a073b77290ff530ba700ecee5eb00",
+      "archive_member_sha256": "8fde8ea9042e6b8a7ba241cbcaefeae3334a073b77290ff530ba700ecee5eb00",
+      "index_sha256s": [
+        "8fde8ea9042e6b8a7ba241cbcaefeae3334a073b77290ff530ba700ecee5eb00"
+      ],
+      "matching_source_indices": [
+        0
+      ],
+      "passed": true
+    },
+    {
+      "group": "scheduler-v060",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/helpers.js",
+      "bytes": 15539,
+      "local_sha256": "84b50f0165587a8223d2c0089746354818e2140ef5e4ab15a3f3e4d9deb76dac",
+      "archive_member_sha256": "84b50f0165587a8223d2c0089746354818e2140ef5e4ab15a3f3e4d9deb76dac",
+      "index_sha256s": [
+        "84b50f0165587a8223d2c0089746354818e2140ef5e4ab15a3f3e4d9deb76dac"
+      ],
+      "matching_source_indices": [
+        3402
+      ],
+      "passed": true
+    },
+    {
+      "group": "scheduler-v060",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/routingTable/index.js",
+      "bytes": 11303,
+      "local_sha256": "47fc70cdf0698da61c8ac9929e9b92e081bea4d1ec0e6d0a63cf482bf8d3b22b",
+      "archive_member_sha256": "47fc70cdf0698da61c8ac9929e9b92e081bea4d1ec0e6d0a63cf482bf8d3b22b",
+      "index_sha256s": [
+        "47fc70cdf0698da61c8ac9929e9b92e081bea4d1ec0e6d0a63cf482bf8d3b22b"
+      ],
+      "matching_source_indices": [
+        6124
+      ],
+      "passed": true
+    },
+    {
+      "group": "scheduler-v060",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/routingTableInVrf/index.js",
+      "bytes": 10351,
+      "local_sha256": "954ea5d55962896c42b7b79b0c95816920712c603aeedc50a1e9242d070670a9",
+      "archive_member_sha256": "954ea5d55962896c42b7b79b0c95816920712c603aeedc50a1e9242d070670a9",
+      "index_sha256s": [
+        "954ea5d55962896c42b7b79b0c95816920712c603aeedc50a1e9242d070670a9"
+      ],
+      "matching_source_indices": [
+        6211
+      ],
+      "passed": true
+    },
+    {
+      "group": "scheduler-v060",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/loadDependencies.ts",
+      "bytes": 4453,
+      "local_sha256": "80e4814e5b125ef74c368194431ba8201aaa0f07eef0559eb06e7cf8fb631c2f",
+      "archive_member_sha256": "80e4814e5b125ef74c368194431ba8201aaa0f07eef0559eb06e7cf8fb631c2f",
+      "index_sha256s": [
+        "80e4814e5b125ef74c368194431ba8201aaa0f07eef0559eb06e7cf8fb631c2f"
+      ],
+      "matching_source_indices": [
+        2691
+      ],
+      "passed": true
+    },
+    {
+      "group": "parser-header-v060",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/routingProtocols/ipRouteSummary/parse/ios.js",
+      "bytes": 3287,
+      "local_sha256": "08437dd862b34ec2ecab05ae2e2e3443caf30454bcc563008bb4630ba3a1dc80",
+      "archive_member_sha256": "08437dd862b34ec2ecab05ae2e2e3443caf30454bcc563008bb4630ba3a1dc80",
+      "index_sha256s": [
+        "08437dd862b34ec2ecab05ae2e2e3443caf30454bcc563008bb4630ba3a1dc80"
+      ],
+      "matching_source_indices": [
+        6114
+      ],
+      "passed": true
+    },
+    {
+      "group": "parser-header-v060",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/routingTableSpecificRoute/parse.ts",
+      "bytes": 718,
+      "local_sha256": "1f01f163f9a2c564268304868805665a8434289d48e17444b65138072d851498",
+      "archive_member_sha256": "1f01f163f9a2c564268304868805665a8434289d48e17444b65138072d851498",
+      "index_sha256s": [
+        "1f01f163f9a2c564268304868805665a8434289d48e17444b65138072d851498"
+      ],
+      "matching_source_indices": [
+        6263
+      ],
+      "passed": true
+    }
+  ],
+  "rea_version": "6.10.1",
+  "fresh_producers": [
+    {
+      "parent_evidence_id": "ev_99646d2437579b22983d3557bcf983cff6e5e4c778ccd9d22afb62d9e7348913",
+      "inventoried_files": 5,
+      "syntax_selected_files": 1,
+      "semantic_unknowns": 204,
+      "application_coverage": "partial",
+      "semantic_coverage": "partial",
+      "coverage_scope": "exact selected source tree and selection; not complete appliance/application",
+      "producer_summary_sha256": "a9b2ee5ecc1402e979b22769fb1b69fac0db15deb788152368dd81d1167d403d"
+    },
+    {
+      "parent_evidence_id": "ev_ad8877071002ce8d491eba6892027697045420d8edc97302be8a9f83dac733af",
+      "inventoried_files": 2,
+      "syntax_selected_files": 2,
+      "semantic_unknowns": 228,
+      "application_coverage": "complete",
+      "semantic_coverage": "unknown",
+      "coverage_scope": "exact selected source tree and selection; not complete appliance/application",
+      "producer_summary_sha256": "cf2e35fb19a07f28e3ad48f53227834fd01c54b8a7ba57be06322c62db78f216"
+    }
+  ],
+  "review_markdown_sha256": "86ae49fb43f2d32be2c644b8af33686f5b1486adacff2d6c47055888c9f3e4ef",
+  "known_limits": [
+    "Source identity, retained-view exhaustion and selected syntax analysis do not prove runtime equivalence or complete semantic coverage.",
+    "Original carrier/source-map identities remain archive declarations; their bytes were not independently rederived.",
+    "Primary Cisco heading examples are distinct from recovered parser behavior; strict heading admission is Atlas policy.",
+    "Command cap is per device attempt; aggregate retry bound is max_attempts multiplied by max_vrf_routes.",
+    "Named otherwise-unclassified text fences context; recognized malformed legend/gateway/subnet forms retain diagnostic partial behavior.",
+    "Offline helper and HTML/compaction checks do not constitute a visual browser or accessibility audit.",
+    "Hardware qualification, all platform/output variants, named IPv6, forwarding/path resolution and full proprietary-product parity remain unqualified."
+  ],
+  "source_anchors": [
+    {
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/routingTableInVrf/index.js",
+      "sha256": "954ea5d55962896c42b7b79b0c95816920712c603aeedc50a1e9242d070670a9",
+      "lines": [
+        108,
+        119
+      ],
+      "claim": "IOS/IOS-XE/IOS-XR original dependency branch marks vrfDetail, ipRouteSummaryVrf and sn fatal; all three independently verified in inert source."
+    }
+  ]
+}

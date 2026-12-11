@@ -1,6 +1,6 @@
 # Architecture and lifecycle
 
-Atlas Collection Engine 0.5.0 implements a working collection path: permitted address → trusted session → device identification → session preparation → command plan → captured evidence → parsed observations → neighbor candidates → saved snapshot. The offline demo uses this path with synthetic device responses. Live mode substitutes an SSH transport.
+Atlas Collection Engine 0.6.0 implements a working collection path: permitted address → trusted session → device identification → session preparation → command plan → captured evidence → parsed observations → neighbor candidates → saved snapshot. The offline demo uses this path with synthetic device responses. Live mode substitutes an SSH transport.
 
 The implemented collection profile covers a small Cisco IOS XE output subset. It is an engineering preview. Recognizing IOS, IOS XR or NX-OS does not enable collection for those families. The exact operator commands and installation requirements are in the [README](../README.md).
 
@@ -79,7 +79,7 @@ The observation plan contains ten feature collectors after identification and pr
 | VRF inventory | `show vrf detail`, then `show ip vrf detail` | Unsupported syntax alone permits fallback; preserve VRF/AF boundaries and missing versus unknown collections. |
 | Default IPv4 routes | `show ip route` | Preserve prefix/protocol/path observations in explicit default context; unexpected context headers fence later rows. |
 
-The planner checks duplicate keys, missing dependencies, cycles and unsafe command text. Its current common prerequisite is the identity result. This release has a small static plan; it does not implement the reference engine's full dependency catalog, shared distributed cache, or dynamic VRF command expansion.
+The planner checks duplicate keys, missing dependencies, cycles and unsafe command text. Its current common prerequisite is the identity result. The fixed base plan is extended only by the explicitly enabled named-VRF planner, after an accepted inventory observation. It does not implement the reference engine's full dependency catalog or shared distributed cache.
 
 A timeout, lost connection, output limit, cancellation or desynchronized shell prevents further commands on that session. An authorization denial does not trigger syntax fallback. Unknown parser output remains `parse_unknown`; partial parsing retains rows and marks the device partial. A recognized empty table remains distinct from collection failure. See [profiles.py](../atlas_collector/profiles.py), [parsers.py](../atlas_collector/parsers.py), and [engine.py](../atlas_collector/engine.py).
 
@@ -166,7 +166,7 @@ Use one collector process per output directory. Atomic claims were tested across
 
 Only the implemented output forms are parsed. There is no complete VRF model, controller API client, credential rotation, virtual-context scheduler, chassis deduplication, topology graph, packet-path engine, or Windows executable bundle. There is no global disk quota, encrypted evidence store, or production-scale performance qualification. The inspector limits inline raw/text content; retained original files remain available when that display budget is exceeded.
 
-Read [VALIDATION-0.5.0.md](VALIDATION-0.5.0.md) for the current executed checks and [ROADMAP.md](ROADMAP.md) for qualification gates.
+Read [VALIDATION-0.6.0.md](VALIDATION-0.6.0.md) for the current executed checks and [ROADMAP.md](ROADMAP.md) for qualification gates.
 
 ## 0.2.0 interface and CDP extension
 
@@ -186,10 +186,24 @@ The offline inspector renders these observations as tables. Each table links to 
 
 ## 0.5.0 default-route and VRF inventory extension
 
-[REA-ROUTES-VRFS.md](REA-ROUTES-VRFS.md) records the exact default and named-VRF command construction, loader dependencies, IOS route parsing, VRF parsing, helper scope and deliberate reconstruction choices. Atlas collects VRF inventory and the literal default IPv4 route command as independent observations after identity. Inventory names never generate commands. Next hops never become discovery candidates.
+[REA-ROUTES-VRFS.md](REA-ROUTES-VRFS.md) records the exact default and named-VRF command construction, loader dependencies, IOS route parsing, VRF parsing, helper scope and deliberate reconstruction choices. In 0.5.0, Atlas collected VRF inventory and the literal default IPv4 route command as independent observations after identity. Inventory names did not generate commands in that release. Next hops never become discovery candidates.
 
 The route parser makes its default/IPv4 context explicit. It preserves one-to-many next hops with separate distance, metric, interface, optional next-hop VRF, age and line evidence. Prefixes require an explicit or supported inherited mask; a variable-mask heading cannot silently provide a mask. Unexpected context headings and unreadable lines fence later records. Gateway summaries are metadata, and valid local routes remain observations. No packet-path, FIB, all-VRF or next-hop-resolution claim follows.
 
 The VRF parser retains opaque names and optional ID/RD fields. Interface and route-target collections distinguish observed nonempty lists, absent sections and unknown/incomplete sections. Import/export targets stay under their observed IPv4, IPv6 or explicitly unspecified family. Unknown or malformed hierarchy boundaries prevent later nested text from inheriting a valid context. Duplicate names and conflicting fields remain visible; RD equality does not merge rows.
 
 The inspector has source-linked route and VRF tables. Per-hop values stay together. It displays at most eight paths per route and labels omitted paths; the full report retains parser output. Each observation table filters its displayed values and labels any row-preview truncation. It never presents the filtered preview as an exhaustive routing or VRF database.
+
+## 0.6.0 named-VRF command binding
+
+The live default remains disabled. When `collect_vrf_routes` is true, the completed VRF inventory stage calls a bounded planner. Only successful, recognized, nonempty, fully consumed inventory with valid attempt provenance permits command selection. Partial/unknown inventory, omitted internal records, duplicate or casefold-colliding names, unsafe arguments, conflicts and exceeded budgets remain explicit decisions. A successful default RIB is not a prerequisite for named routes; identity and successful inventory are prerequisites.
+
+Each generated `CommandSpec` contains one exact named command, a frozen `RouteContext`, a frozen `InventorySource`, and an opaque ordinal key. The same existing execution loop handles its deadline, cancellation, session validity and evidence. The default route command remains in the fixed base plan; generated named commands run afterward. The planner is a separate non-executing stage record. No name-derived paths or wildcard commands are emitted. The maximum selected count applies per device attempt; retries retain distinct lease and attempt evidence.
+
+The parser receives context as a typed argument. It can accept one matching pre-data heading, or headerless named output bound to the exact issued command. Output never chooses the VRF. Mismatched or ambiguous context causes a sticky fence. A next-hop VRF remains a path attribute, not the route namespace. Returned command mismatches at identity, preparation or collection preserve bytes before refusing facts and invalidating the session.
+
+Named capture metadata is assembled once in the existing byte-first immutable write path. It includes both command context and inventory capture/row provenance. Accepted rows retain the same binding. Interrupted or unaccepted captures remain available without becoming accepted facts. Resume identity covers the new configuration and package bytes.
+
+The inspector separates each named RIB from the default table, verifies displayed context against its command, shows planning decisions, and resolves inventory navigation by command, ordinal, path, hash, snapshot, address and device attempt. It limits every planning-list copy to 100 visible decisions, with counts and a full-report notice. Existing 100-row table and 32 MiB total preview bounds remain active. These are inspection limits; source evidence is retained separately.
+
+See [REA-NAMED-VRF-ROUTES.md](REA-NAMED-VRF-ROUTES.md) for selected source identities, official CLI-format corroboration and semantic limits.

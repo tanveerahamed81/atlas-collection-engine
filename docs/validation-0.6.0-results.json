@@ -1,0 +1,126 @@
+{
+  "schema": "atlas.validation.v1",
+  "release": "0.6.0",
+  "date": "2026-12-11",
+  "implementation_sha256": "81c6bf149cc45ca3effcf7fef38cf01c698337fdc6b052a7d4e84fa3504db6c5",
+  "local_suite": {
+    "result": "passed",
+    "tests_run": 502,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration_seconds": 20.792,
+    "python": "3.12.16",
+    "platform": "linux",
+    "ssh_dependency": "asyncssh==2.24.2",
+    "log_sha256": "c618987441065834afe53c026238b483a3db91526ce36b04c22d5817c7e816a6"
+  },
+  "independent_review": {
+    "distinct_checks": 176,
+    "parser": 74,
+    "planner": 59,
+    "replay_journeys": 19,
+    "inspector": 24,
+    "result": "passed",
+    "repeated_runs_counted": false
+  },
+  "demo": {
+    "snapshot_status": "partial",
+    "counts": {
+      "cancelled": 0,
+      "complete": 2,
+      "failed": 0,
+      "leased": 0,
+      "partial": 0,
+      "queued": 0,
+      "unsupported": 1
+    },
+    "implementation_sha256": "81c6bf149cc45ca3effcf7fef38cf01c698337fdc6b052a7d4e84fa3504db6c5",
+    "devices": 3,
+    "stage_records": 32,
+    "command_attempts": 31,
+    "manifest_files": 67,
+    "html_bytes": 168488,
+    "html_sha256": "4ee3623b3df27f23e502f2e89190c9198eceb7e9badb3958a40c9f39325ceb5c",
+    "inspector_javascript_syntax": "passed",
+    "route_observations": [
+      {
+        "address": "192.0.2.1",
+        "command_key": "routes",
+        "context": {
+          "address_family": "ipv4",
+          "command": "show ip route",
+          "routing_table": "default",
+          "vrf": null
+        },
+        "rows": 5
+      },
+      {
+        "address": "192.0.2.1",
+        "command_key": "routes_vrf_0001",
+        "context": {
+          "address_family": "ipv4",
+          "command": "show ip route vrf BLUE",
+          "routing_table": "vrf",
+          "vrf": "BLUE"
+        },
+        "rows": 2
+      },
+      {
+        "address": "192.0.2.1",
+        "command_key": "routes_vrf_0002",
+        "context": {
+          "address_family": "ipv4",
+          "command": "show ip route vrf GREEN",
+          "routing_table": "vrf",
+          "vrf": "GREEN"
+        },
+        "rows": 2
+      },
+      {
+        "address": "192.0.2.2",
+        "command_key": "routes",
+        "context": {
+          "address_family": "ipv4",
+          "command": "show ip route",
+          "routing_table": "default",
+          "vrf": null
+        },
+        "rows": 5
+      },
+      {
+        "address": "192.0.2.2",
+        "command_key": "routes_vrf_0001",
+        "context": {
+          "address_family": "ipv4",
+          "command": "show ip route vrf BLUE",
+          "routing_table": "vrf",
+          "vrf": "BLUE"
+        },
+        "rows": 2
+      },
+      {
+        "address": "192.0.2.2",
+        "command_key": "routes_vrf_0002",
+        "context": {
+          "address_family": "ipv4",
+          "command": "show ip route vrf GREEN",
+          "routing_table": "vrf",
+          "vrf": "GREEN"
+        },
+        "rows": 2
+      }
+    ]
+  },
+  "hosted_ci": {
+    "status": "pending_publication",
+    "tested_commit": null,
+    "run_id": null,
+    "jobs": []
+  },
+  "release_guard": {
+    "status": "passed",
+    "intended_git_files": 91,
+    "findings": 0
+  }
+}

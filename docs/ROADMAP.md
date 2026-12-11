@@ -2,7 +2,7 @@
 
 The next goal is to turn the tested collection slice into a qualified device collector, then extend its platform and operational coverage. A broader command list alone does not establish compatibility. Each addition needs a grounded command contract, captured output, clear failure behavior and reproducible tests.
 
-Version 0.5.0 provides original executable code, synthetic replay, an optional SSH transport, durable collection state, bounded LLDP/CDP expansion, interface/hardware-inventory/switchport/VLAN/default-IPv4-route/VRF-inventory subsets, explicit session preparation, package-file resume guards, evidence artifacts and an offline inspector. It does not provide full proprietary-engine parity or a packaged Windows executable. The current boundary is defined by the [README](../README.md), [architecture](ARCHITECTURE.md), and [capability registry](../atlas_collector/profiles.py).
+Version 0.6.0 provides original executable code, synthetic replay, an optional SSH transport, durable collection state, bounded LLDP/CDP expansion, interface/hardware-inventory/switchport/VLAN/default-IPv4-route/VRF-inventory/opt-in-named-IPv4-route subsets, explicit session preparation, package-file resume guards, evidence artifacts and an offline inspector. It does not provide full proprietary-engine parity or a packaged Windows executable. The current boundary is defined by the [README](../README.md), [architecture](ARCHITECTURE.md), and [capability registry](../atlas_collector/profiles.py).
 
 ## Priority 1 — Qualify the existing IOS XE path on hardware
 
@@ -13,17 +13,17 @@ Start with an explicitly authorized lab and a small model/release matrix. The pr
 | Device identity | Record model, software release, SSH behavior, privilege level and exact `show version` output. Confirm the expected family and preserve ambiguity when markers conflict. |
 | Host trust and authentication | Exercise verified host keys, changed/unknown keys, the supported password/key methods, authorization denial and disconnects. Confirm that failures do not trigger credential guessing. |
 | Shell framing | Capture prompt changes, echoed and non-echoed commands, delayed output, paging, ANSI/control sequences, and unsolicited messages. Verify byte preservation and command boundaries. |
-| Existing commands | Run session paging setup, ARP, both MAC alternatives where applicable, LLDP, interfaces, CDP, inventory, switchport both VLAN alternatives, both VRF inventory alternatives where applicable, and the default IPv4 route command. Compare parsed rows with independently reviewed device output, including empty, malformed, partial and large results. |
+| Existing commands | Run session paging setup, ARP, both MAC alternatives where applicable, LLDP, interfaces, CDP, inventory, switchport both VLAN alternatives, both VRF inventory alternatives where applicable, the default IPv4 route command, and explicitly enabled named-VRF commands. Compare parsed rows with independently reviewed device output, including empty, malformed, partial and large results. |
 | Limits and failure | Exercise idle, command and device deadlines; output/page limits; loss of connectivity; cancellation; restart; and stale-attempt publication. |
 | Discovery | Confirm LLDP management and CDP entry/management address interpretation, scope rejection, duplicate paths, loop handling, depth relaxation and device budgets. Record devices that do not advertise useful management addresses. |
 
 Keep lab evidence outside source control unless it is reviewed and sanitized for distribution. Turn retained captures into replay fixtures with documented provenance. Add a model/release/output-form qualification record. A failure must narrow the support declaration or be repaired before the affected case is marked qualified.
 
-The exit gate is a reproducible run for every listed qualified case, with matching raw evidence, reviewed parsed results and passing negative tests. This establishes the listed cases only. Existing regression and local SSH tests remain required; see [VALIDATION-0.5.0.md](VALIDATION-0.5.0.md).
+The exit gate is a reproducible run for every listed qualified case, with matching raw evidence, reviewed parsed results and passing negative tests. This establishes the listed cases only. Existing regression and local SSH tests remain required; see [VALIDATION-0.6.0.md](VALIDATION-0.6.0.md).
 
 ## Priority 2 — Extend IOS XE observations and context safely
 
-Extend the existing observations only with grounded output forms. Configured switchport mode, VLAN port membership, named-VRF/IPv6 routing, route resolution and transceiver health remain candidates for the next useful workflows. Before implementing any one feature:
+Extend the existing observations only with grounded output forms. Configured switchport mode, VLAN port membership, additional named-VRF output forms and IPv6 routing, route resolution and transceiver health remain candidates for the next useful workflows. Before implementing any one feature:
 
 1. Obtain the exact command selection and relevant platform/release conditions from permitted project evidence or an approved authoritative source.
 2. Capture both successful and unsuccessful output forms in the lab.
@@ -33,7 +33,7 @@ Extend the existing observations only with grounded output forms. Configured swi
 
 `show inventory`, `show interfaces`, switchport observations and VLAN ID/name/status now have explicit, limited collection contracts. Their presence does not establish every output variant, a complete relationship model or a hardware qualification matrix. Follow [REA-SWITCHPORT-VLANS.md](REA-SWITCHPORT-VLANS.md), [REA-SESSION-INVENTORY.md](REA-SESSION-INVENTORY.md) and [REA-INTERFACES-CDP.md](REA-INTERFACES-CDP.md).
 
-The 0.5.0 route and VRF inventory contracts keep explicit context in rows and evidence. Named-VRF routing still needs an independently qualified command-generation, context and dependency contract. An address in one VRF must not silently join a fact from another. The implemented package-file identity already prevents a changed parser, profile, or package asset from resuming an old snapshot. It also stops active collection after a change is detected at defined boundaries. Future dependency/runtime qualification is separate from this file-compatibility guard.
+The 0.6.0 named-VRF contract now bounds command generation and preserves context and inventory provenance. Its replay-tested output subset still needs hardware qualification and representative release coverage. See [REA-NAMED-VRF-ROUTES.md](REA-NAMED-VRF-ROUTES.md). An address in one VRF must not silently join a fact from another. The implemented package-file identity already prevents a changed parser, profile, or package asset from resuming an old snapshot. It also stops active collection after a change is detected at defined boundaries. Future dependency/runtime qualification is separate from this file-compatibility guard.
 
 ## Priority 3 — Add IOS XR, then NX-OS profiles
 
@@ -56,7 +56,7 @@ The present application uses one configured credential set and one address-based
 - Add device-context identity for supported virtual systems, partitions or VDCs. Keep context scope separate from the IP address and physical chassis.
 - Correlate multiple management addresses to a chassis only when supported identity evidence is sufficient. Preserve conflicting identity claims.
 
-Use adversarial tests for lockout-prone retry sequences, secret leakage, cross-context cache reuse and stale context completion. These capabilities are not implemented in 0.5.0.
+Use adversarial tests for lockout-prone retry sequences, secret leakage, cross-context cache reuse and stale context completion. These capabilities are not implemented in 0.6.0.
 
 ## Priority 5 — Introduce one controller/API adapter
 
@@ -97,6 +97,6 @@ Windows Python 3.11–3.13 is part of the release test matrix; see [current exec
 
 ## Evidence and release gates
 
-Use [REA-ROUTES-VRFS.md](REA-ROUTES-VRFS.md) and its metadata-only receipts for the 0.5.0 extension. [REA-SWITCHPORT-VLANS.md](REA-SWITCHPORT-VLANS.md) preserves the 0.4.0 extension. [REA-SESSION-INVENTORY.md](REA-SESSION-INVENTORY.md) preserves 0.3.0; [REA-INTERFACES-CDP.md](REA-INTERFACES-CDP.md) covers 0.2.0. [REA-BEHAVIOR-CONTRACT.md](REA-BEHAVIOR-CONTRACT.md), [rea-run-receipts.json](rea-run-receipts.json), and [source-id-map.json](source-id-map.json) preserve the initial reconstruction. These records document selected source observations and REA runs; they do not establish live device behavior or complete product parity.
+Use [REA-NAMED-VRF-ROUTES.md](REA-NAMED-VRF-ROUTES.md) for the 0.6.0 named-route extension. Use [REA-ROUTES-VRFS.md](REA-ROUTES-VRFS.md) and its metadata-only receipts for the 0.5.0 extension. [REA-SWITCHPORT-VLANS.md](REA-SWITCHPORT-VLANS.md) preserves the 0.4.0 extension. [REA-SESSION-INVENTORY.md](REA-SESSION-INVENTORY.md) preserves 0.3.0; [REA-INTERFACES-CDP.md](REA-INTERFACES-CDP.md) covers 0.2.0. [REA-BEHAVIOR-CONTRACT.md](REA-BEHAVIOR-CONTRACT.md), [rea-run-receipts.json](rea-run-receipts.json), and [source-id-map.json](source-id-map.json) preserve the initial reconstruction. These records document selected source observations and REA runs; they do not establish live device behavior or complete product parity.
 
 For each release, publish the implemented boundary, executed validation, repaired findings and unresolved gaps. Keep recovered vendor source, appliance packages, full private REA records and customer captures outside the repository. Keep the code and fixtures independently written. Add a capability only when its evidence and tests justify the exact claim being made.
