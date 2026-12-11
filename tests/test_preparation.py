@@ -146,7 +146,7 @@ class PreparationIntegrationTests(unittest.IsolatedAsyncioTestCase):
                 self.assertTrue(session.channel._closed)
 
     async def test_unqualified_identity_never_sends_session_settings(self):
-        for version in ('unknown device', 'Cisco IOS XR Software, Version 7.7.2',
+        for version in ('unknown device', 'Cisco IOS XR Software, Version 6.7.2',
                         'Cisco Nexus\nNXOS: version 9.3(8)',
                         'Cisco IOS XE Software, Version 18.1.1'):
             with self.subTest(version=version):

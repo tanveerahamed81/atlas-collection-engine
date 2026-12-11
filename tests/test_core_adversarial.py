@@ -252,7 +252,7 @@ class ProfileParserTests(unittest.TestCase):
                 resolve_plan(Fingerprint('cisco', 'iosxe', value))
 
     def test_unqualified_families_and_releases_fail_closed(self):
-        for ident in (Fingerprint('cisco', 'iosxr', '7.8.1'), Fingerprint('cisco', 'iosxe', '18.1.1'), Fingerprint()):
+        for ident in (Fingerprint('cisco', 'iosxr', '6.8.1'), Fingerprint('cisco', 'iosxe', '18.1.1'), Fingerprint()):
             with self.subTest(ident=ident), self.assertRaises(CollectionError):
                 resolve_plan(ident)
 
