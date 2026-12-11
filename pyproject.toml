@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "atlas-collection-engine"
-version = "0.10.0"
+version = "0.11.0"
 description = "Independent evidence-led network collection with durable discovery, trusted SSH, and an offline inspector"
 readme = "README.md"
 requires-python = ">=3.11"
