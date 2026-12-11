@@ -1,0 +1,3450 @@
+{
+  "schema": "atlas.rea-route-application.v0.12.0",
+  "date": "2026-12-11",
+  "purpose": "Bounded route application, recursive identity, CEF projection, validation, persistence and query behavior reconstruction.",
+  "target_executed": false,
+  "vendor_javascript_executed": false,
+  "sql_executed": false,
+  "claim_semantics": "Observed means inspected inert source expressions. Inference means a consequence reasoned from those expressions, not a runtime observation.",
+  "tool": {
+    "name": "rea-agents",
+    "version": "6.10.1",
+    "entrypoint": "scripts/rea.mjs",
+    "entrypoint_sha256": "029dbe9918c9af46f724915f255c94712b53afb8707a829fea35527a4d6a5576"
+  },
+  "archive": {
+    "sha256": "ed668874d5463ee158de4c19c810e14faff6ef7a4e1c8ce583ef02d20bbf1763",
+    "bytes": 35406091,
+    "members": 19031
+  },
+  "source_index": {
+    "sha256": "175473dd40cadb219e683459bed3abcd9e085e6e1df5b511d70e60ec6f7b9a04",
+    "sources": 16913
+  },
+  "analysis": {
+    "parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+    "summary_evidence_id": "ev_b3b3179048e0a46c54387d125e6b62f2df37d15a7e8ffd2b0a033f53ad329493",
+    "artifact_sha256": "ba2a374fd253e20a7e48289c3ae9b57a38e17d8d71e35f155f592ca766221b7f",
+    "fresh_selected_files": 17,
+    "fresh_selected_bytes": 162032,
+    "reused_sources": 5,
+    "reused_bytes": 123679,
+    "fresh_canonical_source_modules": 17,
+    "reused_canonical_source_memberships": 5,
+    "total_claim_source_memberships": 22,
+    "all_source_hashes_verified": true,
+    "statistics": {
+      "relevant_files": 17,
+      "nested_asar_containers": 0,
+      "text_bytes_read": 162032,
+      "invalid_utf8_files": 0,
+      "parsed_javascript_files": 17,
+      "skipped_javascript_files": 0,
+      "visited_ast_nodes": 16238,
+      "findings": 1390,
+      "modules": 0,
+      "parse_failures": 0
+    },
+    "coverage": {
+      "static_sources": {
+        "sources": 17,
+        "unmeasured_sources": 0,
+        "syntax": {
+          "complete": 17,
+          "recovered": 0,
+          "failed": 0,
+          "not-examined": 0
+        },
+        "semantics": {
+          "unknown_sources": 2,
+          "unexamined_sources": 0
+        },
+        "examination": {
+          "complete": 17,
+          "limited": 0,
+          "not-examined": 0
+        },
+        "electron_applicability": {
+          "observed": 0,
+          "unknown": 17
+        }
+      },
+      "application": {
+        "status": "partial",
+        "truncated": false,
+        "omitted_count": null,
+        "limits": []
+      },
+      "semantic": {
+        "status": "unknown",
+        "truncated": false,
+        "omitted_nodes": 0,
+        "omitted_relations": 0,
+        "limits": [],
+        "families": [
+          {
+            "family": "boundary",
+            "status": "partial",
+            "retained_relations": 4,
+            "omitted_relations": 0,
+            "unknown_count": 1
+          },
+          {
+            "family": "call-flow",
+            "status": "partial",
+            "retained_relations": 519,
+            "omitted_relations": 0,
+            "unknown_count": 967
+          },
+          {
+            "family": "child-process",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "closure",
+            "status": "partial",
+            "retained_relations": 1076,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "configuration",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "data-flow",
+            "status": "partial",
+            "retained_relations": 7851,
+            "omitted_relations": 0,
+            "unknown_count": 3782
+          },
+          {
+            "family": "event",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "object-flow",
+            "status": "partial",
+            "retained_relations": 977,
+            "omitted_relations": 0,
+            "unknown_count": 879
+          },
+          {
+            "family": "promise-ownership",
+            "status": "partial",
+            "retained_relations": 44,
+            "omitted_relations": 0,
+            "unknown_count": 43
+          },
+          {
+            "family": "request",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "resource-lifecycle",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "timer",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          }
+        ]
+      },
+      "application_unknowns": 0,
+      "semantic_unknowns": 5672
+    },
+    "source_scope": "Bounded IOS/IOS XE route dependency, mapping, CEF projection, validation, writer, generated model/transformer, and three pathlookup query methods; reused native VRF and model/writer dispatch. No recovered code execution.",
+    "parent_bundles_reused": [
+      "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+      "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652"
+    ],
+    "producer_invocations": 1,
+    "producer_exit_code": 0,
+    "prior_selected_file_overlap_count": 0
+  },
+  "sources": [
+    {
+      "source_id": "RTAPP120-S01",
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/index.js",
+      "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/worker/configuration/tasks/routingTable/index.js",
+      "sha256": "a4a189666e48d40d2df8e05d0160e8447a3e8e4ecde1a948edef21c9f251e178",
+      "bytes": 18533,
+      "lines": 678,
+      "source_index": 7866,
+      "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/worker/configuration/tasks/routingTable/index.js?b090",
+      "package": "ipf-discovery",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": true,
+      "rea_source_module_id": "jag_node_007ae04e9a8085d24ef8ac5b19368dd50217850299bff2bbae589870132365a6",
+      "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "rea_references_view_evidence_id": "ev_33934896deb6184a672467ac22dbd1154fdcaff1e6227fc3da7c05cb58863c10",
+      "rea_item_view_evidence_id": "ev_5b88bedd56f50f2a5d22e5f92d29bdace6e713889f28e18d43f90683eae48d0b",
+      "rea_item_view_sha256": "9d7bd98438f78b59a7a36e7bb225e4c2d3e54b1f3ec373258f81a13b0b34155b"
+    },
+    {
+      "source_id": "RTAPP120-S02",
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/cisco/index.js",
+      "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/worker/configuration/tasks/routingTable/cisco/index.js",
+      "sha256": "3bf28fb468444a583edd77f9f0f541ec9440dab304ff1cb2976992e687e08068",
+      "bytes": 3483,
+      "lines": 118,
+      "source_index": 6324,
+      "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/worker/configuration/tasks/routingTable/cisco/index.js?89d1",
+      "package": "ipf-discovery",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": true,
+      "rea_source_module_id": "jag_node_ec97d3b81792100ecb13227bb05c1795e89760025a924eb0773695f4d72d5627",
+      "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "rea_references_view_evidence_id": "ev_223f99de9b9f438ecff6b31f932b39ce3319e15e3e3023d6768670a1d4d0390f",
+      "rea_item_view_evidence_id": "ev_5647aaf72d5b8561ae2d5d08b6b0a91a860e1a268b9a1d487c6823410a148b75",
+      "rea_item_view_sha256": "335f4d924f441564d3dfb986e1204283c006a06d9993de7daec9fe0541d83310"
+    },
+    {
+      "source_id": "RTAPP120-S03",
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/cisco/ios/index.js",
+      "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/worker/configuration/tasks/routingTable/cisco/ios/index.js",
+      "sha256": "993efc215cb4f65720354156c95963f628fa8ddd4af2fbf66fd825e2af967eb2",
+      "bytes": 64,
+      "lines": 2,
+      "source_index": 6259,
+      "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/worker/configuration/tasks/routingTable/cisco/ios/index.js?6ba5",
+      "package": "ipf-discovery",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": true,
+      "rea_source_module_id": "jag_node_f206c4a13b8bd43c48df73f19364e5a79019958f15060ea6d8b683ac1fdbaead",
+      "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "rea_references_view_evidence_id": "ev_223f99de9b9f438ecff6b31f932b39ce3319e15e3e3023d6768670a1d4d0390f",
+      "rea_item_view_evidence_id": "ev_649353be235af610852ad7cc58b1370fb2fb99e5518ebaddcd9e0b661217f52d",
+      "rea_item_view_sha256": "455bf2a8fb9fab83d0477cdac15ad5714dd7418c2cbc16b223d5e383b86acb75"
+    },
+    {
+      "source_id": "RTAPP120-S04",
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/cisco/ios/getDependencies.js",
+      "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/worker/configuration/tasks/routingTable/cisco/ios/getDependencies.js",
+      "sha256": "d86b40832a7f32a90a591a21bdd89b4321a7d708ac2a917423bad1965801ae7b",
+      "bytes": 1872,
+      "lines": 45,
+      "source_index": 6257,
+      "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/worker/configuration/tasks/routingTable/cisco/ios/getDependencies.js?65d0",
+      "package": "ipf-discovery",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": true,
+      "rea_source_module_id": "jag_node_6a428fab2a1a50f9405a8d48dd8f773ca67e726a30f5d0421b2e8f04b5e1b98d",
+      "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "rea_references_view_evidence_id": "ev_cef478c93661cf56a4a938551c9ca2c7d7f058f4b5a885c1111dc42a87fe1d74",
+      "rea_item_view_evidence_id": "ev_ece2d216e14365af3e289c1edadc2c0d7a8aab1556e0098aa800670eb8294879",
+      "rea_item_view_sha256": "5e3752b887a859900c6facfcdef0873e44aa197869bf567cf5032074196456d7"
+    },
+    {
+      "source_id": "RTAPP120-S05",
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/cisco/ios/mapResult.js",
+      "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/worker/configuration/tasks/routingTable/cisco/ios/mapResult.js",
+      "sha256": "bcbaa018c408bf6afdcdba043faf293e63d4f68fbf926500cbce52d52a827abc",
+      "bytes": 2155,
+      "lines": 85,
+      "source_index": 6258,
+      "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/worker/configuration/tasks/routingTable/cisco/ios/mapResult.js?887b",
+      "package": "ipf-discovery",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": true,
+      "rea_source_module_id": "jag_node_adc66887b3bea714c7b201bed3dd92bf50e3c0652ce51bd1a4a424a6b3068e2e",
+      "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "rea_references_view_evidence_id": "ev_0a28bfcd9f4d5cdc30a6835c12befd221c902115f17f983ff12bdd1a1f565771",
+      "rea_item_view_evidence_id": "ev_16edb317cdf9cdef175ef466a773ca5facba3971ede7f5f5b4a4523143dae216",
+      "rea_item_view_sha256": "a13fcc6428bb3500bc62a7c7439bfdbfa58f19eded171734ccbb08fabcd2ecae"
+    },
+    {
+      "source_id": "RTAPP120-S06",
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/helpers.js",
+      "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/worker/configuration/tasks/routingTable/helpers.js",
+      "sha256": "5f12d9b0a576bfb3cdcb84fdb87d55edbc078e006cd8b221f0122ea16d0ff65f",
+      "bytes": 16874,
+      "lines": 587,
+      "source_index": 4206,
+      "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/worker/configuration/tasks/routingTable/helpers.js?29ad",
+      "package": "ipf-discovery",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": true,
+      "rea_source_module_id": "jag_node_27cd2a2d59f499a7f5d56705555c762d1a7a985cf8556349591048f88f43d2ff",
+      "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "rea_references_view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+      "rea_item_view_evidence_id": "ev_d2e31ae3bca826fca4031cebc642d17313ed1495b3a3e5c84960a93a45c56b9f",
+      "rea_item_view_sha256": "d337fc4fb01e9816cfbce0a9cf43104033f8f2c8313eb080218748ebbf11f329"
+    },
+    {
+      "source_id": "RTAPP120-S07",
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/validate.js",
+      "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/worker/configuration/tasks/routingTable/validate.js",
+      "sha256": "95d36d8282cee7d288a90c6f864b84a61da75060a9553fd14c035b57bc197846",
+      "bytes": 6124,
+      "lines": 205,
+      "source_index": 7793,
+      "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/worker/configuration/tasks/routingTable/validate.js?ea55",
+      "package": "ipf-discovery",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": true,
+      "rea_source_module_id": "jag_node_a2b85296313899997c210106fb6a8ef01ed2a372ea33cb59968cb7e40f42c3ed",
+      "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "rea_references_view_evidence_id": "ev_0a28bfcd9f4d5cdc30a6835c12befd221c902115f17f983ff12bdd1a1f565771",
+      "rea_item_view_evidence_id": "ev_26a65a2b6b16e86d6315566e706931ce4c80379048ad7d24682feddc498dba70",
+      "rea_item_view_sha256": "9e6a01cd492d3c6195d9c7c7f0d9b35d720eddb14c7555ef07b6e1ea456795ac"
+    },
+    {
+      "source_id": "RTAPP120-S08",
+      "path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveRoutingTable.ts",
+      "archive_member": "baseline_v9/original-sources/packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveRoutingTable.ts",
+      "sha256": "746ec7c852c04ac75a1a6d6885fb18b486afdb1948b82537ef0c04eedea3013f",
+      "bytes": 3504,
+      "lines": 131,
+      "source_index": 16612,
+      "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "raw_source_path": "webpack://ipfabric/./packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveRoutingTable.ts?1067",
+      "package": "ipf-discovery",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": true,
+      "rea_source_module_id": "jag_node_d1ec6604e4ab48ca4004783a0c0ef18ebee1e849f9f9885149e88434ec0e621e",
+      "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "rea_references_view_evidence_id": "ev_7c1da43f7936d75579c1e3d8a4a0c6144c1dba86201e7c0b4ad81e370f94b860",
+      "rea_item_view_evidence_id": "ev_7ce8a84ecd8717174336fafee73c943a285812be4be35787617bacdfc636b3fe",
+      "rea_item_view_sha256": "2c2e68a29e05e5c937082deebae25bc91e55f8f1234488378c5480c5ffee1a9d"
+    },
+    {
+      "source_id": "RTAPP120-S09",
+      "path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveCef.ts",
+      "archive_member": "baseline_v9/original-sources/packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveCef.ts",
+      "sha256": "9063c8ef63e21c114e1ad74db545099db7f9dcdca1b1264c84c64b72c4e7812e",
+      "bytes": 2504,
+      "lines": 99,
+      "source_index": 16560,
+      "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "raw_source_path": "webpack://ipfabric/./packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveCef.ts?43e7",
+      "package": "ipf-discovery",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": true,
+      "rea_source_module_id": "jag_node_e6776794e8a59eed0d73cff21b22b39f27d7682f5fe3121d83bd524c246defae",
+      "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "rea_references_view_evidence_id": "ev_7c1da43f7936d75579c1e3d8a4a0c6144c1dba86201e7c0b4ad81e370f94b860",
+      "rea_item_view_evidence_id": "ev_50d74bff7ae5e45878903c66cb8a84ff4dae77cbadaa226ad247fa0cbe69fd13",
+      "rea_item_view_sha256": "93196fd4339ce7c0f91fe770afa74125086d770ff4704a7719708cbf808186e1"
+    },
+    {
+      "source_id": "RTAPP120-S10",
+      "path": "packages/postgres/src/lib/models/postgres/vRoute.ts",
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/models/postgres/vRoute.ts",
+      "sha256": "9fb0e5a7b584c18a8c87db55caab50a4f2ddf0c28cad2d730db97f522e73be0f",
+      "bytes": 933,
+      "lines": 42,
+      "source_index": 3079,
+      "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+      "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+      "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+      "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/models/postgres/vRoute.ts?bbdd",
+      "package": "ipf-backend-extensions-orchestrator",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": true,
+      "rea_source_module_id": "jag_node_66103fc92f5982c4fdd3e353ed2bb9abf1d8b4436b49ee1396049fce0adab947",
+      "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "rea_references_view_evidence_id": "ev_10efdb116f8086ad3f0604b61b5640bdf6178e1e04bb597f029e91f2b2a2f2b9",
+      "rea_item_view_evidence_id": "ev_38afd177c880e4110dc406f70355e3ff4ab18711b1625f785177c8d291a250ec",
+      "rea_item_view_sha256": "b07c172827f090aa2401b48fad409735ae63971df2834bb513f2c12a4e65cc0e"
+    },
+    {
+      "source_id": "RTAPP120-S11",
+      "path": "packages/postgres/src/lib/models/postgres/eCef.ts",
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/models/postgres/eCef.ts",
+      "sha256": "44e65449638b31bafe22a0d2843c2ea49fa1d0272b7758315faf428262b31ec9",
+      "bytes": 724,
+      "lines": 32,
+      "source_index": 2882,
+      "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+      "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+      "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+      "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/models/postgres/eCef.ts?3531",
+      "package": "ipf-backend-extensions-orchestrator",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": true,
+      "rea_source_module_id": "jag_node_2b371d6e8e29979121059ef4702cfaa035bd264833943332c571f3f7a29a2a64",
+      "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "rea_references_view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+      "rea_item_view_evidence_id": "ev_36581d11352b6adef375ac4c640aae19ae8d21a148ee113da2b70bdbb049ff05",
+      "rea_item_view_sha256": "86deefb7d3c4ea27c5972868135f1eb97abb2fdedf80aecf5f94a2da3f1e6d36"
+    },
+    {
+      "source_id": "RTAPP120-S12",
+      "path": "packages/postgres/src/lib/transformers/vRoute.ts",
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/transformers/vRoute.ts",
+      "sha256": "42b09bf7744536d6cf00559195dc29cb3eaf3dfe30dbce59083a1477f9629536",
+      "bytes": 1402,
+      "lines": 34,
+      "source_index": 2803,
+      "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+      "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+      "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+      "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/transformers/vRoute.ts?6c1c",
+      "package": "ipf-backend-extensions-orchestrator",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": true,
+      "rea_source_module_id": "jag_node_c5fd94fadc651fedb9e752e37db87b11276c20875adc718d2ec10d405e673df0",
+      "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "rea_references_view_evidence_id": "ev_3f618d486b1f857273e0a08deda99892d3fe202f18d0dce9d93b612d069b5d1f",
+      "rea_item_view_evidence_id": "ev_8c5b68c5af831d770dfa60a24b37763448d3d6fb9f35e76448cf6fc34356da8a",
+      "rea_item_view_sha256": "753028842fa8afb2ecdeaab5ab3ccb3245699775633556f3c42262aeb5676855"
+    },
+    {
+      "source_id": "RTAPP120-S13",
+      "path": "packages/postgres/src/lib/transformers/utils.ts",
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/transformers/utils.ts",
+      "sha256": "283222a2603b84582b14986ce2c09888731bf700b1b9dbe199c5b18edd783cf9",
+      "bytes": 12167,
+      "lines": 547,
+      "source_index": 2584,
+      "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+      "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+      "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+      "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/transformers/utils.ts?6a06",
+      "package": "ipf-backend-extensions-orchestrator",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": true,
+      "rea_source_module_id": "jag_node_a79e7ba0e1eb5e91bc5bd5d645c8d9dc389595a2fa904d43aa8cf8373d7a2f3d",
+      "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "rea_references_view_evidence_id": "ev_0a28bfcd9f4d5cdc30a6835c12befd221c902115f17f983ff12bdd1a1f565771",
+      "rea_item_view_evidence_id": "ev_3ce88c843085fb63551805cbb22ee6c9d09f374db401b8edfb27e79f64d1d499",
+      "rea_item_view_sha256": "3586ac98a145f4b2cb31ac8436ee1364902865126214a982638653e3941a1182"
+    },
+    {
+      "source_id": "RTAPP120-S14",
+      "path": "packages/postgres/src/lib/transformers/index.ts",
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/transformers/index.ts",
+      "sha256": "b724d8c3d12886b85f9e631d9e84638720f94a7f90521ba45741148c16f0e451",
+      "bytes": 29579,
+      "lines": 598,
+      "source_index": 2847,
+      "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+      "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+      "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+      "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/transformers/index.ts?90ea",
+      "package": "ipf-backend-extensions-orchestrator",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": true,
+      "rea_source_module_id": "jag_node_2e8875c196d0909270543d77e10a24636fa34a76efbd1b40fc5ac6d888b9b7a8",
+      "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "rea_references_view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+      "rea_item_view_evidence_id": "ev_ffc6777ef5e80dd327b157d5d72f634a02790bc413bce8ef8e1ccc261ecad9fe",
+      "rea_item_view_sha256": "13110dfad95caceac5d1fa0142553ec59dbcf77b9f0a10fe1f67c29127b50022"
+    },
+    {
+      "source_id": "RTAPP120-S15",
+      "path": "packages/postgres/src/lib/dataProviders/pathlookup/routing/postgresPathlookupRoutingDataProvider.ts",
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/dataProviders/pathlookup/routing/postgresPathlookupRoutingDataProvider.ts",
+      "sha256": "767666ed4f9d0df7dca1263230158446019a2b24d8d6fd00a02b26dff806ae8f",
+      "bytes": 37334,
+      "lines": 1075,
+      "source_index": 3390,
+      "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+      "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+      "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+      "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/dataProviders/pathlookup/routing/postgresPathlookupRoutingDataProvider.ts?50de",
+      "package": "ipf-backend-extensions-orchestrator",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": true,
+      "rea_source_module_id": "jag_node_7b29f45b4e2c98cb0492deb006777427a06668813e934d6bff51c370893b604c",
+      "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "rea_references_view_evidence_id": "ev_cef478c93661cf56a4a938551c9ca2c7d7f058f4b5a885c1111dc42a87fe1d74",
+      "rea_item_view_evidence_id": "ev_3091c59c7186a90c1ef8aba72dc480705c97db6b2e9407576979d763a7b2336f",
+      "rea_item_view_sha256": "0d8c6539c1be6b9f756d1a206c1f8271ff5e89b588eb9c99989c786847dc31ee"
+    },
+    {
+      "source_id": "RTAPP120-S16",
+      "path": "packages/postgres/src/lib/dataProviders/pathlookup/pathlookupUtils.ts",
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/dataProviders/pathlookup/pathlookupUtils.ts",
+      "sha256": "55d20db2f77df4dc39ed0d8954cac44f77c0996547ece34792778a543da6c9d9",
+      "bytes": 280,
+      "lines": 11,
+      "source_index": 3376,
+      "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+      "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+      "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+      "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/dataProviders/pathlookup/pathlookupUtils.ts?fcc6",
+      "package": "ipf-backend-extensions-orchestrator",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": true,
+      "rea_source_module_id": "jag_node_d7dec92e413e424d294fe888709520a492af482e9c81a38174ea4cba42f5e12e",
+      "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "rea_references_view_evidence_id": "ev_7c1da43f7936d75579c1e3d8a4a0c6144c1dba86201e7c0b4ad81e370f94b860",
+      "rea_item_view_evidence_id": "ev_4b8c68d94f05b561d72f990b95c2c7706220a8e9e678ba95a68d0e8046fbbb59",
+      "rea_item_view_sha256": "b846efb74792d4d19644d5258694fb38cba31201f6bfd176605f0f0543f6ce7d"
+    },
+    {
+      "source_id": "RTAPP120-S17",
+      "path": "packages/postgres/src/lib/models/postgres/index.ts",
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/models/postgres/index.ts",
+      "sha256": "37c52e5152cf8396d6e3592f0da242618d55bad78925d4b08c2aecbbfdb0eacf",
+      "bytes": 24500,
+      "lines": 530,
+      "source_index": 3124,
+      "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+      "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+      "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+      "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/models/postgres/index.ts?7a5d",
+      "package": "ipf-backend-extensions-orchestrator",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": true,
+      "rea_source_module_id": "jag_node_8776fe00e4ad706fe18604b93c5ac9a1c96fbb784c7b94acf63339ba140df9f7",
+      "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "rea_references_view_evidence_id": "ev_56c6ad783d6407e9c1e4073b7c70e5d20311b580d4df104c70fb428de8b75fc3",
+      "rea_item_view_evidence_id": "ev_51daed23ce152b69a3750e071bf885c5859d2e22bc1838825751d210bb6c8758",
+      "rea_item_view_sha256": "97c2277de8bade925d46e13d6a9e4199c6bb4442919784ea03c2fa35e70d55c2"
+    },
+    {
+      "source_id": "RTAPP120-R01",
+      "path": "packages/discovery-shared/src/lib/helpers/general.ts",
+      "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/lib/helpers/general.ts",
+      "sha256": "8fde8ea9042e6b8a7ba241cbcaefeae3334a073b77290ff530ba700ecee5eb00",
+      "bytes": 62769,
+      "lines": 1896,
+      "source_index": 0,
+      "map_sha256": "16e8adfae36a53ee56fc3da994290c376ade41159c6f93bb5f180d264e50aa90",
+      "carrier_sha256": "3a9f2cbdd22cdd9fa5b146f192f7ada6429d84844215cbbcbee7db32c2bf991b",
+      "carrier_path": "./opt/ipf-migrate/lib/standalone.js",
+      "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/lib/helpers/general.ts?fa77",
+      "package": "ipf-migrate",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": false,
+      "rea_source_module_id": "jag_node_27c121fe7f1af4692c0963afd72b5a8f867d075d47213a08ceb06280ec5ecc91",
+      "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+      "rea_references_view_evidence_id": "ev_7ddf0258c7552b1614f6bb05219f42cf89563368bafa653ae0465052f72fe7ef",
+      "rea_item_view_evidence_id": "ev_c25fdf35a6492cbe6ae9f1b8064ddf4d894b9fb0bc513639dba62fdff152c2c3",
+      "rea_item_view_sha256": "a17a1e270548258a158de7f608617e40404bd6d25b44489298a493a00f0a7cbc",
+      "prior_bundle": {
+        "sha256": "e49bef21021736a66925c46637a8991b527969c4244c09ebc499fea66c642e48",
+        "bytes": 37151383,
+        "evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981"
+      }
+    },
+    {
+      "source_id": "RTAPP120-R02",
+      "path": "packages/discovery-shared/src/lib/helpers/consts.ts",
+      "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/lib/helpers/consts.ts",
+      "sha256": "4c5728e7dc3773cf5fe8e679da03800109b9553ee3011ebe106564d6e1fddbab",
+      "bytes": 29618,
+      "lines": 996,
+      "source_index": 0,
+      "map_sha256": "ba62d2c935bd9df8db3f409ab55e8eced668a409d64c2e4e27dc1341dc94d496",
+      "carrier_sha256": "3a9f2cbdd22cdd9fa5b146f192f7ada6429d84844215cbbcbee7db32c2bf991b",
+      "carrier_path": "./opt/ipf-migrate/lib/standalone.js",
+      "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/lib/helpers/consts.ts?e546",
+      "package": "ipf-migrate",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": false,
+      "rea_source_module_id": "jag_node_03258069199552a2b571e906ca8fc34bf7c4b7b397721f0085cbc0181c466083",
+      "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+      "rea_references_view_evidence_id": "ev_7ddf0258c7552b1614f6bb05219f42cf89563368bafa653ae0465052f72fe7ef",
+      "rea_item_view_evidence_id": "ev_8cb5b54542c4867d402fbfb6f1127bf1a77477b92799705597e339396f9145c7",
+      "rea_item_view_sha256": "29f481af551ad0e24bee6415b925b763a4e3696fdd72c9608bcad89fb4715b19",
+      "prior_bundle": {
+        "sha256": "e49bef21021736a66925c46637a8991b527969c4244c09ebc499fea66c642e48",
+        "bytes": 37151383,
+        "evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981"
+      }
+    },
+    {
+      "source_id": "RTAPP120-R03",
+      "path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/updateDevice.ts",
+      "archive_member": "baseline_v9/original-sources/packages/update-device/src/infrastructure/repositories/on-prem-construct/updateDevice.ts",
+      "sha256": "e4568504aa2480f481ae52d8aded1e6f93aa356603104ae815452352f147dc5a",
+      "bytes": 8448,
+      "lines": 237,
+      "source_index": 16628,
+      "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "raw_source_path": "webpack://ipfabric/./packages/update-device/src/infrastructure/repositories/on-prem-construct/updateDevice.ts?da63",
+      "package": "ipf-discovery",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": false,
+      "rea_source_module_id": "jag_node_5cb080e791513c30ba336f6dd7f9cd82f538bddf2ebc697a2e2e77201d1916b8",
+      "rea_parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "rea_references_view_evidence_id": "ev_b752570c21b90ad792bdba2174cf6097c59a4f678b7b29a8c14dce0687537e5d",
+      "rea_item_view_evidence_id": "ev_3a0d34c413a124ba8d4751e34844485a4bdf3c962115bb1f05ae288ccb5075e6",
+      "rea_item_view_sha256": "e82c86403ca736c9806c78869f360b3844c5fee59fbd08c77ca6090671bef78c",
+      "prior_bundle": {
+        "sha256": "49f4ac6bcf7c00ac5cd445ac614c1967c93a16bd8f708f16ba5b24e9dcb50e03",
+        "bytes": 21020932,
+        "evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652"
+      }
+    },
+    {
+      "source_id": "RTAPP120-R04",
+      "path": "packages/postgres/src/lib/models/index.ts",
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/models/index.ts",
+      "sha256": "cced5fc94297c96435117376d1ab66f53e9f91758b661e50bb54750231143f5a",
+      "bytes": 2169,
+      "lines": 70,
+      "source_index": 3125,
+      "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+      "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+      "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+      "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/models/index.ts?f6bf",
+      "package": "ipf-backend-extensions-orchestrator",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": false,
+      "rea_source_module_id": "jag_node_ee6ad1cde76d9aa79b3d50459ba3c5bface5680783dd88bc698033b1bf19d43e",
+      "rea_parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "rea_references_view_evidence_id": "ev_146289c72a2814f5d60f26bac245d10be01d8dcdd066350bb4df98f9991542c9",
+      "rea_item_view_evidence_id": "ev_a9714bf85c7663c51dff7594e39b0ef308e078316e70b08871bdf14e6c4a6482",
+      "rea_item_view_sha256": "8c53025e9a827b05cd71a4b13ddeb3a583899c407c239671a9270ab57c92aff9",
+      "prior_bundle": {
+        "sha256": "49f4ac6bcf7c00ac5cd445ac614c1967c93a16bd8f708f16ba5b24e9dcb50e03",
+        "bytes": 21020932,
+        "evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652"
+      }
+    },
+    {
+      "source_id": "RTAPP120-R05",
+      "path": "packages/postgres/src/lib/models/postgresBaseModel.ts",
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/models/postgresBaseModel.ts",
+      "sha256": "8172103c3cade27e8de113ddb4bce18d7d1f080e1d25bd1ae0077762b1e44004",
+      "bytes": 20675,
+      "lines": 696,
+      "source_index": 2860,
+      "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+      "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+      "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+      "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/models/postgresBaseModel.ts?96de",
+      "package": "ipf-backend-extensions-orchestrator",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": false,
+      "rea_source_module_id": "jag_node_95d7b91efc980be36ac1ac06800c670f3733b7a1bc70f499b117e4026a545d3b",
+      "rea_parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "rea_references_view_evidence_id": "ev_b070cf1a0ccfc246eab4cb274d96c14ccd61d57ba3d1f4f66b06296c5bf97319",
+      "rea_item_view_evidence_id": "ev_d36c42f4212b7eaba96d3f3ba71f46607f6cbafd9da17fc748493ba116ad7536",
+      "rea_item_view_sha256": "9e5444fd08fabd0f6602494ac4cd5d739c6fabb07eeea7aa75651cbd04dc4068",
+      "prior_bundle": {
+        "sha256": "49f4ac6bcf7c00ac5cd445ac614c1967c93a16bd8f708f16ba5b24e9dcb50e03",
+        "bytes": 21020932,
+        "evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652"
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "RTAPP120-R01",
+      "parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+      "view_evidence_id": "ev_c25fdf35a6492cbe6ae9f1b8064ddf4d894b9fb0bc513639dba62fdff152c2c3",
+      "request_sha256": "049f7e979dc27ebd57b5ffdffe2666b0e17417629820a8fd32ed91619c1d0e3d",
+      "view_sha256": "a17a1e270548258a158de7f608617e40404bd6d25b44489298a493a00f0a7cbc",
+      "view_bytes": 13331,
+      "exit_code": 0,
+      "view_kind": "item",
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "name": "RTAPP120-R02",
+      "parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+      "view_evidence_id": "ev_8cb5b54542c4867d402fbfb6f1127bf1a77477b92799705597e339396f9145c7",
+      "request_sha256": "655cea0bddb5f650af0e62078273476d438a505c19cb5c1f9c991567d56554ed",
+      "view_sha256": "29f481af551ad0e24bee6415b925b763a4e3696fdd72c9608bcad89fb4715b19",
+      "view_bytes": 11795,
+      "exit_code": 0,
+      "view_kind": "item",
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "name": "RTAPP120-R03",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "view_evidence_id": "ev_3a0d34c413a124ba8d4751e34844485a4bdf3c962115bb1f05ae288ccb5075e6",
+      "request_sha256": "b352c9c7d9121010b545da29de2018696584d6e7287f2558296ac68ea77b8841",
+      "view_sha256": "e82c86403ca736c9806c78869f360b3844c5fee59fbd08c77ca6090671bef78c",
+      "view_bytes": 11327,
+      "exit_code": 0,
+      "view_kind": "item",
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "name": "RTAPP120-R04",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "view_evidence_id": "ev_a9714bf85c7663c51dff7594e39b0ef308e078316e70b08871bdf14e6c4a6482",
+      "request_sha256": "534644048d83377040557718df154e7c4d5292c8f350e4db101912d981d5dbac",
+      "view_sha256": "8c53025e9a827b05cd71a4b13ddeb3a583899c407c239671a9270ab57c92aff9",
+      "view_bytes": 11100,
+      "exit_code": 0,
+      "view_kind": "item",
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "name": "RTAPP120-R05",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "view_evidence_id": "ev_d36c42f4212b7eaba96d3f3ba71f46607f6cbafd9da17fc748493ba116ad7536",
+      "request_sha256": "237aaf2fc53be213e4f81b3e0d6865225b2608acbf4f2f3b1a65b3bd97e53534",
+      "view_sha256": "9e5444fd08fabd0f6602494ac4cd5d739c6fabb07eeea7aa75651cbd04dc4068",
+      "view_bytes": 11287,
+      "exit_code": 0,
+      "view_kind": "item",
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "name": "RTAPP120-S01",
+      "parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "view_evidence_id": "ev_5b88bedd56f50f2a5d22e5f92d29bdace6e713889f28e18d43f90683eae48d0b",
+      "request_sha256": "2b5229f7ba8b572879a460ccfd2d9553e3d64a8492fbcb713bd79e2580c35152",
+      "view_sha256": "9d7bd98438f78b59a7a36e7bb225e4c2d3e54b1f3ec373258f81a13b0b34155b",
+      "view_bytes": 11319,
+      "exit_code": 0,
+      "view_kind": "item",
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "name": "RTAPP120-S02",
+      "parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "view_evidence_id": "ev_5647aaf72d5b8561ae2d5d08b6b0a91a860e1a268b9a1d487c6823410a148b75",
+      "request_sha256": "69939cb6de5c4ed0b48c0f34e616bb60beeffc4450e528873abdd9067f05f711",
+      "view_sha256": "335f4d924f441564d3dfb986e1204283c006a06d9993de7daec9fe0541d83310",
+      "view_bytes": 11331,
+      "exit_code": 0,
+      "view_kind": "item",
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "name": "RTAPP120-S03",
+      "parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "view_evidence_id": "ev_649353be235af610852ad7cc58b1370fb2fb99e5518ebaddcd9e0b661217f52d",
+      "request_sha256": "5f1d6d953a4984cab6f4cb42f3f2c486e283df68241ccf46c6a6703020422412",
+      "view_sha256": "455bf2a8fb9fab83d0477cdac15ad5714dd7418c2cbc16b223d5e383b86acb75",
+      "view_bytes": 11306,
+      "exit_code": 0,
+      "view_kind": "item",
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "name": "RTAPP120-S04",
+      "parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "view_evidence_id": "ev_ece2d216e14365af3e289c1edadc2c0d7a8aab1556e0098aa800670eb8294879",
+      "request_sha256": "f94b4efb473233446f0749b6534ab81549caede25b81a840cc51e38522e860b0",
+      "view_sha256": "5e3752b887a859900c6facfcdef0873e44aa197869bf567cf5032074196456d7",
+      "view_bytes": 11417,
+      "exit_code": 0,
+      "view_kind": "item",
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "name": "RTAPP120-S05",
+      "parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "view_evidence_id": "ev_16edb317cdf9cdef175ef466a773ca5facba3971ede7f5f5b4a4523143dae216",
+      "request_sha256": "9aeb8370a49a32e7c6e53a75b580936c395d4041986f2c7f7936edeb4f29076b",
+      "view_sha256": "a13fcc6428bb3500bc62a7c7439bfdbfa58f19eded171734ccbb08fabcd2ecae",
+      "view_bytes": 11356,
+      "exit_code": 0,
+      "view_kind": "item",
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "name": "RTAPP120-S06",
+      "parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "view_evidence_id": "ev_d2e31ae3bca826fca4031cebc642d17313ed1495b3a3e5c84960a93a45c56b9f",
+      "request_sha256": "5d26cecb7c42585e52743fb57082b3dc0f4da82a4ed47f83007806891a3f4300",
+      "view_sha256": "d337fc4fb01e9816cfbce0a9cf43104033f8f2c8313eb080218748ebbf11f329",
+      "view_bytes": 11520,
+      "exit_code": 0,
+      "view_kind": "item",
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "name": "RTAPP120-S07",
+      "parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "view_evidence_id": "ev_26a65a2b6b16e86d6315566e706931ce4c80379048ad7d24682feddc498dba70",
+      "request_sha256": "383fa7653b3033fca4daca6f6faf5e3e2c30d73047ac1e3d152945471591da4e",
+      "view_sha256": "9e6a01cd492d3c6195d9c7c7f0d9b35d720eddb14c7555ef07b6e1ea456795ac",
+      "view_bytes": 11307,
+      "exit_code": 0,
+      "view_kind": "item",
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "name": "RTAPP120-S08",
+      "parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "view_evidence_id": "ev_7ce8a84ecd8717174336fafee73c943a285812be4be35787617bacdfc636b3fe",
+      "request_sha256": "df999b9a379f761661d0b7fd47d0025ed3f4dd42f096aeba677d55698023ca4b",
+      "view_sha256": "2c2e68a29e05e5c937082deebae25bc91e55f8f1234488378c5480c5ffee1a9d",
+      "view_bytes": 11422,
+      "exit_code": 0,
+      "view_kind": "item",
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "name": "RTAPP120-S09",
+      "parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "view_evidence_id": "ev_50d74bff7ae5e45878903c66cb8a84ff4dae77cbadaa226ad247fa0cbe69fd13",
+      "request_sha256": "ae804ef5884a97ae5c6bee1c43db19e94852e84757396bc835b6b3754cd7a5ea",
+      "view_sha256": "93196fd4339ce7c0f91fe770afa74125086d770ff4704a7719708cbf808186e1",
+      "view_bytes": 11350,
+      "exit_code": 0,
+      "view_kind": "item",
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "name": "RTAPP120-S10",
+      "parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "view_evidence_id": "ev_38afd177c880e4110dc406f70355e3ff4ab18711b1625f785177c8d291a250ec",
+      "request_sha256": "b8ba6a862bfec104739faddaeb2c4c6e430301608fa3996ce504c84af6a11e6a",
+      "view_sha256": "b07c172827f090aa2401b48fad409735ae63971df2834bb513f2c12a4e65cc0e",
+      "view_bytes": 11032,
+      "exit_code": 0,
+      "view_kind": "item",
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "name": "RTAPP120-S11",
+      "parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "view_evidence_id": "ev_36581d11352b6adef375ac4c640aae19ae8d21a148ee113da2b70bdbb049ff05",
+      "request_sha256": "ea5c42436deb715f55c8a15f21bc06f76937b0906acee53081b17f187b947be4",
+      "view_sha256": "86deefb7d3c4ea27c5972868135f1eb97abb2fdedf80aecf5f94a2da3f1e6d36",
+      "view_bytes": 11012,
+      "exit_code": 0,
+      "view_kind": "item",
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "name": "RTAPP120-S12",
+      "parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "view_evidence_id": "ev_8c5b68c5af831d770dfa60a24b37763448d3d6fb9f35e76448cf6fc34356da8a",
+      "request_sha256": "c3f2f9e2723b593cc83d0ab5f35f1892cb5cfdfb3a1c6d98f14275db9914cbf6",
+      "view_sha256": "753028842fa8afb2ecdeaab5ab3ccb3245699775633556f3c42262aeb5676855",
+      "view_bytes": 11020,
+      "exit_code": 0,
+      "view_kind": "item",
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "name": "RTAPP120-S13",
+      "parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "view_evidence_id": "ev_3ce88c843085fb63551805cbb22ee6c9d09f374db401b8edfb27e79f64d1d499",
+      "request_sha256": "ed6a536e09c76fb162d41fae7e2994e78f4a3bb22d56aa5782d0039189c1b9f2",
+      "view_sha256": "3586ac98a145f4b2cb31ac8436ee1364902865126214a982638653e3941a1182",
+      "view_bytes": 11589,
+      "exit_code": 0,
+      "view_kind": "item",
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "name": "RTAPP120-S14",
+      "parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "view_evidence_id": "ev_ffc6777ef5e80dd327b157d5d72f634a02790bc413bce8ef8e1ccc261ecad9fe",
+      "request_sha256": "267fb239991a54f0802684a9e23e0f5c8398f47a5482fc50842fff86d3f71a68",
+      "view_sha256": "13110dfad95caceac5d1fa0142553ec59dbcf77b9f0a10fe1f67c29127b50022",
+      "view_bytes": 11114,
+      "exit_code": 0,
+      "view_kind": "item",
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "name": "RTAPP120-S15",
+      "parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "view_evidence_id": "ev_3091c59c7186a90c1ef8aba72dc480705c97db6b2e9407576979d763a7b2336f",
+      "request_sha256": "933f6680fdae76656a4f9f35ffddd11788ff3a4fc8c1676736984e821ea27149",
+      "view_sha256": "0d8c6539c1be6b9f756d1a206c1f8271ff5e89b588eb9c99989c786847dc31ee",
+      "view_bytes": 11477,
+      "exit_code": 0,
+      "view_kind": "item",
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "name": "RTAPP120-S16",
+      "parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "view_evidence_id": "ev_4b8c68d94f05b561d72f990b95c2c7706220a8e9e678ba95a68d0e8046fbbb59",
+      "request_sha256": "53b3d3bc3110f53dccaf0184725daa9f704b0ce8c15868d33ba3941f1b1477dc",
+      "view_sha256": "b846efb74792d4d19644d5258694fb38cba31201f6bfd176605f0f0543f6ce7d",
+      "view_bytes": 11220,
+      "exit_code": 0,
+      "view_kind": "item",
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "name": "RTAPP120-S17",
+      "parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "view_evidence_id": "ev_51daed23ce152b69a3750e071bf885c5859d2e22bc1838825751d210bb6c8758",
+      "request_sha256": "27d85950989fe4105bfbcfcac715833e3fe633724e5411771de09080e2a1d397",
+      "view_sha256": "97c2277de8bade925d46e13d6a9e4199c6bb4442919784ea03c2fa35e70d55c2",
+      "view_bytes": 11028,
+      "exit_code": 0,
+      "view_kind": "item",
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "name": "fresh-references-1024",
+      "parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "view_evidence_id": "ev_7c1da43f7936d75579c1e3d8a4a0c6144c1dba86201e7c0b4ad81e370f94b860",
+      "request_sha256": "badfd229e532599d7fb23fa2b063833a6c2017c32bcc70485ead5d8d700dc532",
+      "view_sha256": "f37daad60c9aa861ecfcf8e0801f5d271ca82ae9b1238031b3028a97797bd9f1",
+      "view_bytes": 79077,
+      "exit_code": 0,
+      "view_kind": "javascript",
+      "coverage": {
+        "status": "page",
+        "examined": 128,
+        "total": 1276,
+        "next_offset": 1152,
+        "exhausted": false
+      }
+    },
+    {
+      "name": "fresh-references-1152",
+      "parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "view_evidence_id": "ev_223f99de9b9f438ecff6b31f932b39ce3319e15e3e3023d6768670a1d4d0390f",
+      "request_sha256": "c1301cfb751af9157c6c95ba06410fdd2c79c81525868bb48e8d5c5bd4e91012",
+      "view_sha256": "36d58d20942d4dc42007a01aaaf408fc80592d8c87281b9eca997a4569745045",
+      "view_bytes": 76868,
+      "exit_code": 0,
+      "view_kind": "javascript",
+      "coverage": {
+        "status": "page",
+        "examined": 124,
+        "total": 1276,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "name": "fresh-references-128",
+      "parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+      "request_sha256": "710f794d1b026db9afbbe71fdcfcfdf8f86ac7b1af9a2f7d74fe9c63544f260c",
+      "view_sha256": "edf90ace4a1905222564ab5ae1fd2a1d1eabdbd077ce3b37f7caac0fee5cb21e",
+      "view_bytes": 79111,
+      "exit_code": 0,
+      "view_kind": "javascript",
+      "coverage": {
+        "status": "page",
+        "examined": 128,
+        "total": 1276,
+        "next_offset": 256,
+        "exhausted": false
+      }
+    },
+    {
+      "name": "fresh-references-256",
+      "parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "view_evidence_id": "ev_8697fe7efbc07f8a3945152e17365e79cfdf6f6dd273208a8df769c038d19a2f",
+      "request_sha256": "59c5bb513ae8aa9d33978cddfa190926cb445dcf900841307fe1720e009897b4",
+      "view_sha256": "c225d73e6888770e03e20d18f7dcf98824759073ac535859be2e7bea315a59d6",
+      "view_bytes": 78804,
+      "exit_code": 0,
+      "view_kind": "javascript",
+      "coverage": {
+        "status": "page",
+        "examined": 128,
+        "total": 1276,
+        "next_offset": 384,
+        "exhausted": false
+      }
+    },
+    {
+      "name": "fresh-references-384",
+      "parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "view_evidence_id": "ev_10efdb116f8086ad3f0604b61b5640bdf6178e1e04bb597f029e91f2b2a2f2b9",
+      "request_sha256": "184d0b6b8b32b921ba80d82d928f758c40cf01195bd60b4f2629cf18dbca8004",
+      "view_sha256": "b31eef38d13ea17d9f7afc835071489463f4b8f323318a0ba56210b86677723f",
+      "view_bytes": 78451,
+      "exit_code": 0,
+      "view_kind": "javascript",
+      "coverage": {
+        "status": "page",
+        "examined": 128,
+        "total": 1276,
+        "next_offset": 512,
+        "exhausted": false
+      }
+    },
+    {
+      "name": "fresh-references-512",
+      "parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "view_evidence_id": "ev_cef478c93661cf56a4a938551c9ca2c7d7f058f4b5a885c1111dc42a87fe1d74",
+      "request_sha256": "967b937a1c09d341d9851df9cbbc205f9f5b2c4d4c7108713f349faf96ca6e77",
+      "view_sha256": "2cfb8672f2845bcf9ee4cd553aa724a0542bd5b14d5e5162ca611129aa144878",
+      "view_bytes": 79261,
+      "exit_code": 0,
+      "view_kind": "javascript",
+      "coverage": {
+        "status": "page",
+        "examined": 128,
+        "total": 1276,
+        "next_offset": 640,
+        "exhausted": false
+      }
+    },
+    {
+      "name": "fresh-references-640",
+      "parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "view_evidence_id": "ev_56c6ad783d6407e9c1e4073b7c70e5d20311b580d4df104c70fb428de8b75fc3",
+      "request_sha256": "8e569674f7426a2f7aff72857d7608f98a3c36f227f9d11be5dc3882c052d2e9",
+      "view_sha256": "9dfdaca8e2747df4431338a9d0a872591e1b022d9fe19a761a329c7ea2c51b55",
+      "view_bytes": 79058,
+      "exit_code": 0,
+      "view_kind": "javascript",
+      "coverage": {
+        "status": "page",
+        "examined": 128,
+        "total": 1276,
+        "next_offset": 768,
+        "exhausted": false
+      }
+    },
+    {
+      "name": "fresh-references-768",
+      "parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "view_evidence_id": "ev_0a28bfcd9f4d5cdc30a6835c12befd221c902115f17f983ff12bdd1a1f565771",
+      "request_sha256": "7782872b0497d1b21db6e819250ec20b31004ea679c3a15edf27a58b14bd9bf1",
+      "view_sha256": "7982303b82fb4d3408851af217f098e1b0c36809663e49102a1291a843e3b4c6",
+      "view_bytes": 78836,
+      "exit_code": 0,
+      "view_kind": "javascript",
+      "coverage": {
+        "status": "page",
+        "examined": 128,
+        "total": 1276,
+        "next_offset": 896,
+        "exhausted": false
+      }
+    },
+    {
+      "name": "fresh-references-896",
+      "parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "view_evidence_id": "ev_3f618d486b1f857273e0a08deda99892d3fe202f18d0dce9d93b612d069b5d1f",
+      "request_sha256": "dfdf292ba861e8d846f3235b941c3e61e3e905df157078202cf3e2efec492ebe",
+      "view_sha256": "7a26cdeaeb738b0bee0a681c60b1df28789d2b77cc09ded67b33e8bb05fb1e8a",
+      "view_bytes": 78989,
+      "exit_code": 0,
+      "view_kind": "javascript",
+      "coverage": {
+        "status": "page",
+        "examined": 128,
+        "total": 1276,
+        "next_offset": 1024,
+        "exhausted": false
+      }
+    },
+    {
+      "name": "fresh-references",
+      "parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "view_evidence_id": "ev_33934896deb6184a672467ac22dbd1154fdcaff1e6227fc3da7c05cb58863c10",
+      "request_sha256": "bcfdef5cbd36570b8beb529644d89d44bec0675b8b9ca796d0a3525902843466",
+      "view_sha256": "a59d3a7ff456a1b765ae2b57ca695cf265a0fcebb2b08b07295bef75e41794e0",
+      "view_bytes": 78945,
+      "exit_code": 0,
+      "view_kind": "javascript",
+      "coverage": {
+        "status": "page",
+        "examined": 128,
+        "total": 1276,
+        "next_offset": 128,
+        "exhausted": false
+      }
+    },
+    {
+      "parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+      "view_evidence_id": "ev_c559aeb144c7dce1a9938d920fb05baaddb4b92d81f616c9482727e70bf030fa",
+      "request_sha256": "59eb01633209597da19e60563c77d16baa5d8f55d752fe1ecb93fb53c23d5fa1",
+      "view_sha256": "be4463b4d8f14a803a01e04fc673b20832cbd6b35141c90e8e701535cf92818e",
+      "view_bytes": 82578,
+      "recovered_after_workspace_emergency_ro": true,
+      "producer_rerun": false,
+      "name": "identity-references-128",
+      "view_kind": "javascript",
+      "coverage": {
+        "status": "page",
+        "examined": 128,
+        "total": 321,
+        "next_offset": 256,
+        "exhausted": false
+      }
+    },
+    {
+      "name": "identity-references-256",
+      "parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+      "view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2",
+      "request_sha256": "22e373af5e024d6ac128a1fc0c3abc4c17e986194b96160b6ca5f8f050b9b687",
+      "view_sha256": "b62bd728a699bccdb93e578a1c98eb3fca4b1e0d7892072f9a911aa7a281b2b5",
+      "view_bytes": 47402,
+      "exit_code": 0,
+      "view_kind": "javascript",
+      "coverage": {
+        "status": "page",
+        "examined": 65,
+        "total": 321,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "name": "identity-references",
+      "parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+      "view_evidence_id": "ev_7ddf0258c7552b1614f6bb05219f42cf89563368bafa653ae0465052f72fe7ef",
+      "request_sha256": "78169a2a0c726b99e6d6eefefba906e0c9f67db3762967740a528f98a09f0a8c",
+      "view_sha256": "bfc39190ad28b5e25022ff45b475dbe9acecf5ec94919a90f0dc04de446846d0",
+      "view_bytes": 83779,
+      "exit_code": 0,
+      "view_kind": "javascript",
+      "coverage": {
+        "status": "page",
+        "examined": 128,
+        "total": 321,
+        "next_offset": 128,
+        "exhausted": false
+      }
+    },
+    {
+      "name": "ingest-references-128",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "view_evidence_id": "ev_b752570c21b90ad792bdba2174cf6097c59a4f678b7b29a8c14dce0687537e5d",
+      "request_sha256": "d81bd8fdb076a682165fa764b1787f6266d8a849588927aa526dc8640b1e8b76",
+      "view_sha256": "933d72dd96936f3970cb537bb21e8d372f77d26153ba19a4e6b4fb1f93f2ecb7",
+      "view_bytes": 81003,
+      "exit_code": 0,
+      "view_kind": "javascript",
+      "coverage": {
+        "status": "page",
+        "examined": 128,
+        "total": 456,
+        "next_offset": 256,
+        "exhausted": false
+      }
+    },
+    {
+      "name": "ingest-references-256",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "view_evidence_id": "ev_b070cf1a0ccfc246eab4cb274d96c14ccd61d57ba3d1f4f66b06296c5bf97319",
+      "request_sha256": "c2381e205571b6c178aaf08c1128a1d741a33a58aa498afa7252907ec7a1d8a0",
+      "view_sha256": "f40d51739f7c42c6f88051742761acb208dc170131b788a52b6e24c21487e88b",
+      "view_bytes": 81234,
+      "exit_code": 0,
+      "view_kind": "javascript",
+      "coverage": {
+        "status": "page",
+        "examined": 128,
+        "total": 456,
+        "next_offset": 384,
+        "exhausted": false
+      }
+    },
+    {
+      "name": "ingest-references-384",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "view_evidence_id": "ev_146289c72a2814f5d60f26bac245d10be01d8dcdd066350bb4df98f9991542c9",
+      "request_sha256": "e09f8f24841cc4c3ce8006e1ca0d87b06440f952d298f43035983d8f4cba2184",
+      "view_sha256": "272b4ef5430c26deedcb90d2554cb06b10af6603aeeee7d8cef8c9dc3cadfe72",
+      "view_bytes": 50100,
+      "exit_code": 0,
+      "view_kind": "javascript",
+      "coverage": {
+        "status": "page",
+        "examined": 72,
+        "total": 456,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "name": "ingest-references",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "view_evidence_id": "ev_128f73f1aedaeafbb36e67f6e15541a2af373936690c665a5cec98b14889e75b",
+      "request_sha256": "33c9564c6814eb9ec693de9cd96bc9c57ed6fc5d8997963269a92d2f4243d9d9",
+      "view_sha256": "a9fd7ecbcf1d773f1ca0b22f1296c43fb207efc153102ecca4bf4227bb743e85",
+      "view_bytes": 81918,
+      "exit_code": 0,
+      "view_kind": "javascript",
+      "coverage": {
+        "status": "page",
+        "examined": 128,
+        "total": 456,
+        "next_offset": 128,
+        "exhausted": false
+      }
+    }
+  ],
+  "searches": [
+    {
+      "kind": "exact-import-path-prefix",
+      "query": "packages/update-device/src/lib/loadL3Interface",
+      "indexed_sources_examined": 16913,
+      "archive_members_examined": 19031,
+      "indexed_path_matches": [],
+      "archive_member_matches": [],
+      "limitation": "No matching path in this source index/archive. An equivalent helper under another name, external package or absent carrier is not excluded; helper behavior is not inferred."
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "RTAPP120-C01",
+      "classification": "observed",
+      "claim": "The selected task loads dependencies before mapping, wraps mapping and subsequent validation in its task error boundary, and declares an empty routes/CEF default with isFatal false. The Cisco dispatcher sends IOS and IOS XE to the same imported IOS dependency and mapper exports. These are static declarations, not evidence that a task ran.",
+      "anchors": [
+        {
+          "source_id": "RTAPP120-S01",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/index.js",
+          "source_sha256": "a4a189666e48d40d2df8e05d0160e8447a3e8e4ecde1a948edef21c9f251e178",
+          "start_line": 280,
+          "end_line": 303,
+          "byte_range": [
+            8578,
+            9387
+          ],
+          "slice_sha256": "d06a4deb0273ce46f9cd9312c0a9613541b2a8c5d0ccf09d7427f3e969c4cb81",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_007ae04e9a8085d24ef8ac5b19368dd50217850299bff2bbae589870132365a6",
+          "rea_references_view_evidence_id": "ev_33934896deb6184a672467ac22dbd1154fdcaff1e6227fc3da7c05cb58863c10",
+          "rea_item_view_evidence_id": "ev_5b88bedd56f50f2a5d22e5f92d29bdace6e713889f28e18d43f90683eae48d0b"
+        },
+        {
+          "source_id": "RTAPP120-S01",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/index.js",
+          "source_sha256": "a4a189666e48d40d2df8e05d0160e8447a3e8e4ecde1a948edef21c9f251e178",
+          "start_line": 389,
+          "end_line": 403,
+          "byte_range": [
+            12108,
+            12463
+          ],
+          "slice_sha256": "d366440cc5bd38d34fe98076d9de19a62c2d11d332fc446a4facbdd21ed1f632",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_007ae04e9a8085d24ef8ac5b19368dd50217850299bff2bbae589870132365a6",
+          "rea_references_view_evidence_id": "ev_33934896deb6184a672467ac22dbd1154fdcaff1e6227fc3da7c05cb58863c10",
+          "rea_item_view_evidence_id": "ev_5b88bedd56f50f2a5d22e5f92d29bdace6e713889f28e18d43f90683eae48d0b"
+        },
+        {
+          "source_id": "RTAPP120-S02",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/cisco/index.js",
+          "source_sha256": "3bf28fb468444a583edd77f9f0f541ec9440dab304ff1cb2976992e687e08068",
+          "start_line": 49,
+          "end_line": 60,
+          "byte_range": [
+            1249,
+            1667
+          ],
+          "slice_sha256": "ba2af8cb13c23c97c62befe8497ada83dea706ec6ee5a90499787bffc93745b3",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_ec97d3b81792100ecb13227bb05c1795e89760025a924eb0773695f4d72d5627",
+          "rea_references_view_evidence_id": "ev_223f99de9b9f438ecff6b31f932b39ce3319e15e3e3023d6768670a1d4d0390f",
+          "rea_item_view_evidence_id": "ev_5647aaf72d5b8561ae2d5d08b6b0a91a860e1a268b9a1d487c6823410a148b75"
+        },
+        {
+          "source_id": "RTAPP120-S02",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/cisco/index.js",
+          "source_sha256": "3bf28fb468444a583edd77f9f0f541ec9440dab304ff1cb2976992e687e08068",
+          "start_line": 84,
+          "end_line": 96,
+          "byte_range": [
+            2473,
+            2836
+          ],
+          "slice_sha256": "e8192b7c92d5c84506baf1ae73f70aedb566764588b5d16af3513c2a299a72d5",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_ec97d3b81792100ecb13227bb05c1795e89760025a924eb0773695f4d72d5627",
+          "rea_references_view_evidence_id": "ev_223f99de9b9f438ecff6b31f932b39ce3319e15e3e3023d6768670a1d4d0390f",
+          "rea_item_view_evidence_id": "ev_5647aaf72d5b8561ae2d5d08b6b0a91a860e1a268b9a1d487c6823410a148b75"
+        },
+        {
+          "source_id": "RTAPP120-S03",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/cisco/ios/index.js",
+          "source_sha256": "993efc215cb4f65720354156c95963f628fa8ddd4af2fbf66fd825e2af967eb2",
+          "start_line": 1,
+          "end_line": 2,
+          "byte_range": [
+            0,
+            64
+          ],
+          "slice_sha256": "993efc215cb4f65720354156c95963f628fa8ddd4af2fbf66fd825e2af967eb2",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_f206c4a13b8bd43c48df73f19364e5a79019958f15060ea6d8b683ac1fdbaead",
+          "rea_references_view_evidence_id": "ev_223f99de9b9f438ecff6b31f932b39ce3319e15e3e3023d6768670a1d4d0390f",
+          "rea_item_view_evidence_id": "ev_649353be235af610852ad7cc58b1370fb2fb99e5518ebaddcd9e0b661217f52d"
+        }
+      ]
+    },
+    {
+      "claim_id": "RTAPP120-C02",
+      "classification": "observed",
+      "claim": "The Cisco mapper passes getNativeVrfName(ver) into the IOS mapper. The reused helper selects a vendor/family constant; the IOS and IOS XE constant is an empty string. This source default is distinct from Atlas explicit default-table provenance.",
+      "anchors": [
+        {
+          "source_id": "RTAPP120-S02",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/cisco/index.js",
+          "source_sha256": "3bf28fb468444a583edd77f9f0f541ec9440dab304ff1cb2976992e687e08068",
+          "start_line": 49,
+          "end_line": 60,
+          "byte_range": [
+            1249,
+            1667
+          ],
+          "slice_sha256": "ba2af8cb13c23c97c62befe8497ada83dea706ec6ee5a90499787bffc93745b3",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_ec97d3b81792100ecb13227bb05c1795e89760025a924eb0773695f4d72d5627",
+          "rea_references_view_evidence_id": "ev_223f99de9b9f438ecff6b31f932b39ce3319e15e3e3023d6768670a1d4d0390f",
+          "rea_item_view_evidence_id": "ev_5647aaf72d5b8561ae2d5d08b6b0a91a860e1a268b9a1d487c6823410a148b75"
+        },
+        {
+          "source_id": "RTAPP120-R01",
+          "source_path": "packages/discovery-shared/src/lib/helpers/general.ts",
+          "source_sha256": "8fde8ea9042e6b8a7ba241cbcaefeae3334a073b77290ff530ba700ecee5eb00",
+          "start_line": 1726,
+          "end_line": 1746,
+          "byte_range": [
+            57776,
+            58408
+          ],
+          "slice_sha256": "b425c20e3a22a64ace5d781c340febf4bb7f4133fde6c9ed4c6d03e092122e4c",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_27c121fe7f1af4692c0963afd72b5a8f867d075d47213a08ceb06280ec5ecc91",
+          "rea_references_view_evidence_id": "ev_7ddf0258c7552b1614f6bb05219f42cf89563368bafa653ae0465052f72fe7ef",
+          "rea_item_view_evidence_id": "ev_c25fdf35a6492cbe6ae9f1b8064ddf4d894b9fb0bc513639dba62fdff152c2c3"
+        },
+        {
+          "source_id": "RTAPP120-R02",
+          "source_path": "packages/discovery-shared/src/lib/helpers/consts.ts",
+          "source_sha256": "4c5728e7dc3773cf5fe8e679da03800109b9553ee3011ebe106564d6e1fddbab",
+          "start_line": 163,
+          "end_line": 175,
+          "byte_range": [
+            6040,
+            6681
+          ],
+          "slice_sha256": "565ddc7b21a7de0f62a21ea46fadd740c0d9410629de6cad50d64febaeb4b4b4",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_03258069199552a2b571e906ca8fc34bf7c4b7b397721f0085cbc0181c466083",
+          "rea_references_view_evidence_id": "ev_7ddf0258c7552b1614f6bb05219f42cf89563368bafa653ae0465052f72fe7ef",
+          "rea_item_view_evidence_id": "ev_8cb5b54542c4867d402fbfb6f1127bf1a77477b92799705597e339396f9145c7"
+        }
+      ]
+    },
+    {
+      "claim_id": "RTAPP120-C03",
+      "classification": "observed",
+      "claim": "IOS dependencies first request route, VRF-route, MPLS-interface and IPv6 inputs. An MPLS-interface length strictly equal to zero selects only showIpInterface for the second load; otherwise two CEF dependencies are also selected. First-load command keys overwrite second-load duplicates. Default-gateway loading occurs only after neither default nor named route length is truthy, and the merged earlier commands overwrite duplicate third-load keys.",
+      "anchors": [
+        {
+          "source_id": "RTAPP120-S04",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/cisco/ios/getDependencies.js",
+          "source_sha256": "d86b40832a7f32a90a591a21bdd89b4321a7d708ac2a917423bad1965801ae7b",
+          "start_line": 13,
+          "end_line": 45,
+          "byte_range": [
+            932,
+            1872
+          ],
+          "slice_sha256": "f9bb3de911fc6391c407b839a0d2a3e2cc9cf08da695d34b09eb883da3b05314",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_6a428fab2a1a50f9405a8d48dd8f773ca67e726a30f5d0421b2e8f04b5e1b98d",
+          "rea_references_view_evidence_id": "ev_cef478c93661cf56a4a938551c9ca2c7d7f058f4b5a885c1111dc42a87fe1d74",
+          "rea_item_view_evidence_id": "ev_ece2d216e14365af3e289c1edadc2c0d7a8aab1556e0098aa800670eb8294879"
+        }
+      ]
+    },
+    {
+      "claim_id": "RTAPP120-C04",
+      "classification": "observed",
+      "claim": "The IOS mapper concatenates default-route observations before the optional named-route array, supplies an empty own-address list to mapRouteTable, and supplies available IPv4 interface observations. This call does not itself deduplicate or establish default/named routing-context equivalence.",
+      "anchors": [
+        {
+          "source_id": "RTAPP120-S05",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/cisco/ios/mapResult.js",
+          "source_sha256": "bcbaa018c408bf6afdcdba043faf293e63d4f68fbf926500cbce52d52a827abc",
+          "start_line": 11,
+          "end_line": 29,
+          "byte_range": [
+            217,
+            677
+          ],
+          "slice_sha256": "aef948db9131943d8a03dde28c897bd4b9d08ece25c18a0387c98ee1251f0afe",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_adc66887b3bea714c7b201bed3dd92bf50e3c0652ce51bd1a4a424a6b3068e2e",
+          "rea_references_view_evidence_id": "ev_0a28bfcd9f4d5cdc30a6835c12befd221c902115f17f983ff12bdd1a1f565771",
+          "rea_item_view_evidence_id": "ev_16edb317cdf9cdef175ef466a773ca5facba3971ede7f5f5b4a4523143dae216"
+        }
+      ]
+    },
+    {
+      "claim_id": "RTAPP120-C05",
+      "classification": "observed",
+      "claim": "The IOS mapper concatenates instance CEF before detail CEF and returns through getIpCef whenever that combined array is nonempty, before its default-gateway branch. getIpCef accepts records with at least one array-valued labelStack, including an empty array, into a VRF/prefix/mask dictionary; later qualifying records replace earlier values. A nonempty matching next-hop list replaces the entire route next-hop list.",
+      "anchors": [
+        {
+          "source_id": "RTAPP120-S05",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/cisco/ios/mapResult.js",
+          "source_sha256": "bcbaa018c408bf6afdcdba043faf293e63d4f68fbf926500cbce52d52a827abc",
+          "start_line": 37,
+          "end_line": 42,
+          "byte_range": [
+            808,
+            1016
+          ],
+          "slice_sha256": "7085948521f936e35fd7e50bbda1f97e5b2e8e1fe6648b88c480f8c4e76a13ea",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_adc66887b3bea714c7b201bed3dd92bf50e3c0652ce51bd1a4a424a6b3068e2e",
+          "rea_references_view_evidence_id": "ev_0a28bfcd9f4d5cdc30a6835c12befd221c902115f17f983ff12bdd1a1f565771",
+          "rea_item_view_evidence_id": "ev_16edb317cdf9cdef175ef466a773ca5facba3971ede7f5f5b4a4523143dae216"
+        },
+        {
+          "source_id": "RTAPP120-S06",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/helpers.js",
+          "source_sha256": "5f12d9b0a576bfb3cdcb84fdb87d55edbc078e006cd8b221f0122ea16d0ff65f",
+          "start_line": 562,
+          "end_line": 584,
+          "byte_range": [
+            16103,
+            16813
+          ],
+          "slice_sha256": "a5e244a3e259800d168535105cec7b3fd331592ac8e44e91661007d27fdc10c1",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_27cd2a2d59f499a7f5d56705555c762d1a7a985cf8556349591048f88f43d2ff",
+          "rea_references_view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+          "rea_item_view_evidence_id": "ev_d2e31ae3bca826fca4031cebc642d17313ed1495b3a3e5c84960a93a45c56b9f"
+        }
+      ]
+    },
+    {
+      "claim_id": "RTAPP120-C06",
+      "classification": "observed",
+      "claim": "Without the CEF early return, an empty mapped route list plus a truthy default-gateway input produces one native-context DGW default route. For a sole DGW route and supplied interface input, the mapper takes the first native-context interface with an address range containing the gateway; it assigns the interface name or emits an error if none matches. In this branch only, missing interface VRF defaults to the native name.",
+      "anchors": [
+        {
+          "source_id": "RTAPP120-S05",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/cisco/ios/mapResult.js",
+          "source_sha256": "bcbaa018c408bf6afdcdba043faf293e63d4f68fbf926500cbce52d52a827abc",
+          "start_line": 42,
+          "end_line": 75,
+          "byte_range": [
+            967,
+            1930
+          ],
+          "slice_sha256": "d57186b9e5d6887768cc3ac45cfdcb8a9ba26c0cf2428637a67bd1046163f3f5",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_adc66887b3bea714c7b201bed3dd92bf50e3c0652ce51bd1a4a424a6b3068e2e",
+          "rea_references_view_evidence_id": "ev_0a28bfcd9f4d5cdc30a6835c12befd221c902115f17f983ff12bdd1a1f565771",
+          "rea_item_view_evidence_id": "ev_16edb317cdf9cdef175ef466a773ca5facba3971ede7f5f5b4a4523143dae216"
+        }
+      ]
+    },
+    {
+      "claim_id": "RTAPP120-C07",
+      "classification": "observed",
+      "claim": "Recursive resolution uses a copy sorted by descending mask and then the first candidate whose numeric range contains the next-hop IP, whose VRF equals the selected search VRF, and whose next-hop list is nonempty, excluding the current prefix/mask/parent-VRF identity. No AD or metric comparator appears in this selection. Output traversal remains over the original route array.",
+      "anchors": [
+        {
+          "source_id": "RTAPP120-S06",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/helpers.js",
+          "source_sha256": "5f12d9b0a576bfb3cdcb84fdb87d55edbc078e006cd8b221f0122ea16d0ff65f",
+          "start_line": 260,
+          "end_line": 266,
+          "byte_range": [
+            7677,
+            7848
+          ],
+          "slice_sha256": "3842551e326ff671fa034ffcef9732b9169be8977df103f128c4a4e89668c244",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_27cd2a2d59f499a7f5d56705555c762d1a7a985cf8556349591048f88f43d2ff",
+          "rea_references_view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+          "rea_item_view_evidence_id": "ev_d2e31ae3bca826fca4031cebc642d17313ed1495b3a3e5c84960a93a45c56b9f"
+        },
+        {
+          "source_id": "RTAPP120-S06",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/helpers.js",
+          "source_sha256": "5f12d9b0a576bfb3cdcb84fdb87d55edbc078e006cd8b221f0122ea16d0ff65f",
+          "start_line": 310,
+          "end_line": 324,
+          "byte_range": [
+            9216,
+            9756
+          ],
+          "slice_sha256": "a267e4abfc10e5b016a3cded7d37bd095b170a38d8825ef30f55085b87af8c81",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_27cd2a2d59f499a7f5d56705555c762d1a7a985cf8556349591048f88f43d2ff",
+          "rea_references_view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+          "rea_item_view_evidence_id": "ev_d2e31ae3bca826fca4031cebc642d17313ed1495b3a3e5c84960a93a45c56b9f"
+        },
+        {
+          "source_id": "RTAPP120-S06",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/helpers.js",
+          "source_sha256": "5f12d9b0a576bfb3cdcb84fdb87d55edbc078e006cd8b221f0122ea16d0ff65f",
+          "start_line": 358,
+          "end_line": 384,
+          "byte_range": [
+            10567,
+            11326
+          ],
+          "slice_sha256": "2a2b7500e655e891b4c8e4d96f20cbad6708b17a698d8243b9200b43d9575525",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_27cd2a2d59f499a7f5d56705555c762d1a7a985cf8556349591048f88f43d2ff",
+          "rea_references_view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+          "rea_item_view_evidence_id": "ev_d2e31ae3bca826fca4031cebc642d17313ed1495b3a3e5c84960a93a45c56b9f"
+        }
+      ]
+    },
+    {
+      "claim_id": "RTAPP120-C08",
+      "classification": "observed",
+      "claim": "The recursive cache is indexed by next-hop IP and stores a next-hop list plus the parent route VRF. Reuse checks that parent VRF. A fresh lookup derives vrfSearch from explicit vrfLeak or the parent VRF, but vrfSearch is not part of cache validity. A different parent VRF recomputes and overwrites the same IP slot.",
+      "anchors": [
+        {
+          "source_id": "RTAPP120-S06",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/helpers.js",
+          "source_sha256": "5f12d9b0a576bfb3cdcb84fdb87d55edbc078e006cd8b221f0122ea16d0ff65f",
+          "start_line": 268,
+          "end_line": 276,
+          "byte_range": [
+            7849,
+            7992
+          ],
+          "slice_sha256": "23946edcc55753474b0aa8d440e5b3de4c5ab9a721713426dcb58a4bd0987773",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_27cd2a2d59f499a7f5d56705555c762d1a7a985cf8556349591048f88f43d2ff",
+          "rea_references_view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+          "rea_item_view_evidence_id": "ev_d2e31ae3bca826fca4031cebc642d17313ed1495b3a3e5c84960a93a45c56b9f"
+        },
+        {
+          "source_id": "RTAPP120-S06",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/helpers.js",
+          "source_sha256": "5f12d9b0a576bfb3cdcb84fdb87d55edbc078e006cd8b221f0122ea16d0ff65f",
+          "start_line": 310,
+          "end_line": 352,
+          "byte_range": [
+            9216,
+            10529
+          ],
+          "slice_sha256": "d892f31bb80fe4602da8e552a8933a9840e8f00141a20ed13f02562c85dae1f1",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_27cd2a2d59f499a7f5d56705555c762d1a7a985cf8556349591048f88f43d2ff",
+          "rea_references_view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+          "rea_item_view_evidence_id": "ev_d2e31ae3bca826fca4031cebc642d17313ed1495b3a3e5c84960a93a45c56b9f"
+        }
+      ]
+    },
+    {
+      "claim_id": "RTAPP120-C09",
+      "classification": "observed",
+      "claim": "An interface property makes recursiveLookup return immediately. A leak-only next hop without an IP also returns before range lookup. Recursive descendants pass maximum 5 and an incremented count; unresolved lookup returns when the count exceeds that maximum. This is a specific unresolved-recursion guard, not a demonstrated universal maximum of five forwarding hops.",
+      "anchors": [
+        {
+          "source_id": "RTAPP120-S06",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/helpers.js",
+          "source_sha256": "5f12d9b0a576bfb3cdcb84fdb87d55edbc078e006cd8b221f0122ea16d0ff65f",
+          "start_line": 278,
+          "end_line": 291,
+          "byte_range": [
+            8001,
+            8538
+          ],
+          "slice_sha256": "9301477aa89e892d9487b88ef3c577b6d5969e4fcbdf0a1434d85bae51ffaa7e",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_27cd2a2d59f499a7f5d56705555c762d1a7a985cf8556349591048f88f43d2ff",
+          "rea_references_view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+          "rea_item_view_evidence_id": "ev_d2e31ae3bca826fca4031cebc642d17313ed1495b3a3e5c84960a93a45c56b9f"
+        },
+        {
+          "source_id": "RTAPP120-S06",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/helpers.js",
+          "source_sha256": "5f12d9b0a576bfb3cdcb84fdb87d55edbc078e006cd8b221f0122ea16d0ff65f",
+          "start_line": 330,
+          "end_line": 349,
+          "byte_range": [
+            9870,
+            10453
+          ],
+          "slice_sha256": "124ab714f3e065c5d1009416a1300af126756ce9e65a773c306ef4438606da1a",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_27cd2a2d59f499a7f5d56705555c762d1a7a985cf8556349591048f88f43d2ff",
+          "rea_references_view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+          "rea_item_view_evidence_id": "ev_d2e31ae3bca826fca4031cebc642d17313ed1495b3a3e5c84960a93a45c56b9f"
+        }
+      ]
+    },
+    {
+      "claim_id": "RTAPP120-C10",
+      "classification": "observed",
+      "claim": "Recursive next-hop merging preserves the original AD, metric and age by omitting those fields from the child. In the branch where the child has an IP not listed as an own address, retaining the original VNI is controlled by truthiness: a positive original VNI uses an omit-VNI branch, while zero uses the branch that permits a child VNI to overwrite it.",
+      "anchors": [
+        {
+          "source_id": "RTAPP120-S06",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/helpers.js",
+          "source_sha256": "5f12d9b0a576bfb3cdcb84fdb87d55edbc078e006cd8b221f0122ea16d0ff65f",
+          "start_line": 294,
+          "end_line": 307,
+          "byte_range": [
+            8547,
+            9206
+          ],
+          "slice_sha256": "5b100bf9c95dfb8b5afc6f9778f706b1ff9f09e296fede886cb1b318edb08faa",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_27cd2a2d59f499a7f5d56705555c762d1a7a985cf8556349591048f88f43d2ff",
+          "rea_references_view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+          "rea_item_view_evidence_id": "ev_d2e31ae3bca826fca4031cebc642d17313ed1495b3a3e5c84960a93a45c56b9f"
+        }
+      ]
+    },
+    {
+      "claim_id": "RTAPP120-C11",
+      "classification": "observed",
+      "claim": "Interface-based leak inference runs only when vrfLeak is absent as a property, then selects the first interface with an exactly equal name. The lookup predicate has no interface-VRF constraint. A different interface VRF is copied to vrfLeak. Existing empty or otherwise present leak properties suppress this inference; a missing non-null interface emits an error before returning the unchanged next hop.",
+      "anchors": [
+        {
+          "source_id": "RTAPP120-S06",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/helpers.js",
+          "source_sha256": "5f12d9b0a576bfb3cdcb84fdb87d55edbc078e006cd8b221f0122ea16d0ff65f",
+          "start_line": 222,
+          "end_line": 247,
+          "byte_range": [
+            6489,
+            7401
+          ],
+          "slice_sha256": "cda8cda2f2635ce9b7e1bbbc03a94a45efdcc9ac9a9b16946e6b4216ad824c2f",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_27cd2a2d59f499a7f5d56705555c762d1a7a985cf8556349591048f88f43d2ff",
+          "rea_references_view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+          "rea_item_view_evidence_id": "ev_d2e31ae3bca826fca4031cebc642d17313ed1495b3a3e5c84960a93a45c56b9f"
+        },
+        {
+          "source_id": "RTAPP120-S06",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/helpers.js",
+          "source_sha256": "5f12d9b0a576bfb3cdcb84fdb87d55edbc078e006cd8b221f0122ea16d0ff65f",
+          "start_line": 358,
+          "end_line": 377,
+          "byte_range": [
+            10567,
+            11199
+          ],
+          "slice_sha256": "6536d5989885fc06aa0e56f5ed57316772cace46479d410fee5f19096bd24cd7",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_27cd2a2d59f499a7f5d56705555c762d1a7a985cf8556349591048f88f43d2ff",
+          "rea_references_view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+          "rea_item_view_evidence_id": "ev_d2e31ae3bca826fca4031cebc642d17313ed1495b3a3e5c84960a93a45c56b9f"
+        }
+      ]
+    },
+    {
+      "claim_id": "RTAPP120-C12",
+      "classification": "observed",
+      "claim": "The helper applies deep-equality deduplication to each mapped next-hop list and uses mapSeries across the outer route list. The selected helper has no outer-route deduplication pass; the route writer maps every supplied outer row to insert input.",
+      "anchors": [
+        {
+          "source_id": "RTAPP120-S06",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/helpers.js",
+          "source_sha256": "5f12d9b0a576bfb3cdcb84fdb87d55edbc078e006cd8b221f0122ea16d0ff65f",
+          "start_line": 358,
+          "end_line": 384,
+          "byte_range": [
+            10567,
+            11326
+          ],
+          "slice_sha256": "2a2b7500e655e891b4c8e4d96f20cbad6708b17a698d8243b9200b43d9575525",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_27cd2a2d59f499a7f5d56705555c762d1a7a985cf8556349591048f88f43d2ff",
+          "rea_references_view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+          "rea_item_view_evidence_id": "ev_d2e31ae3bca826fca4031cebc642d17313ed1495b3a3e5c84960a93a45c56b9f"
+        },
+        {
+          "source_id": "RTAPP120-S08",
+          "source_path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveRoutingTable.ts",
+          "source_sha256": "746ec7c852c04ac75a1a6d6885fb18b486afdb1948b82537ef0c04eedea3013f",
+          "start_line": 43,
+          "end_line": 60,
+          "byte_range": [
+            978,
+            1504
+          ],
+          "slice_sha256": "a6eb89304692ab75791044330fd692734bedb45b331b63bdfefe197f548a3eb6",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_d1ec6604e4ab48ca4004783a0c0ef18ebee1e849f9f9885149e88434ec0e621e",
+          "rea_references_view_evidence_id": "ev_7c1da43f7936d75579c1e3d8a4a0c6144c1dba86201e7c0b4ad81e370f94b860",
+          "rea_item_view_evidence_id": "ev_7ce8a84ecd8717174336fafee73c943a285812be4be35787617bacdfc636b3fe"
+        }
+      ]
+    },
+    {
+      "claim_id": "RTAPP120-C13",
+      "classification": "observed",
+      "claim": "The IP-bearing CEF projector filters specified protocol strings and interface/IP patterns, requires interface and IP properties, and excludes OID-bearing next hops. For admitted IPv4 entries it projects prefix, interface, next-hop IP and protocol, then groups by next-hop IP and interface and makes prefix keys unique. Neither the projected fields nor grouping keys carry VRF.",
+      "anchors": [
+        {
+          "source_id": "RTAPP120-S06",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/helpers.js",
+          "source_sha256": "5f12d9b0a576bfb3cdcb84fdb87d55edbc078e006cd8b221f0122ea16d0ff65f",
+          "start_line": 27,
+          "end_line": 35,
+          "byte_range": [
+            836,
+            1229
+          ],
+          "slice_sha256": "a48a68d19194ec741e90bd90beee73c7c1009a12c2279f61d6e9fdb276114548",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_27cd2a2d59f499a7f5d56705555c762d1a7a985cf8556349591048f88f43d2ff",
+          "rea_references_view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+          "rea_item_view_evidence_id": "ev_d2e31ae3bca826fca4031cebc642d17313ed1495b3a3e5c84960a93a45c56b9f"
+        },
+        {
+          "source_id": "RTAPP120-S06",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/helpers.js",
+          "source_sha256": "5f12d9b0a576bfb3cdcb84fdb87d55edbc078e006cd8b221f0122ea16d0ff65f",
+          "start_line": 61,
+          "end_line": 112,
+          "byte_range": [
+            2005,
+            3499
+          ],
+          "slice_sha256": "0e0d2c198c2619db5df7177b7724ae322f43f0787832bbf649e01c819addc04d",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_27cd2a2d59f499a7f5d56705555c762d1a7a985cf8556349591048f88f43d2ff",
+          "rea_references_view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+          "rea_item_view_evidence_id": "ev_d2e31ae3bca826fca4031cebc642d17313ed1495b3a3e5c84960a93a45c56b9f"
+        }
+      ]
+    },
+    {
+      "claim_id": "RTAPP120-C14",
+      "classification": "observed",
+      "claim": "The interface-only CEF projector builds excluded prefix strings from matching connected/local/hmm/hsrp protocol forms, without a VRF dimension. It excludes every matching prefix string before considering interface-only next hops, groups by interface name, and copies prefix strings into a list without the unique-key step used by the IP-bearing projector.",
+      "anchors": [
+        {
+          "source_id": "RTAPP120-S06",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/helpers.js",
+          "source_sha256": "5f12d9b0a576bfb3cdcb84fdb87d55edbc078e006cd8b221f0122ea16d0ff65f",
+          "start_line": 120,
+          "end_line": 168,
+          "byte_range": [
+            3654,
+            4996
+          ],
+          "slice_sha256": "da6867f8e0021ae199bae3c4c7df94cfc9dc9591ea0eb688444edb71d8505948",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_27cd2a2d59f499a7f5d56705555c762d1a7a985cf8556349591048f88f43d2ff",
+          "rea_references_view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+          "rea_item_view_evidence_id": "ev_d2e31ae3bca826fca4031cebc642d17313ed1495b3a3e5c84960a93a45c56b9f"
+        }
+      ]
+    },
+    {
+      "claim_id": "RTAPP120-C15",
+      "classification": "observed",
+      "claim": "OID-bearing CEF next hops with interface properties are projected through a separate OID/interface/prefix grouping, also without VRF. The combined CEF formatter concatenates the IP-bearing, interface-only and OID projections in that order. These derived projections do not preserve the complete route observations.",
+      "anchors": [
+        {
+          "source_id": "RTAPP120-S06",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/helpers.js",
+          "source_sha256": "5f12d9b0a576bfb3cdcb84fdb87d55edbc078e006cd8b221f0122ea16d0ff65f",
+          "start_line": 175,
+          "end_line": 219,
+          "byte_range": [
+            5192,
+            6486
+          ],
+          "slice_sha256": "f0911ce834dede743fab6ba76ea62a55e646b19f700a93c2c18ffafcebcc1a6e",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_27cd2a2d59f499a7f5d56705555c762d1a7a985cf8556349591048f88f43d2ff",
+          "rea_references_view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+          "rea_item_view_evidence_id": "ev_d2e31ae3bca826fca4031cebc642d17313ed1495b3a3e5c84960a93a45c56b9f"
+        }
+      ]
+    },
+    {
+      "claim_id": "RTAPP120-C16",
+      "classification": "observed",
+      "claim": "The selected IPv4 route validator declares required prefix/range/mask fields, a nonempty next-hop list, nonempty protocol and string VRF. Next-hop declarations allow nonnegative optional AD, metric and age; require IP/IP-long, VTEP/VTEP-long and OID/original-OID presence in pairs; and require at least one non-undefined property. Shared imported IP schemas and dependency runtimes are outside this selected closure.",
+      "anchors": [
+        {
+          "source_id": "RTAPP120-S07",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/validate.js",
+          "source_sha256": "95d36d8282cee7d288a90c6f864b84a61da75060a9553fd14c035b57bc197846",
+          "start_line": 26,
+          "end_line": 67,
+          "byte_range": [
+            478,
+            2113
+          ],
+          "slice_sha256": "a9352c0b5d56cb3c05e2f2fd0e7b8610ec7bb6dd7667cfc5b28aa0d700d07387",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_a2b85296313899997c210106fb6a8ef01ed2a372ea33cb59968cb7e40f42c3ed",
+          "rea_references_view_evidence_id": "ev_0a28bfcd9f4d5cdc30a6835c12befd221c902115f17f983ff12bdd1a1f565771",
+          "rea_item_view_evidence_id": "ev_26a65a2b6b16e86d6315566e706931ce4c80379048ad7d24682feddc498dba70"
+        }
+      ]
+    },
+    {
+      "claim_id": "RTAPP120-C17",
+      "classification": "observed",
+      "claim": "The task awaits mapping before validation. Per-route parse failures are caught, emitted and omitted if the callback returns, while successful parsed rows are accumulated. validateMapResult carries the already constructed CEF field forward rather than rebuilding it from surviving routes. Its envelope accepts paired route/CEF fields without requiring a nonempty route array.",
+      "anchors": [
+        {
+          "source_id": "RTAPP120-S01",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/index.js",
+          "source_sha256": "a4a189666e48d40d2df8e05d0160e8447a3e8e4ecde1a948edef21c9f251e178",
+          "start_line": 280,
+          "end_line": 303,
+          "byte_range": [
+            8578,
+            9387
+          ],
+          "slice_sha256": "d06a4deb0273ce46f9cd9312c0a9613541b2a8c5d0ccf09d7427f3e969c4cb81",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_007ae04e9a8085d24ef8ac5b19368dd50217850299bff2bbae589870132365a6",
+          "rea_references_view_evidence_id": "ev_33934896deb6184a672467ac22dbd1154fdcaff1e6227fc3da7c05cb58863c10",
+          "rea_item_view_evidence_id": "ev_5b88bedd56f50f2a5d22e5f92d29bdace6e713889f28e18d43f90683eae48d0b"
+        },
+        {
+          "source_id": "RTAPP120-S05",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/cisco/ios/mapResult.js",
+          "source_sha256": "bcbaa018c408bf6afdcdba043faf293e63d4f68fbf926500cbce52d52a827abc",
+          "start_line": 77,
+          "end_line": 84,
+          "byte_range": [
+            1934,
+            2153
+          ],
+          "slice_sha256": "0b8616994e6dd96e7815175a9ec89f19a8ad2b94e913dd5b1921bc087d1b7815",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_adc66887b3bea714c7b201bed3dd92bf50e3c0652ce51bd1a4a424a6b3068e2e",
+          "rea_references_view_evidence_id": "ev_0a28bfcd9f4d5cdc30a6835c12befd221c902115f17f983ff12bdd1a1f565771",
+          "rea_item_view_evidence_id": "ev_16edb317cdf9cdef175ef466a773ca5facba3971ede7f5f5b4a4523143dae216"
+        },
+        {
+          "source_id": "RTAPP120-S07",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/validate.js",
+          "source_sha256": "95d36d8282cee7d288a90c6f864b84a61da75060a9553fd14c035b57bc197846",
+          "start_line": 129,
+          "end_line": 167,
+          "byte_range": [
+            3468,
+            4818
+          ],
+          "slice_sha256": "4aaf60492a43c81d95a7e6d74e36e7561cd3b491b6029a27f70b0fcb4c65b4a0",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_a2b85296313899997c210106fb6a8ef01ed2a372ea33cb59968cb7e40f42c3ed",
+          "rea_references_view_evidence_id": "ev_0a28bfcd9f4d5cdc30a6835c12befd221c902115f17f983ff12bdd1a1f565771",
+          "rea_item_view_evidence_id": "ev_26a65a2b6b16e86d6315566e706931ce4c80379048ad7d24682feddc498dba70"
+        },
+        {
+          "source_id": "RTAPP120-S07",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/validate.js",
+          "source_sha256": "95d36d8282cee7d288a90c6f864b84a61da75060a9553fd14c035b57bc197846",
+          "start_line": 194,
+          "end_line": 204,
+          "byte_range": [
+            5709,
+            6122
+          ],
+          "slice_sha256": "75028510947c39486c63cc87353ef376c9cd921b65d354269c97c3cce6185bb8",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_a2b85296313899997c210106fb6a8ef01ed2a372ea33cb59968cb7e40f42c3ed",
+          "rea_references_view_evidence_id": "ev_0a28bfcd9f4d5cdc30a6835c12befd221c902115f17f983ff12bdd1a1f565771",
+          "rea_item_view_evidence_id": "ev_26a65a2b6b16e86d6315566e706931ce4c80379048ad7d24682feddc498dba70"
+        }
+      ]
+    },
+    {
+      "claim_id": "RTAPP120-C18",
+      "classification": "observed",
+      "claim": "The reused updateDevice body places saveRoutingTable in an awaited writer group before a later group containing saveCef. The route writer reads message routingTable.routes with an empty-list default, spreads each input route and then overwrites device and snapshot attribution from its context, and calls vRoute createMany without options.",
+      "anchors": [
+        {
+          "source_id": "RTAPP120-R03",
+          "source_path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/updateDevice.ts",
+          "source_sha256": "e4568504aa2480f481ae52d8aded1e6f93aa356603104ae815452352f147dc5a",
+          "start_line": 189,
+          "end_line": 234,
+          "byte_range": [
+            6940,
+            8427
+          ],
+          "slice_sha256": "ed6d6d82abe6c379f8cbf23fb77a2d5b03b26b8fda6013ce15ee5474b0326c5a",
+          "rea_parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+          "rea_source_module_id": "jag_node_5cb080e791513c30ba336f6dd7f9cd82f538bddf2ebc697a2e2e77201d1916b8",
+          "rea_references_view_evidence_id": "ev_b752570c21b90ad792bdba2174cf6097c59a4f678b7b29a8c14dce0687537e5d",
+          "rea_item_view_evidence_id": "ev_3a0d34c413a124ba8d4751e34844485a4bdf3c962115bb1f05ae288ccb5075e6"
+        },
+        {
+          "source_id": "RTAPP120-S08",
+          "source_path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveRoutingTable.ts",
+          "source_sha256": "746ec7c852c04ac75a1a6d6885fb18b486afdb1948b82537ef0c04eedea3013f",
+          "start_line": 43,
+          "end_line": 60,
+          "byte_range": [
+            978,
+            1504
+          ],
+          "slice_sha256": "a6eb89304692ab75791044330fd692734bedb45b331b63bdfefe197f548a3eb6",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_d1ec6604e4ab48ca4004783a0c0ef18ebee1e849f9f9885149e88434ec0e621e",
+          "rea_references_view_evidence_id": "ev_7c1da43f7936d75579c1e3d8a4a0c6144c1dba86201e7c0b4ad81e370f94b860",
+          "rea_item_view_evidence_id": "ev_7ce8a84ecd8717174336fafee73c943a285812be4be35787617bacdfc636b3fe"
+        }
+      ]
+    },
+    {
+      "claim_id": "RTAPP120-C19",
+      "classification": "observed",
+      "claim": "The selected registry maps vRoute to a new Route model and eCef to a new ECef model; the reused getModel path indexes that generated Postgres registry. Route extends PostgresBaseModel and declares VRF and network as text, next hops as JSONB and numeric ranges as uint32. Generated declarations alone do not establish deployed constraints, triggers or persisted rows.",
+      "anchors": [
+        {
+          "source_id": "RTAPP120-R04",
+          "source_path": "packages/postgres/src/lib/models/index.ts",
+          "source_sha256": "cced5fc94297c96435117376d1ab66f53e9f91758b661e50bb54750231143f5a",
+          "start_line": 19,
+          "end_line": 42,
+          "byte_range": [
+            562,
+            1272
+          ],
+          "slice_sha256": "f04887ad0aebf1cd33bb2d7f647a47d04feccc1dc8821286bfe98d1645e40c46",
+          "rea_parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+          "rea_source_module_id": "jag_node_ee6ad1cde76d9aa79b3d50459ba3c5bface5680783dd88bc698033b1bf19d43e",
+          "rea_references_view_evidence_id": "ev_146289c72a2814f5d60f26bac245d10be01d8dcdd066350bb4df98f9991542c9",
+          "rea_item_view_evidence_id": "ev_a9714bf85c7663c51dff7594e39b0ef308e078316e70b08871bdf14e6c4a6482"
+        },
+        {
+          "source_id": "RTAPP120-S17",
+          "source_path": "packages/postgres/src/lib/models/postgres/index.ts",
+          "source_sha256": "37c52e5152cf8396d6e3592f0da242618d55bad78925d4b08c2aecbbfdb0eacf",
+          "start_line": 23,
+          "end_line": 24,
+          "byte_range": [
+            1101,
+            1171
+          ],
+          "slice_sha256": "23b08808f10d4ed2016bd45f47216596b3d1dc927d50d7da4cabd90dbdc656d3",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_8776fe00e4ad706fe18604b93c5ac9a1c96fbb784c7b94acf63339ba140df9f7",
+          "rea_references_view_evidence_id": "ev_56c6ad783d6407e9c1e4073b7c70e5d20311b580d4df104c70fb428de8b75fc3",
+          "rea_item_view_evidence_id": "ev_51daed23ce152b69a3750e071bf885c5859d2e22bc1838825751d210bb6c8758"
+        },
+        {
+          "source_id": "RTAPP120-S17",
+          "source_path": "packages/postgres/src/lib/models/postgres/index.ts",
+          "source_sha256": "37c52e5152cf8396d6e3592f0da242618d55bad78925d4b08c2aecbbfdb0eacf",
+          "start_line": 220,
+          "end_line": 221,
+          "byte_range": [
+            11229,
+            11305
+          ],
+          "slice_sha256": "fe6c185409af293764d5dde1ed1c7110ea1cb248588371713c19efe9d78c85d6",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_8776fe00e4ad706fe18604b93c5ac9a1c96fbb784c7b94acf63339ba140df9f7",
+          "rea_references_view_evidence_id": "ev_56c6ad783d6407e9c1e4073b7c70e5d20311b580d4df104c70fb428de8b75fc3",
+          "rea_item_view_evidence_id": "ev_51daed23ce152b69a3750e071bf885c5859d2e22bc1838825751d210bb6c8758"
+        },
+        {
+          "source_id": "RTAPP120-S17",
+          "source_path": "packages/postgres/src/lib/models/postgres/index.ts",
+          "source_sha256": "37c52e5152cf8396d6e3592f0da242618d55bad78925d4b08c2aecbbfdb0eacf",
+          "start_line": 266,
+          "end_line": 289,
+          "byte_range": [
+            13430,
+            14398
+          ],
+          "slice_sha256": "80ddd99e4b067edbe213d67029cb925b731b4fdca101dbf6bd586681eafa2d7e",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_8776fe00e4ad706fe18604b93c5ac9a1c96fbb784c7b94acf63339ba140df9f7",
+          "rea_references_view_evidence_id": "ev_56c6ad783d6407e9c1e4073b7c70e5d20311b580d4df104c70fb428de8b75fc3",
+          "rea_item_view_evidence_id": "ev_51daed23ce152b69a3750e071bf885c5859d2e22bc1838825751d210bb6c8758"
+        },
+        {
+          "source_id": "RTAPP120-S17",
+          "source_path": "packages/postgres/src/lib/models/postgres/index.ts",
+          "source_sha256": "37c52e5152cf8396d6e3592f0da242618d55bad78925d4b08c2aecbbfdb0eacf",
+          "start_line": 481,
+          "end_line": 486,
+          "byte_range": [
+            22563,
+            22759
+          ],
+          "slice_sha256": "8e4abdef40b4f0e31b6cfd762c6de1a47b0b97f11271daafec3839abac379fc7",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_8776fe00e4ad706fe18604b93c5ac9a1c96fbb784c7b94acf63339ba140df9f7",
+          "rea_references_view_evidence_id": "ev_56c6ad783d6407e9c1e4073b7c70e5d20311b580d4df104c70fb428de8b75fc3",
+          "rea_item_view_evidence_id": "ev_51daed23ce152b69a3750e071bf885c5859d2e22bc1838825751d210bb6c8758"
+        },
+        {
+          "source_id": "RTAPP120-S10",
+          "source_path": "packages/postgres/src/lib/models/postgres/vRoute.ts",
+          "source_sha256": "9fb0e5a7b584c18a8c87db55caab50a4f2ddf0c28cad2d730db97f522e73be0f",
+          "start_line": 5,
+          "end_line": 42,
+          "byte_range": [
+            142,
+            933
+          ],
+          "slice_sha256": "fe6b8ad1dbc227d48208da954a05b266a3efa43b734de5b5e4ffb3295455797e",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_66103fc92f5982c4fdd3e353ed2bb9abf1d8b4436b49ee1396049fce0adab947",
+          "rea_references_view_evidence_id": "ev_10efdb116f8086ad3f0604b61b5640bdf6178e1e04bb597f029e91f2b2a2f2b9",
+          "rea_item_view_evidence_id": "ev_38afd177c880e4110dc406f70355e3ff4ab18711b1625f785177c8d291a250ec"
+        },
+        {
+          "source_id": "RTAPP120-S11",
+          "source_path": "packages/postgres/src/lib/models/postgres/eCef.ts",
+          "source_sha256": "44e65449638b31bafe22a0d2843c2ea49fa1d0272b7758315faf428262b31ec9",
+          "start_line": 5,
+          "end_line": 32,
+          "byte_range": [
+            142,
+            724
+          ],
+          "slice_sha256": "1592ee03bba16a6bc456afe1d3f9208d1c7c8d63e268753b3920cccbf5cbc072",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_2b371d6e8e29979121059ef4702cfaa035bd264833943332c571f3f7a29a2a64",
+          "rea_references_view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+          "rea_item_view_evidence_id": "ev_36581d11352b6adef375ac4c640aae19ae8d21a148ee113da2b70bdbb049ff05"
+        }
+      ]
+    },
+    {
+      "claim_id": "RTAPP120-C20",
+      "classification": "observed",
+      "claim": "The inherited createMany returns on empty input, only sorts by conflict columns when explicitly requested, chunks those input records, and formats records inside each chunk callback. It adds merge/ignore behavior only for corresponding options. With no transaction supplied it uses a database transaction for its insert callback; caught database errors are passed to its handler and rethrown. The route writer supplies no duplicate-ignore policy, and actual DB uniqueness outcomes remain unverified.",
+      "anchors": [
+        {
+          "source_id": "RTAPP120-R05",
+          "source_path": "packages/postgres/src/lib/models/postgresBaseModel.ts",
+          "source_sha256": "8172103c3cade27e8de113ddb4bce18d7d1f080e1d25bd1ae0077762b1e44004",
+          "start_line": 150,
+          "end_line": 229,
+          "byte_range": [
+            4926,
+            7791
+          ],
+          "slice_sha256": "3810f7f39ef536a3636a714d273ad6ecd3f4b4ce8884b5b446bcc96af707d580",
+          "rea_parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+          "rea_source_module_id": "jag_node_95d7b91efc980be36ac1ac06800c670f3733b7a1bc70f499b117e4026a545d3b",
+          "rea_references_view_evidence_id": "ev_b070cf1a0ccfc246eab4cb274d96c14ccd61d57ba3d1f4f66b06296c5bf97319",
+          "rea_item_view_evidence_id": "ev_d36c42f4212b7eaba96d3f3ba71f46607f6cbafd9da17fc748493ba116ad7536"
+        },
+        {
+          "source_id": "RTAPP120-S08",
+          "source_path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveRoutingTable.ts",
+          "source_sha256": "746ec7c852c04ac75a1a6d6885fb18b486afdb1948b82537ef0c04eedea3013f",
+          "start_line": 55,
+          "end_line": 60,
+          "byte_range": [
+            1361,
+            1504
+          ],
+          "slice_sha256": "f831f45db74cc6c0e692dd70a96e2d6ecbc77ca814f88aac5ad42c935892c4a4",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_d1ec6604e4ab48ca4004783a0c0ef18ebee1e849f9f9885149e88434ec0e621e",
+          "rea_references_view_evidence_id": "ev_7c1da43f7936d75579c1e3d8a4a0c6144c1dba86201e7c0b4ad81e370f94b860",
+          "rea_item_view_evidence_id": "ev_7ce8a84ecd8717174336fafee73c943a285812be4be35787617bacdfc636b3fe"
+        }
+      ]
+    },
+    {
+      "claim_id": "RTAPP120-C21",
+      "classification": "observed",
+      "claim": "The inherited insert formatter calls the generated collection transformer. The vRoute transformer explicitly passes route fields through text, value and JSON helpers; undefined value fields are omitted, explicit null is retained, text retains strings and converts numbers, and numeric zero is not discarded by the value helper. The dispatcher enumerates declared transformation properties and ordinarily retains only value results. These are selected function-body semantics, not observed database writes.",
+      "anchors": [
+        {
+          "source_id": "RTAPP120-R05",
+          "source_path": "packages/postgres/src/lib/models/postgresBaseModel.ts",
+          "source_sha256": "8172103c3cade27e8de113ddb4bce18d7d1f080e1d25bd1ae0077762b1e44004",
+          "start_line": 668,
+          "end_line": 670,
+          "byte_range": [
+            19855,
+            19963
+          ],
+          "slice_sha256": "80d9f3eb7eb70d6cdbbeaef6b8644625c3bc917779bb9021e7751af2b690f1a7",
+          "rea_parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+          "rea_source_module_id": "jag_node_95d7b91efc980be36ac1ac06800c670f3733b7a1bc70f499b117e4026a545d3b",
+          "rea_references_view_evidence_id": "ev_b070cf1a0ccfc246eab4cb274d96c14ccd61d57ba3d1f4f66b06296c5bf97319",
+          "rea_item_view_evidence_id": "ev_d36c42f4212b7eaba96d3f3ba71f46607f6cbafd9da17fc748493ba116ad7536"
+        },
+        {
+          "source_id": "RTAPP120-S12",
+          "source_path": "packages/postgres/src/lib/transformers/vRoute.ts",
+          "source_sha256": "42b09bf7744536d6cf00559195dc29cb3eaf3dfe30dbce59083a1477f9629536",
+          "start_line": 5,
+          "end_line": 34,
+          "byte_range": [
+            130,
+            1402
+          ],
+          "slice_sha256": "a934d5776bb1bd2bb9ee3ce30dc8523ef2c35a7b11688f34ccf19d2cac20a38f",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_c5fd94fadc651fedb9e752e37db87b11276c20875adc718d2ec10d405e673df0",
+          "rea_references_view_evidence_id": "ev_3f618d486b1f857273e0a08deda99892d3fe202f18d0dce9d93b612d069b5d1f",
+          "rea_item_view_evidence_id": "ev_8c5b68c5af831d770dfa60a24b37763448d3d6fb9f35e76448cf6fc34356da8a"
+        },
+        {
+          "source_id": "RTAPP120-S13",
+          "source_path": "packages/postgres/src/lib/transformers/utils.ts",
+          "source_sha256": "283222a2603b84582b14986ce2c09888731bf700b1b9dbe199c5b18edd783cf9",
+          "start_line": 35,
+          "end_line": 64,
+          "byte_range": [
+            1001,
+            1568
+          ],
+          "slice_sha256": "614d7bcde468e5e5f06692057f92bbeccaf5329df2faa3f2d823d66793dbd3ab",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_a79e7ba0e1eb5e91bc5bd5d645c8d9dc389595a2fa904d43aa8cf8373d7a2f3d",
+          "rea_references_view_evidence_id": "ev_0a28bfcd9f4d5cdc30a6835c12befd221c902115f17f983ff12bdd1a1f565771",
+          "rea_item_view_evidence_id": "ev_3ce88c843085fb63551805cbb22ee6c9d09f374db401b8edfb27e79f64d1d499"
+        },
+        {
+          "source_id": "RTAPP120-S13",
+          "source_path": "packages/postgres/src/lib/transformers/utils.ts",
+          "source_sha256": "283222a2603b84582b14986ce2c09888731bf700b1b9dbe199c5b18edd783cf9",
+          "start_line": 311,
+          "end_line": 311,
+          "byte_range": [
+            7308,
+            7382
+          ],
+          "slice_sha256": "706b072d2f74a93b9d3dec3cf63ef54bc46119eb529aefe767a701b74c2fbf36",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_a79e7ba0e1eb5e91bc5bd5d645c8d9dc389595a2fa904d43aa8cf8373d7a2f3d",
+          "rea_references_view_evidence_id": "ev_0a28bfcd9f4d5cdc30a6835c12befd221c902115f17f983ff12bdd1a1f565771",
+          "rea_item_view_evidence_id": "ev_3ce88c843085fb63551805cbb22ee6c9d09f374db401b8edfb27e79f64d1d499"
+        },
+        {
+          "source_id": "RTAPP120-S14",
+          "source_path": "packages/postgres/src/lib/transformers/index.ts",
+          "source_sha256": "b724d8c3d12886b85f9e631d9e84638720f94a7f90521ba45741148c16f0e451",
+          "start_line": 432,
+          "end_line": 436,
+          "byte_range": [
+            22637,
+            22802
+          ],
+          "slice_sha256": "9eab9c832e436a3dfce20c944f1ad052804e10af9480016d86bee84388ecd553",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_2e8875c196d0909270543d77e10a24636fa34a76efbd1b40fc5ac6d888b9b7a8",
+          "rea_references_view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+          "rea_item_view_evidence_id": "ev_ffc6777ef5e80dd327b157d5d72f634a02790bc413bce8ef8e1ccc261ecad9fe"
+        },
+        {
+          "source_id": "RTAPP120-S14",
+          "source_path": "packages/postgres/src/lib/transformers/index.ts",
+          "source_sha256": "b724d8c3d12886b85f9e631d9e84638720f94a7f90521ba45741148c16f0e451",
+          "start_line": 532,
+          "end_line": 562,
+          "byte_range": [
+            27487,
+            28456
+          ],
+          "slice_sha256": "8a227f1b910fbd01362562a18f70bccfaf03395984ae1797651b67f03f11912d",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_2e8875c196d0909270543d77e10a24636fa34a76efbd1b40fc5ac6d888b9b7a8",
+          "rea_references_view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+          "rea_item_view_evidence_id": "ev_ffc6777ef5e80dd327b157d5d72f634a02790bc413bce8ef8e1ccc261ecad9fe"
+        }
+      ]
+    },
+    {
+      "claim_id": "RTAPP120-C22",
+      "classification": "observed",
+      "claim": "The CEF writer conditionally adds OID and IP extras through two independent truthiness checks, seeds usedInTraceCache false for a truthy next-hop IP, and passes snapshot, device ID and interface name to its imported loadL3Interface helper without a VRF argument. It constructs from/to interface edges with prefix lists and snapshot, then calls eCef createMany. The selected eCef model has no explicit VRF column; the imported interface helper body is not recovered by the exact path search.",
+      "anchors": [
+        {
+          "source_id": "RTAPP120-S09",
+          "source_path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveCef.ts",
+          "source_sha256": "9063c8ef63e21c114e1ad74db545099db7f9dcdca1b1264c84c64b72c4e7812e",
+          "start_line": 1,
+          "end_line": 5,
+          "byte_range": [
+            0,
+            260
+          ],
+          "slice_sha256": "a20817fb279d092a0cfa961d3d53651dcc4aaa413e73cf565254c4fa5cde1ef5",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_e6776794e8a59eed0d73cff21b22b39f27d7682f5fe3121d83bd524c246defae",
+          "rea_references_view_evidence_id": "ev_7c1da43f7936d75579c1e3d8a4a0c6144c1dba86201e7c0b4ad81e370f94b860",
+          "rea_item_view_evidence_id": "ev_50d74bff7ae5e45878903c66cb8a84ff4dae77cbadaa226ad247fa0cbe69fd13"
+        },
+        {
+          "source_id": "RTAPP120-S09",
+          "source_path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveCef.ts",
+          "source_sha256": "9063c8ef63e21c114e1ad74db545099db7f9dcdca1b1264c84c64b72c4e7812e",
+          "start_line": 32,
+          "end_line": 80,
+          "byte_range": [
+            659,
+            1980
+          ],
+          "slice_sha256": "87b94757b43b80dd45878e4601c19b53f4fdf847f7ea82cc5c20143d712fab6f",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_e6776794e8a59eed0d73cff21b22b39f27d7682f5fe3121d83bd524c246defae",
+          "rea_references_view_evidence_id": "ev_7c1da43f7936d75579c1e3d8a4a0c6144c1dba86201e7c0b4ad81e370f94b860",
+          "rea_item_view_evidence_id": "ev_50d74bff7ae5e45878903c66cb8a84ff4dae77cbadaa226ad247fa0cbe69fd13"
+        },
+        {
+          "source_id": "RTAPP120-S11",
+          "source_path": "packages/postgres/src/lib/models/postgres/eCef.ts",
+          "source_sha256": "44e65449638b31bafe22a0d2843c2ea49fa1d0272b7758315faf428262b31ec9",
+          "start_line": 5,
+          "end_line": 32,
+          "byte_range": [
+            142,
+            724
+          ],
+          "slice_sha256": "1592ee03bba16a6bc456afe1d3f9208d1c7c8d63e268753b3920cccbf5cbc072",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_2b371d6e8e29979121059ef4702cfaa035bd264833943332c571f3f7a29a2a64",
+          "rea_references_view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+          "rea_item_view_evidence_id": "ev_36581d11352b6adef375ac4c640aae19ae8d21a148ee113da2b70bdbb049ff05"
+        }
+      ]
+    },
+    {
+      "claim_id": "RTAPP120-C23",
+      "classification": "observed",
+      "claim": "getRoutes constrains snapshot, device, exact VRF and intersecting numeric address bounds; its selected IPv4 and IPv6 branches exclude exact protocol hmm and combine with UNION ALL. It orders by descending mask then the minimum next-hop AD in each route, substituting 255 for a null/missing extracted AD. No metric or explicit tie-breaker is included. The row adapter converts returned address bounds to BigInt and does not rerank or deduplicate.",
+      "anchors": [
+        {
+          "source_id": "RTAPP120-S15",
+          "source_path": "packages/postgres/src/lib/dataProviders/pathlookup/routing/postgresPathlookupRoutingDataProvider.ts",
+          "source_sha256": "767666ed4f9d0df7dca1263230158446019a2b24d8d6fd00a02b26dff806ae8f",
+          "start_line": 133,
+          "end_line": 193,
+          "byte_range": [
+            4554,
+            6641
+          ],
+          "slice_sha256": "6037e25e0143cb7f146ab12a54cd6001d800f0d7b3c4a487dd93d08a3b0a7ba5",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_7b29f45b4e2c98cb0492deb006777427a06668813e934d6bff51c370893b604c",
+          "rea_references_view_evidence_id": "ev_cef478c93661cf56a4a938551c9ca2c7d7f058f4b5a885c1111dc42a87fe1d74",
+          "rea_item_view_evidence_id": "ev_3091c59c7186a90c1ef8aba72dc480705c97db6b2e9407576979d763a7b2336f"
+        },
+        {
+          "source_id": "RTAPP120-S16",
+          "source_path": "packages/postgres/src/lib/dataProviders/pathlookup/pathlookupUtils.ts",
+          "source_sha256": "55d20db2f77df4dc39ed0d8954cac44f77c0996547ece34792778a543da6c9d9",
+          "start_line": 1,
+          "end_line": 11,
+          "byte_range": [
+            0,
+            280
+          ],
+          "slice_sha256": "55d20db2f77df4dc39ed0d8954cac44f77c0996547ece34792778a543da6c9d9",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_d7dec92e413e424d294fe888709520a492af482e9c81a38174ea4cba42f5e12e",
+          "rea_references_view_evidence_id": "ev_7c1da43f7936d75579c1e3d8a4a0c6144c1dba86201e7c0b4ad81e370f94b860",
+          "rea_item_view_evidence_id": "ev_4b8c68d94f05b561d72f990b95c2c7706220a8e9e678ba95a68d0e8046fbbb59"
+        }
+      ]
+    },
+    {
+      "claim_id": "RTAPP120-C24",
+      "classification": "observed",
+      "claim": "hasRoutes tests for a non-hmm row in either route family under a snapshot and device. It has no VRF parameter, range parameter or VRF predicate. Its result therefore concerns the device-wide selected tables, not one requested routing context.",
+      "anchors": [
+        {
+          "source_id": "RTAPP120-S15",
+          "source_path": "packages/postgres/src/lib/dataProviders/pathlookup/routing/postgresPathlookupRoutingDataProvider.ts",
+          "source_sha256": "767666ed4f9d0df7dca1263230158446019a2b24d8d6fd00a02b26dff806ae8f",
+          "start_line": 195,
+          "end_line": 221,
+          "byte_range": [
+            6642,
+            7502
+          ],
+          "slice_sha256": "a3bf0180422c7b94d5045e519707cb86ae2c55f56c8a583fc1981e6cad460fb6",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_7b29f45b4e2c98cb0492deb006777427a06668813e934d6bff51c370893b604c",
+          "rea_references_view_evidence_id": "ev_cef478c93661cf56a4a938551c9ca2c7d7f058f4b5a885c1111dc42a87fe1d74",
+          "rea_item_view_evidence_id": "ev_3091c59c7186a90c1ef8aba72dc480705c97db6b2e9407576979d763a7b2336f"
+        }
+      ]
+    },
+    {
+      "claim_id": "RTAPP120-C25",
+      "classification": "observed",
+      "claim": "getRouteForIp constrains snapshot/device/exact VRF, uses INET containment against the IPv4 network field, applies descending-mask/minimum-AD ordering and a limit of one within each address-family branch, combines the branches with UNION ALL and returns the first result row or null. Unlike getRoutes and hasRoutes, the selected method contains no hmm exclusion. No chosen winner for exactly tied database rows is established.",
+      "anchors": [
+        {
+          "source_id": "RTAPP120-S15",
+          "source_path": "packages/postgres/src/lib/dataProviders/pathlookup/routing/postgresPathlookupRoutingDataProvider.ts",
+          "source_sha256": "767666ed4f9d0df7dca1263230158446019a2b24d8d6fd00a02b26dff806ae8f",
+          "start_line": 223,
+          "end_line": 278,
+          "byte_range": [
+            7503,
+            9300
+          ],
+          "slice_sha256": "122e7817975ca3fbc69d540c7bcad2b31a5102c44c61af83afb20095a0e01501",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_7b29f45b4e2c98cb0492deb006777427a06668813e934d6bff51c370893b604c",
+          "rea_references_view_evidence_id": "ev_cef478c93661cf56a4a938551c9ca2c7d7f058f4b5a885c1111dc42a87fe1d74",
+          "rea_item_view_evidence_id": "ev_3091c59c7186a90c1ef8aba72dc480705c97db6b2e9407576979d763a7b2336f"
+        },
+        {
+          "source_id": "RTAPP120-S16",
+          "source_path": "packages/postgres/src/lib/dataProviders/pathlookup/pathlookupUtils.ts",
+          "source_sha256": "55d20db2f77df4dc39ed0d8954cac44f77c0996547ece34792778a543da6c9d9",
+          "start_line": 1,
+          "end_line": 11,
+          "byte_range": [
+            0,
+            280
+          ],
+          "slice_sha256": "55d20db2f77df4dc39ed0d8954cac44f77c0996547ece34792778a543da6c9d9",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_d7dec92e413e424d294fe888709520a492af482e9c81a38174ea4cba42f5e12e",
+          "rea_references_view_evidence_id": "ev_7c1da43f7936d75579c1e3d8a4a0c6144c1dba86201e7c0b4ad81e370f94b860",
+          "rea_item_view_evidence_id": "ev_4b8c68d94f05b561d72f990b95c2c7706220a8e9e678ba95a68d0e8046fbbb59"
+        }
+      ]
+    },
+    {
+      "claim_id": "RTAPP120-C26",
+      "classification": "bounded-source-observation",
+      "claim": "The selected vRoute transformer passes an existing network field through text; it does not derive network from prefix/mask. The selected route writer adds only context attribution, whereas getRouteForIp depends on network containment and getRoutes uses numeric bounds. Computation, default or trigger provenance for network is not closed by this selected chain; no deployed-data inconsistency is asserted.",
+      "anchors": [
+        {
+          "source_id": "RTAPP120-S08",
+          "source_path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveRoutingTable.ts",
+          "source_sha256": "746ec7c852c04ac75a1a6d6885fb18b486afdb1948b82537ef0c04eedea3013f",
+          "start_line": 55,
+          "end_line": 60,
+          "byte_range": [
+            1361,
+            1504
+          ],
+          "slice_sha256": "f831f45db74cc6c0e692dd70a96e2d6ecbc77ca814f88aac5ad42c935892c4a4",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_d1ec6604e4ab48ca4004783a0c0ef18ebee1e849f9f9885149e88434ec0e621e",
+          "rea_references_view_evidence_id": "ev_7c1da43f7936d75579c1e3d8a4a0c6144c1dba86201e7c0b4ad81e370f94b860",
+          "rea_item_view_evidence_id": "ev_7ce8a84ecd8717174336fafee73c943a285812be4be35787617bacdfc636b3fe"
+        },
+        {
+          "source_id": "RTAPP120-S10",
+          "source_path": "packages/postgres/src/lib/models/postgres/vRoute.ts",
+          "source_sha256": "9fb0e5a7b584c18a8c87db55caab50a4f2ddf0c28cad2d730db97f522e73be0f",
+          "start_line": 30,
+          "end_line": 33,
+          "byte_range": [
+            660,
+            745
+          ],
+          "slice_sha256": "c9416be57eb7792cdcc13343f35460765d613ea3e3268d35e8677e834c1b211d",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_66103fc92f5982c4fdd3e353ed2bb9abf1d8b4436b49ee1396049fce0adab947",
+          "rea_references_view_evidence_id": "ev_10efdb116f8086ad3f0604b61b5640bdf6178e1e04bb597f029e91f2b2a2f2b9",
+          "rea_item_view_evidence_id": "ev_38afd177c880e4110dc406f70355e3ff4ab18711b1625f785177c8d291a250ec"
+        },
+        {
+          "source_id": "RTAPP120-S12",
+          "source_path": "packages/postgres/src/lib/transformers/vRoute.ts",
+          "source_sha256": "42b09bf7744536d6cf00559195dc29cb3eaf3dfe30dbce59083a1477f9629536",
+          "start_line": 27,
+          "end_line": 32,
+          "byte_range": [
+            1092,
+            1335
+          ],
+          "slice_sha256": "da96116d97eca61498037e62bb27926737bdad102816de0cc8f5986505003cdb",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_c5fd94fadc651fedb9e752e37db87b11276c20875adc718d2ec10d405e673df0",
+          "rea_references_view_evidence_id": "ev_3f618d486b1f857273e0a08deda99892d3fe202f18d0dce9d93b612d069b5d1f",
+          "rea_item_view_evidence_id": "ev_8c5b68c5af831d770dfa60a24b37763448d3d6fb9f35e76448cf6fc34356da8a"
+        },
+        {
+          "source_id": "RTAPP120-S15",
+          "source_path": "packages/postgres/src/lib/dataProviders/pathlookup/routing/postgresPathlookupRoutingDataProvider.ts",
+          "source_sha256": "767666ed4f9d0df7dca1263230158446019a2b24d8d6fd00a02b26dff806ae8f",
+          "start_line": 152,
+          "end_line": 157,
+          "byte_range": [
+            5038,
+            5326
+          ],
+          "slice_sha256": "3a37e0b4254aef4cdc81e7694755af3ed69447e34e9c2d897e0f137ede2203f9",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_7b29f45b4e2c98cb0492deb006777427a06668813e934d6bff51c370893b604c",
+          "rea_references_view_evidence_id": "ev_cef478c93661cf56a4a938551c9ca2c7d7f058f4b5a885c1111dc42a87fe1d74",
+          "rea_item_view_evidence_id": "ev_3091c59c7186a90c1ef8aba72dc480705c97db6b2e9407576979d763a7b2336f"
+        },
+        {
+          "source_id": "RTAPP120-S15",
+          "source_path": "packages/postgres/src/lib/dataProviders/pathlookup/routing/postgresPathlookupRoutingDataProvider.ts",
+          "source_sha256": "767666ed4f9d0df7dca1263230158446019a2b24d8d6fd00a02b26dff806ae8f",
+          "start_line": 240,
+          "end_line": 246,
+          "byte_range": [
+            7935,
+            8274
+          ],
+          "slice_sha256": "c13b5f807c5a49506a9cf765edda598de6eb0e39e18a59361aa23fba10c9fb9a",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_7b29f45b4e2c98cb0492deb006777427a06668813e934d6bff51c370893b604c",
+          "rea_references_view_evidence_id": "ev_cef478c93661cf56a4a938551c9ca2c7d7f058f4b5a885c1111dc42a87fe1d74",
+          "rea_item_view_evidence_id": "ev_3091c59c7186a90c1ef8aba72dc480705c97db6b2e9407576979d763a7b2336f"
+        }
+      ]
+    },
+    {
+      "claim_id": "RTAPP120-C27",
+      "classification": "inference",
+      "claim": "Two unresolved next hops with the same IP and parent VRF but distinct leak VRFs can encounter a cache entry computed for the first leak context, because leak VRF is used only in fresh search and omitted from the cache reuse guard. This source-derived ordering counterexample preserves the separate parent-VRF guard and has not been executed on recovered code or an appliance.",
+      "anchors": [
+        {
+          "source_id": "RTAPP120-S06",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/helpers.js",
+          "source_sha256": "5f12d9b0a576bfb3cdcb84fdb87d55edbc078e006cd8b221f0122ea16d0ff65f",
+          "start_line": 310,
+          "end_line": 352,
+          "byte_range": [
+            9216,
+            10529
+          ],
+          "slice_sha256": "d892f31bb80fe4602da8e552a8933a9840e8f00141a20ed13f02562c85dae1f1",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_27cd2a2d59f499a7f5d56705555c762d1a7a985cf8556349591048f88f43d2ff",
+          "rea_references_view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+          "rea_item_view_evidence_id": "ev_d2e31ae3bca826fca4031cebc642d17313ed1495b3a3e5c84960a93a45c56b9f"
+        }
+      ]
+    },
+    {
+      "claim_id": "RTAPP120-C28",
+      "classification": "inference",
+      "claim": "CEF projections can collapse otherwise separate routing-context observations with equal projected keys, and the prefix-only interface exclusion can suppress a same-prefix observation from a different VRF. These implications are confined to the selected projection bodies; missing loader closure and unverified runtime inputs prevent a claim that an actual topology edge was wrong.",
+      "anchors": [
+        {
+          "source_id": "RTAPP120-S06",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/helpers.js",
+          "source_sha256": "5f12d9b0a576bfb3cdcb84fdb87d55edbc078e006cd8b221f0122ea16d0ff65f",
+          "start_line": 81,
+          "end_line": 112,
+          "byte_range": [
+            2724,
+            3499
+          ],
+          "slice_sha256": "44563b58b4b111b849d6411e369ae5f5c4bc97cb142a061f641dfa36ffbddc6f",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_27cd2a2d59f499a7f5d56705555c762d1a7a985cf8556349591048f88f43d2ff",
+          "rea_references_view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+          "rea_item_view_evidence_id": "ev_d2e31ae3bca826fca4031cebc642d17313ed1495b3a3e5c84960a93a45c56b9f"
+        },
+        {
+          "source_id": "RTAPP120-S06",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/helpers.js",
+          "source_sha256": "5f12d9b0a576bfb3cdcb84fdb87d55edbc078e006cd8b221f0122ea16d0ff65f",
+          "start_line": 120,
+          "end_line": 168,
+          "byte_range": [
+            3654,
+            4996
+          ],
+          "slice_sha256": "da6867f8e0021ae199bae3c4c7df94cfc9dc9591ea0eb688444edb71d8505948",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_27cd2a2d59f499a7f5d56705555c762d1a7a985cf8556349591048f88f43d2ff",
+          "rea_references_view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+          "rea_item_view_evidence_id": "ev_d2e31ae3bca826fca4031cebc642d17313ed1495b3a3e5c84960a93a45c56b9f"
+        },
+        {
+          "source_id": "RTAPP120-S06",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/helpers.js",
+          "source_sha256": "5f12d9b0a576bfb3cdcb84fdb87d55edbc078e006cd8b221f0122ea16d0ff65f",
+          "start_line": 175,
+          "end_line": 219,
+          "byte_range": [
+            5192,
+            6486
+          ],
+          "slice_sha256": "f0911ce834dede743fab6ba76ea62a55e646b19f700a93c2c18ffafcebcc1a6e",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_27cd2a2d59f499a7f5d56705555c762d1a7a985cf8556349591048f88f43d2ff",
+          "rea_references_view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+          "rea_item_view_evidence_id": "ev_d2e31ae3bca826fca4031cebc642d17313ed1495b3a3e5c84960a93a45c56b9f"
+        },
+        {
+          "source_id": "RTAPP120-S09",
+          "source_path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveCef.ts",
+          "source_sha256": "9063c8ef63e21c114e1ad74db545099db7f9dcdca1b1264c84c64b72c4e7812e",
+          "start_line": 63,
+          "end_line": 80,
+          "byte_range": [
+            1580,
+            1980
+          ],
+          "slice_sha256": "14b38272433091fca794359b0e7516c09df73d0c152093b9f12482c54917276e",
+          "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+          "rea_source_module_id": "jag_node_e6776794e8a59eed0d73cff21b22b39f27d7682f5fe3121d83bd524c246defae",
+          "rea_references_view_evidence_id": "ev_7c1da43f7936d75579c1e3d8a4a0c6144c1dba86201e7c0b4ad81e370f94b860",
+          "rea_item_view_evidence_id": "ev_50d74bff7ae5e45878903c66cb8a84ff4dae77cbadaa226ad247fa0cbe69fd13"
+        }
+      ]
+    },
+    {
+      "claim_id": "RTAPP120-C29",
+      "classification": "bounded-negative-search",
+      "claim": "The exact import-path prefix for loadL3Interface has no matching indexed source path or archive member in the authenticated restored corpus. This bounds the missing helper closure; it is not a claim that no equivalent implementation exists anywhere.",
+      "search_indexes": [
+        0
+      ],
+      "anchors": []
+    },
+    {
+      "claim_id": "RTAPP120-C30",
+      "classification": "original-atlas-design-boundary",
+      "claim": "The accompanying twelve cases are source-derived counterexamples and proposed original Atlas invariants, not executed vendor tests. Atlas retains attributed route observations and does not implement this recovered recursive FIB/CEF construction or Postgres pathlookup. Any repaired Atlas conflict propagation is qualified separately by authored tests, not by vendor parity.",
+      "anchors": []
+    },
+    {
+      "claim_id": "RTAPP120-C31",
+      "classification": "provenance-boundary",
+      "claim": "Selected recovered source bytes were freshly verified against the authenticated original-source index. Carrier and source-map hashes remain inherited index metadata. Fresh producer scope is exactly seventeen files, with five reused source memberships from two complete parents; no all-package/function/path audit, vendor execution, SQL execution or hardware qualification is claimed.",
+      "anchors": []
+    }
+  ],
+  "claim_totals": {
+    "claims": 31,
+    "anchored_claims": 28,
+    "anchors": 69,
+    "unique_ranges": 59
+  },
+  "counterexample_scenarios": {
+    "schema": "atlas.rea-route-application.counterexamples.v0.12.0",
+    "status": "source-derived scenarios; recovered code not executed; proposed original checks not yet all implemented",
+    "fresh_source_memberships": 17,
+    "reused_source_memberships": 5,
+    "cases": [
+      {
+        "case_id": "RTAPP120-SC01",
+        "title": "Equal-length covering routes with different costs",
+        "anchors": [
+          {
+            "source_id": "RTAPP120-S06",
+            "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/helpers.js",
+            "source_sha256": "5f12d9b0a576bfb3cdcb84fdb87d55edbc078e006cd8b221f0122ea16d0ff65f",
+            "start_line": 266,
+            "end_line": 266,
+            "byte_range": [
+              7780,
+              7848
+            ],
+            "slice_sha256": "432f0b8cae3b3ab5ac9829e710b29569e1d8f5f4c5221e6e0b4aba771ef0529a",
+            "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+            "rea_source_module_id": "jag_node_27cd2a2d59f499a7f5d56705555c762d1a7a985cf8556349591048f88f43d2ff",
+            "rea_references_view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+            "rea_item_view_evidence_id": "ev_d2e31ae3bca826fca4031cebc642d17313ed1495b3a3e5c84960a93a45c56b9f"
+          },
+          {
+            "source_id": "RTAPP120-S06",
+            "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/helpers.js",
+            "source_sha256": "5f12d9b0a576bfb3cdcb84fdb87d55edbc078e006cd8b221f0122ea16d0ff65f",
+            "start_line": 310,
+            "end_line": 324,
+            "byte_range": [
+              9216,
+              9756
+            ],
+            "slice_sha256": "a267e4abfc10e5b016a3cded7d37bd095b170a38d8825ef30f55085b87af8c81",
+            "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+            "rea_source_module_id": "jag_node_27cd2a2d59f499a7f5d56705555c762d1a7a985cf8556349591048f88f43d2ff",
+            "rea_references_view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+            "rea_item_view_evidence_id": "ev_d2e31ae3bca826fca4031cebc642d17313ed1495b3a3e5c84960a93a45c56b9f"
+          },
+          {
+            "source_id": "RTAPP120-S15",
+            "source_path": "packages/postgres/src/lib/dataProviders/pathlookup/routing/postgresPathlookupRoutingDataProvider.ts",
+            "source_sha256": "767666ed4f9d0df7dca1263230158446019a2b24d8d6fd00a02b26dff806ae8f",
+            "start_line": 133,
+            "end_line": 193,
+            "byte_range": [
+              4554,
+              6641
+            ],
+            "slice_sha256": "6037e25e0143cb7f146ab12a54cd6001d800f0d7b3c4a487dd93d08a3b0a7ba5",
+            "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+            "rea_source_module_id": "jag_node_7b29f45b4e2c98cb0492deb006777427a06668813e934d6bff51c370893b604c",
+            "rea_references_view_evidence_id": "ev_cef478c93661cf56a4a938551c9ca2c7d7f058f4b5a885c1111dc42a87fe1d74",
+            "rea_item_view_evidence_id": "ev_3091c59c7186a90c1ef8aba72dc480705c97db6b2e9407576979d763a7b2336f"
+          }
+        ],
+        "input_variation": "Provide two covering routes of the same mask with different next-hop interfaces and AD/metric values, plus a third route needing recursive interface resolution; permute the two covering observations.",
+        "source_implication": "The mapper sorts only by mask, then takes one eligible candidate with find; the later getRoutes SQL instead orders by mask and minimum next-hop AD. The mapper expression has no AD or metric tie comparator. Exact tied SQL results and vendor runtime are untested.",
+        "proposed_original_invariant": "Retain every observation and make conflict/ambiguity flags independent of observation order; do not present the mapper as authoritative shortest-path selection."
+      },
+      {
+        "case_id": "RTAPP120-SC02",
+        "title": "Same parent VRF and IP, different leak VRFs",
+        "anchors": [
+          {
+            "source_id": "RTAPP120-S06",
+            "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/helpers.js",
+            "source_sha256": "5f12d9b0a576bfb3cdcb84fdb87d55edbc078e006cd8b221f0122ea16d0ff65f",
+            "start_line": 310,
+            "end_line": 352,
+            "byte_range": [
+              9216,
+              10529
+            ],
+            "slice_sha256": "d892f31bb80fe4602da8e552a8933a9840e8f00141a20ed13f02562c85dae1f1",
+            "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+            "rea_source_module_id": "jag_node_27cd2a2d59f499a7f5d56705555c762d1a7a985cf8556349591048f88f43d2ff",
+            "rea_references_view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+            "rea_item_view_evidence_id": "ev_d2e31ae3bca826fca4031cebc642d17313ed1495b3a3e5c84960a93a45c56b9f"
+          }
+        ],
+        "input_variation": "Use two unresolved next hops with the same IP and same parent route VRF but distinct explicit vrfLeak values A and B. Give A and B different matching interfaces. Reverse the two source observations.",
+        "source_implication": "Cache entries are keyed by IP and checked against parent VRF; vrfSearch is used only when computing a fresh entry. The leak VRF is absent from cache validity. Order-sensitive reuse is a source-derived counterexample, not a replayed appliance result.",
+        "proposed_original_invariant": "Include every routing-context dimension in any future resolution key. Current observation storage must keep the two explicit contexts and command provenance separate."
+      },
+      {
+        "case_id": "RTAPP120-SC03",
+        "title": "A/B/A parent-VRF interleaving",
+        "anchors": [
+          {
+            "source_id": "RTAPP120-S06",
+            "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/helpers.js",
+            "source_sha256": "5f12d9b0a576bfb3cdcb84fdb87d55edbc078e006cd8b221f0122ea16d0ff65f",
+            "start_line": 310,
+            "end_line": 352,
+            "byte_range": [
+              9216,
+              10529
+            ],
+            "slice_sha256": "d892f31bb80fe4602da8e552a8933a9840e8f00141a20ed13f02562c85dae1f1",
+            "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+            "rea_source_module_id": "jag_node_27cd2a2d59f499a7f5d56705555c762d1a7a985cf8556349591048f88f43d2ff",
+            "rea_references_view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+            "rea_item_view_evidence_id": "ev_d2e31ae3bca826fca4031cebc642d17313ed1495b3a3e5c84960a93a45c56b9f"
+          }
+        ],
+        "input_variation": "Resolve the same IP in parent VRF A, then B, then A again, using different matching interfaces.",
+        "source_implication": "The parent-VRF equality check prevents reuse across the A/B transition; the single IP slot is overwritten and A is recomputed after B. This guard must not be erased when describing SC02.",
+        "proposed_original_invariant": "Test that cross-VRF observations never become one conflict group solely because their prefixes or next-hop IPs are equal."
+      },
+      {
+        "case_id": "RTAPP120-SC04",
+        "title": "Property presence and zero VNI",
+        "anchors": [
+          {
+            "source_id": "RTAPP120-S06",
+            "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/helpers.js",
+            "source_sha256": "5f12d9b0a576bfb3cdcb84fdb87d55edbc078e006cd8b221f0122ea16d0ff65f",
+            "start_line": 233,
+            "end_line": 247,
+            "byte_range": [
+              6829,
+              7401
+            ],
+            "slice_sha256": "92f2e325ffa082871b6e4f804debb25523c8644df96885d10eabde9ec370db77",
+            "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+            "rea_source_module_id": "jag_node_27cd2a2d59f499a7f5d56705555c762d1a7a985cf8556349591048f88f43d2ff",
+            "rea_references_view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+            "rea_item_view_evidence_id": "ev_d2e31ae3bca826fca4031cebc642d17313ed1495b3a3e5c84960a93a45c56b9f"
+          },
+          {
+            "source_id": "RTAPP120-S06",
+            "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/helpers.js",
+            "source_sha256": "5f12d9b0a576bfb3cdcb84fdb87d55edbc078e006cd8b221f0122ea16d0ff65f",
+            "start_line": 294,
+            "end_line": 307,
+            "byte_range": [
+              8547,
+              9206
+            ],
+            "slice_sha256": "5b100bf9c95dfb8b5afc6f9778f706b1ff9f09e296fede886cb1b318edb08faa",
+            "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+            "rea_source_module_id": "jag_node_27cd2a2d59f499a7f5d56705555c762d1a7a985cf8556349591048f88f43d2ff",
+            "rea_references_view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+            "rea_item_view_evidence_id": "ev_d2e31ae3bca826fca4031cebc642d17313ed1495b3a3e5c84960a93a45c56b9f"
+          }
+        ],
+        "input_variation": "Compare an absent vrfLeak field with an explicitly empty field; separately compare original VNI 0 with a positive VNI while the resolved child supplies its own VNI and IP.",
+        "source_implication": "Presence of vrfLeak suppresses interface-based inference. The IP-bearing recursive merge preserves an original VNI only through a truthiness test; zero takes the overwrite-permitted branch. This is specific to that merge branch.",
+        "proposed_original_invariant": "Do not equate absence, empty context, and zero-valued metadata. Reject unsupported syntax or retain uncertainty explicitly rather than invent defaults."
+      },
+      {
+        "case_id": "RTAPP120-SC05",
+        "title": "First interface name and default-gateway range match",
+        "anchors": [
+          {
+            "source_id": "RTAPP120-S06",
+            "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/helpers.js",
+            "source_sha256": "5f12d9b0a576bfb3cdcb84fdb87d55edbc078e006cd8b221f0122ea16d0ff65f",
+            "start_line": 233,
+            "end_line": 247,
+            "byte_range": [
+              6829,
+              7401
+            ],
+            "slice_sha256": "92f2e325ffa082871b6e4f804debb25523c8644df96885d10eabde9ec370db77",
+            "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+            "rea_source_module_id": "jag_node_27cd2a2d59f499a7f5d56705555c762d1a7a985cf8556349591048f88f43d2ff",
+            "rea_references_view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+            "rea_item_view_evidence_id": "ev_d2e31ae3bca826fca4031cebc642d17313ed1495b3a3e5c84960a93a45c56b9f"
+          },
+          {
+            "source_id": "RTAPP120-S05",
+            "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/cisco/ios/mapResult.js",
+            "source_sha256": "bcbaa018c408bf6afdcdba043faf293e63d4f68fbf926500cbce52d52a827abc",
+            "start_line": 42,
+            "end_line": 75,
+            "byte_range": [
+              967,
+              1930
+            ],
+            "slice_sha256": "d57186b9e5d6887768cc3ac45cfdcb8a9ba26c0cf2428637a67bd1046163f3f5",
+            "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+            "rea_source_module_id": "jag_node_adc66887b3bea714c7b201bed3dd92bf50e3c0652ce51bd1a4a424a6b3068e2e",
+            "rea_references_view_evidence_id": "ev_0a28bfcd9f4d5cdc30a6835c12befd221c902115f17f983ff12bdd1a1f565771",
+            "rea_item_view_evidence_id": "ev_16edb317cdf9cdef175ef466a773ca5facba3971ede7f5f5b4a4523143dae216"
+          }
+        ],
+        "input_variation": "Use duplicate interface names in different VRFs for inferred leakage; separately provide two native-context interfaces whose address ranges both contain a default gateway.",
+        "source_implication": "Leak inference selects the first exact interface-name match without a VRF lookup predicate. The DGW branch selects the first native-context interface with a containing address range; missing VRF on that input defaults to native only in this branch.",
+        "proposed_original_invariant": "Keep ambiguous interface ownership non-correlatable. A containing prefix is not evidence that the next-hop address is a local interface address."
+      },
+      {
+        "case_id": "RTAPP120-SC06",
+        "title": "Next-hop collapse versus outer-route preservation",
+        "anchors": [
+          {
+            "source_id": "RTAPP120-S06",
+            "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/helpers.js",
+            "source_sha256": "5f12d9b0a576bfb3cdcb84fdb87d55edbc078e006cd8b221f0122ea16d0ff65f",
+            "start_line": 358,
+            "end_line": 384,
+            "byte_range": [
+              10567,
+              11326
+            ],
+            "slice_sha256": "2a2b7500e655e891b4c8e4d96f20cbad6708b17a698d8243b9200b43d9575525",
+            "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+            "rea_source_module_id": "jag_node_27cd2a2d59f499a7f5d56705555c762d1a7a985cf8556349591048f88f43d2ff",
+            "rea_references_view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+            "rea_item_view_evidence_id": "ev_d2e31ae3bca826fca4031cebc642d17313ed1495b3a3e5c84960a93a45c56b9f"
+          },
+          {
+            "source_id": "RTAPP120-S08",
+            "source_path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveRoutingTable.ts",
+            "source_sha256": "746ec7c852c04ac75a1a6d6885fb18b486afdb1948b82537ef0c04eedea3013f",
+            "start_line": 43,
+            "end_line": 60,
+            "byte_range": [
+              978,
+              1504
+            ],
+            "slice_sha256": "a6eb89304692ab75791044330fd692734bedb45b331b63bdfefe197f548a3eb6",
+            "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+            "rea_source_module_id": "jag_node_d1ec6604e4ab48ca4004783a0c0ef18ebee1e849f9f9885149e88434ec0e621e",
+            "rea_references_view_evidence_id": "ev_7c1da43f7936d75579c1e3d8a4a0c6144c1dba86201e7c0b4ad81e370f94b860",
+            "rea_item_view_evidence_id": "ev_7ce8a84ecd8717174336fafee73c943a285812be4be35787617bacdfc636b3fe"
+          }
+        ],
+        "input_variation": "Place two deeply equal next hops within one route and repeat the entire route observation; include a third observation conflicting on metric. Permute all observations.",
+        "source_implication": "The helper applies deep equality deduplication to each mapped next-hop list, while mapSeries preserves the outer observation list. The writer maps every outer route to the insert input without a deduplication pass. DB constraints are not closed.",
+        "proposed_original_invariant": "Preserve original command/line observations and propagate a conflict to the entire matching identity group. The parent-discovered Atlas first-row defect is independent evidence, not a vendor parity claim."
+      },
+      {
+        "case_id": "RTAPP120-SC07",
+        "title": "CEF last qualifying entry and early return",
+        "anchors": [
+          {
+            "source_id": "RTAPP120-S05",
+            "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/cisco/ios/mapResult.js",
+            "source_sha256": "bcbaa018c408bf6afdcdba043faf293e63d4f68fbf926500cbce52d52a827abc",
+            "start_line": 37,
+            "end_line": 42,
+            "byte_range": [
+              808,
+              1016
+            ],
+            "slice_sha256": "7085948521f936e35fd7e50bbda1f97e5b2e8e1fe6648b88c480f8c4e76a13ea",
+            "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+            "rea_source_module_id": "jag_node_adc66887b3bea714c7b201bed3dd92bf50e3c0652ce51bd1a4a424a6b3068e2e",
+            "rea_references_view_evidence_id": "ev_0a28bfcd9f4d5cdc30a6835c12befd221c902115f17f983ff12bdd1a1f565771",
+            "rea_item_view_evidence_id": "ev_16edb317cdf9cdef175ef466a773ca5facba3971ede7f5f5b4a4523143dae216"
+          },
+          {
+            "source_id": "RTAPP120-S06",
+            "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/helpers.js",
+            "source_sha256": "5f12d9b0a576bfb3cdcb84fdb87d55edbc078e006cd8b221f0122ea16d0ff65f",
+            "start_line": 562,
+            "end_line": 584,
+            "byte_range": [
+              16103,
+              16813
+            ],
+            "slice_sha256": "a5e244a3e259800d168535105cec7b3fd331592ac8e44e91661007d27fdc10c1",
+            "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+            "rea_source_module_id": "jag_node_27cd2a2d59f499a7f5d56705555c762d1a7a985cf8556349591048f88f43d2ff",
+            "rea_references_view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+            "rea_item_view_evidence_id": "ev_d2e31ae3bca826fca4031cebc642d17313ed1495b3a3e5c84960a93a45c56b9f"
+          }
+        ],
+        "input_variation": "Provide two CEF records with the same VRF/prefix/mask and different next hops; let the later record have labelStack: []. Separately use a nonempty CEF input with no label-stack-bearing next hop plus a default gateway and no routes.",
+        "source_implication": "An array-valued labelStack, including an empty array, qualifies the record for dictionary replacement; later qualifying records overwrite earlier keys. Any nonempty CEF input causes the IOS mapper to return before DGW synthesis, even if no record qualifies for replacement.",
+        "proposed_original_invariant": "Future derived forwarding enrichment must expose overwrite provenance and distinguish nonempty command output from usable evidence. Current Atlas must not claim FIB equivalence."
+      },
+      {
+        "case_id": "RTAPP120-SC08",
+        "title": "CEF projection loses routing context",
+        "anchors": [
+          {
+            "source_id": "RTAPP120-S06",
+            "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/helpers.js",
+            "source_sha256": "5f12d9b0a576bfb3cdcb84fdb87d55edbc078e006cd8b221f0122ea16d0ff65f",
+            "start_line": 27,
+            "end_line": 168,
+            "byte_range": [
+              836,
+              4996
+            ],
+            "slice_sha256": "8875a893594bbe26e19741192663fa61bd4d47a2a7d86f581b524cd2558cb60e",
+            "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+            "rea_source_module_id": "jag_node_27cd2a2d59f499a7f5d56705555c762d1a7a985cf8556349591048f88f43d2ff",
+            "rea_references_view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+            "rea_item_view_evidence_id": "ev_d2e31ae3bca826fca4031cebc642d17313ed1495b3a3e5c84960a93a45c56b9f"
+          },
+          {
+            "source_id": "RTAPP120-S06",
+            "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/helpers.js",
+            "source_sha256": "5f12d9b0a576bfb3cdcb84fdb87d55edbc078e006cd8b221f0122ea16d0ff65f",
+            "start_line": 175,
+            "end_line": 219,
+            "byte_range": [
+              5192,
+              6486
+            ],
+            "slice_sha256": "f0911ce834dede743fab6ba76ea62a55e646b19f700a93c2c18ffafcebcc1a6e",
+            "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+            "rea_source_module_id": "jag_node_27cd2a2d59f499a7f5d56705555c762d1a7a985cf8556349591048f88f43d2ff",
+            "rea_references_view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+            "rea_item_view_evidence_id": "ev_d2e31ae3bca826fca4031cebc642d17313ed1495b3a3e5c84960a93a45c56b9f"
+          },
+          {
+            "source_id": "RTAPP120-S09",
+            "source_path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveCef.ts",
+            "source_sha256": "9063c8ef63e21c114e1ad74db545099db7f9dcdca1b1264c84c64b72c4e7812e",
+            "start_line": 32,
+            "end_line": 80,
+            "byte_range": [
+              659,
+              1980
+            ],
+            "slice_sha256": "87b94757b43b80dd45878e4601c19b53f4fdf847f7ea82cc5c20143d712fab6f",
+            "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+            "rea_source_module_id": "jag_node_e6776794e8a59eed0d73cff21b22b39f27d7682f5fe3121d83bd524c246defae",
+            "rea_references_view_evidence_id": "ev_7c1da43f7936d75579c1e3d8a4a0c6144c1dba86201e7c0b4ad81e370f94b860",
+            "rea_item_view_evidence_id": "ev_50d74bff7ae5e45878903c66cb8a84ff4dae77cbadaa226ad247fa0cbe69fd13"
+          }
+        ],
+        "input_variation": "Use equal next-hop IP/interface/prefix observations in two VRFs; separately combine a connected prefix in VRF A with an interface-only route to the same prefix in VRF B.",
+        "source_implication": "The selected CEF grouping keys omit VRF. The interface-only exclusion list is built from prefix strings without VRF, so one context can exclude the other in this projection. The writer passes snapshot, device and interface name to an imported helper whose body is absent from the index.",
+        "proposed_original_invariant": "Do not extend local-address or route observations into cross-VRF topology edges. Retain explicit unknown/ambiguous scope and source records."
+      },
+      {
+        "case_id": "RTAPP120-SC09",
+        "title": "Route row rejection after CEF construction",
+        "anchors": [
+          {
+            "source_id": "RTAPP120-S01",
+            "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/index.js",
+            "source_sha256": "a4a189666e48d40d2df8e05d0160e8447a3e8e4ecde1a948edef21c9f251e178",
+            "start_line": 280,
+            "end_line": 303,
+            "byte_range": [
+              8578,
+              9387
+            ],
+            "slice_sha256": "d06a4deb0273ce46f9cd9312c0a9613541b2a8c5d0ccf09d7427f3e969c4cb81",
+            "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+            "rea_source_module_id": "jag_node_007ae04e9a8085d24ef8ac5b19368dd50217850299bff2bbae589870132365a6",
+            "rea_references_view_evidence_id": "ev_33934896deb6184a672467ac22dbd1154fdcaff1e6227fc3da7c05cb58863c10",
+            "rea_item_view_evidence_id": "ev_5b88bedd56f50f2a5d22e5f92d29bdace6e713889f28e18d43f90683eae48d0b"
+          },
+          {
+            "source_id": "RTAPP120-S07",
+            "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/validate.js",
+            "source_sha256": "95d36d8282cee7d288a90c6f864b84a61da75060a9553fd14c035b57bc197846",
+            "start_line": 152,
+            "end_line": 167,
+            "byte_range": [
+              4456,
+              4818
+            ],
+            "slice_sha256": "d88abf993ef5cb9c700454868e3984b2edd9ee96a7e5d5c5a36491010c24e7a0",
+            "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+            "rea_source_module_id": "jag_node_a2b85296313899997c210106fb6a8ef01ed2a372ea33cb59968cb7e40f42c3ed",
+            "rea_references_view_evidence_id": "ev_0a28bfcd9f4d5cdc30a6835c12befd221c902115f17f983ff12bdd1a1f565771",
+            "rea_item_view_evidence_id": "ev_26a65a2b6b16e86d6315566e706931ce4c80379048ad7d24682feddc498dba70"
+          },
+          {
+            "source_id": "RTAPP120-S07",
+            "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/validate.js",
+            "source_sha256": "95d36d8282cee7d288a90c6f864b84a61da75060a9553fd14c035b57bc197846",
+            "start_line": 194,
+            "end_line": 204,
+            "byte_range": [
+              5709,
+              6122
+            ],
+            "slice_sha256": "75028510947c39486c63cc87353ef376c9cd921b65d354269c97c3cce6185bb8",
+            "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+            "rea_source_module_id": "jag_node_a2b85296313899997c210106fb6a8ef01ed2a372ea33cb59968cb7e40f42c3ed",
+            "rea_references_view_evidence_id": "ev_0a28bfcd9f4d5cdc30a6835c12befd221c902115f17f983ff12bdd1a1f565771",
+            "rea_item_view_evidence_id": "ev_26a65a2b6b16e86d6315566e706931ce4c80379048ad7d24682feddc498dba70"
+          },
+          {
+            "source_id": "RTAPP120-S05",
+            "source_path": "packages/discovery-shared/src/worker/configuration/tasks/routingTable/cisco/ios/mapResult.js",
+            "source_sha256": "bcbaa018c408bf6afdcdba043faf293e63d4f68fbf926500cbce52d52a827abc",
+            "start_line": 77,
+            "end_line": 84,
+            "byte_range": [
+              1934,
+              2153
+            ],
+            "slice_sha256": "0b8616994e6dd96e7815175a9ec89f19a8ad2b94e913dd5b1921bc087d1b7815",
+            "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+            "rea_source_module_id": "jag_node_adc66887b3bea714c7b201bed3dd92bf50e3c0652ce51bd1a4a424a6b3068e2e",
+            "rea_references_view_evidence_id": "ev_0a28bfcd9f4d5cdc30a6835c12befd221c902115f17f983ff12bdd1a1f565771",
+            "rea_item_view_evidence_id": "ev_16edb317cdf9cdef175ef466a773ca5facba3971ede7f5f5b4a4523143dae216"
+          }
+        ],
+        "input_variation": "Give mapped output one valid route and one route that fails a required route field, with CEF already built from the mapping input.",
+        "source_implication": "Top-level mapping precedes validation. The per-route catch emits an error and omits that route if the callback returns; validateMapResult passes the existing CEF field and does not rebuild it from surviving rows. Callback, Zod and DB runtime behavior are unexecuted.",
+        "proposed_original_invariant": "Test rejected, unsupported and empty observations separately. Derived report availability must reflect raw input and parse outcomes rather than treating an empty accepted list as proof of no routes."
+      },
+      {
+        "case_id": "RTAPP120-SC10",
+        "title": "Device-level existence versus scoped route lookup",
+        "anchors": [
+          {
+            "source_id": "RTAPP120-S15",
+            "source_path": "packages/postgres/src/lib/dataProviders/pathlookup/routing/postgresPathlookupRoutingDataProvider.ts",
+            "source_sha256": "767666ed4f9d0df7dca1263230158446019a2b24d8d6fd00a02b26dff806ae8f",
+            "start_line": 133,
+            "end_line": 279,
+            "byte_range": [
+              4554,
+              9301
+            ],
+            "slice_sha256": "c2f1894bb62ff53c70d6e213d6eafbd9c533f173d1fea447eac56d8f75f3b7ec",
+            "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+            "rea_source_module_id": "jag_node_7b29f45b4e2c98cb0492deb006777427a06668813e934d6bff51c370893b604c",
+            "rea_references_view_evidence_id": "ev_cef478c93661cf56a4a938551c9ca2c7d7f058f4b5a885c1111dc42a87fe1d74",
+            "rea_item_view_evidence_id": "ev_3091c59c7186a90c1ef8aba72dc480705c97db6b2e9407576979d763a7b2336f"
+          },
+          {
+            "source_id": "RTAPP120-S16",
+            "source_path": "packages/postgres/src/lib/dataProviders/pathlookup/pathlookupUtils.ts",
+            "source_sha256": "55d20db2f77df4dc39ed0d8954cac44f77c0996547ece34792778a543da6c9d9",
+            "start_line": 1,
+            "end_line": 10,
+            "byte_range": [
+              0,
+              277
+            ],
+            "slice_sha256": "486c3ef1a7dbe1c0c3ce4bfa545e620152bad8df82ed9567e529b5864af14706",
+            "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+            "rea_source_module_id": "jag_node_d7dec92e413e424d294fe888709520a492af482e9c81a38174ea4cba42f5e12e",
+            "rea_references_view_evidence_id": "ev_7c1da43f7936d75579c1e3d8a4a0c6144c1dba86201e7c0b4ad81e370f94b860",
+            "rea_item_view_evidence_id": "ev_4b8c68d94f05b561d72f990b95c2c7706220a8e9e678ba95a68d0e8046fbbb59"
+          }
+        ],
+        "input_variation": "Put a hmm route in one VRF and a non-hmm route in another, then compare a device-level existence request with a lookup in the first VRF.",
+        "source_implication": "hasRoutes is device/snapshot-wide with no VRF argument and excludes exact protocol hmm. getRoutes filters exact VRF and excludes hmm; getRouteForIp filters exact VRF but has no matching exclusion. The row adapter only converts IP bounds to BigInt.",
+        "proposed_original_invariant": "An availability flag must state its scope. A device-level result cannot prove a particular VRF contains usable routes; protocol filtering must be visible."
+      },
+      {
+        "case_id": "RTAPP120-SC11",
+        "title": "Missing, zero and tied administrative distance",
+        "anchors": [
+          {
+            "source_id": "RTAPP120-S15",
+            "source_path": "packages/postgres/src/lib/dataProviders/pathlookup/routing/postgresPathlookupRoutingDataProvider.ts",
+            "source_sha256": "767666ed4f9d0df7dca1263230158446019a2b24d8d6fd00a02b26dff806ae8f",
+            "start_line": 174,
+            "end_line": 192,
+            "byte_range": [
+              5988,
+              6637
+            ],
+            "slice_sha256": "2d72bf620c2dca9624dcf96cc4ead5ee579dda67f9df08b0c7d0985e281c509f",
+            "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+            "rea_source_module_id": "jag_node_7b29f45b4e2c98cb0492deb006777427a06668813e934d6bff51c370893b604c",
+            "rea_references_view_evidence_id": "ev_cef478c93661cf56a4a938551c9ca2c7d7f058f4b5a885c1111dc42a87fe1d74",
+            "rea_item_view_evidence_id": "ev_3091c59c7186a90c1ef8aba72dc480705c97db6b2e9407576979d763a7b2336f"
+          },
+          {
+            "source_id": "RTAPP120-S15",
+            "source_path": "packages/postgres/src/lib/dataProviders/pathlookup/routing/postgresPathlookupRoutingDataProvider.ts",
+            "source_sha256": "767666ed4f9d0df7dca1263230158446019a2b24d8d6fd00a02b26dff806ae8f",
+            "start_line": 223,
+            "end_line": 279,
+            "byte_range": [
+              7503,
+              9301
+            ],
+            "slice_sha256": "0779d4b743e83e34af3822a3e6de8098f3e990a27b125a28522c95f21fb10605",
+            "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+            "rea_source_module_id": "jag_node_7b29f45b4e2c98cb0492deb006777427a06668813e934d6bff51c370893b604c",
+            "rea_references_view_evidence_id": "ev_cef478c93661cf56a4a938551c9ca2c7d7f058f4b5a885c1111dc42a87fe1d74",
+            "rea_item_view_evidence_id": "ev_3091c59c7186a90c1ef8aba72dc480705c97db6b2e9407576979d763a7b2336f"
+          }
+        ],
+        "input_variation": "Compare equal-mask routes with AD 0, missing AD and equal AD but differing metric; also vary duplicate input order.",
+        "source_implication": "SQL ranks by descending mask then the minimum AD across each route next-hop list, using 255 for a missing/null extracted AD. Zero survives COALESCE. No metric or row-ID tie breaker appears in these methods; tied winner is unresolved without execution.",
+        "proposed_original_invariant": "Preserve zero-valued metrics and AD. Keep ties as multiple observations/ambiguity instead of manufacturing a winner from source order."
+      },
+      {
+        "case_id": "RTAPP120-SC12",
+        "title": "Persistence context and omitted network field",
+        "anchors": [
+          {
+            "source_id": "RTAPP120-S08",
+            "source_path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveRoutingTable.ts",
+            "source_sha256": "746ec7c852c04ac75a1a6d6885fb18b486afdb1948b82537ef0c04eedea3013f",
+            "start_line": 43,
+            "end_line": 60,
+            "byte_range": [
+              978,
+              1504
+            ],
+            "slice_sha256": "a6eb89304692ab75791044330fd692734bedb45b331b63bdfefe197f548a3eb6",
+            "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+            "rea_source_module_id": "jag_node_d1ec6604e4ab48ca4004783a0c0ef18ebee1e849f9f9885149e88434ec0e621e",
+            "rea_references_view_evidence_id": "ev_7c1da43f7936d75579c1e3d8a4a0c6144c1dba86201e7c0b4ad81e370f94b860",
+            "rea_item_view_evidence_id": "ev_7ce8a84ecd8717174336fafee73c943a285812be4be35787617bacdfc636b3fe"
+          },
+          {
+            "source_id": "RTAPP120-S12",
+            "source_path": "packages/postgres/src/lib/transformers/vRoute.ts",
+            "source_sha256": "42b09bf7744536d6cf00559195dc29cb3eaf3dfe30dbce59083a1477f9629536",
+            "start_line": 5,
+            "end_line": 34,
+            "byte_range": [
+              130,
+              1402
+            ],
+            "slice_sha256": "a934d5776bb1bd2bb9ee3ce30dc8523ef2c35a7b11688f34ccf19d2cac20a38f",
+            "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+            "rea_source_module_id": "jag_node_c5fd94fadc651fedb9e752e37db87b11276c20875adc718d2ec10d405e673df0",
+            "rea_references_view_evidence_id": "ev_3f618d486b1f857273e0a08deda99892d3fe202f18d0dce9d93b612d069b5d1f",
+            "rea_item_view_evidence_id": "ev_8c5b68c5af831d770dfa60a24b37763448d3d6fb9f35e76448cf6fc34356da8a"
+          },
+          {
+            "source_id": "RTAPP120-S13",
+            "source_path": "packages/postgres/src/lib/transformers/utils.ts",
+            "source_sha256": "283222a2603b84582b14986ce2c09888731bf700b1b9dbe199c5b18edd783cf9",
+            "start_line": 35,
+            "end_line": 64,
+            "byte_range": [
+              1001,
+              1568
+            ],
+            "slice_sha256": "614d7bcde468e5e5f06692057f92bbeccaf5329df2faa3f2d823d66793dbd3ab",
+            "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+            "rea_source_module_id": "jag_node_a79e7ba0e1eb5e91bc5bd5d645c8d9dc389595a2fa904d43aa8cf8373d7a2f3d",
+            "rea_references_view_evidence_id": "ev_0a28bfcd9f4d5cdc30a6835c12befd221c902115f17f983ff12bdd1a1f565771",
+            "rea_item_view_evidence_id": "ev_3ce88c843085fb63551805cbb22ee6c9d09f374db401b8edfb27e79f64d1d499"
+          },
+          {
+            "source_id": "RTAPP120-S14",
+            "source_path": "packages/postgres/src/lib/transformers/index.ts",
+            "source_sha256": "b724d8c3d12886b85f9e631d9e84638720f94a7f90521ba45741148c16f0e451",
+            "start_line": 532,
+            "end_line": 562,
+            "byte_range": [
+              27487,
+              28456
+            ],
+            "slice_sha256": "8a227f1b910fbd01362562a18f70bccfaf03395984ae1797651b67f03f11912d",
+            "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+            "rea_source_module_id": "jag_node_2e8875c196d0909270543d77e10a24636fa34a76efbd1b40fc5ac6d888b9b7a8",
+            "rea_references_view_evidence_id": "ev_632bf8486b6dfdf4b03d475775b75dade357c4f2b51665938a20d4bd1109d4b5",
+            "rea_item_view_evidence_id": "ev_ffc6777ef5e80dd327b157d5d72f634a02790bc413bce8ef8e1ccc261ecad9fe"
+          },
+          {
+            "source_id": "RTAPP120-R05",
+            "source_path": "packages/postgres/src/lib/models/postgresBaseModel.ts",
+            "source_sha256": "8172103c3cade27e8de113ddb4bce18d7d1f080e1d25bd1ae0077762b1e44004",
+            "start_line": 150,
+            "end_line": 229,
+            "byte_range": [
+              4926,
+              7791
+            ],
+            "slice_sha256": "3810f7f39ef536a3636a714d273ad6ecd3f4b4ce8884b5b446bcc96af707d580",
+            "rea_parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+            "rea_source_module_id": "jag_node_95d7b91efc980be36ac1ac06800c670f3733b7a1bc70f499b117e4026a545d3b",
+            "rea_references_view_evidence_id": "ev_b070cf1a0ccfc246eab4cb274d96c14ccd61d57ba3d1f4f66b06296c5bf97319",
+            "rea_item_view_evidence_id": "ev_d36c42f4212b7eaba96d3f3ba71f46607f6cbafd9da17fc748493ba116ad7536"
+          },
+          {
+            "source_id": "RTAPP120-S15",
+            "source_path": "packages/postgres/src/lib/dataProviders/pathlookup/routing/postgresPathlookupRoutingDataProvider.ts",
+            "source_sha256": "767666ed4f9d0df7dca1263230158446019a2b24d8d6fd00a02b26dff806ae8f",
+            "start_line": 223,
+            "end_line": 251,
+            "byte_range": [
+              7503,
+              8436
+            ],
+            "slice_sha256": "87bd991c5dd7ab040ca9e1eff5a274d01d1c37ece85975ad7b60afe97b51630d",
+            "rea_parent_evidence_id": "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+            "rea_source_module_id": "jag_node_7b29f45b4e2c98cb0492deb006777427a06668813e934d6bff51c370893b604c",
+            "rea_references_view_evidence_id": "ev_cef478c93661cf56a4a938551c9ca2c7d7f058f4b5a885c1111dc42a87fe1d74",
+            "rea_item_view_evidence_id": "ev_3091c59c7186a90c1ef8aba72dc480705c97db6b2e9407576979d763a7b2336f"
+          }
+        ],
+        "input_variation": "Compare empty route input, duplicate route rows, incoming mismatched device/snapshot fields, absent versus null network, and numeric zero values.",
+        "source_implication": "The writer overwrites device and snapshot after spreading each route. Empty createMany returns; default insert has no dedup/conflict-ignore option. Transformers omit undefined text/value fields but retain explicit null and numeric zero as applicable. The selected route transformer passes network through, while getRouteForIp queries network as INET; computation/default/trigger provenance for network is not closed.",
+        "proposed_original_invariant": "Keep immutable collection attribution and explicit absence. Do not infer observed DB persistence or deploy vendor schema assumptions into the original Atlas SQLite model."
+      }
+    ]
+  },
+  "source_review_loops": [
+    {
+      "question": "Does recursive route lookup use the same ranking as downstream pathlookup?",
+      "result": "The mapper uses mask-only first-match selection; selected SQL methods use mask and minimum AD. The two are documented separately."
+    },
+    {
+      "question": "Is next-hop IP plus parent VRF the complete recursive identity?",
+      "result": "The parent-VRF guard is present, but leak VRF participates only in fresh lookup. The cache counterexample explicitly preserves the guard and exposes the missing dimension."
+    },
+    {
+      "question": "Does a route observation remain identical through CEF and validation?",
+      "result": "CEF may overwrite or collapse next hops and omit VRF dimensions; per-route validation can later drop rows without rebuilding that CEF projection."
+    },
+    {
+      "question": "Does createMany prove a stored route and queryable network?",
+      "result": "Writer, registry, generated transform and inherited insert body are closed by exact identity. Deployed constraints/triggers and network generation remain unverified."
+    },
+    {
+      "question": "Can any-route availability stand in for one VRF?",
+      "result": "hasRoutes has device/snapshot scope; getRoutes and getRouteForIp use explicit VRF and differ in protocol exclusion. Scope is part of the result meaning."
+    }
+  ],
+  "independent_review": {
+    "reviewer": "rea_completion_110",
+    "status": "passed_after_corrections",
+    "report": "completion-reviews-routes.json",
+    "report_sha256": "94b5fd63db32797bfab321e4f82496a57c15d7335a60ce3ace66f695b56db1e2",
+    "claims_sources_scenarios_sha256": "9fa01a5daf74899f9d1c818995ebfde860ccf84d0b8d89908a79a0da758ca996",
+    "claims_reviewed": 31,
+    "scenario_records_reviewed": 12,
+    "mechanical_counts": {
+      "claims": 31,
+      "anchored_claims": 28,
+      "source_memberships": 22,
+      "claim_anchor_instances": 69,
+      "distinct_claim_ranges": 59,
+      "scenario_records": 12,
+      "scenario_anchor_instances": 30,
+      "retained_parents": 3
+    },
+    "reviewed_chapter_snapshot_sha256": "7899550cf317ca76debd83de8892c726245b8c186c5a5ddc0b9e57cbcde42eb5",
+    "closed_findings": [
+      {
+        "id": "RTAPP-REVIEW-01",
+        "resolution": "Author corrected claim and prose; reread and verified exact body order."
+      },
+      {
+        "id": "RTAPP-REVIEW-02",
+        "resolution": "Author now states numeric values passed through text become strings; verified against utils.ts 57\u201361."
+      }
+    ],
+    "open_findings": 0,
+    "scope": "Independent exact-source semantic and byte-identity review of the stated claims and cases; metadata and final review-status prose may change without changing canonical reviewed content. Atlas implementation checks are separate.",
+    "original_reviewed_chapter_snapshot_sha256": "ce7530af43528dd9abf081a747395773bce71c05d0937e8b3541e5190bd043f5",
+    "precision_followups": [
+      {
+        "report": "model-route-provenance-followup.json",
+        "report_sha256": "c277f0a1a82c3700fe05b869c9b441e6e8a9ea12e805366a6a5358fe0dfa6d5f",
+        "reviewer": "rea_model_110",
+        "status": "passed_after_precision_correction",
+        "finding": {
+          "id": "DOC120-PROVENANCE-01",
+          "priority": "P3",
+          "status": "closed",
+          "location": "docs/reconstruction-route-application-v0.12.0.md section 1",
+          "issue": "Authenticated original-source archive could imply provenance authentication beyond byte verification of the supplied archive and index.",
+          "resolution": "The sentence now says pinned, hash-verified recovered-source archive and retains the adjacent statement that carrier/source-map origin was not independently rederived."
+        },
+        "current_chapter": {
+          "path": "docs/reconstruction-route-application-v0.12.0.md",
+          "bytes": 22327,
+          "sha256": "7899550cf317ca76debd83de8892c726245b8c186c5a5ddc0b9e57cbcde42eb5"
+        },
+        "scope": "Wording precision and current chapter identity; does not replace the original immutable claim/source review.",
+        "canonical_reviewed_content_unchanged": true
+      }
+    ]
+  },
+  "question_status": [
+    {
+      "question": "IOS/IOS XE dependency branches, mapping and validation",
+      "status": "answered-within-selected-static-source",
+      "remaining": "Imported dependency helper/error callback and library runtime behavior are not requalified."
+    },
+    {
+      "question": "Recursive cache and CEF projection identity",
+      "status": "answered-within-selected-static-source",
+      "remaining": "Counterexamples are not executed against recovered code or appliance state."
+    },
+    {
+      "question": "Writer/model/transform and selected query bodies",
+      "status": "partial",
+      "remaining": "Deployed DB schema, triggers/constraints, query callers and transaction outcomes are unverified."
+    },
+    {
+      "question": "CEF interface identity helper",
+      "status": "unresolved",
+      "remaining": "Exact imported helper path is absent from the indexed archive; no helper equivalence is assumed."
+    },
+    {
+      "question": "IPv6, BGP-advertised tables, all families, all packages and functions",
+      "status": "outside-selected-semantic-review",
+      "remaining": "Structural parsing of a containing module does not establish complete semantic or runtime coverage."
+    }
+  ],
+  "retained_artifacts": [
+    {
+      "bytes": 12239,
+      "sha256": "e5c340e680364ea6bf33105fd0838bea4aa976e7e7f0cf7d94ec3b7ca4b5945a",
+      "name": "analysis-summary.json"
+    },
+    {
+      "bytes": 27917429,
+      "sha256": "cf001bff697577f746b2e9d61364699920600d4d4bca167ad63e953763520385",
+      "name": "analysis-evidence.json"
+    },
+    {
+      "bytes": 23302,
+      "sha256": "91bf3b794532ab74d399ed8f28fb9af6cd520b62141a861c66fe933047a6fb69",
+      "name": "analysis-stderr.log"
+    }
+  ],
+  "recovery": {
+    "workspace_emergency_read_only": true,
+    "complete_parent_reused_without_rerun": true,
+    "parent_sha256": "cf001bff697577f746b2e9d61364699920600d4d4bca167ad63e953763520385"
+  },
+  "limitations": [
+    "Original map and carrier hashes are inherited index metadata, not independently rederived.",
+    "Selected source memberships and structural REA coverage do not establish every function, transitive dependency, family, DB migration, hardware output or runtime path.",
+    "Recovered source bodies remain private; public deliverables contain summaries, identities and byte/hash anchors.",
+    "Boundary extraction covers unshadowed JSON/global coercions plus parse and validation method candidates.",
+    "Child-process extraction covers asynchronous node:child_process creation, literal argv/env/stdio options, exit/error listeners, and kill signals.",
+    "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+    "Configuration extraction covers process.env, process.argv, node:fs reads, and direct logical defaults.",
+    "Event extraction covers EventEmitter-style literal registrations, removals, and dispatch candidates; dynamic names remain unknown.",
+    "Function fingerprints are static candidates; equal digests can remain ambiguous and do not prove behavioral equivalence.",
+    "Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.",
+    "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+    "Local data flow does not claim control-flow-sensitive reaching definitions or arbitrary dynamic property resolution.",
+    "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+    "Request extraction covers fetch, WebSocket, node:http/node:https construction, direct option fields, and exact local response consumers.",
+    "Resource extraction covers built-in filesystem/network acquisition and exact local close/destroy/end handles.",
+    "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+    "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+    "The semantic graph contains static syntax observations and conservative relationship candidates; it does not claim runtime execution.",
+    "Timer extraction covers global or node:timers scheduling and exact local-handle cancellation.",
+    "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code.",
+    "Fresh REA syntax parsing is complete for 17 selected files, with zero parse failures; application coverage remains partial and semantic coverage unknown, including 5672 graph unknowns.",
+    "The body review covers cited ranges and twelve counterexample scenarios, not every function in selected files or all 757 recovered packages.",
+    "Postgres query bodies are inspected as inert text; caller reachability, actual SQL rows, schema defaults/triggers and uniqueness outcomes are not observed.",
+    "Native VRF empty-string defaults and vendor CEF projection behavior are not copied into the original Atlas observation model.",
+    "Fresh selected-source counts exclude five reused complete-parent source memberships."
+  ]
+}
