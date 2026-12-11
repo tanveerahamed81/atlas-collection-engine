@@ -1,19 +1,303 @@
 {
   "ci": {
+    "all_job_heads_match": true,
+    "all_jobs_successful": true,
+    "all_logs_verified": true,
+    "all_release_guards_clean": true,
+    "conclusion": "success",
+    "created_at": "2026-12-11T02:17:52Z",
+    "event": "push",
+    "expected_intended_git_files": 132,
     "expected_tests_per_job": 730,
-    "expected_windows_skip": "test_no_overwrite_race_in_non_link_atomic_fallback",
-    "matrix": {
-      "os": [
-        "ubuntu-latest",
-        "windows-latest"
+    "head_branch": "main",
+    "head_sha": "1755f9a8d05a1eb85c9ef8388ab0ab03a83e44f8",
+    "initial_attempt": {
+      "conclusion": "failure",
+      "correction": "Only tests/test_derivation_inspector.py changed: explicit encoding='utf-8' on the existing text subprocess call. Engine, test count and assertions are unchanged.",
+      "head_sha": "4a2e7c200248c2090418861d73eb52ce1b7c846a",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "job_id": 149683809267,
+          "log_bytes": 185545,
+          "log_sha256": "9128a9d35055236eadab63469c212e1f8e02fd1fd9ba36c641c08ec853227c4d",
+          "os": "ubuntu-latest",
+          "python": "3.11",
+          "test_errors": 0,
+          "tests_failed": 0,
+          "tests_run": 730,
+          "tests_skipped": 0
+        },
+        {
+          "conclusion": "success",
+          "job_id": 149683809496,
+          "log_bytes": 157966,
+          "log_sha256": "68dacca9e2b635cd87294bccd38180b89fd96071d14bb3dcb397904ebb808d0e",
+          "os": "ubuntu-latest",
+          "python": "3.12",
+          "test_errors": 0,
+          "tests_failed": 0,
+          "tests_run": 730,
+          "tests_skipped": 0
+        },
+        {
+          "conclusion": "success",
+          "job_id": 149683808971,
+          "log_bytes": 157586,
+          "log_sha256": "9c73757e5e5068864589417e926e8839581cb08577b19edb26fddf704e5c4cb2",
+          "os": "ubuntu-latest",
+          "python": "3.13",
+          "test_errors": 0,
+          "tests_failed": 0,
+          "tests_run": 730,
+          "tests_skipped": 0
+        },
+        {
+          "conclusion": "failure",
+          "job_id": 149683809901,
+          "log_bytes": 204261,
+          "log_sha256": "ff529caee3d1dfe9eb9c246b4e33f5da278fbf3c8abd2119f137b9fd0667da05",
+          "os": "windows-latest",
+          "python": "3.11",
+          "test_errors": 1,
+          "tests_failed": 0,
+          "tests_run": 730,
+          "tests_skipped": 1
+        },
+        {
+          "conclusion": "failure",
+          "job_id": 149683815625,
+          "log_bytes": 290072,
+          "log_sha256": "3c57acc5bfefd26f891a081febd02975f737c1aef0db390f551d65c226c9fe52",
+          "os": "windows-latest",
+          "python": "3.12",
+          "test_errors": 1,
+          "tests_failed": 0,
+          "tests_run": 730,
+          "tests_skipped": 1
+        },
+        {
+          "conclusion": "failure",
+          "job_id": 149683809371,
+          "log_bytes": 195263,
+          "log_sha256": "cd2c70a06e43d00aa10c7be6a96de225d272be4e9426b4a5face0f7ad1178ce9",
+          "os": "windows-latest",
+          "python": "3.13",
+          "test_errors": 1,
+          "tests_failed": 0,
+          "tests_run": 730,
+          "tests_skipped": 1
+        }
       ],
-      "python": [
-        "3.11",
-        "3.12",
-        "3.13"
-      ]
+      "result": "Three Ubuntu jobs passed. Each Windows job reported one UnicodeEncodeError in the Node syntax-check test, plus the expected POSIX-only skip.",
+      "run_id": 48696182025,
+      "run_url": "https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48696182025",
+      "success_gate_refused": true
     },
-    "status": "pending"
+    "input_log_layout": "text",
+    "jobs": [
+      {
+        "completed_at": "2026-12-11T02:18:35Z",
+        "conclusion": "success",
+        "head_sha": "1755f9a8d05a1eb85c9ef8388ab0ab03a83e44f8",
+        "job_duration_seconds": 40.0,
+        "job_id": 149686660493,
+        "log_bytes": 157605,
+        "log_file": "job-149686660493.log",
+        "log_sha256": "12f963690d7d047b56c4936b72c947461829fa1be0bf900c43721ce0f730547e",
+        "os": "ubuntu-latest",
+        "python": "3.11",
+        "release_guard": {
+          "findings": 0,
+          "intended_git_files": 132
+        },
+        "skip_details": [],
+        "started_at": "2026-12-11T02:17:55Z",
+        "status": "completed",
+        "test_duration_seconds": 30.424,
+        "test_errors": 0,
+        "test_summary": "OK",
+        "tests_failed": 0,
+        "tests_passed": 730,
+        "tests_run": 730,
+        "tests_skipped": 0,
+        "url": "https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48697001404/job/149686660493"
+      },
+      {
+        "completed_at": "2026-12-11T02:18:44Z",
+        "conclusion": "success",
+        "head_sha": "1755f9a8d05a1eb85c9ef8388ab0ab03a83e44f8",
+        "job_duration_seconds": 49.0,
+        "job_id": 149686660787,
+        "log_bytes": 157594,
+        "log_file": "job-149686660787.log",
+        "log_sha256": "23f09b883151f3e54c4c25120bc57abeb5c357f47ea1447fbc04dc121d8c6b62",
+        "os": "ubuntu-latest",
+        "python": "3.12",
+        "release_guard": {
+          "findings": 0,
+          "intended_git_files": 132
+        },
+        "skip_details": [],
+        "started_at": "2026-12-11T02:17:55Z",
+        "status": "completed",
+        "test_duration_seconds": 40.164,
+        "test_errors": 0,
+        "test_summary": "OK",
+        "tests_failed": 0,
+        "tests_passed": 730,
+        "tests_run": 730,
+        "tests_skipped": 0,
+        "url": "https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48697001404/job/149686660787"
+      },
+      {
+        "completed_at": "2026-12-11T02:18:50Z",
+        "conclusion": "success",
+        "head_sha": "1755f9a8d05a1eb85c9ef8388ab0ab03a83e44f8",
+        "job_duration_seconds": 54.0,
+        "job_id": 149686660966,
+        "log_bytes": 157215,
+        "log_file": "job-149686660966.log",
+        "log_sha256": "4873126ef22398dc656ff5c037315a84cc6e6114d3757d11f7fd532d99b5515c",
+        "os": "ubuntu-latest",
+        "python": "3.13",
+        "release_guard": {
+          "findings": 0,
+          "intended_git_files": 132
+        },
+        "skip_details": [],
+        "started_at": "2026-12-11T02:17:56Z",
+        "status": "completed",
+        "test_duration_seconds": 31.153,
+        "test_errors": 0,
+        "test_summary": "OK",
+        "tests_failed": 0,
+        "tests_passed": 730,
+        "tests_run": 730,
+        "tests_skipped": 0,
+        "url": "https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48697001404/job/149686660966"
+      },
+      {
+        "completed_at": "2026-12-11T02:20:58Z",
+        "conclusion": "success",
+        "head_sha": "1755f9a8d05a1eb85c9ef8388ab0ab03a83e44f8",
+        "job_duration_seconds": 183.0,
+        "job_id": 149686660781,
+        "log_bytes": 316956,
+        "log_file": "job-149686660781.log",
+        "log_sha256": "9c5cebb138b73e480f4201c0a8da2832c173c5e9cb66883577bd0f4af5c48a04",
+        "os": "windows-latest",
+        "python": "3.11",
+        "release_guard": {
+          "findings": 0,
+          "intended_git_files": 132
+        },
+        "skip_details": [
+          {
+            "log_line": "2026-12-11T02:18:29.9909964Z test_no_overwrite_race_in_non_link_atomic_fallback (test_core_adversarial.EvidenceTests.test_no_overwrite_race_in_non_link_atomic_fallback) ... skipped 'models POSIX rename replacement semantics'",
+            "reason": "models POSIX rename replacement semantics",
+            "test": "test_no_overwrite_race_in_non_link_atomic_fallback (test_core_adversarial.EvidenceTests.test_no_overwrite_race_in_non_link_atomic_fallback)"
+          }
+        ],
+        "started_at": "2026-12-11T02:17:55Z",
+        "status": "completed",
+        "test_duration_seconds": 157.15,
+        "test_errors": 0,
+        "test_summary": "OK (skipped=1)",
+        "tests_failed": 0,
+        "tests_passed": 729,
+        "tests_run": 730,
+        "tests_skipped": 1,
+        "url": "https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48697001404/job/149686660781"
+      },
+      {
+        "completed_at": "2026-12-11T02:19:55Z",
+        "conclusion": "success",
+        "head_sha": "1755f9a8d05a1eb85c9ef8388ab0ab03a83e44f8",
+        "job_duration_seconds": 120.0,
+        "job_id": 149686660692,
+        "log_bytes": 180091,
+        "log_file": "job-149686660692.log",
+        "log_sha256": "78fbe4f2ca6ba03abac89851ca22ac4f3a23418034d13e5f52740110e57210fd",
+        "os": "windows-latest",
+        "python": "3.12",
+        "release_guard": {
+          "findings": 0,
+          "intended_git_files": 132
+        },
+        "skip_details": [
+          {
+            "log_line": "2026-12-11T02:18:24.1437652Z test_no_overwrite_race_in_non_link_atomic_fallback (test_core_adversarial.EvidenceTests.test_no_overwrite_race_in_non_link_atomic_fallback) ... skipped 'models POSIX rename replacement semantics'",
+            "reason": "models POSIX rename replacement semantics",
+            "test": "test_no_overwrite_race_in_non_link_atomic_fallback (test_core_adversarial.EvidenceTests.test_no_overwrite_race_in_non_link_atomic_fallback)"
+          }
+        ],
+        "started_at": "2026-12-11T02:17:55Z",
+        "status": "completed",
+        "test_duration_seconds": 94.99,
+        "test_errors": 0,
+        "test_summary": "OK (skipped=1)",
+        "tests_failed": 0,
+        "tests_passed": 729,
+        "tests_run": 730,
+        "tests_skipped": 1,
+        "url": "https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48697001404/job/149686660692"
+      },
+      {
+        "completed_at": "2026-12-11T02:20:12Z",
+        "conclusion": "success",
+        "head_sha": "1755f9a8d05a1eb85c9ef8388ab0ab03a83e44f8",
+        "job_duration_seconds": 137.0,
+        "job_id": 149686660770,
+        "log_bytes": 246600,
+        "log_file": "job-149686660770.log",
+        "log_sha256": "0506e23c1f07aade07869b804f537f8507b4315d78b90d9261e31af2629f178d",
+        "os": "windows-latest",
+        "python": "3.13",
+        "release_guard": {
+          "findings": 0,
+          "intended_git_files": 132
+        },
+        "skip_details": [
+          {
+            "log_line": "2026-12-11T02:18:25.4191623Z test_no_overwrite_race_in_non_link_atomic_fallback (test_core_adversarial.EvidenceTests.test_no_overwrite_race_in_non_link_atomic_fallback) ... skipped 'models POSIX rename replacement semantics'",
+            "reason": "models POSIX rename replacement semantics",
+            "test": "test_no_overwrite_race_in_non_link_atomic_fallback (test_core_adversarial.EvidenceTests.test_no_overwrite_race_in_non_link_atomic_fallback)"
+          }
+        ],
+        "started_at": "2026-12-11T02:17:55Z",
+        "status": "completed",
+        "test_duration_seconds": 112.73,
+        "test_errors": 0,
+        "test_summary": "OK (skipped=1)",
+        "tests_failed": 0,
+        "tests_passed": 729,
+        "tests_run": 730,
+        "tests_skipped": 1,
+        "url": "https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48697001404/job/149686660770"
+      }
+    ],
+    "matrix_expected": 6,
+    "matrix_os": [
+      "ubuntu-latest",
+      "windows-latest"
+    ],
+    "matrix_python": [
+      "3.11",
+      "3.12",
+      "3.13"
+    ],
+    "matrix_verified": 6,
+    "repository": "tanveerahamed81/atlas-collection-engine",
+    "run_attempt": 1,
+    "run_id": 48697001404,
+    "run_number": 16,
+    "run_url": "https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48697001404",
+    "schema": "atlas-ci-verification-v1",
+    "status": "completed",
+    "updated_at": "2026-12-11T02:20:59Z",
+    "workflow": "Collection engine checks",
+    "workflow_path": ".github/workflows/test.yml"
   },
   "date": "2026-12-11",
   "demos": [
@@ -352,11 +636,17 @@
     },
     "cryptography": "51.0.1",
     "duration_seconds": 29.052,
+    "note": "Complete local run preceded the Windows test-harness encoding fix. The final hosted matrix exercises the corrected test file; the package and generated examples are unchanged.",
     "optional_ssh": "asyncssh 2.24.2",
     "passed": 730,
     "python": "3.12.16",
     "skipped": 0,
     "tests_reported": 730
+  },
+  "publication_boundary": {
+    "execution_tree_changes_after_tested_sha": false,
+    "later_changes": "Release-result metadata only in README.md, docs/VALIDATION-0.8.0.md and docs/validation-0.8.0-results.json.",
+    "tested_sha": "1755f9a8d05a1eb85c9ef8388ab0ab03a83e44f8"
   },
   "qualification": "authored synthetic replay and loopback SSH; no hardware qualification",
   "schema": "atlas-release-validation-v1",
@@ -385,6 +675,12 @@
     "reused_retained_parent_scope_identities": 11,
     "reused_retained_scope_overlap_with_fresh_bytes": 1655,
     "reused_retained_scope_overlap_with_fresh_identities": 1
+  },
+  "test_harness_correction": {
+    "adds_test_methods": false,
+    "focused_methods_passed": 8,
+    "independent_review": "Explicit UTF-8 preserves Node --check, full generated script, captured output, timeout and return-code assertion.",
+    "path": "tests/test_derivation_inspector.py"
   },
   "version": "0.8.0"
 }

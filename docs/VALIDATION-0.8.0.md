@@ -50,9 +50,22 @@ Each supported XE demo device has three derived interface rows. Each supported X
 
 ## Cross-platform CI
 
-The final publication candidate will be validated by the repository's six-job Ubuntu/Windows Python 3.11–3.13 matrix. At this candidate stage, hosted results are **pending**; this document does not claim they passed. After completion, the exact tested commit, run URL, per-job counts and full-log hashes will replace this paragraph in metadata-only documentation commits.
+The corrected publication candidate passed **all six hosted jobs** in [GitHub Actions run 48697001404](https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48697001404). Every job checked out the exact tested commit [`1755f9a8d05a1eb85c9ef8388ab0ab03a83e44f8`](https://github.com/tanveerahamed81/atlas-collection-engine/commit/1755f9a8d05a1eb85c9ef8388ab0ab03a83e44f8).
 
-The expected Windows-only skip is the existing POSIX rename-semantics test. SSH tests must execute on every job. Each job also runs the repository publication guard. A successful local run is not substituted for hosted matrix evidence.
+| Runner | Python | Tests reported | Passed | Skipped | Test duration |
+|---|---|---:|---:|---:|---:|
+| ubuntu-latest | 3.11 | 730 | 730 | 0 | 30.424 s |
+| ubuntu-latest | 3.12 | 730 | 730 | 0 | 40.164 s |
+| ubuntu-latest | 3.13 | 730 | 730 | 0 | 31.153 s |
+| windows-latest | 3.11 | 730 | 729 | 1 | 157.150 s |
+| windows-latest | 3.12 | 730 | 729 | 1 | 94.990 s |
+| windows-latest | 3.13 | 730 | 729 | 1 | 112.730 s |
+
+All six jobs executed the SSH-enabled suite and passed the publication guard: **132 intended Git files, zero findings**. The only skip on each Windows job is `test_no_overwrite_race_in_non_link_atomic_fallback`, which models POSIX rename replacement semantics. No SSH test was skipped. Full saved logs were checked against the run, job, commit, matrix and test-summary metadata. Their byte counts and SHA-256 hashes are retained in [validation-0.8.0-results.json](validation-0.8.0-results.json).
+
+The [initial hosted run](https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48696182025) is preserved as a failed attempt. Its three Ubuntu jobs passed; each Windows job failed one JavaScript syntax-check test because Python tried to encode the generated inspector using the Windows cp1252 default. The correction adds explicit `encoding='utf-8'` to that existing subprocess call. It preserves the script, `node --check`, timeout and return-code assertion. Eight focused inspector tests passed locally, an independent reviewer checked the change, and the complete six-job matrix above then passed. No engine, fixture, generated example, test count or assertion changed for this correction.
+
+The complete 730-test local run shown earlier preceded this harness-only correction. Final hosted results cover the corrected test file. Later commits change only this validation record, its JSON receipt and the README. Package, tests, fixtures, workflow, tools, launchers and examples remain identical to the tested commit; the final checkout is verified against that boundary before packaging. A documentation commit is not misrepresented as a separately tested execution tree.
 
 ## Independent review and source evidence
 
