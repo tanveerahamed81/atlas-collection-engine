@@ -2,6 +2,8 @@
 
 Version 0.9.0 · 11 December 2026
 
+**Later evidence:** [v0.10 historical artifact application](reconstruction-consumer-v0.10.0.md) extends the search to nonindexed archive members. It recovers a callable historical scenario while preserving missing aliases, registration and build identity. The indexed-only absence statements below describe the v0.9 search boundary. The [v0.10 relationship study](reconstruction-relationships-v0.10.0.md) closes additional peer-assignment SQL without establishing its orchestration.
+
 ## What this pass establishes
 
 The recovered source now supports a much deeper account of artifact admission, confirmation, run barriers, record identity, writer ordering and transaction boundaries. It also preserves the central missing connection: the supplied source does not reveal the application consumer that takes `ipf.artifact.created` and coordinates artifact application. The generic Kafka consumer, PostgreSQL API and callable on-prem writer are distinct recovered pieces. Joining them into one established production call chain would exceed the evidence. [ING090-C01–C03, C06–C13, C31](evidence/rea-ingestion-v0.9.0.json)

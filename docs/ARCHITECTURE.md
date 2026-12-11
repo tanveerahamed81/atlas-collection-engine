@@ -1,6 +1,6 @@
 # Architecture and lifecycle
 
-Atlas Collection Engine 0.9.0 implements a working collection path: permitted address → trusted session → device identification → session preparation → command plan → captured evidence → parsed observations → attributed derived models → neighbor candidates → saved snapshot. The offline demo uses this path with synthetic device responses. Live mode substitutes an SSH transport. A read-only explanation projects the saved execution after manifest/report/capture verification.
+Atlas Collection Engine 0.10.0 implements a working collection path: permitted address → trusted session → device identification → session preparation → command plan → captured evidence → parsed observations → attributed derived models → neighbor candidates → saved snapshot. The offline demo uses this path with synthetic device responses. Live mode substitutes an SSH transport. A read-only explanation projects the saved execution after manifest/report/capture verification.
 
 The implemented collection profiles cover a small Cisco IOS XE subset and a separate IOS XR 7.x subset. This is an engineering preview. IOS and NX-OS recognition does not enable collection for those families. The exact operator commands and installation requirements are in the [README](../README.md).
 
@@ -132,7 +132,7 @@ An existing address is not collected again merely because another neighbor repor
 Run:
 
 ```bash
-python -m atlas_collector demo --output runs/demo-v090
+python -m atlas_collector demo --output runs/demo-v0100
 ```
 
 The fixtures are authored examples in [demo.py](../atlas_collector/demo.py). Replay uses the same terminal reader as live SSH, including echo and prompt handling. No device socket opens. The following is the logical journey; concurrent events can interleave.
@@ -169,7 +169,7 @@ The original 0.1.0 report names an `ipf-discovery_8.2.0+329_amd64` carrier; its 
 
 Use one collector process per output directory. Atomic claims were tested across independent database connections, but the whole application is not a distributed service. Resume binds configuration, mode and the SHA-256 identity of package files. A new parser, changed profile, code change or package asset invalidates resume before collection. Active-run continuity is rechecked at connection, parsing, result acceptance and publication boundaries. A detected source or metadata change cancels the active snapshot and prevents a new report/manifest; captured bytes and any unaccepted attempt artifact remain on disk. These checks do not attest in-memory code modifications or transient disk changes reverted between checks. This guard is intentionally conservative; it identifies package bytes, not the Python runtime, installed dependencies or executing code objects. A legacy snapshot without this identity remains readable, but collection requires a new output directory.
 
-Only the implemented output forms are parsed. There is no complete VRF model, controller API client, credential rotation, virtual-context scheduler, chassis deduplication, topology graph, packet-path engine, or Windows executable bundle. There is no global disk quota, encrypted evidence store, or production-scale performance qualification. The inspector limits inline raw/text content; retained original files remain available when that display budget is exceeded.
+Only the implemented output forms are parsed. There is no complete VRF model, controller API client, credential rotation, virtual-context scheduler, chassis deduplication, complete topology graph, packet-path engine, or Windows executable bundle. There is no global disk quota, encrypted evidence store, or production-scale performance qualification. The inspector limits inline raw/text content; retained original files remain available when that display budget is exceeded.
 
 Read [VALIDATION-0.7.0.md](VALIDATION-0.7.0.md) for the current executed checks and [ROADMAP.md](ROADMAP.md) for qualification gates.
 
@@ -247,3 +247,11 @@ The source reasoning and distinct recovered-versus-Atlas policies are in [REA-DE
 The intent is recorded before either public report or manifest. Each durable step can be repeated only with identical bytes. Completion does not change command plans, device collection, task acceptance or queue ownership. The receipt and hashes remain unsigned local records. There is no cross-process finalization lock, filesystem/SQLite distributed transaction, or power-loss certification for an arbitrary filesystem.
 
 The [new reconstruction](REA-DEEP-RECONSTRUCTION-0.9.0.md) separately closes selected reference-provider, applied-artifact and validation paths. Reference direct-to-final-path writes and log-and-continue validation are source observations. Atlas's immutable recovery protocol is an independently designed policy, not a recovered proprietary implementation. The real Platform artifact consumer, expected-topic calculation and final model fold remain open source gaps. [Executed validation](VALIDATION-0.9.0.md) and [review repairs](REVIEW-0.9.0.md) define the tested boundary.
+
+## 0.10.0 relationship projection and additional source closure
+
+The [new source reconstruction](REA-DEEP-RECONSTRUCTION-0.10.0.md) adds two distinct evidence classes: retained historical emitted artifact-application excerpts, and newly selected indexed SQL for neighbor assignment and graph projection. The historical scenario's registration, aliases, accessor and broker acknowledgement owner remain unclosed. The indexed queries have no recovered named callers in the searched corpus. These boundaries are not joined into an established deployed pipeline.
+
+Atlas's [original relationship projection](relationship-projection-v0.10.0.md) runs in the shared `EvidenceStore.build_report` path. Both publication and read-only finalization preflight derive the same deterministic result from accepted device records. The projection uses exact unique collection addresses and attributed interface names; it withholds ambiguous inputs, partial parses and endpoints with multiple counterparts. It keeps protocol observations separate and counts distinct endpoint directions. Collection outcomes are unchanged, and no new command, connection or parser invocation occurs.
+
+The report contains complete model decisions and separate neighbor/local-interface/remote-interface references. The inspector's Relationships view renders bounded lists, explicit reasons and cross-device capture buttons. The saved explanation verifies evidence and copies the recorded result. It reports `not_recorded` for older snapshots rather than applying a current model to them. An endpoint pair is observational evidence, not physical-link or forwarding certification. Exact bounds, policy differences, review repairs and validation are recorded in the linked release documents.

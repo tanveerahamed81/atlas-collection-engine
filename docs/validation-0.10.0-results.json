@@ -1,0 +1,236 @@
+{
+  "schema": "atlas-release-validation-v1",
+  "version": "0.10.0",
+  "date": "2026-12-11",
+  "local_suite": {
+    "tests": 805,
+    "passed": 805,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration_seconds": 38.647,
+    "ssh_enabled": true,
+    "python": "3.12.16",
+    "asyncssh": "2.24.2",
+    "cryptography": "51.0.1",
+    "os": "Linux",
+    "log": {
+      "path": "rea-v100/validation/full-suite-qualified.txt",
+      "bytes": 133920,
+      "sha256": "28be4cc4e665bcea99624450ac439f2832a1ae16b88cd3ac63c9ae219285526f"
+    },
+    "receipt": {
+      "path": "rea-v100/validation/full-suite-qualified-receipt.json",
+      "bytes": 16095,
+      "sha256": "2f9723ad595e1ec9dc58f2145b93409c478219fe0413b78986eac4d21696f9cf"
+    },
+    "package_unchanged": true
+  },
+  "new_test_methods": {
+    "projection": 34,
+    "delivery_and_integration": 8,
+    "total": 42,
+    "already_included_in_suite": true
+  },
+  "implementation_sha256": "e06dbea353a864e7c18503929d5dcb45ba5d5a198cc0f95fcdc94cbc88565a9d",
+  "reviewed_implementation_files": [
+    {
+      "path": "atlas_collector/topology.py",
+      "bytes": 23007,
+      "sha256": "c106d9983ce1528b0b062fcb61c848c1d777038178ae3568444071515433f99a"
+    },
+    {
+      "path": "atlas_collector/evidence.py",
+      "bytes": 11329,
+      "sha256": "eff5374ec2268608ef651f72092ef45c0d31dd1f18c15d27461b6c35ab66b75c"
+    },
+    {
+      "path": "atlas_collector/explain.py",
+      "bytes": 12363,
+      "sha256": "dca6043018f3f3a8ebc5a51133e5ca4a8603a9c47f7dca41ac6d64d4273061e3"
+    },
+    {
+      "path": "atlas_collector/inspector.py",
+      "bytes": 88130,
+      "sha256": "c33a2f523729adc111c76d719bb384bfd38ba25b8512dc6841a27a2329a1491b"
+    },
+    {
+      "path": "atlas_collector/provenance.py",
+      "bytes": 12784,
+      "sha256": "e7c6e315866aad46f50c789cd74440503ac741e77b5ffc81609e786f30480a98"
+    },
+    {
+      "path": "atlas_collector/profiles.py",
+      "bytes": 11038,
+      "sha256": "173d880504f2faa5c60d56689e9204ee1b5bd9df99f7c357de9ba89fe206c5dd"
+    },
+    {
+      "path": "tests/test_topology.py",
+      "bytes": 27561,
+      "sha256": "9b199bdcae02e61c4e05ee9889526d7ffe91c1e2d7a4cfa423259a27cd4e6b96"
+    },
+    {
+      "path": "tests/test_topology_delivery.py",
+      "bytes": 10376,
+      "sha256": "ef0f5e5b93496d9fd6135de684e0e4fd07e26515b9001ae917f2409478db41a5"
+    },
+    {
+      "path": "tests/test_xr_collection.py",
+      "bytes": 21791,
+      "sha256": "dd4286bb654164df8f49644c60d505ef69ba147ccd435c051a4ef75006afb275"
+    }
+  ],
+  "independent_model_probes": {
+    "passed": 24,
+    "failed": 0,
+    "included_in_unittest_count": false
+  },
+  "independent_legacy_probe": {
+    "passed": true,
+    "saved_files_unchanged": 5
+  },
+  "earlier_local_observations": [
+    {
+      "status": "passed_with_optional_dependency_skips",
+      "note": "805 methods: 795 passed and 10 SSH-dependent skipped; not full SSH qualification.",
+      "exit_code": 0,
+      "receipt": {
+        "path": "rea-v100/validation/full-suite-receipt.json",
+        "bytes": 13372,
+        "sha256": "8ceb65375fde04cb8551be1f4b8057949b9260f100d2529bd422550bcc65c7dd"
+      },
+      "log": {
+        "path": "rea-v100/validation/full-suite.txt",
+        "bytes": 133021,
+        "sha256": "ef5a31c31655b2ad8c43ca8a6ce96fc88536964df49b41891b98773b889868b4"
+      }
+    },
+    {
+      "status": "failed",
+      "note": "805 methods, one failure and no skips. LLDP observed skipped instead of timeout; original failed report/stage not retained. Preserved before narrow test-only repair.",
+      "exit_code": 1,
+      "receipt": {
+        "path": "rea-v100/validation/full-suite-ssh-receipt.json",
+        "bytes": 13675,
+        "sha256": "9ad8c891717ddbcbe23bd75bd7fd61e81fd32e64c7c5898c831d0b2befe8313a"
+      },
+      "log": {
+        "path": "rea-v100/validation/full-suite-ssh.txt",
+        "bytes": 138186,
+        "sha256": "f3180e75e8094d47d0c367fb5aa148a0fd744286592cf1991ebad29037a251d7"
+      }
+    }
+  ],
+  "source_counts": {
+    "fresh_distinct_sources": 18,
+    "fresh_distinct_bytes": 125163,
+    "reused_distinct_sources": 4,
+    "reused_distinct_bytes": 98632,
+    "source_memberships": 22,
+    "claims": 46,
+    "anchor_instances": 94,
+    "distinct_source_ranges": 71
+  },
+  "source_receipts": [
+    {
+      "path": "docs/evidence/rea-consumer-v0.10.0.json",
+      "bytes": 86215,
+      "sha256": "22c6b0d95dce65567bb37ebc309b31340047869485481c4346c57c96a519cb6a"
+    },
+    {
+      "path": "docs/evidence/rea-relationships-v0.10.0.json",
+      "bytes": 128969,
+      "sha256": "9b772416a319890b8a753ffbefbab4e5aff9f69ce83e90950af1f19043ff5cfc"
+    }
+  ],
+  "source_audit": {
+    "path": "rea-v100/review/aggregate-source-verification.json",
+    "bytes": 69450,
+    "sha256": "de0bff1cbd3340bb566ad2d306d0ffdf07113a4f4e1282b6cf9f4d84e979c0f5"
+  },
+  "review_receipt": {
+    "path": "docs/evidence/rea-review-v0.10.0.json",
+    "bytes": 15555,
+    "sha256": "194d8b86bd86ad09075d8b5a1e1baab88fcc037e78025456a63a28c56768f8d4"
+  },
+  "demos": [
+    {
+      "platform": "iosxe",
+      "demo_exit": 2,
+      "verify_exit": 0,
+      "explain_exit": 0,
+      "snapshot_id": "43d417de85ea49df9744648c5dbaaff7",
+      "snapshot_status": "partial",
+      "projection_counts": {
+        "conflicting_rows": 0,
+        "devices": 3,
+        "diagnostic_count": 1,
+        "eligible_devices": 2,
+        "input_interface_rows": 6,
+        "input_neighbor_rows": 4,
+        "links": 1,
+        "neighbor_rows": 4,
+        "one_sided_links": 0,
+        "reciprocal_links": 1,
+        "resolved_rows": 4,
+        "unresolved_rows": 0
+      },
+      "capture_count": 31,
+      "example": {
+        "path": "examples/demo-inspector.html",
+        "bytes": 219141,
+        "sha256": "05b2ba343c9be061e524410f6d2079c2ede2f61919a39a2ed620428f9bd55dfc"
+      }
+    },
+    {
+      "platform": "iosxr",
+      "demo_exit": 2,
+      "verify_exit": 0,
+      "explain_exit": 0,
+      "snapshot_id": "2ac0480bce1d4ea296a900221028aeaf",
+      "snapshot_status": "partial",
+      "projection_counts": {
+        "conflicting_rows": 0,
+        "devices": 3,
+        "diagnostic_count": 1,
+        "eligible_devices": 2,
+        "input_interface_rows": 6,
+        "input_neighbor_rows": 4,
+        "links": 1,
+        "neighbor_rows": 4,
+        "one_sided_links": 0,
+        "reciprocal_links": 1,
+        "resolved_rows": 4,
+        "unresolved_rows": 0
+      },
+      "capture_count": 13,
+      "example": {
+        "path": "examples/demo-xr-inspector.html",
+        "bytes": 143236,
+        "sha256": "cbaf209c44460911cfebb4936eb0476e80e4c7b64ff013a1101e8729b81942f2"
+      }
+    }
+  ],
+  "hosted": {
+    "status": "pending",
+    "tested_commit": null,
+    "run_url": null,
+    "jobs": [],
+    "expected_matrix": [
+      "ubuntu-latest / 3.11",
+      "ubuntu-latest / 3.12",
+      "ubuntu-latest / 3.13",
+      "windows-latest / 3.11",
+      "windows-latest / 3.12",
+      "windows-latest / 3.13"
+    ],
+    "qualification": "No v0.10 hosted execution claimed before actual successful saved run and logs."
+  },
+  "limits": [
+    "Synthetic fixtures and loopback SSH emulators; no production Cisco hardware.",
+    "No recovered vendor-code or SQL execution.",
+    "No rendered browser layout or accessibility certification.",
+    "No installed-appliance/binary equivalence or complete graph engine.",
+    "Package identity covers package file bytes, not Python/dependency attestation."
+  ]
+}
