@@ -196,7 +196,7 @@ python -m unittest discover -s tests -v
 python tools/check_repository.py
 ```
 
-Without AsyncSSH, the SSH-dependent tests are explicitly skipped. Install `.[ssh]` to run them. Current executed results and exact tested commit identity are recorded in [docs/VALIDATION-0.8.0.md](docs/VALIDATION-0.8.0.md). The earlier v0.7 baseline passed 608 local tests and all six Ubuntu/Windows Python 3.11–3.13 jobs; its unchanged historical record remains in [docs/VALIDATION-0.7.0.md](docs/VALIDATION-0.7.0.md).
+**v0.8 validation:** 730 tests passed locally with zero skips. [All six hosted Ubuntu/Windows jobs](https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48697001404) passed at commit `1755f9a8d05a` on Python 3.11, 3.12 and 3.13. Ubuntu passed all 730 tests; Windows passed 729 with one documented POSIX-only skip. Every job executed the SSH tests and the clean 132-file publication guard. Full results, the corrected Windows test-encoding issue and exact tested identity are recorded in [docs/VALIDATION-0.8.0.md](docs/VALIDATION-0.8.0.md). Without AsyncSSH, SSH-dependent tests are explicitly skipped; install `.[ssh]` to run them. The earlier v0.7 baseline passed 608 local tests and all six Ubuntu/Windows Python 3.11–3.13 jobs; its unchanged historical record remains in [docs/VALIDATION-0.7.0.md](docs/VALIDATION-0.7.0.md).
 
 The XR validation includes a complete profile over a trusted loopback SSH emulator, a mixed XE/XR snapshot, scoped neighbor expansion, command-attribution failures, setup rejection, unsupported VRF planning, resume identity and the offline inspector. These are synthetic/emulator tests, not hardware qualification. Earlier hosted results remain in [docs/VALIDATION-0.6.0.md](docs/VALIDATION-0.6.0.md).
 
