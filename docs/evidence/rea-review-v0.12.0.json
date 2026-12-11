@@ -1,0 +1,490 @@
+{
+  "schema": "atlas.independent-review-aggregate.v0.12.0",
+  "date": "2026-12-11",
+  "status": "four-review-loops-closed-with-scoped-limits",
+  "delivery": {
+    "repository": "https://github.com/tanveerahamed81/atlas-collection-engine",
+    "publication_status": "pending-at-review-checkpoint",
+    "hosted_v012_ci_status": "pending-at-review-checkpoint",
+    "hosted_result_claimed": false
+  },
+  "source_study_totals": {
+    "claims": 58,
+    "anchored_claims": 54,
+    "claim_anchor_instances": 111,
+    "source_memberships": 33,
+    "indexed_source_memberships": 32,
+    "historical_emitted_excerpt_memberships": 1,
+    "fresh_REA_source_files": 26,
+    "fresh_REA_source_bytes": 185721,
+    "reused_source_memberships": 7,
+    "retained_parent_count": 6,
+    "retained_parent_ids": [
+      "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+      "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+      "ev_22f93ae10237d4cea2671579e45a16c609ede6a23acdddda9059e16bf379a433",
+      "ev_95b74d09510e74dc9b9cf545576a065242e836fbdaf265bfda07c3c3298c6d77",
+      "ev_c37306b12748f9f58f5eb72198b864a95c0e58de4cd5099f492e5dd8e047d83b",
+      "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652"
+    ],
+    "fresh_REA_producer_invocations": 2,
+    "unexecuted_source_derived_scenarios": 24,
+    "claim_anchor_denominator_excludes_scenario_anchors": true
+  },
+  "public_source_ledgers": [
+    {
+      "path": "docs/evidence/rea-route-application-v0.12.0.json",
+      "bytes": 194120,
+      "sha256": "2fdaee935dff4a5bf511e9c183e6936aa7d8c8f5f0dd289dd720a8c6f09c648b",
+      "visibility": "public"
+    },
+    {
+      "path": "docs/evidence/rea-replay-boundaries-v0.12.0.json",
+      "bytes": 89872,
+      "sha256": "69129889b95e6967ccd095ad86016fa9ceb6dc1121d41dc32a5e3ab2ac6fb9f9",
+      "visibility": "public"
+    }
+  ],
+  "review_loops": [
+    {
+      "loop_id": "REVIEW120-L01",
+      "subject": "Census retained-record integrity",
+      "author_role": "coverage investigator",
+      "reviewer": "/root",
+      "status": "passed-with-explicit-scope",
+      "report": {
+        "path": "rea-v120/review/root-reviews-census.json",
+        "bytes": 1797,
+        "sha256": "3a9e831e964535f98495c3292d437cc96ec7785d57baca0aaa3f2a6e9aa545f5",
+        "visibility": "private"
+      },
+      "checks": {
+        "source_files_verified": 16913,
+        "source_bytes_verified": 35456999,
+        "function_node_records_verified": 58922,
+        "function_and_body_byte_spans_verified": 117844,
+        "distinct_content_grammar_inputs": 15318,
+        "distinct_content_grammar_function_nodes": 58314,
+        "all_aggregate_counts_match": true,
+        "inputs_unchanged": true
+      },
+      "independent_AST_reparse": false,
+      "semantic_function_audit": false,
+      "runtime_reachability_proved": false,
+      "limits": [
+        "Independent integrity, line/column, body-range and aggregate verification of retained parser records.",
+        "This does not independently reparse the AST or prove that Babel found every executable function.",
+        "No function semantics, runtime reachability or appliance execution is established."
+      ],
+      "open_findings": 0
+    },
+    {
+      "loop_id": "REVIEW120-L02",
+      "subject": "Route application source claims and cases",
+      "author_role": "route investigator",
+      "reviewer": "rea_completion_110",
+      "status": "passed_after_corrections",
+      "report": {
+        "path": "rea-v120/review/completion-reviews-routes.json",
+        "bytes": 10969,
+        "sha256": "94b5fd63db32797bfab321e4f82496a57c15d7335a60ce3ace66f695b56db1e2",
+        "visibility": "private"
+      },
+      "checks": {
+        "claims": 31,
+        "anchored_claims": 28,
+        "source_memberships": 22,
+        "claim_anchor_instances": 69,
+        "distinct_claim_ranges": 59,
+        "scenario_records": 12,
+        "scenario_anchor_instances": 30,
+        "retained_parents": 3
+      },
+      "canonical_claims_sources_scenarios_sha256": "9fa01a5daf74899f9d1c818995ebfde860ccf84d0b8d89908a79a0da758ca996",
+      "closed_findings": [
+        {
+          "id": "RTAPP-REVIEW-01",
+          "location": "RTAPP120-C20 and chapter section 6",
+          "issue": "Claim and prose inverted or blurred chunking and formatInsert order. The body chunks optionally ordered raw inputs and formats within each chunk callback.",
+          "resolution": "Author corrected claim and prose; reread and verified exact body order."
+        },
+        {
+          "id": "RTAPP-REVIEW-02",
+          "location": "Chapter section 6 transformation paragraph",
+          "issue": "The phrase numeric text inputs are converted left conversion direction ambiguous. The text helper converts numeric values to strings.",
+          "resolution": "Author now states numeric values passed through text become strings; verified against utils.ts 57\u201361."
+        }
+      ],
+      "precision_followups": [
+        {
+          "report": {
+            "path": "rea-v120/review/model-route-provenance-followup.json",
+            "bytes": 1443,
+            "sha256": "c277f0a1a82c3700fe05b869c9b441e6e8a9ea12e805366a6a5358fe0dfa6d5f",
+            "visibility": "private"
+          },
+          "reviewer": "rea_model_110",
+          "status": "passed_after_precision_correction",
+          "finding": {
+            "id": "DOC120-PROVENANCE-01",
+            "priority": "P3",
+            "status": "closed",
+            "location": "docs/reconstruction-route-application-v0.12.0.md section 1",
+            "issue": "Authenticated original-source archive could imply provenance authentication beyond byte verification of the supplied archive and index.",
+            "resolution": "The sentence now says pinned, hash-verified recovered-source archive and retains the adjacent statement that carrier/source-map origin was not independently rederived."
+          },
+          "current_chapter": {
+            "path": "docs/reconstruction-route-application-v0.12.0.md",
+            "bytes": 22327,
+            "sha256": "7899550cf317ca76debd83de8892c726245b8c186c5a5ddc0b9e57cbcde42eb5",
+            "visibility": "public"
+          },
+          "original_independent_review_unchanged": true,
+          "canonical_claims_sources_scenarios_unchanged": true
+        }
+      ],
+      "all_functions_in_selected_files_reviewed": false,
+      "vendor_code_executed": false,
+      "open_findings": 0
+    },
+    {
+      "loop_id": "REVIEW120-L03",
+      "subject": "Replay/staging/cleanup source claims and cases",
+      "author_role": "replay investigator",
+      "reviewer": "/root/rea_identity_110",
+      "status": "passed_after_corrections",
+      "report": {
+        "path": "rea-v120/review/identity-reviews-replay.json",
+        "bytes": 11260,
+        "sha256": "576165f34807cd4f2a6e9644163bb1263d150f355ccd69433bc31f0e345b1d72",
+        "visibility": "private"
+      },
+      "checks": {
+        "claims": 27,
+        "scenarios": 12,
+        "source_memberships": 11,
+        "claim_anchor_instances": 42,
+        "distinct_claim_ranges": 40,
+        "exact_item_views": 11,
+        "retained_parents": 3
+      },
+      "negative_search_independently_reproduced": {
+        "indexed_bodies": 16913,
+        "bytes": 35456999,
+        "terms": [
+          "upsertArtifacts",
+          "prepare_artifacts_temp_table",
+          "stage.artifacts",
+          "deleteDevicesFromSnapshotFolder",
+          "deleteDevicesFromDb",
+          "staging",
+          "deleteDevice",
+          "removeAllSnapshotData"
+        ],
+        "all_matches_equal": true,
+        "outer_archive_members": 19031,
+        "missing_ddl_basename": "createStagingLayer.sql",
+        "ddl_matches": []
+      },
+      "canonical_claims_sources_sha256": "cc673bcb711a664092babeaeeaad3af777a64b45bb1a4f705d8e5ed33661bea8",
+      "canonical_cases_sha256": "c30ff785087b91b742c1922b9475cc49ed0d6125ef83519c3188f91e963c980a",
+      "closed_findings": [
+        {
+          "id": "REPLAY-REVIEW-01",
+          "location": "REP120-C21 and chapter section 4",
+          "issue": "Successful JSON parsing alone does not establish successful destructuring before deletion. A valid JSON null root is a counterexample to that abbreviated precondition.",
+          "resolution": "Claim and prose now require reading and field extraction to succeed; prose explicitly distinguishes a null root failing before removal from an object missing logFile reaching removal and then dirname failure. Existing X10 already required removal to succeed."
+        },
+        {
+          "id": "REPLAY-REVIEW-02",
+          "location": "REP120-C19",
+          "issue": "The claim showed the cleanup call and helper body but did not anchor the explicit indexed import connecting them.",
+          "resolution": "Added R01 line 36 as a one-line binding anchor, verified against the selected readJsonFile source. The historical nWT alias remains separately unresolved."
+        }
+      ],
+      "all_functions_in_selected_files_reviewed": false,
+      "vendor_code_executed": false,
+      "open_findings": 0
+    },
+    {
+      "loop_id": "REVIEW120-L04",
+      "subject": "Original Atlas route repair and exact local-log outcomes",
+      "author_role": "integrator",
+      "reviewer": "rea_model_110",
+      "status": "verified-no-material-findings",
+      "report": {
+        "path": "rea-v120/review/model-reviews-routes-and-local.json",
+        "bytes": 27470,
+        "sha256": "20c169327b55d2251c73837e380d2e26844f6c3785de5f0175af15ffc0b7a115",
+        "visibility": "private"
+      },
+      "review_scope": [
+        "Original Atlas route group membership and monotonic conflict flags",
+        "Existing row/path budgets and omitted/fenced input boundaries",
+        "Recorded inspector flag projection and preview summaries",
+        "New 14 unit methods plus 1 sealed-result delivery method, read in full",
+        "Independent exact-method audit of retained 874-method log and 80 input identities"
+      ],
+      "original_Atlas_boundary_probes": {
+        "cases": 8,
+        "before_passed": 4,
+        "after_passed": 8,
+        "display": {
+          "checks": 6,
+          "passed": true
+        }
+      },
+      "saved_log_review": {
+        "methods": 874,
+        "syntax_identity_matches": 874,
+        "unique_methods": 874,
+        "passed": 874,
+        "skipped": 0,
+        "ssh_passed": 10,
+        "inputs_verified": 80,
+        "input_mismatches": [],
+        "initial_verifier_failure_was_method_line_assumption": true,
+        "same_log_and_frozen_inputs_preserved": true
+      },
+      "full_suite_rerun_by_reviewer": false,
+      "vendor_code_executed": false,
+      "hardware_qualification": false,
+      "open_material_findings": 0
+    }
+  ],
+  "retained_helper_corrections": [
+    {
+      "id": "REVIEW120-HELPER-01",
+      "kind": "analyst-census-helper",
+      "status": "closed",
+      "problem": "A normal-object method-kind counter encountered inherited Object.prototype.constructor; later aggregation rejected the resulting nonnumeric value.",
+      "correction": "Counters were changed to avoid prototype inheritance and a constructor-specific authored fixture was added before the corrected census was accepted.",
+      "initial_attempt_accepted": false,
+      "recovered_product_code_changed": false,
+      "preserved_before": [
+        {
+          "path": "rea-v120/census/attempt1/ast_census.mjs",
+          "bytes": 8888,
+          "sha256": "85484021fafdda1ebc006b38fd76b64477ad628df2ec536f07ed60c18d0357ce",
+          "visibility": "private"
+        },
+        {
+          "path": "rea-v120/census/attempt1/verify_owned_fixtures.py",
+          "bytes": 4040,
+          "sha256": "0e6ac726c5f1ccc3e53b43082499f18ec9f2bbd58fb6c8885c58fdbfacaa295c",
+          "visibility": "private"
+        },
+        {
+          "path": "rea-v120/census/attempt1/attempt-receipt.json",
+          "bytes": 1651,
+          "sha256": "437ec3829df8a23d9a59f8d21242a610bcc5216734f9837d28afe48595172882",
+          "visibility": "private"
+        }
+      ],
+      "preserved_after": [
+        {
+          "path": "rea-v120/census/ast_census.mjs",
+          "bytes": 8939,
+          "sha256": "b9dcd38d6d9167f73482261ed54d349fd5010740728b6a1d27acb414f6ef9797",
+          "visibility": "private"
+        },
+        {
+          "path": "rea-v120/census/verify_owned_fixtures.py",
+          "bytes": 4292,
+          "sha256": "b4c5df12c35b5c8850178d615ba984b8438fae3e431d6a06284ce982e5d35b0a",
+          "visibility": "private"
+        },
+        {
+          "path": "rea-v120/census/owned-parser-fixtures.json",
+          "bytes": 3571,
+          "sha256": "55d9c93a7593c2e689f81ebab69c877f84dd08c3d7a4ef86ca7a4e9707248c9c",
+          "visibility": "private"
+        }
+      ]
+    },
+    {
+      "id": "REVIEW120-HELPER-02",
+      "kind": "local-log-qualification-verifier",
+      "status": "closed",
+      "problem": "The first verifier required successful SSH outcomes on method header lines; two successful outcomes followed warning/debug text instead.",
+      "correction": "The unchanged saved log was segmented by exact method IDs and required a terminal result within each segment.",
+      "same_log_and_frozen_inputs": true,
+      "test_rerun_for_correction": false,
+      "product_code_changed_for_correction": false,
+      "preserved_before": [
+        {
+          "path": "rea-v120/qualification/verifier-attempt1/run_qualification.py",
+          "bytes": 3230,
+          "sha256": "84311561e204be06021b8c52a78237948bc8adf8b7edce72576a745d965e6386",
+          "visibility": "private"
+        },
+        {
+          "path": "rea-v120/qualification/verifier-attempt1/local-results.json",
+          "bytes": 28976,
+          "sha256": "670f91b853da039fc3eb4e762fb15f93b3b7538b51f7378ecb330ed7bb41cd45",
+          "visibility": "private"
+        }
+      ],
+      "preserved_after": [
+        {
+          "path": "rea-v120/run_qualification.py",
+          "bytes": 4006,
+          "sha256": "da1765ab22e3824010b7ace864ddfd87c1635b4667894ebded79b3a86e8e23e6",
+          "visibility": "private"
+        },
+        {
+          "path": "rea-v120/qualification/local-results.json",
+          "bytes": 29678,
+          "sha256": "01223da8398c113fd53a5b3b906309c741d918d6b78f8d5fd2466d55bfe6595e",
+          "visibility": "private"
+        },
+        {
+          "path": "rea-v120/qualification/method-outcomes.json",
+          "bytes": 131703,
+          "sha256": "e4e19b659655cec551895d8a7de4ab369aee05f1b0a392339f70877a0bafc22b",
+          "visibility": "private"
+        }
+      ]
+    },
+    {
+      "id": "REVIEW120-HELPER-03",
+      "kind": "independent-boundary-probe-expectation",
+      "status": "closed",
+      "problem": "The first probe expected a late record-limit diagnostic to remain among strings despite an existing 100-message retention cap.",
+      "correction": "The probe requires all 4096 diagnostic events, exactly 100 retained messages, 4096 retained rows and zero conflicts for the omitted contradiction case.",
+      "product_code_changed_for_correction": false,
+      "full_suite_rerun_for_correction": false,
+      "preserved_before": [
+        {
+          "path": "rea-v120/review/model_reviews_routes.attempt1.py",
+          "bytes": 10781,
+          "sha256": "f2edb5ff46099531f5bda91d08359f268d643517a3ef032e2cda83c2241108ed",
+          "visibility": "private"
+        },
+        {
+          "path": "rea-v120/review/model-route-probe-attempt1.json",
+          "bytes": 936,
+          "sha256": "22ae9e995562e0698bd5fa1947606bbad68a5d74a9d1278281f3abd609fc8970",
+          "visibility": "private"
+        }
+      ],
+      "preserved_after": [
+        {
+          "path": "rea-v120/review/model_reviews_routes.py",
+          "bytes": 10959,
+          "sha256": "f499f96f3ea57d645dd3db3f14e6a5bb1da77d01f64c539d88a7b31e402cc40c",
+          "visibility": "private"
+        },
+        {
+          "path": "rea-v120/review/model-reviews-routes-and-local.json",
+          "bytes": 27470,
+          "sha256": "20c169327b55d2251c73837e380d2e26844f6c3785de5f0175af15ffc0b7a115",
+          "visibility": "private"
+        }
+      ]
+    }
+  ],
+  "source_precision_preservation": {
+    "route": {
+      "complete_pre_correction_public_file_snapshot_retained": false,
+      "review_requests_and_verified_resolutions_retained": true,
+      "report": {
+        "path": "rea-v120/review/completion-reviews-routes.json",
+        "bytes": 10969,
+        "sha256": "94b5fd63db32797bfab321e4f82496a57c15d7335a60ce3ace66f695b56db1e2",
+        "visibility": "private"
+      },
+      "final_canonical_digest": "9fa01a5daf74899f9d1c818995ebfde860ccf84d0b8d89908a79a0da758ca996"
+    },
+    "replay": {
+      "complete_pre_correction_public_file_snapshot_retained": true,
+      "before": [
+        {
+          "path": "rea-v120/ingest/source-review-before/reconstruction-replay-boundaries-v0.12.0.md",
+          "bytes": 15371,
+          "sha256": "9a282c242b7ae5b7c153ed20797478652a61109ea584505e2f111e501f6756d9",
+          "visibility": "private"
+        },
+        {
+          "path": "rea-v120/ingest/source-review-before/rea-replay-boundaries-v0.12.0.json",
+          "bytes": 77276,
+          "sha256": "7e91e995995ec40801492f6317019222abf920e284fe39a33c558ada0a0031a2",
+          "visibility": "private"
+        }
+      ],
+      "after_closure": {
+        "path": "rea-v120/ingest/source-review-closure.json",
+        "bytes": 888,
+        "sha256": "fe96e83ba3f3cb7ffce1f964b93e71d28b41825fd3511f954c4686aa50870ee6",
+        "visibility": "private"
+      },
+      "final_canonical_digest": "cc673bcb711a664092babeaeeaad3af777a64b45bb1a4f705d8e5ed33661bea8"
+    }
+  },
+  "original_Atlas_qualification": {
+    "evidence_kind": "original-implementation-execution-with-authored-inputs",
+    "baseline_git_sha": "407bd98d739745f0b404fb145406da79d21f0df0",
+    "finite_probe": {
+      "case_count": 648,
+      "before_passed": 252,
+      "before_failed": 396,
+      "after_passed": 648,
+      "after_failed": 0,
+      "oracle": "Within one retained identity group, all observations are conflicting exactly when at least two observed metrics differ.",
+      "scope": "3- and 4-observation groups, metric alphabet 20/30/40, prefix and next-hop groups, default/BLUE/named-default contexts",
+      "before": {
+        "path": "rea-v120/review/route-groups-before.json",
+        "bytes": 319453,
+        "sha256": "81897891128f916d99f31cae9155849969cdeef32aed90ea0d9a47ccc67761fc",
+        "visibility": "private"
+      },
+      "after": {
+        "path": "rea-v120/review/route-groups-after.json",
+        "bytes": 318551,
+        "sha256": "57ad746f2cf68db8fd5a7301c725fcd964c9886d0f31a36d7334570733b061b0",
+        "visibility": "private"
+      }
+    },
+    "local_methods": 874,
+    "local_passed": 874,
+    "local_skipped": 0,
+    "local_ssh_passed": 10,
+    "frozen_inputs": 80,
+    "log": {
+      "path": "rea-v120/qualification/full-unittest.log",
+      "bytes": 178180,
+      "sha256": "bf306e244f545f85581a6ac5b19e7f4863ff5aba85d80867856552dc7c7c2b4e",
+      "visibility": "private"
+    },
+    "receipt": {
+      "path": "rea-v120/qualification/local-results.json",
+      "bytes": 29678,
+      "sha256": "01223da8398c113fd53a5b3b906309c741d918d6b78f8d5fd2466d55bfe6595e",
+      "visibility": "private"
+    },
+    "vendor_parity_claimed": false,
+    "hardware_lab": false
+  },
+  "execution_boundary": {
+    "recovered_vendor_javascript_executed": false,
+    "recovered_vendor_sql_executed": false,
+    "appliance_or_hardware_run": false,
+    "original_Atlas_and_authored_helper_execution": true,
+    "all_recovered_function_semantics_audited": false,
+    "independent_census_AST_reparse": false,
+    "common_build_identity_for_unresolved_aliases_established": false
+  },
+  "preservation": {
+    "full_reports_and_raw_receipts": "retained privately",
+    "recovered_source_bodies_published": false,
+    "public_aggregate": "sanitized paths, byte lengths, hashes, scope counts and conclusions"
+  },
+  "limits": [
+    "Four separate reviewers within one project are not an external certification.",
+    "Census record integrity does not prove parser completeness, runtime reachability or semantic correctness of every function.",
+    "The 26 fresh REA source files and seven reused memberships do not establish all-package or all-function source review.",
+    "The 24 source-derived counterexample records were not executed against recovered code and are not counted as Atlas unittest methods.",
+    "Original Atlas local execution, source inspection, corpus metadata and hosted CI are separate evidence tracks.",
+    "GitHub publication and v0.12 hosted CI are pending at this checkpoint; no hosted success is claimed."
+  ]
+}
