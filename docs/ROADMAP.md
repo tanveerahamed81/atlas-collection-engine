@@ -2,11 +2,13 @@
 
 The next goal is to turn the tested collection slice into a qualified device collector, then extend its platform and operational coverage. A broader command list alone does not establish compatibility. Each addition needs a grounded command contract, captured output, clear failure behavior and reproducible tests.
 
-Version 0.11.0 provides original executable code, synthetic replay, an optional SSH transport, durable collection state, bounded LLDP/CDP expansion, interface/hardware-inventory/switchport/VLAN/default-IPv4-route/VRF-inventory/opt-in-named-IPv4-route subsets, a separate bounded IOS XR 7.x LLDP/CDP/interface/inventory profile, explicit session preparation, package-file resume guards, evidence artifacts and an offline inspector. It includes attributed interface derivation, conservative XR model refinement, a bounded relationship projection with reciprocal/one-sided evidence, a verified read-only saved-execution explanation and immutable seal-intent recovery. Full proprietary-engine parity and a packaged Windows executable remain open. The current boundary is defined by the [README](../README.md), [architecture](ARCHITECTURE.md), and [capability registry](../atlas_collector/profiles.py).
+Version 0.12.0 provides original executable code, synthetic replay, an optional SSH transport, durable collection state, bounded LLDP/CDP expansion, interface/hardware-inventory/switchport/VLAN/default-IPv4-route/VRF-inventory/opt-in-named-IPv4-route subsets, a separate bounded IOS XR 7.x LLDP/CDP/interface/inventory profile, explicit session preparation, package-file resume guards, evidence artifacts and an offline inspector. It includes attributed interface derivation, conservative XR model refinement, a bounded relationship projection with reciprocal/one-sided evidence, a verified read-only saved-execution explanation and immutable seal-intent recovery. Full proprietary-engine parity and a packaged Windows executable remain open. The current boundary is defined by the [README](../README.md), [architecture](ARCHITECTURE.md), and [capability registry](../atlas_collector/profiles.py).
 
 The deeper [v0.10 reconstruction](REA-DEEP-RECONSTRUCTION-0.10.0.md) adds historical artifact-application excerpts and indexed peer-resolution/link/graph queries. The historical aliases, accessor, registration and exact build binding remain open, as do the indexed relationship callers, broker acknowledgement policy, expected-topic calculation and final model fold. [Local finalization recovery](finalization-recovery-v0.9.0.md) remains implemented at the five durable publication boundaries. Distributed downstream ingestion remains outside the application. The original Atlas relationship policy uses collection addresses and exact observed ports; v0.11 adds attributed local IPv4 observations with explicit unknown context and borrowed-reference separation. Cross-device address ownership and chassis identity remain separate next steps.
 
 The [v0.11 source reconstruction](REA-DEEP-RECONSTRUCTION-0.11.0.md) closes the dedicated L3 command/parser/enrichment/loader path and post-discovery job planning. It distinguishes priority assignment from runtime serialization, topology-job creation from success, and presentation state from the missing final coordinator. The new [local IPv4 feature](local-ipv4-observations-v0.11.0.md) is limited to the declared IOS XE output subset; IPv6, broader output grammar and device-lab qualification remain open.
+
+The [v0.12 study](REA-DEEP-RECONSTRUCTION-0.12.0.md) adds an explicit corpus/function inventory, bounded route-mapping and replay/staging reviews, and a tested repair for route contradiction groups and their display. A source inventory is not a semantic audit. The exact meaning of a claimed package total must be established before using it as a coverage denominator. [Coverage limits](REA-COVERAGE-v0.12.0.md) and [current qualification](VALIDATION-0.12.0.md) keep those claims separate.
 
 ## Priority 1 — Qualify the existing IOS XE path on hardware
 
@@ -23,7 +25,7 @@ Start with an explicitly authorized lab and a small model/release matrix. The pr
 
 Keep lab evidence outside source control unless it is reviewed and sanitized for distribution. Turn retained captures into replay fixtures with documented provenance. Add a model/release/output-form qualification record. A failure must narrow the support declaration or be repaired before the affected case is marked qualified.
 
-The exit gate is a reproducible run for every listed qualified case, with matching raw evidence, reviewed parsed results and passing negative tests. This establishes the listed cases only. Existing regression and local SSH tests remain required; see [VALIDATION-0.11.0.md](VALIDATION-0.11.0.md).
+The exit gate is a reproducible run for every listed qualified case, with matching raw evidence, reviewed parsed results and passing negative tests. This establishes the listed cases only. Existing regression and local SSH tests remain required; see [VALIDATION-0.12.0.md](VALIDATION-0.12.0.md).
 
 ## Priority 2 — Extend IOS XE observations and context safely
 
@@ -97,7 +99,7 @@ A portable or installable Windows build requires:
 4. Test installation and portable operation without Internet access or a preinstalled Python environment.
 5. Define update, rollback and data-preservation behavior. Validate signing and distribution according to the selected release process.
 
-Windows Python 3.11–3.13 is part of the release test matrix; see [current executed validation](VALIDATION-0.10.0.md). These tests do not qualify a packaged application. Promote a packaged artifact only after its actual installation and offline tests pass. Keep device qualification separate: a working executable does not prove a platform command profile.
+Windows Python 3.11–3.13 is part of the release test matrix; see [current executed validation](VALIDATION-0.12.0.md). These tests do not qualify a packaged application. Promote a packaged artifact only after its actual installation and offline tests pass. Keep device qualification separate: a working executable does not prove a platform command profile.
 
 ## Evidence and release gates
 
