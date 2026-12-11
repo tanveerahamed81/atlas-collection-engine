@@ -2,10 +2,10 @@
   "schema": "atlas-v0120-public-validation-v1",
   "date": "2026-12-11",
   "release": "0.12.0",
-  "qualification_state": "LOCAL-QUALIFIED",
-  "delivery_state": "REPAIRED-CANDIDATE-AWAITING-HOSTED-QUALIFICATION",
+  "qualification_state": "LOCAL-AND-HOSTED-QUALIFIED",
+  "delivery_state": "GITHUB-PUBLISHED-TESTED-IMPLEMENTATION",
   "baseline_sha": "407bd98d739745f0b404fb145406da79d21f0df0",
-  "tested_sha": null,
+  "tested_sha": "bd03c6eb36d69c58042d25a6f9ab73e3fbbec436",
   "package_identity": {
     "scheme": "atlas-package-files-sha256-v1",
     "scope": "Regular files under atlas_collector, excluding __pycache__ and .pyc/.pyo; exact file bytes and relative paths. Not runtime/dependency attestation.",
@@ -1324,10 +1324,707 @@
     "all_appliance_code_paths_executed": false
   },
   "hosted": {
-    "status": "not-yet-qualified-after-fixture-repair",
-    "tested_sha": null,
-    "run_id": null,
-    "jobs": [],
+    "status": "qualified",
+    "tested_sha": "bd03c6eb36d69c58042d25a6f9ab73e3fbbec436",
+    "run_id": 48818670726,
+    "jobs": [
+      {
+        "job_id": 150101219495,
+        "url": "https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48818670726/job/150101219495",
+        "os": "ubuntu-latest",
+        "python": "3.11",
+        "python_runtime_version": "3.11.18",
+        "head_sha": "bd03c6eb36d69c58042d25a6f9ab73e3fbbec436",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-11T15:53:25Z",
+        "completed_at": "2026-12-11T15:54:29Z",
+        "job_duration_seconds": 64.0,
+        "tests_run": 874,
+        "tests_passed": 874,
+        "tests_skipped": 0,
+        "tests_failed": 0,
+        "test_errors": 0,
+        "test_duration_seconds": 40.692,
+        "test_summary": "OK",
+        "release_guard": {
+          "intended_git_files": 188,
+          "findings": 0
+        },
+        "skip_details": [],
+        "ssh_tests": {
+          "expected": 10,
+          "executed": 10,
+          "passed": 10,
+          "skipped": 0,
+          "tests": [
+            {
+              "test_id": "test_engine_integration.SSHCollectorIntegrationTests.test_authentication_failure_is_not_retried",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_engine_integration.SSHCollectorIntegrationTests.test_real_ssh_collection_through_sealed_evidence_and_inspector",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_engine_integration.SSHCollectorIntegrationTests.test_refused_connection_retries_only_to_configured_bound",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_auth_failure_is_explicit",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_changed_key_rejected_before_command",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_connect_disables_ambient_config_and_agent",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_real_handshake_prompt_and_capture",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_timeout_closes_real_channel_and_retains_bytes",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_unknown_key_rejected_before_command",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_xr_collection.XRLoopbackSSHTests.test_full_xr_profile_over_real_trusted_ssh_to_loopback_emulator",
+              "log_entries": 1,
+              "outcome": "ok"
+            }
+          ]
+        },
+        "checkout_head_literal_verified": true,
+        "independent_step_summaries_verified": true,
+        "step_timestamp_source": "Approved jobs REST response; summary wrapper omits timestamps",
+        "log": {
+          "path": "rea-v120/ci/final/job-150101219495.log",
+          "bytes": 191414,
+          "sha256": "fd825822f128d8bf23ac545c517611d316ee9574cc4ea291ffaa73a2a953dee6"
+        },
+        "method_inventory": {
+          "path": "rea-v120/ci/final/methods-150101219495.json",
+          "bytes": 130456,
+          "sha256": "06df2dd84b06d39783864e1ab95aece92c6c13e076558de00afaca5e49fd334e",
+          "unique_methods": 874,
+          "all_expected_ids_match": true
+        },
+        "full_steps": {
+          "path": "rea-v120/ci/final/steps-150101219495.json",
+          "bytes": 2219,
+          "sha256": "066dc18f082a972583207ac90bba0e7b92c2a32b92d1d39a4a659c171890e2ce"
+        },
+        "independent_step_summary": {
+          "path": "rea-v120/ci/final/steps-summary-150101219495.json",
+          "bytes": 1252,
+          "sha256": "be5ef0513a4aeebb135fd57c9c556cc01749aebf4dedff36ded59f3be67370be"
+        },
+        "log_provider_response": {
+          "path": "rea-v120/ci/final/tool-responses/log-150101219495.json",
+          "bytes": 192776,
+          "sha256": "d0f206a5dc6869300e93476980c01ee749c3288eeb9c72cbcbbe5faf5f7a64a8"
+        }
+      },
+      {
+        "job_id": 150101219347,
+        "url": "https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48818670726/job/150101219347",
+        "os": "ubuntu-latest",
+        "python": "3.12",
+        "python_runtime_version": "3.12.16",
+        "head_sha": "bd03c6eb36d69c58042d25a6f9ab73e3fbbec436",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-11T15:53:25Z",
+        "completed_at": "2026-12-11T15:54:43Z",
+        "job_duration_seconds": 78.0,
+        "tests_run": 874,
+        "tests_passed": 874,
+        "tests_skipped": 0,
+        "tests_failed": 0,
+        "test_errors": 0,
+        "test_duration_seconds": 68.842,
+        "test_summary": "OK",
+        "release_guard": {
+          "intended_git_files": 188,
+          "findings": 0
+        },
+        "skip_details": [],
+        "ssh_tests": {
+          "expected": 10,
+          "executed": 10,
+          "passed": 10,
+          "skipped": 0,
+          "tests": [
+            {
+              "test_id": "test_engine_integration.SSHCollectorIntegrationTests.test_authentication_failure_is_not_retried",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_engine_integration.SSHCollectorIntegrationTests.test_real_ssh_collection_through_sealed_evidence_and_inspector",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_engine_integration.SSHCollectorIntegrationTests.test_refused_connection_retries_only_to_configured_bound",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_auth_failure_is_explicit",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_changed_key_rejected_before_command",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_connect_disables_ambient_config_and_agent",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_real_handshake_prompt_and_capture",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_timeout_closes_real_channel_and_retains_bytes",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_unknown_key_rejected_before_command",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_xr_collection.XRLoopbackSSHTests.test_full_xr_profile_over_real_trusted_ssh_to_loopback_emulator",
+              "log_entries": 1,
+              "outcome": "ok"
+            }
+          ]
+        },
+        "checkout_head_literal_verified": true,
+        "independent_step_summaries_verified": true,
+        "step_timestamp_source": "Approved jobs REST response; summary wrapper omits timestamps",
+        "log": {
+          "path": "rea-v120/ci/final/job-150101219347.log",
+          "bytes": 203554,
+          "sha256": "aab9387ef3f6c556f2927632b5bf87c0ea92220f7d3c83139b1d25cdc94d4aad"
+        },
+        "method_inventory": {
+          "path": "rea-v120/ci/final/methods-150101219347.json",
+          "bytes": 130456,
+          "sha256": "bceb3e7a8cd2afcab4ab0ea300dd5b0673440d04bf0a8f13556a26cf949fdb13",
+          "unique_methods": 874,
+          "all_expected_ids_match": true
+        },
+        "full_steps": {
+          "path": "rea-v120/ci/final/steps-150101219347.json",
+          "bytes": 2219,
+          "sha256": "6e631af85d1aae43e8df2402d03691dcc506ae71eefbb549cabca7ce48b1a036"
+        },
+        "independent_step_summary": {
+          "path": "rea-v120/ci/final/steps-summary-150101219347.json",
+          "bytes": 1252,
+          "sha256": "be5ef0513a4aeebb135fd57c9c556cc01749aebf4dedff36ded59f3be67370be"
+        },
+        "log_provider_response": {
+          "path": "rea-v120/ci/final/tool-responses/log-150101219347.json",
+          "bytes": 204946,
+          "sha256": "8f84439b1725ae87ff4c8c6301b010a7c4644ab90dd4f2153c85e2a88557ad8a"
+        }
+      },
+      {
+        "job_id": 150101219761,
+        "url": "https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48818670726/job/150101219761",
+        "os": "ubuntu-latest",
+        "python": "3.13",
+        "python_runtime_version": "3.13.18",
+        "head_sha": "bd03c6eb36d69c58042d25a6f9ab73e3fbbec436",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-11T15:53:25Z",
+        "completed_at": "2026-12-11T15:54:21Z",
+        "job_duration_seconds": 56.0,
+        "tests_run": 874,
+        "tests_passed": 874,
+        "tests_skipped": 0,
+        "tests_failed": 0,
+        "test_errors": 0,
+        "test_duration_seconds": 44.576,
+        "test_summary": "OK",
+        "release_guard": {
+          "intended_git_files": 188,
+          "findings": 0
+        },
+        "skip_details": [],
+        "ssh_tests": {
+          "expected": 10,
+          "executed": 10,
+          "passed": 10,
+          "skipped": 0,
+          "tests": [
+            {
+              "test_id": "test_engine_integration.SSHCollectorIntegrationTests.test_authentication_failure_is_not_retried",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_engine_integration.SSHCollectorIntegrationTests.test_real_ssh_collection_through_sealed_evidence_and_inspector",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_engine_integration.SSHCollectorIntegrationTests.test_refused_connection_retries_only_to_configured_bound",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_auth_failure_is_explicit",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_changed_key_rejected_before_command",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_connect_disables_ambient_config_and_agent",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_real_handshake_prompt_and_capture",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_timeout_closes_real_channel_and_retains_bytes",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_unknown_key_rejected_before_command",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_xr_collection.XRLoopbackSSHTests.test_full_xr_profile_over_real_trusted_ssh_to_loopback_emulator",
+              "log_entries": 1,
+              "outcome": "ok"
+            }
+          ]
+        },
+        "checkout_head_literal_verified": true,
+        "independent_step_summaries_verified": true,
+        "step_timestamp_source": "Approved jobs REST response; summary wrapper omits timestamps",
+        "log": {
+          "path": "rea-v120/ci/final/job-150101219761.log",
+          "bytes": 193297,
+          "sha256": "f49f89ec254940d3ca8debff1ce82f43344df144cbecb5b2ef4ea1ab9c30b41e"
+        },
+        "method_inventory": {
+          "path": "rea-v120/ci/final/methods-150101219761.json",
+          "bytes": 130456,
+          "sha256": "bd7418c813329f7f5a76a288910edbfe80e6dcb3f6c66c91da506b15d1fa2582",
+          "unique_methods": 874,
+          "all_expected_ids_match": true
+        },
+        "full_steps": {
+          "path": "rea-v120/ci/final/steps-150101219761.json",
+          "bytes": 2219,
+          "sha256": "fd410b497b93cd7cfa6a3043db96bb52691c4b299416ad17406f63c464216a50"
+        },
+        "independent_step_summary": {
+          "path": "rea-v120/ci/final/steps-summary-150101219761.json",
+          "bytes": 1252,
+          "sha256": "be5ef0513a4aeebb135fd57c9c556cc01749aebf4dedff36ded59f3be67370be"
+        },
+        "log_provider_response": {
+          "path": "rea-v120/ci/final/tool-responses/log-150101219761.json",
+          "bytes": 194663,
+          "sha256": "2ef300db95d5589856e46bd3fd6070a687dc591e18f6bcd02d4e3ef003f32552"
+        }
+      },
+      {
+        "job_id": 150101219450,
+        "url": "https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48818670726/job/150101219450",
+        "os": "windows-latest",
+        "python": "3.11",
+        "python_runtime_version": "3.11.9",
+        "head_sha": "bd03c6eb36d69c58042d25a6f9ab73e3fbbec436",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-11T15:53:25Z",
+        "completed_at": "2026-12-11T16:00:58Z",
+        "job_duration_seconds": 453.0,
+        "tests_run": 874,
+        "tests_passed": 873,
+        "tests_skipped": 1,
+        "tests_failed": 0,
+        "test_errors": 0,
+        "test_duration_seconds": 413.449,
+        "test_summary": "OK (skipped=1)",
+        "release_guard": {
+          "intended_git_files": 188,
+          "findings": 0
+        },
+        "skip_details": [
+          {
+            "test": "test_no_overwrite_race_in_non_link_atomic_fallback (test_core_adversarial.EvidenceTests.test_no_overwrite_race_in_non_link_atomic_fallback)",
+            "reason": "models POSIX rename replacement semantics",
+            "log_line": "2026-12-11T15:54:32.7688370Z test_no_overwrite_race_in_non_link_atomic_fallback (test_core_adversarial.EvidenceTests.test_no_overwrite_race_in_non_link_atomic_fallback) ... skipped 'models POSIX rename replacement semantics'"
+          }
+        ],
+        "ssh_tests": {
+          "expected": 10,
+          "executed": 10,
+          "passed": 10,
+          "skipped": 0,
+          "tests": [
+            {
+              "test_id": "test_engine_integration.SSHCollectorIntegrationTests.test_authentication_failure_is_not_retried",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_engine_integration.SSHCollectorIntegrationTests.test_real_ssh_collection_through_sealed_evidence_and_inspector",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_engine_integration.SSHCollectorIntegrationTests.test_refused_connection_retries_only_to_configured_bound",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_auth_failure_is_explicit",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_changed_key_rejected_before_command",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_connect_disables_ambient_config_and_agent",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_real_handshake_prompt_and_capture",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_timeout_closes_real_channel_and_retains_bytes",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_unknown_key_rejected_before_command",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_xr_collection.XRLoopbackSSHTests.test_full_xr_profile_over_real_trusted_ssh_to_loopback_emulator",
+              "log_entries": 1,
+              "outcome": "ok"
+            }
+          ]
+        },
+        "checkout_head_literal_verified": true,
+        "independent_step_summaries_verified": true,
+        "step_timestamp_source": "Approved jobs REST response; summary wrapper omits timestamps",
+        "log": {
+          "path": "rea-v120/ci/final/job-150101219450.log",
+          "bytes": 404995,
+          "sha256": "a2ee1dda0476ff332d1591050b74974fc01d8cf83d8ba5c33695d05aaf525fc7"
+        },
+        "method_inventory": {
+          "path": "rea-v120/ci/final/methods-150101219450.json",
+          "bytes": 130567,
+          "sha256": "d3605bab190e2ec125d7b91bbfbafa3f0b024350d224a6af2720aebba299f017",
+          "unique_methods": 874,
+          "all_expected_ids_match": true
+        },
+        "full_steps": {
+          "path": "rea-v120/ci/final/steps-150101219450.json",
+          "bytes": 2219,
+          "sha256": "9f6def3ca7374a937e5308ed383a6f1bb5157d5c09ab49cade2a01d26e844e0f"
+        },
+        "independent_step_summary": {
+          "path": "rea-v120/ci/final/steps-summary-150101219450.json",
+          "bytes": 1252,
+          "sha256": "be5ef0513a4aeebb135fd57c9c556cc01749aebf4dedff36ded59f3be67370be"
+        },
+        "log_provider_response": {
+          "path": "rea-v120/ci/final/tool-responses/log-150101219450.json",
+          "bytes": 418305,
+          "sha256": "4972f6af15a5413c68fb1bf83e88597e5a2e6a43ee4b175256d62158f7edcec9"
+        }
+      },
+      {
+        "job_id": 150101218788,
+        "url": "https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48818670726/job/150101218788",
+        "os": "windows-latest",
+        "python": "3.12",
+        "python_runtime_version": "3.12.10",
+        "head_sha": "bd03c6eb36d69c58042d25a6f9ab73e3fbbec436",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-11T15:53:25Z",
+        "completed_at": "2026-12-11T16:00:33Z",
+        "job_duration_seconds": 428.0,
+        "tests_run": 874,
+        "tests_passed": 873,
+        "tests_skipped": 1,
+        "tests_failed": 0,
+        "test_errors": 0,
+        "test_duration_seconds": 400.942,
+        "test_summary": "OK (skipped=1)",
+        "release_guard": {
+          "intended_git_files": 188,
+          "findings": 0
+        },
+        "skip_details": [
+          {
+            "test": "test_no_overwrite_race_in_non_link_atomic_fallback (test_core_adversarial.EvidenceTests.test_no_overwrite_race_in_non_link_atomic_fallback)",
+            "reason": "models POSIX rename replacement semantics",
+            "log_line": "2026-12-11T15:54:16.9098000Z test_no_overwrite_race_in_non_link_atomic_fallback (test_core_adversarial.EvidenceTests.test_no_overwrite_race_in_non_link_atomic_fallback) ... skipped 'models POSIX rename replacement semantics'"
+          }
+        ],
+        "ssh_tests": {
+          "expected": 10,
+          "executed": 10,
+          "passed": 10,
+          "skipped": 0,
+          "tests": [
+            {
+              "test_id": "test_engine_integration.SSHCollectorIntegrationTests.test_authentication_failure_is_not_retried",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_engine_integration.SSHCollectorIntegrationTests.test_real_ssh_collection_through_sealed_evidence_and_inspector",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_engine_integration.SSHCollectorIntegrationTests.test_refused_connection_retries_only_to_configured_bound",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_auth_failure_is_explicit",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_changed_key_rejected_before_command",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_connect_disables_ambient_config_and_agent",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_real_handshake_prompt_and_capture",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_timeout_closes_real_channel_and_retains_bytes",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_unknown_key_rejected_before_command",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_xr_collection.XRLoopbackSSHTests.test_full_xr_profile_over_real_trusted_ssh_to_loopback_emulator",
+              "log_entries": 1,
+              "outcome": "ok"
+            }
+          ]
+        },
+        "checkout_head_literal_verified": true,
+        "independent_step_summaries_verified": true,
+        "step_timestamp_source": "Approved jobs REST response; summary wrapper omits timestamps",
+        "log": {
+          "path": "rea-v120/ci/final/job-150101218788.log",
+          "bytes": 268995,
+          "sha256": "86e869e5ffd4b8e8d4c20af0810558c22c7974985de86d86efeb9f18c823ede1"
+        },
+        "method_inventory": {
+          "path": "rea-v120/ci/final/methods-150101218788.json",
+          "bytes": 130567,
+          "sha256": "dc656b6930e7b37bb840f3a9384cfc7cee91610c231f8e70bf510f5535628c37",
+          "unique_methods": 874,
+          "all_expected_ids_match": true
+        },
+        "full_steps": {
+          "path": "rea-v120/ci/final/steps-150101218788.json",
+          "bytes": 2219,
+          "sha256": "13f1a7c3f3fabe4299752074e18cf8231e4a042a4d763ec176ceff0e0d1624ac"
+        },
+        "independent_step_summary": {
+          "path": "rea-v120/ci/final/steps-summary-150101218788.json",
+          "bytes": 1252,
+          "sha256": "be5ef0513a4aeebb135fd57c9c556cc01749aebf4dedff36ded59f3be67370be"
+        },
+        "log_provider_response": {
+          "path": "rea-v120/ci/final/tool-responses/log-150101218788.json",
+          "bytes": 275287,
+          "sha256": "320f60d916221803d7869133171e0373d2d9619e8853e08a2c5699d865462fb5"
+        }
+      },
+      {
+        "job_id": 150101219463,
+        "url": "https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48818670726/job/150101219463",
+        "os": "windows-latest",
+        "python": "3.13",
+        "python_runtime_version": "3.13.17",
+        "head_sha": "bd03c6eb36d69c58042d25a6f9ab73e3fbbec436",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-11T15:53:25Z",
+        "completed_at": "2026-12-11T16:00:32Z",
+        "job_duration_seconds": 427.0,
+        "tests_run": 874,
+        "tests_passed": 873,
+        "tests_skipped": 1,
+        "tests_failed": 0,
+        "test_errors": 0,
+        "test_duration_seconds": 403.178,
+        "test_summary": "OK (skipped=1)",
+        "release_guard": {
+          "intended_git_files": 188,
+          "findings": 0
+        },
+        "skip_details": [
+          {
+            "test": "test_no_overwrite_race_in_non_link_atomic_fallback (test_core_adversarial.EvidenceTests.test_no_overwrite_race_in_non_link_atomic_fallback)",
+            "reason": "models POSIX rename replacement semantics",
+            "log_line": "2026-12-11T15:54:13.3675333Z test_no_overwrite_race_in_non_link_atomic_fallback (test_core_adversarial.EvidenceTests.test_no_overwrite_race_in_non_link_atomic_fallback) ... skipped 'models POSIX rename replacement semantics'"
+          }
+        ],
+        "ssh_tests": {
+          "expected": 10,
+          "executed": 10,
+          "passed": 10,
+          "skipped": 0,
+          "tests": [
+            {
+              "test_id": "test_engine_integration.SSHCollectorIntegrationTests.test_authentication_failure_is_not_retried",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_engine_integration.SSHCollectorIntegrationTests.test_real_ssh_collection_through_sealed_evidence_and_inspector",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_engine_integration.SSHCollectorIntegrationTests.test_refused_connection_retries_only_to_configured_bound",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_auth_failure_is_explicit",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_changed_key_rejected_before_command",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_connect_disables_ambient_config_and_agent",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_real_handshake_prompt_and_capture",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_timeout_closes_real_channel_and_retains_bytes",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_unknown_key_rejected_before_command",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_xr_collection.XRLoopbackSSHTests.test_full_xr_profile_over_real_trusted_ssh_to_loopback_emulator",
+              "log_entries": 1,
+              "outcome": "ok"
+            }
+          ]
+        },
+        "checkout_head_literal_verified": true,
+        "independent_step_summaries_verified": true,
+        "step_timestamp_source": "Approved jobs REST response; summary wrapper omits timestamps",
+        "log": {
+          "path": "rea-v120/ci/final/job-150101219463.log",
+          "bytes": 296501,
+          "sha256": "1a1aa1dfe01f7b39b5e273d1d2c4670d0c360be4333c76d639ed105739096ccd"
+        },
+        "method_inventory": {
+          "path": "rea-v120/ci/final/methods-150101219463.json",
+          "bytes": 130567,
+          "sha256": "a08ea44b55bd882a91aee66c17b74a4fbe937dfb87cb7e50329c43457691fb52",
+          "unique_methods": 874,
+          "all_expected_ids_match": true
+        },
+        "full_steps": {
+          "path": "rea-v120/ci/final/steps-150101219463.json",
+          "bytes": 2219,
+          "sha256": "a0c2ddb5d366175fd3b0509183896034829961f93c2ec55b60732ef3ee23865f"
+        },
+        "independent_step_summary": {
+          "path": "rea-v120/ci/final/steps-summary-150101219463.json",
+          "bytes": 1252,
+          "sha256": "be5ef0513a4aeebb135fd57c9c556cc01749aebf4dedff36ded59f3be67370be"
+        },
+        "log_provider_response": {
+          "path": "rea-v120/ci/final/tool-responses/log-150101219463.json",
+          "bytes": 304297,
+          "sha256": "e646571ae8880a321cc7cf763379ff019335e0f7b67fb5f8e65028ce57bf7326"
+        }
+      }
+    ],
     "required_matrix": {
       "operating_systems": [
         "ubuntu-latest",
@@ -1343,16 +2040,76 @@
     "required_successful_ssh_methods_per_job": 10,
     "prior_release_ci_inherited": false,
     "previous_failure": "#/qualification_history/failed_hosted_candidate",
-    "failed_candidate_success_inherited": false
+    "failed_candidate_success_inherited": false,
+    "run_url": "https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48818670726",
+    "run_attempt": 1,
+    "run_number": 24,
+    "event": "push",
+    "workflow": "Collection engine checks",
+    "workflow_path": ".github/workflows/test.yml",
+    "created_at": "2026-12-11T15:53:22Z",
+    "updated_at": "2026-12-11T16:00:59Z",
+    "receipt": {
+      "path": "rea-v120/ci/final/ci-results.json",
+      "bytes": 45482,
+      "sha256": "498835b832c02b7fa49fdfde021d84b831ea555e88ef2f09aa149ec0571813fc"
+    },
+    "provider_run": {
+      "path": "rea-v120/ci/final/run.json",
+      "bytes": 15522,
+      "sha256": "7186553cb5e8c4f4132d822a52f3e7040b84a7091d5c9c649c402a87485092fd"
+    },
+    "provider_jobs": {
+      "path": "rea-v120/ci/final/jobs.json",
+      "bytes": 21309,
+      "sha256": "c37b965a1eee2fb67666e7dfda015efbb4f6f428fccd50b1feb82bc1b7fbfba5"
+    },
+    "provider_run_response": {
+      "path": "rea-v120/ci/final/tool-responses/run.json",
+      "bytes": 30637,
+      "sha256": "9fb8ec9e638ea13f2a9c4b277d164842fc7ad728f5a395990198640bf1b9b1f0"
+    },
+    "provider_jobs_response": {
+      "path": "rea-v120/ci/final/tool-responses/jobs.json",
+      "bytes": 34354,
+      "sha256": "cf9633cdb3a391507cacb20fcbed727becc0820e0dd3736ce76731d934c2ab6c"
+    },
+    "expected_method_inventory": {
+      "path": "rea-v120/ci/expected-test-methods.json",
+      "bytes": 221005,
+      "sha256": "d1a0d9f41184de817a7a65971b5dc8b1d7866644f916186b9a4b58d33f531b10"
+    },
+    "all_test_method_identities_verified": true,
+    "all_ssh_tests_executed": true,
+    "all_release_guards_clean": true,
+    "named_method_results_verified": 5244,
+    "successful_method_results": 5241,
+    "allowed_skipped_method_results": 3,
+    "successful_ssh_method_executions": 60,
+    "raw_provider_records_and_run_attempt_verified": true,
+    "log_hash_scope": "Exact UTF-8 encoding of connector-returned decoded logs; not original compressed HTTP archive bytes"
   },
   "publication_binding": {
-    "status": "repaired-candidate-awaiting-full-tree-and-hosted-proof",
+    "status": "tested-tree-verified",
     "repository": "https://github.com/tanveerahamed81/atlas-collection-engine",
     "branch": "main",
-    "note": "The prior complete v0.12 candidate failed the actual hosted matrix. The reviewed test-only repair was published with CI skipped; a new complete repaired candidate and fresh six-job proof are required. No future successful tested SHA or self-referential final metadata SHA is claimed.",
-    "last_complete_published_candidate": "dd98e3ae75d14aa1d2edb88737324240b9009ec0",
-    "last_complete_candidate_hosted_conclusion": "failure",
-    "test_only_repair_commit": "a9d10659a3881bbe3764bbe16c25c73c9ae38336"
+    "note": "The exact tested implementation is published at the named commit and all 188 paths/bytes were verified. The subsequent metadata revision changes only the three listed documentation files. Its exact final main SHA is bound externally by the final Git-tree/checkpoint receipt and delivery report, avoiding a self-referential commit hash in this file.",
+    "last_complete_published_candidate": "bd03c6eb36d69c58042d25a6f9ab73e3fbbec436",
+    "last_complete_candidate_hosted_conclusion": "success",
+    "test_only_repair_commit": "a9d10659a3881bbe3764bbe16c25c73c9ae38336",
+    "tested_sha": "bd03c6eb36d69c58042d25a6f9ab73e3fbbec436",
+    "tested_tree_oid": "bf2693451fc3b5d17db27c0391ad15b3977787d0",
+    "intended_git_files": 188,
+    "tested_tree_verification": {
+      "path": "rea-v120/delivery/tested-tree-repaired.json",
+      "bytes": 49100,
+      "sha256": "9cb78e95adabc629a4c9100dce10fdea094493817b80c0f6b2e997a211ccba25"
+    },
+    "post_ci_metadata_paths": [
+      "README.md",
+      "docs/VALIDATION-0.12.0.md",
+      "docs/validation-0.12.0-results.json"
+    ]
   },
   "preserved_failures": {
     "initial_route_tests": {
@@ -1393,7 +2150,7 @@
     "source_coverage": "REA-COVERAGE-v0.12.0.md"
   },
   "limits": [
-    "Current repaired local original-engine qualification passed; the previous v0.12 hosted matrix failed and repaired hosted qualification remains pending.",
+    "Local original-engine execution, package/replay checks and the exact six-job hosted matrix are qualified; hardware and full-appliance operational behavior remain outside this proof.",
     "Loopback SSH fixtures are not hardware/device-vendor certification.",
     "Finite synthetic case counts, unittest method counts and static source scenarios are different denominators.",
     "Recovered appliance JavaScript, SQL, brokers and device processes were never executed.",
