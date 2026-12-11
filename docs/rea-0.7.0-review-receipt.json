@@ -1,0 +1,275 @@
+{
+  "schema": "atlas-rea-xr-review-receipt-v1",
+  "date": "2026-12-11",
+  "release": "0.7.0",
+  "publication_class": "metadata and original findings only; no recovered source bodies or full graphs",
+  "decision": "No unresolved blocking finding within the declared bounded IOS XR profile; separate full-suite/hosted gates and hardware qualification remain separately reported.",
+  "implementation": {
+    "scheme": "atlas-package-files-sha256-v1",
+    "sha256": "ca3a93f15725b1510a31b3667696c6272581f0955f9b9c8f1484a8479662e9da",
+    "scope": "Regular files under atlas_collector, excluding __pycache__ and .pyc/.pyo; exact file bytes and relative paths. Not runtime/dependency attestation.",
+    "checked_component_hashes": {
+      "profiles.py": "adae6c3b819cd11af752a930d66f73e5067ef1c7d29a28d7760d060ee6ac4b3a",
+      "preparation.py": "5b927ddef1b088d3da2a210331a4345fe04c65fd474dc23df1d04d8d0a24d879",
+      "xr_support.py": "c10845757a4c463d7b331395f07740a813b2bbca40182be5e489413fa283c100",
+      "engine.py": "e75ed1e641c75ba4717d311650c5e843e34d364c681316a9976690d449cd00d5",
+      "cli.py": "2f0a2dd1b0cee1713dbf07cee81202738ce95b8cbe60aac6b4ecc2933cf1c76c",
+      "demo_xr.py": "a7fd672575806bfd4b1fb66f9937a167c82620bd9b4a770972f46eb398f7c2e4",
+      "xr_neighbors.py": "34637ab74124acbc816cc572a081bff10122e8cbb77df75ae59ec498ef90971f",
+      "xr_interfaces.py": "5be941da72db4ff4fcab35980756d8548800563990686c38dea5a31d8d2c19a5",
+      "inspector.py": "5cbb273c282aab4461b873035c701e892057645fe11344be1af52579477f2d9a"
+    },
+    "all_component_hashes_match_final_replay": true
+  },
+  "checks": [
+    {
+      "category": "root_pure",
+      "distinct_checks": 143,
+      "passed": 143,
+      "failed": 0,
+      "retained_result": "root-pure-pass1.json",
+      "sha256": "5c3ce11896acc2fa7c9f1338313d7bb79229a1e747dcaff17e641931dfbc6edf"
+    },
+    {
+      "category": "parsers",
+      "distinct_checks": 94,
+      "passed": 94,
+      "failed": 0,
+      "retained_result": "parser-results.json",
+      "sha256": "76b656691a4d691af4b1480ee372afa9581b1bf49dd7ee7cfe334dca7d6e176b"
+    },
+    {
+      "category": "collector_journeys",
+      "distinct_checks": 8,
+      "passed": 8,
+      "failed": 0,
+      "retained_result": "replay-verified.json",
+      "sha256": "7ad4b4089fb70b1cc37f51550a505b3242100e6a3e7e357211aa851f742074f8"
+    },
+    {
+      "category": "offline_inspector",
+      "distinct_checks": 19,
+      "passed": 19,
+      "failed": 0,
+      "retained_result": "ui-results.json",
+      "sha256": "eab8814be169e80c3e1c907a748502818e8882363779ad78ff9a2fce011d3b66"
+    }
+  ],
+  "distinct_total": 264,
+  "passed_total": 264,
+  "failed_total": 0,
+  "replay": {
+    "duration_seconds": 0.781,
+    "unchanged_identity": true,
+    "all_completed_attempt_raw_file_base64_digest_comparisons_passed": true,
+    "all_evidence_manifest_checks_passed": true,
+    "network_connections": 0,
+    "production_connections": 0,
+    "collector_processes_remaining": 0,
+    "cases": [
+      {
+        "name": "baseline",
+        "passed": true
+      },
+      {
+        "name": "conflicting-identity",
+        "passed": true
+      },
+      {
+        "name": "vrf-blocked",
+        "passed": true
+      },
+      {
+        "name": "description-injection",
+        "passed": true
+      },
+      {
+        "name": "scoped-discovery",
+        "passed": true
+      },
+      {
+        "name": "inventory-command-mismatch",
+        "passed": true
+      },
+      {
+        "name": "timestamp-surplus",
+        "passed": true
+      },
+      {
+        "name": "resume-and-mode-binding",
+        "passed": true
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "XR-REVIEW-01",
+      "severity": "blocking correctness",
+      "status": "fixed and independently retested",
+      "title": "Conflicting same-family XR version banners admitted the first supported release",
+      "before": "Three distinct contradictory version cases selected XR7 commands; retained before-fix evidence.",
+      "repair": "Enumerate and deduplicate exact family/version tuples, rejecting distinct contradictory identities.",
+      "verification": "Six order/version pure checks plus one actual collector journey stop ambiguous identity before preparation or observations.",
+      "before_receipt": {
+        "file": "identity-conflict-before.json",
+        "sha256": "6fc575e220ddc16d5a7c1d5f2768bf9ae0bce6b0730a269383344120f90134c9"
+      }
+    },
+    {
+      "id": "XR-REVIEW-02",
+      "severity": "misleading evidence display",
+      "status": "fixed and independently retested",
+      "title": "Inspector reported no conflict for a withheld contradictory counter",
+      "before": "Actual parser-to-JavaScript helper reproduction displayed No recorded conflict despite conflicting_counters and complete=false.",
+      "repair": "Interface quality exposes field/counter conflicts, duplicate records and incomplete rows.",
+      "verification": "Actual repaired display helpers pass within the 19-case offline inspector review.",
+      "before_receipt": {
+        "file": "ui-counter-conflict-before.json",
+        "sha256": "fe30e531be85492b9ba6975cf463115f7fad4b32aaa853c33e35184eb43ec294"
+      }
+    }
+  ],
+  "reviewer_harness_correction": {
+    "first_replay_passed": 7,
+    "first_replay_total": 8,
+    "description": "Scenario-mode mismatch was correctly rejected by resume_config_mismatch; reviewer initially expected an error name containing mode. The assertion was corrected, then 8/8 passed. This is not an implementation finding.",
+    "retained_result": "replay-final.json",
+    "sha256": "48fb88772dc4888039d2ef40c99dcb38d9df02d308086a4771f0a23699d3e50e"
+  },
+  "source_verification": {
+    "archive_sha256": "ed668874d5463ee158de4c19c810e14faff6ef7a4e1c8ce583ef02d20bbf1763",
+    "index_sha256": "175473dd40cadb219e683459bed3abcd9e085e6e1df5b511d70e60ec6f7b9a04",
+    "index_entries": 16913,
+    "distinct_sources": 23,
+    "source_copies": 23,
+    "fresh_selected_sources": 21,
+    "reused_helper_sources": 2,
+    "all_archive_index_local_actual_rea_identities_agree": true,
+    "retained_ledger_sha256": "f10779dd487460974104a1e1378b6764a6bcb67b6f52620ad1ffdae74dbbf42a",
+    "rea_entry_sha256": "029dbe9918c9af46f724915f255c94712b53afb8707a829fea35527a4d6a5576",
+    "fresh_critic_producers": 0,
+    "parents": [
+      {
+        "name": "profile",
+        "evidence_id": "ev_4d34feac838a40b2243b1b67c36a0521a161934ac24a9a05042d373d6131a756",
+        "bundle_sha256": "0ee932690a164c59a09d671c41e6805363caea552830fed8b45a1912217fdfc5",
+        "application_status": "complete",
+        "selected_tree_only": true,
+        "statistics": {
+          "findings": 110,
+          "invalid_utf8_files": 0,
+          "modules": 0,
+          "nested_asar_containers": 0,
+          "parse_failures": 0,
+          "parsed_javascript_files": 11,
+          "relevant_files": 11,
+          "skipped_javascript_files": 0,
+          "text_bytes_read": 21144,
+          "visited_ast_nodes": 2659
+        },
+        "semantic_status": "unknown",
+        "semantic_unknowns": 912
+      },
+      {
+        "name": "neighbors",
+        "evidence_id": "ev_0bb3255cb779f24a70bd779a471d2fb6983fe08dc5e146333d1d3116f7e89ee2",
+        "bundle_sha256": "37402ef18ee300329ceb5ce49db75902e59209078d9bfe2b1253322b71f0a03f",
+        "application_status": "complete",
+        "selected_tree_only": true,
+        "statistics": {
+          "findings": 71,
+          "invalid_utf8_files": 0,
+          "modules": 0,
+          "nested_asar_containers": 0,
+          "parse_failures": 0,
+          "parsed_javascript_files": 6,
+          "relevant_files": 6,
+          "skipped_javascript_files": 0,
+          "text_bytes_read": 14247,
+          "visited_ast_nodes": 1698
+        },
+        "semantic_status": "unknown",
+        "semantic_unknowns": 711
+      },
+      {
+        "name": "interfaces",
+        "evidence_id": "ev_c56d082126a7b878c99da81aa58e5cb62e17956de870b5c747e671e11d0b930b",
+        "bundle_sha256": "a3e0619bef29fede8aaa8c7492d10c286e525a44d56d2a5d69732a4474b85a14",
+        "application_status": "complete",
+        "selected_tree_only": true,
+        "statistics": {
+          "findings": 71,
+          "invalid_utf8_files": 0,
+          "modules": 0,
+          "nested_asar_containers": 0,
+          "parse_failures": 0,
+          "parsed_javascript_files": 4,
+          "relevant_files": 4,
+          "skipped_javascript_files": 0,
+          "text_bytes_read": 18445,
+          "visited_ast_nodes": 2324
+        },
+        "semantic_status": "unknown",
+        "semantic_unknowns": 920
+      }
+    ],
+    "carrier_source_map_bytes_verified": false
+  },
+  "execution_boundaries": {
+    "original_source_execution": false,
+    "vendor_bootstrap_execution": false,
+    "production_devices": false,
+    "browser_execution": false,
+    "public_package_or_test_edits_by_reviewer": false,
+    "full_suite_executed_by_reviewer": false,
+    "identity_mutation_tests_executed_by_reviewer": false,
+    "ast_isolation": "The actual nested engine planner adapter was exercised in a pure wrapper; those checks are not claimed as collector journeys."
+  },
+  "limitations": [
+    "No XR hardware qualification or universal release/model claim.",
+    "Application coverage is limited to the selected staged trees; semantic graphs remain unknown.",
+    "Historical carrier/source-map identities are index declarations without the original carrier/map bytes.",
+    "Reviewer source reconciliation did not rerun producers.",
+    "Full regression and hosted CI results are separately owned and recorded by the release process.",
+    "Prompt completion is heuristic; timestamps are unverified labels; neighbor observations do not prove reachability or adjacency.",
+    "No XR ARP/MAC/route/VRF/VLAN/switchport/admin-mode support in this slice."
+  ],
+  "retained_private_artifacts": [
+    {
+      "file": "identity-conflict-before.json",
+      "sha256": "6fc575e220ddc16d5a7c1d5f2768bf9ae0bce6b0730a269383344120f90134c9"
+    },
+    {
+      "file": "ui-counter-conflict-before.json",
+      "sha256": "fe30e531be85492b9ba6975cf463115f7fad4b32aaa853c33e35184eb43ec294"
+    },
+    {
+      "file": "root_pure_review.py",
+      "sha256": "9921492b036bcea9d9ea71b6c6babd9ba549c82966f4d68e0e03fae3baed4e03"
+    },
+    {
+      "file": "parser_review.py",
+      "sha256": "d3c71b5c9815ec5679263533dcdcddc8e203356ba56cd9f0620f3dfb47c2cd16"
+    },
+    {
+      "file": "replay_review.py",
+      "sha256": "94b216e0196ad634f2017343feaa0cb27654536fcb11f28a1fc612c4701b6fd3"
+    },
+    {
+      "file": "ui_review.py",
+      "sha256": "084a9f8829d43bd769cdbd59ab58b85dfb12ad3c7d266e07bdffe3f6e0dead62"
+    },
+    {
+      "file": "verify_sources.py",
+      "sha256": "9dd9f0052174b36d9c1e9ec34c6752f645273807267161ec24c739e428f3d30c"
+    },
+    {
+      "file": "independent-source-identities.json",
+      "sha256": "f10779dd487460974104a1e1378b6764a6bcb67b6f52620ad1ffdae74dbbf42a"
+    },
+    {
+      "file": "review.md",
+      "sha256": "ee816647f4be222aa071d07f920f179c9fadbfa1fcd1408087f0e1ed33c96605"
+    }
+  ]
+}

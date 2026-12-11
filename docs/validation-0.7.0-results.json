@@ -1,0 +1,235 @@
+{
+  "schema": "atlas-release-validation-v1",
+  "release": "0.7.0",
+  "date": "2026-12-11",
+  "status": "local_passed_hosted_pending",
+  "implementation_sha256": "ca3a93f15725b1510a31b3667696c6272581f0955f9b9c8f1484a8479662e9da",
+  "local": {
+    "schema": "atlas-local-validation-v1",
+    "release": "0.7.0",
+    "date": "2026-12-11",
+    "command": "python -m unittest discover -s tests -v",
+    "exit_code": 0,
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "duration_seconds": 24.773,
+    "tests_run": 608,
+    "unittest_duration_seconds": 24.478,
+    "summary": "OK",
+    "log_file": "full-suite-final.log",
+    "log_sha256": "888ebb746282c78a17c8b28baf84ef6011f24f919f7291f0699f6c664ddffa1a",
+    "log_bytes": 96415,
+    "implementation_stable": true
+  },
+  "independent_review": {
+    "checks": 264,
+    "passed": 264,
+    "failed": 0,
+    "root_contracts": 143,
+    "parser_checks": 94,
+    "replay_journeys": 8,
+    "ui_checks": 19,
+    "distinct_source_copies_verified": 23
+  },
+  "demonstrations": [
+    {
+      "platform": "iosxe",
+      "exit_code": 2,
+      "verification": {
+        "ok": true,
+        "verified_files": 67,
+        "failures": [],
+        "snapshot_id": "2c17d4c3e7284432a8279c93414c1ce2",
+        "manifest_signed": false
+      },
+      "snapshot_id": "2c17d4c3e7284432a8279c93414c1ce2",
+      "counts": {
+        "cancelled": 0,
+        "complete": 2,
+        "failed": 0,
+        "leased": 0,
+        "partial": 0,
+        "queued": 0,
+        "unsupported": 1
+      },
+      "implementation_sha256": "ca3a93f15725b1510a31b3667696c6272581f0955f9b9c8f1484a8479662e9da",
+      "example_file": "examples/demo-inspector.html",
+      "standalone_file": "Atlas-Collection-Engine-v0.7.0.html",
+      "html_bytes": 171775,
+      "html_sha256": "a3dfb7e310161ef8b3bff1df00c51ea1339d65f59859c5620d3349ea2881db29",
+      "devices": [
+        {
+          "address": "192.0.2.1",
+          "os": "iosxe",
+          "outcome": "complete",
+          "commands": [
+            "show version",
+            "terminal length 0",
+            "show ip arp",
+            "show mac-address",
+            "show mac address-table",
+            "show lldp neighbors detail",
+            "show interfaces",
+            "show cdp neighbors detail",
+            "show inventory",
+            "show interface switchport",
+            "show vlan brief",
+            "show vrf detail",
+            "show ip route",
+            "show ip route vrf BLUE",
+            "show ip route vrf GREEN"
+          ],
+          "rows": {
+            "arp": 2,
+            "cdp": 1,
+            "interfaces": 3,
+            "inventory": 3,
+            "lldp": 1,
+            "mac": 2,
+            "routes": 5,
+            "routes_vrf_0001": 2,
+            "routes_vrf_0002": 2,
+            "switchport": 2,
+            "vlans": 4,
+            "vrfs": 2
+          }
+        },
+        {
+          "address": "192.0.2.2",
+          "os": "iosxe",
+          "outcome": "complete",
+          "commands": [
+            "show version",
+            "terminal length 0",
+            "show ip arp",
+            "show mac-address",
+            "show mac address-table",
+            "show lldp neighbors detail",
+            "show interfaces",
+            "show cdp neighbors detail",
+            "show inventory",
+            "show interface switchport",
+            "show vlan brief",
+            "show vrf detail",
+            "show ip route",
+            "show ip route vrf BLUE",
+            "show ip route vrf GREEN"
+          ],
+          "rows": {
+            "arp": 0,
+            "cdp": 1,
+            "interfaces": 3,
+            "inventory": 3,
+            "lldp": 1,
+            "mac": 2,
+            "routes": 5,
+            "routes_vrf_0001": 2,
+            "routes_vrf_0002": 2,
+            "switchport": 2,
+            "vlans": 4,
+            "vrfs": 2
+          }
+        },
+        {
+          "address": "192.0.2.3",
+          "os": null,
+          "outcome": "unsupported",
+          "commands": [
+            "show version"
+          ],
+          "rows": {}
+        }
+      ]
+    },
+    {
+      "platform": "iosxr",
+      "exit_code": 2,
+      "verification": {
+        "ok": true,
+        "verified_files": 31,
+        "failures": [],
+        "snapshot_id": "97a97cbb90ab44188eee11fca21f9652",
+        "manifest_signed": false
+      },
+      "snapshot_id": "97a97cbb90ab44188eee11fca21f9652",
+      "counts": {
+        "cancelled": 0,
+        "complete": 2,
+        "failed": 0,
+        "leased": 0,
+        "partial": 0,
+        "queued": 0,
+        "unsupported": 1
+      },
+      "implementation_sha256": "ca3a93f15725b1510a31b3667696c6272581f0955f9b9c8f1484a8479662e9da",
+      "example_file": "examples/demo-xr-inspector.html",
+      "standalone_file": "Atlas-Collection-Engine-XR-v0.7.0.html",
+      "html_bytes": 104983,
+      "html_sha256": "48235ab54e4c5c606d7be0f74e14e0033c9ef745462e77348bab8a029b55fac7",
+      "devices": [
+        {
+          "address": "192.0.2.1",
+          "os": "iosxr",
+          "outcome": "complete",
+          "commands": [
+            "show version",
+            "terminal length 0",
+            "show lldp neighbors detail",
+            "show cdp neighbors detail",
+            "show interface",
+            "show inventory all"
+          ],
+          "rows": {
+            "cdp": 1,
+            "interfaces": 3,
+            "inventory": 3,
+            "lldp": 1
+          }
+        },
+        {
+          "address": "192.0.2.2",
+          "os": "iosxr",
+          "outcome": "complete",
+          "commands": [
+            "show version",
+            "terminal length 0",
+            "show lldp neighbors detail",
+            "show cdp neighbors detail",
+            "show interface",
+            "show inventory all"
+          ],
+          "rows": {
+            "cdp": 1,
+            "interfaces": 3,
+            "inventory": 3,
+            "lldp": 1
+          }
+        },
+        {
+          "address": "192.0.2.3",
+          "os": null,
+          "outcome": "unsupported",
+          "commands": [
+            "show version"
+          ],
+          "rows": {}
+        }
+      ]
+    }
+  ],
+  "hosted": {
+    "status": "pending",
+    "expected_jobs": 6,
+    "platforms": [
+      "ubuntu-latest",
+      "windows-latest"
+    ],
+    "python": [
+      "3.11",
+      "3.12",
+      "3.13"
+    ]
+  },
+  "hardware_qualified": false,
+  "new_full_browser_visual_audit": false
+}

@@ -1,0 +1,571 @@
+{
+  "schema_version": 1,
+  "purpose": "Public metadata-only receipt for original Atlas bounded IOS XR LLDP/CDP parsers",
+  "private_vendor_bodies_included": false,
+  "source_archive": {
+    "name": "IP_Fabric_Appliance_Recovery_v20.zip",
+    "sha256": "ed668874d5463ee158de4c19c810e14faff6ef7a4e1c8ce583ef02d20bbf1763",
+    "bytes": 35406091,
+    "original_source_prefix": "baseline_v9/original-sources/"
+  },
+  "source_index": {
+    "archive_path": "baseline_v9/v9/recovered/source-index.json",
+    "sha256": "175473dd40cadb219e683459bed3abcd9e085e6e1df5b511d70e60ec6f7b9a04",
+    "entries": 16913,
+    "verification": "Archived and retained index hashes agree; six extracted originals match unique index source_path/source_sha256/source_bytes records."
+  },
+  "source_identities": [
+    {
+      "id": "SRC-XRN01",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/lldp/lldpNeiDetail/parse/iosxr.js",
+      "sha256": "885ea83318cce4fe7bd374fa0f37b2e3835daaf47c44658fc22fec9b7ca8658c",
+      "bytes": 4027,
+      "source_index": 9910,
+      "map_occurrence": 1851,
+      "index_declared_map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "index_declared_carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "verified": true
+    },
+    {
+      "id": "SRC-XRN02",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/cdp/parse/iosxr.js",
+      "sha256": "6518e45bbdf45cdde487f11c67097587503a9bebdea2f720e3b86803973bc8ee",
+      "bytes": 5450,
+      "source_index": 9902,
+      "map_occurrence": 1851,
+      "index_declared_map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "index_declared_carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "verified": true
+    },
+    {
+      "id": "SRC-XRN03",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/lldp/lldpNeiDetail/parse/helpers.js",
+      "sha256": "8cb587d1096cb2b6624857ac362b1fcb54282a61000917b942716ff6b63c72b4",
+      "bytes": 1299,
+      "source_index": 9907,
+      "map_occurrence": 1851,
+      "index_declared_map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "index_declared_carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "verified": true
+    },
+    {
+      "id": "SRC-XRN04",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/lldp/lldpNeiDetail/parse/validate.js",
+      "sha256": "ccc12bf1f9cfb48dcbe81c2cd62dac25a841d663638f5a5b0281ccb26fe6e6ba",
+      "bytes": 1494,
+      "source_index": 9908,
+      "map_occurrence": 1851,
+      "index_declared_map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "index_declared_carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "verified": true
+    },
+    {
+      "id": "SRC-XRN05",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/cdp/parse/helpers.js",
+      "sha256": "53c76d400b7f7d17f7df6399dc5ba8e80f28ab2272566024e59b183d306092c9",
+      "bytes": 687,
+      "source_index": 9899,
+      "map_occurrence": 1851,
+      "index_declared_map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "index_declared_carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "verified": true
+    },
+    {
+      "id": "SRC-XRN06",
+      "logical_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/cdp/parse/validate.js",
+      "sha256": "28979f38ae9abcd416fabbc08f1bf00093a9b8ca1c447ac1758f8fc33b0be89b",
+      "bytes": 1290,
+      "source_index": 9900,
+      "map_occurrence": 1851,
+      "index_declared_map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "index_declared_carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "verified": true
+    }
+  ],
+  "producer": {
+    "tool": "REA",
+    "version": "6.10.1",
+    "cli_entry_sha256": "029dbe9918c9af46f724915f255c94712b53afb8707a829fea35527a4d6a5576",
+    "operation": "analyze_javascript_application",
+    "selected_files": 6,
+    "detail": "summary",
+    "evidence_id": "ev_0bb3255cb779f24a70bd779a471d2fb6983fe08dc5e146333d1d3116f7e89ee2",
+    "summary_evidence_id": "ev_1e284f3b3840c44abcc3b0e14c55455dc0b0b6510e2dc3fb1c4c5622234a44e2",
+    "selected_directory_sha256": "39a09c4690d61c22acbbeb2edcddf7e6aefc188a555ce288b8b7fb3d62c3f117",
+    "evidence_bundle_sha256": "37402ef18ee300329ceb5ce49db75902e59209078d9bfe2b1253322b71f0a03f",
+    "vendor_code_executed": false,
+    "devices_contacted": false
+  },
+  "statistics": {
+    "relevant_files": 6,
+    "nested_asar_containers": 0,
+    "text_bytes_read": 14247,
+    "invalid_utf8_files": 0,
+    "parsed_javascript_files": 6,
+    "skipped_javascript_files": 0,
+    "visited_ast_nodes": 1698,
+    "findings": 71,
+    "modules": 0,
+    "parse_failures": 0
+  },
+  "coverage": {
+    "static_sources": {
+      "sources": 6,
+      "unmeasured_sources": 0,
+      "syntax": {
+        "complete": 6,
+        "recovered": 0,
+        "failed": 0,
+        "not-examined": 0
+      },
+      "semantics": {
+        "unknown_sources": 0,
+        "unexamined_sources": 0
+      },
+      "examination": {
+        "complete": 6,
+        "limited": 0,
+        "not-examined": 0
+      },
+      "electron_applicability": {
+        "observed": 0,
+        "unknown": 6
+      }
+    },
+    "application": {
+      "status": "complete",
+      "truncated": false,
+      "omitted_count": 0,
+      "limits": []
+    },
+    "semantic": {
+      "status": "unknown",
+      "truncated": false,
+      "omitted_nodes": 0,
+      "omitted_relations": 0,
+      "limits": [],
+      "families": [
+        {
+          "family": "boundary",
+          "status": "partial",
+          "retained_relations": 0,
+          "omitted_relations": 0,
+          "unknown_count": 0
+        },
+        {
+          "family": "call-flow",
+          "status": "partial",
+          "retained_relations": 4,
+          "omitted_relations": 0,
+          "unknown_count": 178
+        },
+        {
+          "family": "child-process",
+          "status": "partial",
+          "retained_relations": 0,
+          "omitted_relations": 0,
+          "unknown_count": 0
+        },
+        {
+          "family": "closure",
+          "status": "partial",
+          "retained_relations": 156,
+          "omitted_relations": 0,
+          "unknown_count": 0
+        },
+        {
+          "family": "configuration",
+          "status": "partial",
+          "retained_relations": 0,
+          "omitted_relations": 0,
+          "unknown_count": 0
+        },
+        {
+          "family": "data-flow",
+          "status": "partial",
+          "retained_relations": 963,
+          "omitted_relations": 0,
+          "unknown_count": 378
+        },
+        {
+          "family": "event",
+          "status": "partial",
+          "retained_relations": 0,
+          "omitted_relations": 0,
+          "unknown_count": 0
+        },
+        {
+          "family": "object-flow",
+          "status": "partial",
+          "retained_relations": 102,
+          "omitted_relations": 0,
+          "unknown_count": 155
+        },
+        {
+          "family": "promise-ownership",
+          "status": "partial",
+          "retained_relations": 0,
+          "omitted_relations": 0,
+          "unknown_count": 0
+        },
+        {
+          "family": "request",
+          "status": "partial",
+          "retained_relations": 0,
+          "omitted_relations": 0,
+          "unknown_count": 0
+        },
+        {
+          "family": "resource-lifecycle",
+          "status": "partial",
+          "retained_relations": 0,
+          "omitted_relations": 0,
+          "unknown_count": 0
+        },
+        {
+          "family": "timer",
+          "status": "partial",
+          "retained_relations": 0,
+          "omitted_relations": 0,
+          "unknown_count": 0
+        }
+      ]
+    },
+    "application_unknowns": 0,
+    "semantic_unknowns": 711
+  },
+  "coverage_scope": "Completeness refers only to the six exact selected inert JavaScript files. Static imports outside that selection and runtime behavior are not qualified.",
+  "retained_views": [
+    {
+      "source_id": "SRC-XRN01",
+      "reference_view": {
+        "evidence_id": "ev_8b8b28eda01c971c8b1111fc0279b57045af8e3b36f1b2d64571aa9f9995421c",
+        "coverage": {
+          "status": "page",
+          "examined": 17,
+          "total": 17,
+          "next_offset": null,
+          "exhausted": true
+        }
+      },
+      "module_item_view": {
+        "evidence_id": "ev_457956c4182168031710fed6c533c737aa5f562440f5eb702b1c8a93bbd2e5de",
+        "node_id": "jag_node_4fe0ebfb915b16742d462f7e6998f8a01f641e03c3c38bd31b30e3535109cfff",
+        "coverage": {
+          "status": "complete-within-view",
+          "examined": 1,
+          "total": 1,
+          "next_offset": null,
+          "exhausted": true
+        },
+        "source_ranges": [
+          {
+            "end": {
+              "column": 0,
+              "line": 122
+            },
+            "kind": "source-range",
+            "source": "packages/discovery-shared/src/worker/configuration/commands/cisco/lldp/lldpNeiDetail/parse/iosxr.js",
+            "start": {
+              "column": 0,
+              "line": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "source_id": "SRC-XRN02",
+      "reference_view": {
+        "evidence_id": "ev_0ab4358510de91274ad8913ced7d30f1867fcac7be786dced2fa57af1f289df1",
+        "coverage": {
+          "status": "page",
+          "examined": 15,
+          "total": 15,
+          "next_offset": null,
+          "exhausted": true
+        }
+      },
+      "module_item_view": {
+        "evidence_id": "ev_c58f8c71772ccefc7c34e5bee343b2bd583c7046bb18cd68a2459d07a677c43a",
+        "node_id": "jag_node_fd39d4a3912f249e55ceb11f2475a7ea0f3561e2884cda1e9cf25e35d048217e",
+        "coverage": {
+          "status": "complete-within-view",
+          "examined": 1,
+          "total": 1,
+          "next_offset": null,
+          "exhausted": true
+        },
+        "source_ranges": [
+          {
+            "end": {
+              "column": 0,
+              "line": 166
+            },
+            "kind": "source-range",
+            "source": "packages/discovery-shared/src/worker/configuration/commands/cisco/cdp/parse/iosxr.js",
+            "start": {
+              "column": 0,
+              "line": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "source_id": "SRC-XRN03",
+      "reference_view": {
+        "evidence_id": "ev_efca7dd02a85b67f4845c5dea6f77ccc467d2ffb03f1e423c724e1589ed3a3d6",
+        "coverage": {
+          "status": "page",
+          "examined": 5,
+          "total": 5,
+          "next_offset": null,
+          "exhausted": true
+        }
+      },
+      "module_item_view": {
+        "evidence_id": "ev_69bcc68df34db5e4f3b0d4feb45d20b105417a286b362fc44de2164654b0136c",
+        "node_id": "jag_node_f31776d5b9d5917069576fdf684e8a5295ac3ff7ba9d24a7b42acfcee5fd15a6",
+        "coverage": {
+          "status": "complete-within-view",
+          "examined": 1,
+          "total": 1,
+          "next_offset": null,
+          "exhausted": true
+        },
+        "source_ranges": [
+          {
+            "end": {
+              "column": 0,
+              "line": 41
+            },
+            "kind": "source-range",
+            "source": "packages/discovery-shared/src/worker/configuration/commands/cisco/lldp/lldpNeiDetail/parse/helpers.js",
+            "start": {
+              "column": 0,
+              "line": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "source_id": "SRC-XRN04",
+      "reference_view": {
+        "evidence_id": "ev_1f000df8ab8042a8363a8c57b86a3769d02cf806350633301672158f7fbed397",
+        "coverage": {
+          "status": "page",
+          "examined": 9,
+          "total": 9,
+          "next_offset": null,
+          "exhausted": true
+        }
+      },
+      "module_item_view": {
+        "evidence_id": "ev_1a498ae4490c07e403120473212589cb5a842687a7e7456677adf67ea439eb5f",
+        "node_id": "jag_node_72f683329b74b914837ef62f7ee0c5a71f774ae05925557676577cb8207e9aac",
+        "coverage": {
+          "status": "complete-within-view",
+          "examined": 1,
+          "total": 1,
+          "next_offset": null,
+          "exhausted": true
+        },
+        "source_ranges": [
+          {
+            "end": {
+              "column": 0,
+              "line": 37
+            },
+            "kind": "source-range",
+            "source": "packages/discovery-shared/src/worker/configuration/commands/cisco/lldp/lldpNeiDetail/parse/validate.js",
+            "start": {
+              "column": 0,
+              "line": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "source_id": "SRC-XRN05",
+      "reference_view": {
+        "evidence_id": "ev_e7ea156b3eb9b8f9905d411675393e3453ffcfb1066f32bf68bf4078bbf3dcdf",
+        "coverage": {
+          "status": "page",
+          "examined": 1,
+          "total": 1,
+          "next_offset": null,
+          "exhausted": true
+        }
+      },
+      "module_item_view": {
+        "evidence_id": "ev_40d7c4a97069e6061f6c092492230e9929eca483bfa84e75457620b107cc861d",
+        "node_id": "jag_node_32cd6c09b14240c57f041487f5afe01d03b7789640b279d965dcc2426497d238",
+        "coverage": {
+          "status": "complete-within-view",
+          "examined": 1,
+          "total": 1,
+          "next_offset": null,
+          "exhausted": true
+        },
+        "source_ranges": [
+          {
+            "end": {
+              "column": 0,
+              "line": 22
+            },
+            "kind": "source-range",
+            "source": "packages/discovery-shared/src/worker/configuration/commands/cisco/cdp/parse/helpers.js",
+            "start": {
+              "column": 0,
+              "line": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "source_id": "SRC-XRN06",
+      "reference_view": {
+        "evidence_id": "ev_b5d4f4166779744d3910a919d96f5eaf2890122da79d802221c93487f6e38128",
+        "coverage": {
+          "status": "page",
+          "examined": 9,
+          "total": 9,
+          "next_offset": null,
+          "exhausted": true
+        }
+      },
+      "module_item_view": {
+        "evidence_id": "ev_84956cf09332564b42ff7210dea378669ce3991b0f05e8f3fc8552dece0a3127",
+        "node_id": "jag_node_93e95b01b15dad866851fef7687d4307093e3385cc31e26cdedef1013e09d068",
+        "coverage": {
+          "status": "complete-within-view",
+          "examined": 1,
+          "total": 1,
+          "next_offset": null,
+          "exhausted": true
+        },
+        "source_ranges": [
+          {
+            "end": {
+              "column": 0,
+              "line": 29
+            },
+            "kind": "source-range",
+            "source": "packages/discovery-shared/src/worker/configuration/commands/cisco/cdp/parse/validate.js",
+            "start": {
+              "column": 0,
+              "line": 1
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "primary_cli_format_references": [
+    {
+      "id": "CISCO-XR-LLDP-721",
+      "url": "https://www.cisco.com/c/en/us/td/docs/optical/ncs1000/ncs1002-configuration-guide-721/m-configure-controllers_new.html",
+      "document_release": "IOS XR 7.2.1",
+      "format_support": [
+        "Neighbor-detail command uses Local Interface, Chassis id, Port id and Management Addresses with IPv4 address lines.",
+        "System Description is followed by a blank before timers and capability metadata.",
+        "Example includes a leading millisecond timestamp with IST and a final entry count."
+      ],
+      "exclusion": "Adjacent LLDP-snoop example has Local Controller and singular Management Address; those belong to another command and are unsupported."
+    },
+    {
+      "id": "CISCO-XR-LLDP-8000",
+      "url": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/m-ethernet-interface-commands.html",
+      "document_release": "Command history identifies introduction in 7.0.11",
+      "format_support": [
+        "LLDP neighbor-detail examples include UTC timestamp, dashed record boundaries, management sections and a count footer."
+      ],
+      "qualification": "Documented example grammar alone is not a claim of appliance or hardware qualification."
+    },
+    {
+      "id": "CISCO-XR-CDP-711",
+      "url": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/sysman/711x/configuration/guide/b-system-management-cg-ncs5500-711x/configuring-cdp.html",
+      "document_release": "IOS XR 7.11.x",
+      "format_support": [
+        "Neighbor-detail command uses Device ID, SysName, Entry address(es), IPv4 address, separate Interface and Port ID fields.",
+        "Interface type and numeric path may be separated by an ASCII space.",
+        "Version text has a blank termination, followed by advertisement version and Duplex metadata."
+      ],
+      "exclusion": "No XR CDP Management address(es) heading or successful-empty footer was established from the selected source and primary example."
+    }
+  ],
+  "source_observations": [
+    {
+      "source_ids": [
+        "SRC-XRN01",
+        "SRC-XRN03",
+        "SRC-XRN04"
+      ],
+      "finding": "XR LLDP uses local-interface record starts, chassis and remote port identity, optional name, observed capabilities, and a contiguous nonblank description helper. Its validator requires a capabilities array and permits that array to be empty. The recovered address scan is broader than a management section."
+    },
+    {
+      "source_ids": [
+        "SRC-XRN02",
+        "SRC-XRN05",
+        "SRC-XRN06"
+      ],
+      "finding": "XR CDP starts records at Device ID and requires separate local/outgoing interfaces. Its description helper stops at blank or advertisement/Duplex metadata. The recovered address scan is broader than an entry section."
+    }
+  ],
+  "original_atlas_policy": [
+    "Address candidates require a complete record and an explicit supported section: LLDP management, CDP entry. Broad any-line recovered address matching is intentionally not reproduced.",
+    "LLDP description is header-only then contiguous text until blank. CDP Version may start inline and ends at blank or supported advertisement-version/Duplex metadata. Embedded record/section/address text cannot seed candidates.",
+    "Atlas requires the core identity/port fields for an observation and initializes an empty capabilities list when no supported capability field is observed; this is an original admission policy, not a claim that the recovered parser accepts every such minimal transcript.",
+    "Local and outgoing interfaces retain XR spelling. Only the documented explicit CDP type/space/path pair is joined. LLDP remote port and chassis are opaque observations, never address sources.",
+    "Each row retains exact raw lines, inclusive one-based source span, field provenance, and each accepted address observation with section role/header provenance. Canonical mapped-IPv6 addresses preserve original observed-family metadata.",
+    "Incomplete or repeated required fields and repeated address sections omit a record. Unsupported record text detaches following fields; an already complete core row remains partial. Malformed new-record labels cannot lend old fields to following addresses.",
+    "Invalid, overlong or non-ASCII raw lines drop the current record before whitespace stripping. A description quarantine survives such a barrier until its proper terminator. Previous completed records remain observations.",
+    "No successful-empty grammar is claimed. Empty, zero-count-only, disabled, header-only and wholly unsupported output remain unrecognized with diagnostics.",
+    "One leading supported device timestamp is retained without clock verification. An LLDP count is an observed count with mismatch diagnostics, and subsequent records cannot reopen after a footer.",
+    "All limits below are independent Atlas policy. Exceeding an address collection budget withholds that record entire address set; previously completed rows are not retroactively relabelled."
+  ],
+  "bounds": {
+    "text_characters": 2000000,
+    "lines": 50000,
+    "line_characters": 4096,
+    "record_attempts": 4096,
+    "record_lines": 256,
+    "record_characters": 65536,
+    "description_lines": 64,
+    "description_characters": 8192,
+    "address_observations_per_record": 64,
+    "address_observations_per_command": 16384,
+    "retained_diagnostics": 100,
+    "diagnostic_characters": 512
+  },
+  "authored_implementation": {
+    "atlas_collector/xr_neighbors.py": {
+      "sha256": "34637ab74124acbc816cc572a081bff10122e8cbb77df75ae59ec498ef90971f",
+      "bytes": 20902
+    },
+    "tests/test_xr_neighbors.py": {
+      "sha256": "1fa94fc25940a2d8f66bb237a715f5d8890eb9bddad170242b2017bf4cc4f38a",
+      "bytes": 25488
+    }
+  },
+  "validation": {
+    "kind": "Original synthetic unittest transcripts; no hardware captures",
+    "command": "python -m unittest discover -s tests -p test_xr_neighbors.py -v",
+    "exit_code": 0,
+    "test_methods": 31,
+    "all_passed": true,
+    "owned_file_hashes_stable": true,
+    "retained_result_sha256": "96782c0ef68a37e4756bd464cf37305dd2559505c4cccc52ebd69752e15572f3",
+    "independent_review": "In progress separately; not claimed by this receipt."
+  },
+  "remaining_unknowns": [
+    "711 parent semantic graph unknowns remain: call-flow 178, data-flow 378, object-flow 155.",
+    "The recovered sources and public examples do not prove runtime equivalence or coverage of every IOS XR 7.x platform/release/optional package.",
+    "No lab device, vendor parser execution, or production capture has qualified the implementation.",
+    "XR CDP management-address sections, alternate empty-output forms, non-ASCII transcripts, ungrounded extensions and other command variants remain unsupported."
+  ]
+}

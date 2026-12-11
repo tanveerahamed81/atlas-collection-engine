@@ -1,0 +1,542 @@
+{
+  "schema": "atlas-rea-xr-profile-receipt-v1",
+  "date": "2026-12-11",
+  "release": "0.7.0",
+  "scope": "Selected Cisco IOS XR identity, paging, command dispatch and shared inventory framing",
+  "tool": {
+    "name": "rea-agents",
+    "version": "6.10.1",
+    "entry_sha256": "029dbe9918c9af46f724915f255c94712b53afb8707a829fea35527a4d6a5576",
+    "vendor_code_execution": false
+  },
+  "archive": {
+    "name": "IP_Fabric_Appliance_Recovery_v20.zip",
+    "sha256": "ed668874d5463ee158de4c19c810e14faff6ef7a4e1c8ce583ef02d20bbf1763",
+    "source_index_sha256": "175473dd40cadb219e683459bed3abcd9e085e6e1df5b511d70e60ec6f7b9a04"
+  },
+  "sources": [
+    {
+      "id": "SRC-XRPROF01",
+      "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showVersion/index.ts",
+      "bytes": 2277,
+      "sha256": "596a69e7de4e9b4946b175e4bd39c33c433c019d6bd895d3dcfca8e69f51cf80",
+      "source_index": 3053
+    },
+    {
+      "id": "SRC-XRPROF02",
+      "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showVersion/iosxr/parse.ts",
+      "bytes": 2373,
+      "sha256": "4f73fc8300aafbb83bca609a3f8849dd3bf65389cdfed999522d80e108264cb7",
+      "source_index": 3050
+    },
+    {
+      "id": "SRC-XRPROF03",
+      "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showVersion/iosxr/validate.ts",
+      "bytes": 394,
+      "sha256": "84a21b5e307fef5c5c8d53dfc32c3479742ad82ef7b3e547dbe9e9febb61c418",
+      "source_index": 3048
+    },
+    {
+      "id": "SRC-XRPROF04",
+      "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showInventory/index.js",
+      "bytes": 2448,
+      "sha256": "af6949f089334962836fb09ab75dac5f1ff0e66a2f6de1d27235fd239cf2b170",
+      "source_index": 3025
+    },
+    {
+      "id": "SRC-XRPROF05",
+      "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showInventory/parsing/index.js",
+      "bytes": 4995,
+      "sha256": "780f2ac6411b96ca67143ee02223610515b8d1d79d5f8e97b12e68ba695211ee",
+      "source_index": 3023
+    },
+    {
+      "id": "SRC-XRPROF06",
+      "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showInventory/validateParsing.js",
+      "bytes": 661,
+      "sha256": "c20dc03e1f8e817ce8ad1812bcdcb6d3324b21acc701bd69f9886318adfda048",
+      "source_index": 3024
+    },
+    {
+      "id": "SRC-XRPROF07",
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/disableTerminalPaging/cisco/getCommand.js",
+      "bytes": 866,
+      "sha256": "17e81f63525809a9b62a5d32e80cdb93aaa01c338016b33cf1a727c0dad1042c",
+      "source_index": 11476
+    },
+    {
+      "id": "SRC-XRPROF08",
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/disableTerminalPaging/cisco/parseText.js",
+      "bytes": 520,
+      "sha256": "02ebf745ca6d86b59e6dbefef07c0699ebf9acc747a5ac774d3655b10f00320e",
+      "source_index": 11477
+    },
+    {
+      "id": "SRC-XRPROF09",
+      "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/cdp/index.js",
+      "bytes": 2899,
+      "sha256": "069f5f4d92aa20cbae2e64af28d2291fad23a98b3f56563dc29577ac65c4e7db",
+      "source_index": 9906
+    },
+    {
+      "id": "SRC-XRPROF10",
+      "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/lldp/lldpNeiDetail/index.js",
+      "bytes": 2056,
+      "sha256": "54a6b53937b58d9b627c088c2392ba6fdd8a48c1d659431d209f614caa4eb3c2",
+      "source_index": 9912
+    },
+    {
+      "id": "SRC-XRPROF11",
+      "path": "packages/discovery-shared/src/worker/configuration/commands/_osVersions/showVersion/cisco/iosxr/parse.js",
+      "bytes": 1655,
+      "sha256": "f6c5c07f188d792ba581d3860d3f08479894864596711be20072cb675245814a",
+      "source_index": 3065
+    }
+  ],
+  "source_identity_verified": "Selected archive member, recovered index and extracted local bytes agree. Original carrier/source-map bytes were absent and their index-declared provenance was not independently rederived.",
+  "fresh_producer": {
+    "operation": "analyze-javascript-application",
+    "selected_count": 11,
+    "parent_evidence_id": "ev_4d34feac838a40b2243b1b67c36a0521a161934ac24a9a05042d373d6131a756",
+    "summary_evidence_id": "ev_619e39c4253696aa3fb500ea9185f1ef035e2a1be261ed253149dea4042f21c0",
+    "artifact_sha256": "3568c6d25273c301c188fc4c4a0681c480abde82a3028e59b52d50c7d911910a",
+    "bundle_sha256": "0ee932690a164c59a09d671c41e6805363caea552830fed8b45a1912217fdfc5",
+    "summary_sha256": "65f428384a8f72ea1c427cb5841b3ece7dedf3a411aa7a21fb3be21aa9cb6399",
+    "statistics": {
+      "relevant_files": 11,
+      "nested_asar_containers": 0,
+      "text_bytes_read": 21144,
+      "invalid_utf8_files": 0,
+      "parsed_javascript_files": 11,
+      "skipped_javascript_files": 0,
+      "visited_ast_nodes": 2659,
+      "findings": 110,
+      "modules": 0,
+      "parse_failures": 0
+    },
+    "coverage": {
+      "static_sources": {
+        "sources": 11,
+        "unmeasured_sources": 0,
+        "syntax": {
+          "complete": 11,
+          "recovered": 0,
+          "failed": 0,
+          "not-examined": 0
+        },
+        "semantics": {
+          "unknown_sources": 0,
+          "unexamined_sources": 0
+        },
+        "examination": {
+          "complete": 11,
+          "limited": 0,
+          "not-examined": 0
+        },
+        "electron_applicability": {
+          "observed": 0,
+          "unknown": 11
+        }
+      },
+      "application": {
+        "status": "complete",
+        "truncated": false,
+        "omitted_count": 0,
+        "limits": []
+      },
+      "semantic": {
+        "status": "unknown",
+        "truncated": false,
+        "omitted_nodes": 0,
+        "omitted_relations": 0,
+        "limits": [],
+        "families": [
+          {
+            "family": "boundary",
+            "status": "partial",
+            "retained_relations": 1,
+            "omitted_relations": 0,
+            "unknown_count": 1
+          },
+          {
+            "family": "call-flow",
+            "status": "partial",
+            "retained_relations": 76,
+            "omitted_relations": 0,
+            "unknown_count": 168
+          },
+          {
+            "family": "child-process",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "closure",
+            "status": "partial",
+            "retained_relations": 212,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "configuration",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "data-flow",
+            "status": "partial",
+            "retained_relations": 1321,
+            "omitted_relations": 0,
+            "unknown_count": 561
+          },
+          {
+            "family": "event",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "object-flow",
+            "status": "partial",
+            "retained_relations": 147,
+            "omitted_relations": 0,
+            "unknown_count": 179
+          },
+          {
+            "family": "promise-ownership",
+            "status": "partial",
+            "retained_relations": 15,
+            "omitted_relations": 0,
+            "unknown_count": 3
+          },
+          {
+            "family": "request",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "resource-lifecycle",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "timer",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          }
+        ]
+      },
+      "application_unknowns": 0,
+      "semantic_unknowns": 912
+    }
+  },
+  "retained_views": [
+    {
+      "file": "item-1.view.json",
+      "sha256": "bc12a1935bc6e565efbc33814f3251c0fedf0b49ce44d95ad4d52a2ff6498f91",
+      "evidence_id": "ev_2476d0245019ac0895dd812009a4fb1b8ded13e24c9b874a24ec782fb89ce2e5",
+      "parent_evidence_id": "ev_4d34feac838a40b2243b1b67c36a0521a161934ac24a9a05042d373d6131a756",
+      "view": {
+        "kind": "item",
+        "collection": "modules",
+        "selector": {
+          "node_id": "jag_node_5c0399fc2e06612d44b1823108d4b185fbffc49a265b9cee6205b596f7e12167"
+        }
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "item": {
+        "node_id": "jag_node_5c0399fc2e06612d44b1823108d4b185fbffc49a265b9cee6205b596f7e12167",
+        "kind": "javascript-asset",
+        "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showInventory/index.js",
+        "identity": {
+          "sha256": "af6949f089334962836fb09ab75dac5f1ff0e66a2f6de1d27235fd239cf2b170",
+          "stability": "global-exact",
+          "strategy": "content-digest"
+        }
+      }
+    },
+    {
+      "file": "item-2.view.json",
+      "sha256": "3b717d8f9c3c90efd8ae8d6030d8efcca7ee210b3a2179ece031c95e1662ffa6",
+      "evidence_id": "ev_cb8bc9825788e95c239ca72f245946db176df1d4258bb1edb2fc02d3870f0d47",
+      "parent_evidence_id": "ev_4d34feac838a40b2243b1b67c36a0521a161934ac24a9a05042d373d6131a756",
+      "view": {
+        "kind": "item",
+        "collection": "modules",
+        "selector": {
+          "node_id": "jag_node_6189e4a15829562ef27e2a2b272e3dc983aaf5d9e855495ae606f76b325b92bd"
+        }
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "item": {
+        "node_id": "jag_node_6189e4a15829562ef27e2a2b272e3dc983aaf5d9e855495ae606f76b325b92bd",
+        "kind": "javascript-asset",
+        "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/disableTerminalPaging/cisco/parseText.js",
+        "identity": {
+          "sha256": "02ebf745ca6d86b59e6dbefef07c0699ebf9acc747a5ac774d3655b10f00320e",
+          "stability": "global-exact",
+          "strategy": "content-digest"
+        }
+      }
+    },
+    {
+      "file": "item-3.view.json",
+      "sha256": "5af7c2a5aaf4a4ca16ffc616dca99d8ee70b32b1befc9971fc40d37e6800ba34",
+      "evidence_id": "ev_64869a2aa4315e93fe2d1e5e7badc87c1e8a43176a06f77d2a03887a780f5086",
+      "parent_evidence_id": "ev_4d34feac838a40b2243b1b67c36a0521a161934ac24a9a05042d373d6131a756",
+      "view": {
+        "kind": "item",
+        "collection": "modules",
+        "selector": {
+          "node_id": "jag_node_a04f59cf8860e0daacf6edaf22d438a1b76858c5e0a7c43d1d367c95737d0a7d"
+        }
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "item": {
+        "node_id": "jag_node_a04f59cf8860e0daacf6edaf22d438a1b76858c5e0a7c43d1d367c95737d0a7d",
+        "kind": "javascript-asset",
+        "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/disableTerminalPaging/cisco/getCommand.js",
+        "identity": {
+          "sha256": "17e81f63525809a9b62a5d32e80cdb93aaa01c338016b33cf1a727c0dad1042c",
+          "stability": "global-exact",
+          "strategy": "content-digest"
+        }
+      }
+    },
+    {
+      "file": "item-4.view.json",
+      "sha256": "b56e73e97b6c21ba0e7d535618b67e14887c8402d3956872e545ec4ada558249",
+      "evidence_id": "ev_90ebfe6c433753534d61617c9e72f9f4de9693f89f866bd80337be74cbd60406",
+      "parent_evidence_id": "ev_4d34feac838a40b2243b1b67c36a0521a161934ac24a9a05042d373d6131a756",
+      "view": {
+        "kind": "item",
+        "collection": "modules",
+        "selector": {
+          "node_id": "jag_node_1b0ac95dc84a3b0cdd87e56f45266e1558f1281081d713bd27dd1c60d3e37037"
+        }
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "item": {
+        "node_id": "jag_node_1b0ac95dc84a3b0cdd87e56f45266e1558f1281081d713bd27dd1c60d3e37037",
+        "kind": "javascript-asset",
+        "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/lldp/lldpNeiDetail/index.js",
+        "identity": {
+          "sha256": "54a6b53937b58d9b627c088c2392ba6fdd8a48c1d659431d209f614caa4eb3c2",
+          "stability": "global-exact",
+          "strategy": "content-digest"
+        }
+      }
+    },
+    {
+      "file": "item-5.view.json",
+      "sha256": "a3c42768c0d2045826abce12cd91178a3bc5e87cff7171d2b67b0433b463535f",
+      "evidence_id": "ev_6eeb3f7679dd6e43ea08f9685c9153b3a3e171edfc6ef64d963e8c03dc2b6bfe",
+      "parent_evidence_id": "ev_4d34feac838a40b2243b1b67c36a0521a161934ac24a9a05042d373d6131a756",
+      "view": {
+        "kind": "item",
+        "collection": "modules",
+        "selector": {
+          "node_id": "jag_node_452bb90033a23f7cb6890ddc44f22c7a44e998080f5a0e5cd8a023484fa5b0db"
+        }
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "item": {
+        "node_id": "jag_node_452bb90033a23f7cb6890ddc44f22c7a44e998080f5a0e5cd8a023484fa5b0db",
+        "kind": "javascript-asset",
+        "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showVersion/iosxr/parse.ts",
+        "identity": {
+          "sha256": "4f73fc8300aafbb83bca609a3f8849dd3bf65389cdfed999522d80e108264cb7",
+          "stability": "global-exact",
+          "strategy": "content-digest"
+        }
+      }
+    },
+    {
+      "file": "modules.view.json",
+      "sha256": "058073cf1ba4dec977d42a7f65fdae759a72b193b41030e38f3b82cb048db0b3",
+      "evidence_id": "ev_b24a09316e766d7a114a632a59f7bddcbead61ff90210b68a6d4e2e37e7a87cb",
+      "parent_evidence_id": "ev_4d34feac838a40b2243b1b67c36a0521a161934ac24a9a05042d373d6131a756",
+      "view": {
+        "kind": "page",
+        "collection": "modules",
+        "offset": 0,
+        "limit": 64
+      },
+      "coverage": {
+        "status": "page",
+        "examined": 64,
+        "total": 106,
+        "next_offset": 64,
+        "exhausted": false
+      }
+    },
+    {
+      "file": "modules2.view.json",
+      "sha256": "16bcf4ef0c4aac417268dd121624c350046117b0543294f323ba4381802cd42e",
+      "evidence_id": "ev_51543121663280643cb7822610dadba3eaac0af7634811ac5ea0a01bcd413875",
+      "parent_evidence_id": "ev_4d34feac838a40b2243b1b67c36a0521a161934ac24a9a05042d373d6131a756",
+      "view": {
+        "kind": "page",
+        "collection": "modules",
+        "offset": 64,
+        "limit": 64
+      },
+      "coverage": {
+        "status": "page",
+        "examined": 42,
+        "total": 106,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "file": "profile-facts.view.json",
+      "sha256": "11a9440e24b93d0728b56cd8f69a67c8b1402658fb3221ed0f2d52e602192ebe",
+      "evidence_id": "ev_64f95d6cad8a0c606cb5554c8d25f7965e9936444ac7667061283e4b78a8e49f",
+      "parent_evidence_id": "ev_4d34feac838a40b2243b1b67c36a0521a161934ac24a9a05042d373d6131a756",
+      "view": {
+        "kind": "javascript-facts",
+        "where": {
+          "paths": [
+            "packages/discovery-shared/src/worker/configuration/commands/cisco/showInventory/index.js",
+            "packages/discovery-shared/src/worker/configuration/tasks/_init/disableTerminalPaging/cisco/getCommand.js",
+            "packages/discovery-shared/src/worker/configuration/tasks/_init/disableTerminalPaging/cisco/parseText.js"
+          ]
+        },
+        "property_keys": [
+          "name",
+          "operation",
+          "analysis_status"
+        ],
+        "include_available_property_keys": true,
+        "offset": 0,
+        "limit": 64
+      },
+      "coverage": {
+        "status": "page",
+        "examined": 29,
+        "total": 29,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "source_coverage": {
+        "source_selection": {
+          "requested_paths": [
+            "packages/discovery-shared/src/worker/configuration/commands/cisco/showVersion/index.ts",
+            "packages/discovery-shared/src/worker/configuration/commands/cisco/showVersion/iosxr/parse.ts",
+            "packages/discovery-shared/src/worker/configuration/commands/cisco/showVersion/iosxr/validate.ts",
+            "packages/discovery-shared/src/worker/configuration/commands/cisco/showInventory/index.js",
+            "packages/discovery-shared/src/worker/configuration/commands/cisco/showInventory/parsing/index.js",
+            "packages/discovery-shared/src/worker/configuration/commands/cisco/showInventory/validateParsing.js",
+            "packages/discovery-shared/src/worker/configuration/tasks/_init/disableTerminalPaging/cisco/getCommand.js",
+            "packages/discovery-shared/src/worker/configuration/tasks/_init/disableTerminalPaging/cisco/parseText.js",
+            "packages/discovery-shared/src/worker/configuration/commands/cisco/cdp/index.js",
+            "packages/discovery-shared/src/worker/configuration/commands/cisco/lldp/lldpNeiDetail/index.js",
+            "packages/discovery-shared/src/worker/configuration/commands/_osVersions/showVersion/cisco/iosxr/parse.js"
+          ],
+          "unselected_files": 0
+        },
+        "application": {
+          "status": "complete",
+          "truncated": false,
+          "omitted_count": 0,
+          "limits": []
+        },
+        "semantic": {
+          "status": "unknown",
+          "truncated": false,
+          "omitted_nodes": 0,
+          "omitted_relations": 0,
+          "limits": []
+        },
+        "application_unknown_count": 0,
+        "semantic_unknown_count": 912
+      }
+    }
+  ],
+  "observations": [
+    {
+      "id": "XR-PROFILE-01",
+      "sources": [
+        "SRC-XRPROF01",
+        "SRC-XRPROF02",
+        "SRC-XRPROF03",
+        "SRC-XRPROF11"
+      ],
+      "finding": "Separate XR version parsing is observed. Atlas major-7 admission and conflicting-banner refusal are independent policies."
+    },
+    {
+      "id": "XR-PROFILE-02",
+      "sources": [
+        "SRC-XRPROF04",
+        "SRC-XRPROF05",
+        "SRC-XRPROF06"
+      ],
+      "finding": "XR inventory declares admin show inventory all before show inventory all and uses shared record parsing. Atlas selects only the non-admin literal and makes no admin-serial equivalence claim."
+    },
+    {
+      "id": "XR-PROFILE-03",
+      "sources": [
+        "SRC-XRPROF07",
+        "SRC-XRPROF08"
+      ],
+      "finding": "XR paging uses terminal length 0 and a timestamp response branch. Atlas narrows this to a single fully matched timestamp with bounded text and numeric ranges."
+    },
+    {
+      "id": "XR-PROFILE-04",
+      "sources": [
+        "SRC-XRPROF09",
+        "SRC-XRPROF10"
+      ],
+      "finding": "CDP and LLDP have separate XR parser dispatch despite sharing command literals with other Cisco families."
+    }
+  ],
+  "limitations": [
+    "Static syntax and selected-tree application coverage do not establish runtime equivalence.",
+    "Semantic relationship coverage remains unknown with 912 recorded unknowns.",
+    "The reference output grammars are implemented as original bounded parsers; no vendor runtime is included.",
+    "No IOS XR hardware session was performed; authored replay and local SSH emulator results are separate validation evidence.",
+    "The XR profile excludes routes, VRFs, ARP, MAC, VLAN, switchport, admin and enable commands."
+  ]
+}

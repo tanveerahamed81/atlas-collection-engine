@@ -1,8 +1,8 @@
 # Architecture and lifecycle
 
-Atlas Collection Engine 0.6.0 implements a working collection path: permitted address → trusted session → device identification → session preparation → command plan → captured evidence → parsed observations → neighbor candidates → saved snapshot. The offline demo uses this path with synthetic device responses. Live mode substitutes an SSH transport.
+Atlas Collection Engine 0.7.0 implements a working collection path: permitted address → trusted session → device identification → session preparation → command plan → captured evidence → parsed observations → neighbor candidates → saved snapshot. The offline demo uses this path with synthetic device responses. Live mode substitutes an SSH transport.
 
-The implemented collection profile covers a small Cisco IOS XE output subset. It is an engineering preview. Recognizing IOS, IOS XR or NX-OS does not enable collection for those families. The exact operator commands and installation requirements are in the [README](../README.md).
+The implemented collection profiles cover a small Cisco IOS XE subset and a separate IOS XR 7.x subset. This is an engineering preview. IOS and NX-OS recognition does not enable collection for those families. The exact operator commands and installation requirements are in the [README](../README.md).
 
 ## 1. Understand the main objects
 
@@ -56,13 +56,13 @@ The scope check runs again immediately before opening the session. Live SSH uses
 
 The terminal reader learns a prompt, then the engine sends `show version`. A positive family signature supplies a candidate identity. Conflicting family signatures produce an ambiguous result. An unrecognized or unqualified result stops feature collection.
 
-Only the IOS XE profile with the accepted 16.x/17.x version syntax proceeds. This restriction is our conservative implementation policy, not proof that every device in either major release is compatible. See [transport.py](../atlas_collector/transport.py), [terminal.py](../atlas_collector/terminal.py), and [profiles.py](../atlas_collector/profiles.py).
+Only IOS XE with the accepted 16.x/17.x syntax or IOS XR with the accepted 7.x syntax proceeds. Conflicting banners from the same family also stop identification. These restrictions are conservative implementation policies, not proof that every model or release is compatible. See [transport.py](../atlas_collector/transport.py), [terminal.py](../atlas_collector/terminal.py), and [profiles.py](../atlas_collector/profiles.py).
 
 ### Step 4 — Execute the supported plan
 
 Both the observation plan and the session-preparation allowlist are validated before session settings are sent. IOS XE preparation consists of the exact `terminal length 0` command. It has a distinct `phase: "session_preparation"` record, raw evidence, an `applied` flag, and a continuation decision. It creates no parsed device facts.
 
-A framed empty response accepts the setup. Unsupported, denied, or nonempty responses keep the bounded pager path and make the outcome partial. An unsafe terminal outcome invalidates the session and skips subsequent observations. Success does not disable pager, byte, or time limits. Source dispatch, optional task metadata, and timeout propagation are documented in [REA-SESSION-INVENTORY.md](REA-SESSION-INVENTORY.md).
+A framed empty response accepts IOS XE setup. IOS XR uses the same exact command with a separate single-timestamp acknowledgement rule. The timestamp is retained as an unverified device label; empty, repeated or mixed-message XR responses remain unconfirmed. Unsupported, denied, or otherwise unconfirmed responses keep the bounded pager path and make the outcome partial. An unsafe terminal outcome invalidates the session and skips subsequent observations. Success does not disable pager, byte, or time limits. Source dispatch, optional task metadata, and timeout propagation are documented in [REA-SESSION-INVENTORY.md](REA-SESSION-INVENTORY.md).
 
 The observation plan contains ten feature collectors after identification and preparation:
 
@@ -166,7 +166,7 @@ Use one collector process per output directory. Atomic claims were tested across
 
 Only the implemented output forms are parsed. There is no complete VRF model, controller API client, credential rotation, virtual-context scheduler, chassis deduplication, topology graph, packet-path engine, or Windows executable bundle. There is no global disk quota, encrypted evidence store, or production-scale performance qualification. The inspector limits inline raw/text content; retained original files remain available when that display budget is exceeded.
 
-Read [VALIDATION-0.6.0.md](VALIDATION-0.6.0.md) for the current executed checks and [ROADMAP.md](ROADMAP.md) for qualification gates.
+Read [VALIDATION-0.7.0.md](VALIDATION-0.7.0.md) for the current executed checks and [ROADMAP.md](ROADMAP.md) for qualification gates.
 
 ## 0.2.0 interface and CDP extension
 
@@ -207,3 +207,16 @@ Named capture metadata is assembled once in the existing byte-first immutable wr
 The inspector separates each named RIB from the default table, verifies displayed context against its command, shows planning decisions, and resolves inventory navigation by command, ordinal, path, hash, snapshot, address and device attempt. It limits every planning-list copy to 100 visible decisions, with counts and a full-report notice. Existing 100-row table and 32 MiB total preview bounds remain active. These are inspection limits; source evidence is retained separately.
 
 See [REA-NAMED-VRF-ROUTES.md](REA-NAMED-VRF-ROUTES.md) for selected source identities, official CLI-format corroboration and semantic limits.
+
+
+## 0.7.0 IOS XR profile and observation display
+
+The XR plan has four observations: `show lldp neighbors detail`, `show cdp neighbors detail`, `show interface`, and `show inventory all`. Identity uses `show version`. Each XR parser identifier is bound to its exact command alternative tuple. This prevents a profile edit from silently applying an XR parser to another command. The observation DAG still admits only `show` commands; `terminal length 0` stays in the separate session-preparation allowlist.
+
+The two XR neighbor parsers use independent record state, explicit field/address provenance and strict description boundaries. LLDP discovery uses only its supported management-address section; CDP uses only its supported entry-address section. Advertisements remain candidates subject to the existing scope, depth, device and deduplication gates. A description is never an address authority. The interface parser preserves names and selected explicit state/counters. Unknown boundaries fence ownership until a new valid header; conflicts remove a value and lock it against later replacement. Missing fields do not become zeros or administrative-up assertions.
+
+The inventory adapter accepts at most one leading timestamp and leaves its line blank in the shared parser view, preserving original source-line positions. Raw bytes remain independently retained. Repeated, late, control-bearing and oversized lines do not vanish through whitespace stripping. The non-admin inventory literal is a deliberate narrower choice than the reference alternatives.
+
+XR route/VRF support is outside this profile. The planner records platform support separately, requires identity only, and emits no generated commands on XR. Enabling named routes globally produces a visible partial XR result while independent supported observations can proceed. Changing the CLI demo platform changes resume mode even if a configuration could otherwise match.
+
+The inspector now presents interface and hardware observations as tables. Counter conflicts, duplicate interfaces and incomplete supported rows are explicit. Missing administrative state, serials and counters remain unobserved. Counter values are cumulative observations with exact decimal display; no rate, health or redundancy conclusion follows. [REA-IOS-XR.md](REA-IOS-XR.md) records source identities, REA coverage and deliberate policy differences.
