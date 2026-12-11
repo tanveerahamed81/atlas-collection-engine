@@ -20,5 +20,7 @@
   "known_hosts": "known_hosts",
   "password_env": "ATLAS_SSH_PASSWORD",
   "client_keys": [],
-  "expand_neighbors": true
+  "expand_neighbors": true,
+  "collect_vrf_routes": false,
+  "max_vrf_routes": 16
 }
