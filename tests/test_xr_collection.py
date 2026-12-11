@@ -144,15 +144,21 @@ class XRCollectionTests(unittest.IsolatedAsyncioTestCase):
                              command_timeout=1, idle_timeout=.5)
 
     def collector(self, overrides=None, *, config=None, data=None, transform=None, output=None,
-                  mode='synthetic-replay-iosxr', **limits):
+                  mode='synthetic-replay-iosxr', per_command_limits=None, **limits):
         self.counter += 1
         fixtures = data or demo_xr.fixtures()
         fixtures['192.0.2.1'].update(overrides or {})
         owner = self
         class Session(ReplaySession):
             async def execute(self, command):
-                result = await super().execute(command)
-                return transform(command, result) if transform else result
+                previous = self.command_timeout, self.idle_timeout
+                if command in (per_command_limits or {}):
+                    self.command_timeout, self.idle_timeout = per_command_limits[command]
+                try:
+                    result = await super().execute(command)
+                    return transform(command, result) if transform else result
+                finally:
+                    self.command_timeout, self.idle_timeout = previous
         def factory(address):
             session = Session(fixtures[address], prompt=demo_xr.PROMPT, settle_time=.005,
                               **{'command_timeout': 1, 'idle_timeout': .5, **limits})
@@ -267,9 +273,12 @@ class XRCollectionTests(unittest.IsolatedAsyncioTestCase):
         for reply, status in ((ReplayReply(('partial XR output',), append_prompt=False), 'timeout'),
                               (ReplayReply(('partial XR output',), append_prompt=False, eof=True), 'disconnected')):
             with self.subTest(status=status):
+                # The fault deadline belongs to LLDP; healthy identity and
+                # setup retain the helper's normal timing budgets.
                 report = await self.collector({'show lldp neighbors detail': reply},
-                                             command_timeout=.1, idle_timeout=.02).run()
+                    per_command_limits={'show lldp neighbors detail': (.1, .02)}).run()
                 device, = report['devices']
+                self.assertEqual(self.command(device, 'session_paging')['status'], 'success')
                 self.assertEqual(self.command(device, 'lldp')['status'], status)
                 self.assertEqual(self.command(device, 'inventory')['status'], 'skipped')
                 self.assertEqual(self.sessions['192.0.2.1'].executed, COMMANDS[:3])
