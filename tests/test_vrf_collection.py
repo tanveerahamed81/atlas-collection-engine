@@ -5,7 +5,7 @@ import asyncio
 from dataclasses import asdict, replace
 import hashlib
 import json
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import tempfile
 import time
 import unittest
@@ -43,6 +43,40 @@ def data_for(*names):
 
 
 class ContextCaptureTests(unittest.TestCase):
+    def test_windows_paths_accept_same_inventory_attempt_and_reject_another_lease(self):
+        # Execute the real evidence assembler with Windows path semantics on
+        # every host. Only disk I/O and the already-validated attempt folder
+        # are replaced, so this also catches native string separator mistakes.
+        store = EvidenceStore.__new__(EvidenceStore)
+        store.root = PureWindowsPath('C:/Atlas/output')
+        lease = Lease('a' * 32, '192.0.2.1', 'b' * 32, 1, 0, time.time() + 10)
+        body = vrf_inventory('BLUE')
+        writes = []
+        def folder_for(current):
+            return store.root / 'artifacts' / current.snapshot_id / 'device' / f'{current.attempt}-{current.token}'
+        with patch('atlas_collector.evidence.Path', PureWindowsPath), \
+                patch.object(store, 'attempt_dir', side_effect=folder_for), \
+                patch('atlas_collector.evidence.atomic_write', side_effect=lambda path, data: writes.append((path, data))):
+            source = store.command(lease, 'vrfs', 0,
+                CommandResult('show vrf detail', 'success', body.encode(), body))
+            specs, _ = plan_vrf_routes(enabled=True, max_vrf_routes=16,
+                inventory_status='success', inventory=parse_vrfs(body),
+                inventory_attempt=source, inventory_attempt_index=0)
+            spec, = specs
+            result = CommandResult(spec.context.command, 'success', route().encode(), route())
+            capture = store.command(lease, spec.key, 0, result,
+                context=spec.context, inventory_source=spec.inventory_source)
+            self.assertNotIn('\\', source['raw_path'])
+            self.assertNotIn('\\', capture['raw_path'])
+            self.assertEqual(capture['inventory_source'], asdict(spec.inventory_source))
+            self.assertEqual(json.loads(writes[-1][1]), capture)
+            self.assertEqual(writes[-1][0].name, spec.key + '-0.json')
+            # Same snapshot/address/attempt; only the lease token differs.
+            # This rejection therefore depends on directory identity fencing.
+            with self.assertRaisesRegex(CollectionError, 'vrf_inventory_attempt_mismatch'):
+                store.command(replace(lease, token='d' * 32), spec.key, 0, result,
+                    context=spec.context, inventory_source=spec.inventory_source)
+
     def test_named_attempt_metadata_is_written_once_after_raw_bytes(self):
         with tempfile.TemporaryDirectory() as temporary:
             store = EvidenceStore(Path(temporary))
