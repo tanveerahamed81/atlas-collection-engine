@@ -41,9 +41,22 @@ The IOS XE demo retains default, BLUE and GREEN route namespaces, the deliberate
 
 ## Cross-platform CI
 
-The six-job Ubuntu/Windows Python 3.11–3.13 workflow is unchanged. **Hosted execution for this published candidate is pending.** This section will be updated only after retrieving the actual run, job metadata and decoded logs, verifying the tested commit and release-guard output.
+[GitHub Actions run 48686081638](https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48686081638) completed successfully on **2026-12-11**. The retrieved run, all six job records and each complete decoded log were verified against tested commit `fff1a9ab4b9334c9b5070cdb66b30f9640d8f934`.
 
-The preceding release's verified hosted run remains in [VALIDATION-0.6.0.md](VALIDATION-0.6.0.md). It is historical evidence and is not substituted for 0.7.0 execution.
+| Runner | Python | Tests reported | Passed | Skipped | Test duration | Repository guard |
+|---|---|---:|---:|---:|---:|---|
+| ubuntu-latest | 3.11 | 608 | 608 | 0 | 28.621 s | 109 intended files; 0 findings |
+| ubuntu-latest | 3.12 | 608 | 608 | 0 | 38.439 s | 109 intended files; 0 findings |
+| ubuntu-latest | 3.13 | 608 | 608 | 0 | 24.996 s | 109 intended files; 0 findings |
+| windows-latest | 3.11 | 608 | 607 | 1 | 115.695 s | 109 intended files; 0 findings |
+| windows-latest | 3.12 | 608 | 607 | 1 | 82.368 s | 109 intended files; 0 findings |
+| windows-latest | 3.13 | 608 | 607 | 1 | 104.013 s | 109 intended files; 0 findings |
+
+Each Windows job skips exactly one POSIX-specific test: `test_no_overwrite_race_in_non_link_atomic_fallback`, whose reason is `models POSIX rename replacement semantics`. The SSH-dependent tests execute on all six jobs. The matrix repeats the same suite across environments; these counts are not combined into a larger set of distinct tests.
+
+The final publication adds these verified results to `README.md`, this document and `validation-0.7.0-results.json`. Those metadata-only commits use `[skip ci]`. Execution files, tests, fixtures, dependency pins, launchers, tools and the workflow remain the bytes tested in the commit above. The final repository head may therefore differ from the tested SHA.
+
+Per-job identifiers, timestamps, log byte lengths and SHA-256 values are recorded in [validation-0.7.0-results.json](validation-0.7.0-results.json). Complete decoded logs and the verification receipt are retained in the private evidence checkpoint. The release guard is a targeted repository check, not a general security certification.
 
 ## What the current tests establish
 
