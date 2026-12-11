@@ -2,24 +2,24 @@
 
 An independent implementation of an evidence-led network collection engine, built for the **IP-FABRIC-DECONSTRUCT** project. It discovers permitted devices, identifies a supported platform, resolves a command plan, collects over a trusted SSH session, preserves raw channel bytes, parses a small feature set, and publishes a durable snapshot with an offline browser inspector.
 
-**Current release: 0.11.0, engineering preview.** Collection profiles cover Cisco IOS XE 16.x/17.x and a separate, bounded Cisco IOS XR 7.x slice within the explicit version syntax and output subsets below. This release adds the distinct IOS XE `show ip interface` command, attributed local IPv4 observations, separate interface/tunnel VRFs, borrowed unnumbered references and exact address-line navigation. The existing relationship projection and durable saved-snapshot workflows remain available. Tests use authored synthetic inputs and local SSH emulators. Hardware qualification and full proprietary-engine parity are not established.
+**Current release: 0.12.0, engineering preview.** Collection profiles cover Cisco IOS XE 16.x/17.x and a separate, bounded Cisco IOS XR 7.x slice within the explicit version syntax and output subsets below. This release repairs order-dependent route contradiction flags and exposes recorded prefix/next-hop conflicts in the offline inspector. The source studies deepen route application, staging and replay boundaries, with an explicit source/function inventory and audit-coverage limits. Tests use authored synthetic inputs and local SSH emulators. Hardware qualification and full proprietary-engine parity are not established.
 
-Start the deeper source reconstruction at **[REA: L3 address meaning and completion scheduling](docs/REA-DEEP-RECONSTRUCTION-0.11.0.md)**. Two fresh source studies trace the command-to-L3-address persistence path and the job planning/state presentation that follow collection. Exact source hashes, REA module identities, byte-range anchors and independent source-review loops support the findings. Final barrier folding and topology execution remain unclosed. The [v0.10 artifact/relationship study](docs/REA-DEEP-RECONSTRUCTION-0.10.0.md), [v0.9 storage/ingestion study](docs/REA-DEEP-RECONSTRUCTION-0.9.0.md) and [v0.8 execution/publication study](docs/REA-DEEP-RECONSTRUCTION-0.8.0.md) remain preceding layers.
+Start the deeper source reconstruction at **[REA: coverage, route application and replay boundaries](docs/REA-DEEP-RECONSTRUCTION-0.12.0.md)**. The [coverage ledger](docs/REA-COVERAGE-v0.12.0.md) distinguishes source availability, syntax inventory, reviewed behavioral claims and appliance runtime execution. It does not claim that every function in 757 packages was semantically audited or that every appliance path ran. The [route defect and repair](docs/route-conflicts-v0.12.0.md) preserves concrete before/after checks. Previous layers remain in [v0.11 L3/completion](docs/REA-DEEP-RECONSTRUCTION-0.11.0.md), [v0.10 artifact/relationships](docs/REA-DEEP-RECONSTRUCTION-0.10.0.md), [v0.9 storage/ingestion](docs/REA-DEEP-RECONSTRUCTION-0.9.0.md) and [v0.8 execution/publication](docs/REA-DEEP-RECONSTRUCTION-0.8.0.md).
 
 ## Start with the offline demo
 
 Requires **Python 3.11 or newer**. The demo and inspector need no third-party Python package, Internet connection, device credentials, PuTTY, or SecureCRT.
 
 ```bash
-python -m atlas_collector demo --output runs/demo-v0110
+python -m atlas_collector demo --output runs/demo-v0120
 ```
 
 The demo intentionally exits **2**: two devices complete, and one deliberately unknown device remains unsupported. The snapshot is correctly `partial`. This is the expected result.
 
-Open `runs/demo-v0110/index.html` directly in your browser, or run:
+Open `runs/demo-v0120/index.html` directly in your browser, or run:
 
 ```bash
-python -m atlas_collector inspect --output runs/demo-v0110 --port 8765
+python -m atlas_collector inspect --output runs/demo-v0120 --port 8765
 ```
 
 Then open **http://127.0.0.1:8765** on the same computer. The listener serves only the saved inspector. It has no network-action endpoint. On Windows, double-click **Start-Demo.cmd** after installing Python 3.11 or newer. This is a Python application, not yet a packaged Windows executable.
@@ -29,17 +29,17 @@ A saved synthetic example is included at [examples/demo-inspector.html](examples
 ### Run the IOS XR scenario
 
 ```bash
-python -m atlas_collector demo --platform iosxr --output runs/demo-xr-v0110
-python -m atlas_collector verify --output runs/demo-xr-v0110
+python -m atlas_collector demo --platform iosxr --output runs/demo-xr-v0120
+python -m atlas_collector verify --output runs/demo-xr-v0120
 ```
 
-On Windows, double-click **Start-XR-Demo.cmd**. Open `runs/demo-xr-v0110/index.html`, or the saved [XR example](examples/demo-xr-inspector.html). Two synthetic XR devices complete; one deliberately unknown device is unsupported, so exit code **2** is expected. The scenario exercises an XR-shaped prompt, timestamp paging acknowledgement, LLDP/CDP discovery, exact XR interface/inventory commands, and a cycle back to the first device. The selected demo platform is bound to resume metadata. Use a separate output directory for each scenario.
+On Windows, double-click **Start-XR-Demo.cmd**. Open `runs/demo-xr-v0120/index.html`, or the saved [XR example](examples/demo-xr-inspector.html). Two synthetic XR devices complete; one deliberately unknown device is unsupported, so exit code **2** is expected. The scenario exercises an XR-shaped prompt, timestamp paging acknowledgement, LLDP/CDP discovery, exact XR interface/inventory commands, and a cycle back to the first device. The selected demo platform is bound to resume metadata. Use a separate output directory for each scenario.
 
 ### Explain a saved run
 
 ```bash
-python -m atlas_collector explain --output runs/demo-v0110 --address 192.0.2.1
-python -m atlas_collector explain --output runs/demo-xr-v0110
+python -m atlas_collector explain --output runs/demo-v0120 --address 192.0.2.1
+python -m atlas_collector explain --output runs/demo-xr-v0120
 ```
 
 `explain` verifies the manifest, report identity and reported raw-capture references, then prints the recorded stages, dependencies and model decisions as JSON. It opens no device connection, changes no saved file and does not reparse historical output. A legacy snapshot without derived models reports `not_recorded`. Exit code `0` means the saved evidence verified and the explanation was produced; the snapshot can still be partial. Hash verification is relative to the saved **unsigned** manifest.
@@ -178,7 +178,7 @@ python -m atlas_collector verify --output runs/lab-001
 python -m atlas_collector inspect --output runs/lab-001
 ```
 
-On a restart, invoke the same command and output directory with the identical configuration and package files. A changed parser, profile, code file or package asset requires a new output directory. Existing snapshots remain readable with `verify`, `inspect` and `explain`. A new 0.11.0 collection needs a new output directory because earlier releases have different package hashes or lack the required identity. Expired attempts are eligible for bounded retry. A cancelled snapshot is terminal; use a new output directory for a new run. Run one collector process per output directory. The queue's claim transactions are independently tested across multiple database connections, but the entire application is not a distributed service.
+On a restart, invoke the same command and output directory with the identical configuration and package files. A changed parser, profile, code file or package asset requires a new output directory. Existing snapshots remain readable with `verify`, `inspect` and `explain`. A new 0.12.0 collection needs a new output directory because earlier releases have different package hashes or lack the required identity. Expired attempts are eligible for bounded retry. A cancelled snapshot is terminal; use a new output directory for a new run. Run one collector process per output directory. The queue's claim transactions are independently tested across multiple database connections, but the entire application is not a distributed service.
 
 ### Recover interrupted publication
 
@@ -208,14 +208,14 @@ The manifest detects changes relative to its recorded hashes. It is **not digita
 
 ## Validation and evidence
 
-The current qualification and source-review records are [VALIDATION-0.11.0](docs/VALIDATION-0.11.0.md) and [REVIEW-0.11.0](docs/REVIEW-0.11.0.md). They distinguish original-engine tests from static reconstruction, preserve initial failures and repairs, and state the remaining evidence limits.
+The current qualification and source-review records are [VALIDATION-0.12.0](docs/VALIDATION-0.12.0.md) and [REVIEW-0.12.0](docs/REVIEW-0.12.0.md). They distinguish original-engine tests from static reconstruction, preserve initial failures and repairs, and state the remaining evidence limits.
 
 ```bash
 python -m unittest discover -s tests -v
 python tools/check_repository.py
 ```
 
-**Current v0.11 validation:** 859 tests passed locally with zero skips and all ten SSH methods enabled. [All six hosted Ubuntu/Windows jobs](https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48786664806) passed at `083286727b15` on Python 3.11, 3.12 and 3.13. Ubuntu passed all 859 methods; Windows passed 858 with one documented POSIX rename-semantics skip. Each job passed all ten SSH methods and the clean 174-file publication guard. The wheel contains all 38 frozen package files and its isolated installation passed the authored demo and verification. Independent reviews closed the source findings and the reproduced address-ambiguity defect. See [the exact validation and limits](docs/VALIDATION-0.11.0.md).
+**Previous v0.11 validation:** 859 tests passed locally with zero skips and all ten SSH methods enabled. [All six hosted Ubuntu/Windows jobs](https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48786664806) passed at `083286727b15` on Python 3.11, 3.12 and 3.13. Ubuntu passed all 859 methods; Windows passed 858 with one documented POSIX rename-semantics skip. Each job passed all ten SSH methods and the clean 174-file publication guard. The wheel contains all 38 frozen package files and its isolated installation passed the authored demo and verification. Independent reviews closed the source findings and the reproduced address-ambiguity defect. See [the exact validation and limits](docs/VALIDATION-0.11.0.md).
 
 **Previous v0.10 validation:** 805 tests passed locally with zero skips and SSH dependencies enabled, including 42 new projection and delivery methods. [All six hosted Ubuntu/Windows jobs](https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48710913036) passed at `dc6788494a5c` on Python 3.11, 3.12 and 3.13. Ubuntu passed all 805 methods; Windows passed 804 with one documented POSIX-only skip. Every job executed all ten SSH methods and the clean 159-file publication guard. A separate reviewer passed 24 model probes and a saved-snapshot legacy probe. Both generated scenarios verify successfully: the model adds no device commands and retains four protocol observations as one reciprocal endpoint pair. See [docs/VALIDATION-0.10.0.md](docs/VALIDATION-0.10.0.md) for exact identities, preserved failures and the narrow XR test-harness correction. Without AsyncSSH, SSH-dependent tests are explicitly skipped; install `.[ssh]` to run them. Historical hosted results remain in [docs/VALIDATION-0.9.0.md](docs/VALIDATION-0.9.0.md).
 
@@ -234,6 +234,8 @@ Any routing-table, VRF or address-family heading fences the remaining output of 
 VRF inventory preserves case-sensitive names, optional numeric IDs and route distinguishers, interface observations, and address-family-scoped import/export route targets. Names are opaque inventory values. Only the explicitly enabled planner may admit a name under its separate command-argument policy. Names never become SSH targets or global identity keys. A route distinguisher is not treated as a unique VRF identifier. Unscoped target sections remain `unspecified`; unsupported families fence attribution. Each collection records `state`, `values`, bounded `raw`, `observed_count`, and `complete`. A fully consumed nonempty collection is `observed`. An absent section is `unobserved`; malformed, conflicting or over-budget sections are `unknown`, with `values: null`. `explicit_none` is reserved and is not emitted because the selected evidence did not establish an exact absence grammar.
 
 Named route rows use `routing_table: "vrf"`, the exact case-preserved `vrf`, and the exact issued command. A VRF literally named `default` stays distinct from the default table. `context_provenance.basis` is `planned_command`. Headerless output can carry that trusted command context. One exact `Routing Table: <name>` heading before any route, prefix, path or gateway data may agree with it; the heading is recorded separately and never selects a namespace. Mismatched, duplicate, late, malformed, unreadable or overlong headings fence later rows. Otherwise unclassified text fences named output. Recognized legend, gateway, subnet, route and path forms retain their bounded diagnostic behavior. Existing default-row schemas remain unchanged.
+
+Duplicate prefix and next-hop groups retain all observations. Once a retained identity group conflicts, every earlier and later member is flagged regardless of order. The inspector shows these flags independently of parsing completeness, including a row-level warning when a conflicting path is outside its eight-path preview. Equal repetitions remain duplicates without a contradiction. The [v0.12 conflict contract](docs/route-conflicts-v0.12.0.md) defines the exact grouping fields and finite checks.
 
 The engine checks the returned command identity at every execution stage. A mismatch preserves bytes and requested/returned metadata, withholds facts, and stops further commands on that session. Blank control-bearing or overlong route lines now reach the context guard before whitespace handling.
 
@@ -266,13 +268,14 @@ All implementation and fixtures in this repository are independently written. Re
 - [Architecture and lifecycle](docs/ARCHITECTURE.md)
 - [Behavior contracts and REA limitations](docs/REA-BEHAVIOR-CONTRACT.md)
 - [Deeper identity, execution and publication reconstruction](docs/REA-DEEP-RECONSTRUCTION-0.8.0.md)
+- [Source coverage, route application and replay boundaries](docs/REA-DEEP-RECONSTRUCTION-0.12.0.md)
 - [L3 address meaning and completion scheduling](docs/REA-DEEP-RECONSTRUCTION-0.11.0.md)
 - [Executable local IPv4 observation contract](docs/local-ipv4-observations-v0.11.0.md)
 - [Artifact application and relationship reconstruction](docs/REA-DEEP-RECONSTRUCTION-0.10.0.md)
 - [Executable relationship policy and walkthrough](docs/relationship-projection-v0.10.0.md)
 - [Preceding storage, ingestion and validation reconstruction](docs/REA-DEEP-RECONSTRUCTION-0.9.0.md)
 - [Finalization recovery and failure matrix](docs/finalization-recovery-v0.9.0.md)
-- [Current validation](docs/VALIDATION-0.11.0.md) and [independent review](docs/REVIEW-0.11.0.md)
+- [Current validation](docs/VALIDATION-0.12.0.md) and [independent review](docs/REVIEW-0.12.0.md)
 - [Named-VRF command binding and REA evidence](docs/REA-NAMED-VRF-ROUTES.md)
 - [Default-route and VRF evidence contracts](docs/REA-ROUTES-VRFS.md)
 - [Switchport and VLAN evidence contracts](docs/REA-SWITCHPORT-VLANS.md)
