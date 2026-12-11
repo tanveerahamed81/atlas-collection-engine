@@ -119,7 +119,8 @@ assert.equal(none[6],'None (explicit)');
     @unittest.skipUnless(shutil.which('node'), 'Node is optional; full inspector syntax check skipped')
     def test_complete_inspector_script_has_valid_javascript_syntax(self):
         script = re.findall(r'<script>(.*?)</script>', build_html({}), re.S)[0]
-        result = subprocess.run(['node', '--check'], input=script, capture_output=True, text=True, timeout=30)
+        result = subprocess.run(['node', '--check'], input=script, capture_output=True,
+                                text=True, encoding='utf-8', timeout=30)
         self.assertEqual(result.returncode, 0, result.stderr)
 
 
