@@ -1,0 +1,2224 @@
+{
+  "schema": "atlas.rea-l3-identity.v0.11.0",
+  "date": "2026-12-11",
+  "purpose": "Source-grounded IOS/IOS XE L3 address observation, enrichment, identity scope and storage reconstruction.",
+  "target_executed": false,
+  "vendor_javascript_executed": false,
+  "sql_executed": false,
+  "tool": {
+    "name": "rea-agents",
+    "version": "6.10.1",
+    "entrypoint": "scripts/rea.mjs",
+    "entrypoint_sha256": "029dbe9918c9af46f724915f255c94712b53afb8707a829fea35527a4d6a5576"
+  },
+  "archive": {
+    "sha256": "ed668874d5463ee158de4c19c810e14faff6ef7a4e1c8ce583ef02d20bbf1763",
+    "bytes": 35406091,
+    "members": 19031
+  },
+  "source_index": {
+    "sha256": "175473dd40cadb219e683459bed3abcd9e085e6e1df5b511d70e60ec6f7b9a04",
+    "sources": 16913
+  },
+  "analysis": {
+    "parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+    "summary_evidence_id": "ev_3702490097ce66f392b85c125fc41cf67df2576eeb0db1e69825f92bd8cfb392",
+    "artifact_sha256": "12f36425d6d7f763be15f617e0b3823ec3835ce87d8b51dfa85f4860b390517d",
+    "fresh_selected_files": 18,
+    "fresh_selected_bytes": 202806,
+    "reused_sources": 4,
+    "reused_bytes": 42843,
+    "statistics": {
+      "relevant_files": 18,
+      "nested_asar_containers": 0,
+      "text_bytes_read": 202806,
+      "invalid_utf8_files": 0,
+      "parsed_javascript_files": 18,
+      "skipped_javascript_files": 0,
+      "visited_ast_nodes": 24400,
+      "findings": 503,
+      "modules": 0,
+      "parse_failures": 0
+    },
+    "coverage": {
+      "static_sources": {
+        "sources": 18,
+        "unmeasured_sources": 0,
+        "syntax": {
+          "complete": 18,
+          "recovered": 0,
+          "failed": 0,
+          "not-examined": 0
+        },
+        "semantics": {
+          "unknown_sources": 2,
+          "unexamined_sources": 0
+        },
+        "examination": {
+          "complete": 17,
+          "limited": 1,
+          "not-examined": 0
+        },
+        "electron_applicability": {
+          "observed": 0,
+          "unknown": 18
+        }
+      },
+      "application": {
+        "status": "partial",
+        "truncated": false,
+        "omitted_count": null,
+        "limits": []
+      },
+      "semantic": {
+        "status": "unknown",
+        "truncated": false,
+        "omitted_nodes": 0,
+        "omitted_relations": 0,
+        "limits": [],
+        "controls": [
+          {
+            "control_kind": "parameter",
+            "parameter": "semantic_precision.alias_selections",
+            "effective_value": 512,
+            "unit": "count",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "default_value": 512,
+            "applies_at": "next_call"
+          }
+        ],
+        "families": [
+          {
+            "family": "boundary",
+            "status": "partial",
+            "retained_relations": 55,
+            "omitted_relations": 0,
+            "unknown_count": 2
+          },
+          {
+            "family": "call-flow",
+            "status": "partial",
+            "retained_relations": 522,
+            "omitted_relations": 0,
+            "unknown_count": 1615
+          },
+          {
+            "family": "child-process",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "closure",
+            "status": "partial",
+            "retained_relations": 1292,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "configuration",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "data-flow",
+            "status": "partial",
+            "retained_relations": 10623,
+            "omitted_relations": 0,
+            "unknown_count": 5480
+          },
+          {
+            "family": "event",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "object-flow",
+            "status": "partial",
+            "retained_relations": 3304,
+            "omitted_relations": 0,
+            "unknown_count": 1988
+          },
+          {
+            "family": "promise-ownership",
+            "status": "partial",
+            "retained_relations": 19,
+            "omitted_relations": 0,
+            "unknown_count": 18
+          },
+          {
+            "family": "request",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "resource-lifecycle",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "timer",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          }
+        ]
+      },
+      "application_unknowns": 0,
+      "semantic_unknowns": 9103
+    },
+    "fresh_canonical_source_modules": 18,
+    "reused_canonical_source_memberships": 4,
+    "total_claim_source_memberships": 22,
+    "all_source_hashes_verified": true,
+    "source_scope": "The 18 explicitly selected source files; no full application, other-family parser or full reconstruction corpus coverage is claimed.",
+    "parent_bundles_reused": [
+      "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+      "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+      "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652"
+    ],
+    "producer_invocations": 1,
+    "producer_exit_code": 0
+  },
+  "sources": [
+    {
+      "source_id": "L3ID110-S01",
+      "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showIpInterface/index.js",
+      "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/worker/configuration/commands/cisco/showIpInterface/index.js",
+      "sha256": "7d36135bc11df5639e7db9ecefd2ba42648c56eae0be61478988876ecd8cc709",
+      "bytes": 2372,
+      "lines": 77,
+      "source_index": 3032,
+      "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "package": "ipf-discovery",
+      "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/worker/configuration/commands/cisco/showIpInterface/index.js?f5dc",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": true,
+      "rea_source_module_id": "jag_node_cffc241071a00ee12b426a51dec6d511bf70d58d9cd0b52998e91801b3e008a8",
+      "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+      "rea_references_view_evidence_id": "ev_c559aeb144c7dce1a9938d920fb05baaddb4b92d81f616c9482727e70bf030fa",
+      "rea_item_view_evidence_id": "ev_b2416483c6a16406001d7959d6b084afb5bd490dfbb9ba2cf9beea0650e5d95c",
+      "rea_item_view_sha256": "3b6d208d7886a9be5aa2454b049e5c51ace81dad07ab4df64c4149372d4549a3"
+    },
+    {
+      "source_id": "L3ID110-S02",
+      "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showIpInterface/parse/ios.js",
+      "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/worker/configuration/commands/cisco/showIpInterface/parse/ios.js",
+      "sha256": "1730de590a79a65d749f9192299fbec758033d884bec8f45baa86fa56898cd51",
+      "bytes": 7310,
+      "lines": 216,
+      "source_index": 3027,
+      "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "package": "ipf-discovery",
+      "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/worker/configuration/commands/cisco/showIpInterface/parse/ios.js?2ae9",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": true,
+      "rea_source_module_id": "jag_node_fbe8d2d1d2f3b5440c1229725ae131fc5ba11e0e5ab9f71c2eb58f23b82e069a",
+      "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+      "rea_references_view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2",
+      "rea_item_view_evidence_id": "ev_9bfc66c0fb7634715f3a3e6755602958538ab1f9b867cac1e9e3e54e4428aab2",
+      "rea_item_view_sha256": "7b1ccc14b7c160588a0324e0b79819c473067e06f195c4fe6fab5fd24bd83a75"
+    },
+    {
+      "source_id": "L3ID110-S03",
+      "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showIpInterface/parse/helpers.js",
+      "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/worker/configuration/commands/cisco/showIpInterface/parse/helpers.js",
+      "sha256": "70a9196c62eddb0a1eea2f41c58f0714a61fde8f5b45419e9aa15438f62254e8",
+      "bytes": 678,
+      "lines": 29,
+      "source_index": 3026,
+      "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "package": "ipf-discovery",
+      "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/worker/configuration/commands/cisco/showIpInterface/parse/helpers.js?3a4d",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": true,
+      "rea_source_module_id": "jag_node_d7b946c36a147448300f9bab5bd47d8f99084e3ec3bba30e934a268a1d831c4f",
+      "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+      "rea_references_view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2"
+    },
+    {
+      "source_id": "L3ID110-S04",
+      "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showIpInterface/validate.ts",
+      "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/worker/configuration/commands/cisco/showIpInterface/validate.ts",
+      "sha256": "6da0fda76122671d25eb53f0925774cc3d04083ccb57249e34a5dc90af117b83",
+      "bytes": 1660,
+      "lines": 49,
+      "source_index": 3031,
+      "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "package": "ipf-discovery",
+      "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/worker/configuration/commands/cisco/showIpInterface/validate.ts?2cb3",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": true,
+      "rea_source_module_id": "jag_node_32a074290a6cc8fb981a7aa2b1d56ec5cafa5901d6bc92402a0657ef60d3e738",
+      "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+      "rea_references_view_evidence_id": "ev_7ddf0258c7552b1614f6bb05219f42cf89563368bafa653ae0465052f72fe7ef"
+    },
+    {
+      "source_id": "L3ID110-S05",
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/l3Interfaces/cisco/getDependencies.js",
+      "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/worker/configuration/tasks/l3Interfaces/cisco/getDependencies.js",
+      "sha256": "6c56ef73f9a6a7f2b7b0170c3efb652fbd580bec57a85e97dc1aac36ef3a2f95",
+      "bytes": 4911,
+      "lines": 134,
+      "source_index": 4820,
+      "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "package": "ipf-discovery",
+      "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/worker/configuration/tasks/l3Interfaces/cisco/getDependencies.js?e339",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": true,
+      "rea_source_module_id": "jag_node_bfab6c35c712f47ebdd5e4f12155efac6245941c0f6e6f2be71285b05cf151a4",
+      "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+      "rea_references_view_evidence_id": "ev_c559aeb144c7dce1a9938d920fb05baaddb4b92d81f616c9482727e70bf030fa"
+    },
+    {
+      "source_id": "L3ID110-S06",
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/l3Interfaces/cisco/mapResult.js",
+      "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/worker/configuration/tasks/l3Interfaces/cisco/mapResult.js",
+      "sha256": "e6d0a9759e060b86df4b7531dfb9e257857feb46413af0140fd7bdedf2eaa85e",
+      "bytes": 19317,
+      "lines": 601,
+      "source_index": 4821,
+      "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "package": "ipf-discovery",
+      "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/worker/configuration/tasks/l3Interfaces/cisco/mapResult.js?9c37",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": true,
+      "rea_source_module_id": "jag_node_e51994af9a2591038ab3db64b66bba14d1c768fd22696b656c4326a593a06587",
+      "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+      "rea_references_view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2",
+      "rea_item_view_evidence_id": "ev_27bdb2d01dbba4e0c2dc849ef0dd9173d2483b6c2fd275dc841926f6cc408e54",
+      "rea_item_view_sha256": "353f896e59f3fa88c715314d681775e64e5b4f0160fb61cd7f40b9887519b118"
+    },
+    {
+      "source_id": "L3ID110-S07",
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/l3Interfaces/cisco/index.js",
+      "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/worker/configuration/tasks/l3Interfaces/cisco/index.js",
+      "sha256": "74481da98e3d2d0bf71f706df2510f5b216e273b9fd4777bb6cecb852fcb83e3",
+      "bytes": 126,
+      "lines": 4,
+      "source_index": 4822,
+      "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "package": "ipf-discovery",
+      "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/worker/configuration/tasks/l3Interfaces/cisco/index.js?462f",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": true,
+      "rea_source_module_id": "jag_node_6e38b7147ed02905bb658574380b1892fda94004a49a5ca8240f2a28e55c398b",
+      "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+      "rea_references_view_evidence_id": "ev_7ddf0258c7552b1614f6bb05219f42cf89563368bafa653ae0465052f72fe7ef"
+    },
+    {
+      "source_id": "L3ID110-S08",
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/l3Interfaces/index.js",
+      "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/worker/configuration/tasks/l3Interfaces/index.js",
+      "sha256": "df9b58bbf82b065c92ddedd016cd0bb5208c27bd4ed61b4ed6ed3e78f85aaedf",
+      "bytes": 17902,
+      "lines": 667,
+      "source_index": 5357,
+      "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "package": "ipf-discovery",
+      "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/worker/configuration/tasks/l3Interfaces/index.js?1204",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": true,
+      "rea_source_module_id": "jag_node_e5a9de4ecf23ccb618ab08006338955adb7c62e5cb3315a5d659892b8380ec52",
+      "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+      "rea_references_view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2"
+    },
+    {
+      "source_id": "L3ID110-S09",
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/l3Interfaces/helpers.js",
+      "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/worker/configuration/tasks/l3Interfaces/helpers.js",
+      "sha256": "59dd779c9fc9915952cdad73587662eb0e46d2cb8154d8a2a0d9b660e3b64f37",
+      "bytes": 9061,
+      "lines": 290,
+      "source_index": 3608,
+      "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "package": "ipf-discovery",
+      "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/worker/configuration/tasks/l3Interfaces/helpers.js?8286",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": true,
+      "rea_source_module_id": "jag_node_5451a21d87d8ddcd11bac9803e86152390b6b4be3131c1678ec4573627a76f4e",
+      "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+      "rea_references_view_evidence_id": "ev_7ddf0258c7552b1614f6bb05219f42cf89563368bafa653ae0465052f72fe7ef"
+    },
+    {
+      "source_id": "L3ID110-S10",
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/l3Interfaces/validate.js",
+      "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/worker/configuration/tasks/l3Interfaces/validate.js",
+      "sha256": "847894c44d24a2353fc9415757a53f2119b49189ae1134edc80f5ecd1e01d5b4",
+      "bytes": 7350,
+      "lines": 261,
+      "source_index": 2904,
+      "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "package": "ipf-discovery",
+      "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/worker/configuration/tasks/l3Interfaces/validate.js?c79e",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": true,
+      "rea_source_module_id": "jag_node_d98e35d22bbd7453085bcc94bd7dea03b4617cb4376f413bc4617b04d7459bad",
+      "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+      "rea_references_view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2"
+    },
+    {
+      "source_id": "L3ID110-S11",
+      "path": "packages/discovery-shared/src/lib/helpers/general.ts",
+      "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/lib/helpers/general.ts",
+      "sha256": "8fde8ea9042e6b8a7ba241cbcaefeae3334a073b77290ff530ba700ecee5eb00",
+      "bytes": 62769,
+      "lines": 1896,
+      "source_index": 0,
+      "map_sha256": "16e8adfae36a53ee56fc3da994290c376ade41159c6f93bb5f180d264e50aa90",
+      "carrier_sha256": "3a9f2cbdd22cdd9fa5b146f192f7ada6429d84844215cbbcbee7db32c2bf991b",
+      "carrier_path": "./opt/ipf-migrate/lib/standalone.js",
+      "package": "ipf-migrate",
+      "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/lib/helpers/general.ts?fa77",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": true,
+      "rea_source_module_id": "jag_node_27c121fe7f1af4692c0963afd72b5a8f867d075d47213a08ceb06280ec5ecc91",
+      "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+      "rea_references_view_evidence_id": "ev_7ddf0258c7552b1614f6bb05219f42cf89563368bafa653ae0465052f72fe7ef",
+      "rea_item_view_evidence_id": "ev_c25fdf35a6492cbe6ae9f1b8064ddf4d894b9fb0bc513639dba62fdff152c2c3",
+      "rea_item_view_sha256": "a17a1e270548258a158de7f608617e40404bd6d25b44489298a493a00f0a7cbc"
+    },
+    {
+      "source_id": "L3ID110-S12",
+      "path": "packages/discovery-shared/src/lib/helpers/consts.ts",
+      "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/lib/helpers/consts.ts",
+      "sha256": "4c5728e7dc3773cf5fe8e679da03800109b9553ee3011ebe106564d6e1fddbab",
+      "bytes": 29618,
+      "lines": 996,
+      "source_index": 0,
+      "map_sha256": "ba62d2c935bd9df8db3f409ab55e8eced668a409d64c2e4e27dc1341dc94d496",
+      "carrier_sha256": "3a9f2cbdd22cdd9fa5b146f192f7ada6429d84844215cbbcbee7db32c2bf991b",
+      "carrier_path": "./opt/ipf-migrate/lib/standalone.js",
+      "package": "ipf-migrate",
+      "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/lib/helpers/consts.ts?e546",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": true,
+      "rea_source_module_id": "jag_node_03258069199552a2b571e906ca8fc34bf7c4b7b397721f0085cbc0181c466083",
+      "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+      "rea_references_view_evidence_id": "ev_7ddf0258c7552b1614f6bb05219f42cf89563368bafa653ae0465052f72fe7ef"
+    },
+    {
+      "source_id": "L3ID110-S13",
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/_helpers/validation.ts",
+      "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/worker/configuration/tasks/_helpers/validation.ts",
+      "sha256": "7474360f05a0eb558f28afd07a634c90dfc9fda162570072314b32400d6820f4",
+      "bytes": 26721,
+      "lines": 1024,
+      "source_index": 2900,
+      "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "package": "ipf-discovery",
+      "raw_source_path": "webpack://ipfabric/./packages/discovery-shared/src/worker/configuration/tasks/_helpers/validation.ts?9459",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": true,
+      "rea_source_module_id": "jag_node_6ecf6a545a2cde9a29eb5e46a7830b299d16dc4c772716f3b1a4367345ca0f20",
+      "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+      "rea_references_view_evidence_id": "ev_7ddf0258c7552b1614f6bb05219f42cf89563368bafa653ae0465052f72fe7ef"
+    },
+    {
+      "source_id": "L3ID110-S14",
+      "path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveIntL3.ts",
+      "archive_member": "baseline_v9/original-sources/packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveIntL3.ts",
+      "sha256": "3adb672783461c6e70f09c6e64ce806c41708ef3b6a364d1ac741faa8f5243fb",
+      "bytes": 6446,
+      "lines": 210,
+      "source_index": 16585,
+      "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "package": "ipf-discovery",
+      "raw_source_path": "webpack://ipfabric/./packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveIntL3.ts?ecab",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": true,
+      "rea_source_module_id": "jag_node_86574fe0f877768b7f70adb80b7e61da0119cc503d282d8c5294c3fee4164b4c",
+      "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+      "rea_references_view_evidence_id": "ev_c559aeb144c7dce1a9938d920fb05baaddb4b92d81f616c9482727e70bf030fa",
+      "rea_item_view_evidence_id": "ev_bc6aaa48963a3c9741cdf85f394b7588671b2d7ba3060d890906fba590cfcd12",
+      "rea_item_view_sha256": "7a57cc9e7931e79ca364aa6d3e02f80fc9fc91b83d768428471088f2b5aefc1e"
+    },
+    {
+      "source_id": "L3ID110-S15",
+      "path": "packages/update-device/src/messages/DataLoader/vIntL3/index.js",
+      "archive_member": "baseline_v9/original-sources/packages/update-device/src/messages/DataLoader/vIntL3/index.js",
+      "sha256": "91522e8e6fe5e68620966e7bcf8171684c66dec27597ccc1a6f9753c7224f8a2",
+      "bytes": 3784,
+      "lines": 146,
+      "source_index": 16545,
+      "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "package": "ipf-discovery",
+      "raw_source_path": "webpack://ipfabric/./packages/update-device/src/messages/DataLoader/vIntL3/index.js?14f3",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": true,
+      "rea_source_module_id": "jag_node_852d7192d75afdb9c04daa2e18ae755760820fcce421b6c8e74d2dea728deea5",
+      "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+      "rea_references_view_evidence_id": "ev_c559aeb144c7dce1a9938d920fb05baaddb4b92d81f616c9482727e70bf030fa",
+      "rea_item_view_evidence_id": "ev_a68adfee1e6b975873fece060fcec86a5252a42466dd1cf7f6cf095f5424751e",
+      "rea_item_view_sha256": "43a9a194de52511401e0153d9c93855400a9ba00349cc8e0c1a05563820693db"
+    },
+    {
+      "source_id": "L3ID110-S16",
+      "path": "packages/postgres/src/lib/models/postgres/vIntL3.ts",
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/models/postgres/vIntL3.ts",
+      "sha256": "0ce3cef31536628e0fa227af36c6e88d599482ee2edf58112f5ded03412518cb",
+      "bytes": 1582,
+      "lines": 74,
+      "source_index": 3025,
+      "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+      "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+      "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+      "package": "ipf-backend-extensions-orchestrator",
+      "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/models/postgres/vIntL3.ts?3b7c",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": true,
+      "rea_source_module_id": "jag_node_47820415d1254e3e4071561348061cc2fc3247d0a48aef0ff33fd728b6e0b3cb",
+      "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+      "rea_references_view_evidence_id": "ev_7ddf0258c7552b1614f6bb05219f42cf89563368bafa653ae0465052f72fe7ef"
+    },
+    {
+      "source_id": "L3ID110-S17",
+      "path": "packages/postgres/src/lib/models/postgres/vIntL3IpAddresses.ts",
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/models/postgres/vIntL3IpAddresses.ts",
+      "sha256": "25595c681e7ec85123c390e727f5568243bccf432746e5db13615af568f0b58d",
+      "bytes": 669,
+      "lines": 28,
+      "source_index": 3026,
+      "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+      "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+      "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+      "package": "ipf-backend-extensions-orchestrator",
+      "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/models/postgres/vIntL3IpAddresses.ts?b097",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": true,
+      "rea_source_module_id": "jag_node_6b6357fde9abfa30e3c46a933a448f7c8a44e804d92af938ae4cd2af660ffc72",
+      "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+      "rea_references_view_evidence_id": "ev_7ddf0258c7552b1614f6bb05219f42cf89563368bafa653ae0465052f72fe7ef"
+    },
+    {
+      "source_id": "L3ID110-S18",
+      "path": "packages/postgres/src/lib/models/postgres/eDevIntL3.ts",
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/models/postgres/eDevIntL3.ts",
+      "sha256": "91013b27ce836394c4bc3ef405450f33b7af3a70795fca0f496fc1ad368b9659",
+      "bytes": 530,
+      "lines": 24,
+      "source_index": 2894,
+      "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+      "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+      "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+      "package": "ipf-backend-extensions-orchestrator",
+      "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/models/postgres/eDevIntL3.ts?c24e",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": true,
+      "rea_source_module_id": "jag_node_510d782e6da360339ccdc175a18ec1a1bc994ee1e7b32fdf49967b66bfb1c247",
+      "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+      "rea_references_view_evidence_id": "ev_7ddf0258c7552b1614f6bb05219f42cf89563368bafa653ae0465052f72fe7ef"
+    },
+    {
+      "source_id": "L3ID110-R01",
+      "path": "packages/update-device/src/messages/DataLoader/index.js",
+      "archive_member": "baseline_v9/original-sources/packages/update-device/src/messages/DataLoader/index.js",
+      "sha256": "0c0cb679b4e96504aa02b395fd5aa8cfce2ba3c591179f7484642a419691ce71",
+      "bytes": 3720,
+      "lines": 106,
+      "source_index": 16551,
+      "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "package": "ipf-discovery",
+      "raw_source_path": "webpack://ipfabric/./packages/update-device/src/messages/DataLoader/index.js?b741",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": false,
+      "rea_source_module_id": "jag_node_01a2451a6087146b01bf0431a5625c2f1d64a6c396670797369b36afc782e908",
+      "rea_parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "rea_references_view_evidence_id": "ev_128f73f1aedaeafbb36e67f6e15541a2af373936690c665a5cec98b14889e75b",
+      "prior_bundle": {
+        "sha256": "49f4ac6bcf7c00ac5cd445ac614c1967c93a16bd8f708f16ba5b24e9dcb50e03",
+        "bytes": 21020932,
+        "evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652"
+      }
+    },
+    {
+      "source_id": "L3ID110-R02",
+      "path": "packages/update-device/src/messages/DataLoader/jobs.js",
+      "archive_member": "baseline_v9/original-sources/packages/update-device/src/messages/DataLoader/jobs.js",
+      "sha256": "5cebe14aab7393fc2e2d6535fd7e42c9214ca048d62e17d92c816fc47bb2b01c",
+      "bytes": 385,
+      "lines": 19,
+      "source_index": 16550,
+      "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+      "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+      "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+      "package": "ipf-discovery",
+      "raw_source_path": "webpack://ipfabric/./packages/update-device/src/messages/DataLoader/jobs.js?a527",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": false,
+      "rea_source_module_id": "jag_node_5b3ce30638bfcdc989487a417ebe3abfc030afda5f61291f2ea87d0cc00af3eb",
+      "rea_parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "rea_references_view_evidence_id": "ev_b752570c21b90ad792bdba2174cf6097c59a4f678b7b29a8c14dce0687537e5d",
+      "prior_bundle": {
+        "sha256": "49f4ac6bcf7c00ac5cd445ac614c1967c93a16bd8f708f16ba5b24e9dcb50e03",
+        "bytes": 21020932,
+        "evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652"
+      }
+    },
+    {
+      "source_id": "L3ID110-R03",
+      "path": "packages/postgres/src/lib/dataProviders/updater/postgresUpdaterDataProvider.ts",
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/dataProviders/updater/postgresUpdaterDataProvider.ts",
+      "sha256": "f9de8b9be2961261d9b61380c97d902b2e050195fe2c204bba0d5eb0bf8f974b",
+      "bytes": 23218,
+      "lines": 765,
+      "source_index": 3356,
+      "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+      "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+      "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+      "package": "ipf-backend-extensions-orchestrator",
+      "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/dataProviders/updater/postgresUpdaterDataProvider.ts?fc94",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": false,
+      "rea_source_module_id": "jag_node_e76cb494380b0bcdf59829ad3d0997acfa421490b52fde5142d2064e6807472a",
+      "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+      "rea_references_view_evidence_id": "ev_6941b5d5a0836dc7d39e643d2a6a9e1ad3b5d0906babdcef324cacde5bf23dfe",
+      "prior_bundle": {
+        "sha256": "5b54679b49e3be93102c93c0262d9304bc7f27e580106f80c505fb816e8e13a9",
+        "bytes": 38697466,
+        "evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75"
+      }
+    },
+    {
+      "source_id": "L3ID110-R04",
+      "path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+      "sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+      "bytes": 15520,
+      "lines": 480,
+      "source_index": 3347,
+      "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+      "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+      "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+      "package": "ipf-backend-extensions-orchestrator",
+      "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts?cb15",
+      "source_body_verified": true,
+      "carrier_and_map_rederived": false,
+      "fresh_analysis": false,
+      "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+      "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+      "rea_references_view_evidence_id": "ev_9136c473253ee62b7fdcb7ee0088381257985011ec92c232535aaad5c998ef42",
+      "prior_bundle": {
+        "sha256": "5274b555c95125e463652d32c2202132fb7dfd7f3297ba28863cdca1e8dd3f8a",
+        "bytes": 3601765,
+        "evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75"
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "L3ID110-S01",
+      "parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+      "view_evidence_id": "ev_b2416483c6a16406001d7959d6b084afb5bd490dfbb9ba2cf9beea0650e5d95c",
+      "request_sha256": "02aa4d306f2c6a69f3623d24a2c3bd9b2266e0c2ecb7667462f06e9007135973",
+      "view_sha256": "3b6d208d7886a9be5aa2454b049e5c51ace81dad07ab4df64c4149372d4549a3",
+      "view_bytes": 11384,
+      "exit_code": 0
+    },
+    {
+      "name": "L3ID110-S02",
+      "parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+      "view_evidence_id": "ev_9bfc66c0fb7634715f3a3e6755602958538ab1f9b867cac1e9e3e54e4428aab2",
+      "request_sha256": "d78a7a8b19ccc20a34167f4264726453bcbf8aa3bfd6fb76a9a98fdb509f6a94",
+      "view_sha256": "7b1ccc14b7c160588a0324e0b79819c473067e06f195c4fe6fab5fd24bd83a75",
+      "view_bytes": 11587,
+      "exit_code": 0
+    },
+    {
+      "name": "L3ID110-S06",
+      "parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+      "view_evidence_id": "ev_27bdb2d01dbba4e0c2dc849ef0dd9173d2483b6c2fd275dc841926f6cc408e54",
+      "request_sha256": "ee7e6268bf809ecec80d4dd71e8482a62a0a0ea989c08531e329e3029a2b19b4",
+      "view_sha256": "353f896e59f3fa88c715314d681775e64e5b4f0160fb61cd7f40b9887519b118",
+      "view_bytes": 11329,
+      "exit_code": 0
+    },
+    {
+      "name": "L3ID110-S11",
+      "parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+      "view_evidence_id": "ev_c25fdf35a6492cbe6ae9f1b8064ddf4d894b9fb0bc513639dba62fdff152c2c3",
+      "request_sha256": "049f7e979dc27ebd57b5ffdffe2666b0e17417629820a8fd32ed91619c1d0e3d",
+      "view_sha256": "a17a1e270548258a158de7f608617e40404bd6d25b44489298a493a00f0a7cbc",
+      "view_bytes": 13331,
+      "exit_code": 0
+    },
+    {
+      "name": "L3ID110-S14",
+      "parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+      "view_evidence_id": "ev_bc6aaa48963a3c9741cdf85f394b7588671b2d7ba3060d890906fba590cfcd12",
+      "request_sha256": "4e4cdbdee91bce33b9feaffed01fac685aa379b4122892489f6b5fb5c15c24a2",
+      "view_sha256": "7a57cc9e7931e79ca364aa6d3e02f80fc9fc91b83d768428471088f2b5aefc1e",
+      "view_bytes": 11372,
+      "exit_code": 0
+    },
+    {
+      "name": "L3ID110-S15",
+      "parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+      "view_evidence_id": "ev_a68adfee1e6b975873fece060fcec86a5252a42466dd1cf7f6cf095f5424751e",
+      "request_sha256": "b56082f34892c668128b3272e6d24813a3ad5b70604d7b9e779d279f506b334a",
+      "view_sha256": "43a9a194de52511401e0153d9c93855400a9ba00349cc8e0c1a05563820693db",
+      "view_bytes": 11120,
+      "exit_code": 0
+    },
+    {
+      "name": "fresh-references-128",
+      "parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+      "view_evidence_id": "ev_c559aeb144c7dce1a9938d920fb05baaddb4b92d81f616c9482727e70bf030fa",
+      "request_sha256": "59eb01633209597da19e60563c77d16baa5d8f55d752fe1ecb93fb53c23d5fa1",
+      "view_sha256": "be4463b4d8f14a803a01e04fc673b20832cbd6b35141c90e8e701535cf92818e",
+      "view_bytes": 82578,
+      "exit_code": 0
+    },
+    {
+      "name": "fresh-references-256",
+      "parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+      "view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2",
+      "request_sha256": "22e373af5e024d6ac128a1fc0c3abc4c17e986194b96160b6ca5f8f050b9b687",
+      "view_sha256": "b62bd728a699bccdb93e578a1c98eb3fca4b1e0d7892072f9a911aa7a281b2b5",
+      "view_bytes": 47402,
+      "exit_code": 0
+    },
+    {
+      "name": "fresh-references",
+      "parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+      "view_evidence_id": "ev_7ddf0258c7552b1614f6bb05219f42cf89563368bafa653ae0465052f72fe7ef",
+      "request_sha256": "78169a2a0c726b99e6d6eefefba906e0c9f67db3762967740a528f98a09f0a8c",
+      "view_sha256": "bfc39190ad28b5e25022ff45b475dbe9acecf5ec94919a90f0dc04de446846d0",
+      "view_bytes": 83779,
+      "exit_code": 0
+    },
+    {
+      "name": "ingest-references-128",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "view_evidence_id": "ev_b752570c21b90ad792bdba2174cf6097c59a4f678b7b29a8c14dce0687537e5d",
+      "request_sha256": "d81bd8fdb076a682165fa764b1787f6266d8a849588927aa526dc8640b1e8b76",
+      "view_sha256": "933d72dd96936f3970cb537bb21e8d372f77d26153ba19a4e6b4fb1f93f2ecb7",
+      "view_bytes": 81003,
+      "exit_code": 0
+    },
+    {
+      "name": "ingest-references-256",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "view_evidence_id": "ev_b070cf1a0ccfc246eab4cb274d96c14ccd61d57ba3d1f4f66b06296c5bf97319",
+      "request_sha256": "c2381e205571b6c178aaf08c1128a1d741a33a58aa498afa7252907ec7a1d8a0",
+      "view_sha256": "f40d51739f7c42c6f88051742761acb208dc170131b788a52b6e24c21487e88b",
+      "view_bytes": 81234,
+      "exit_code": 0
+    },
+    {
+      "name": "ingest-references-384",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "view_evidence_id": "ev_146289c72a2814f5d60f26bac245d10be01d8dcdd066350bb4df98f9991542c9",
+      "request_sha256": "e09f8f24841cc4c3ce8006e1ca0d87b06440f952d298f43035983d8f4cba2184",
+      "view_sha256": "272b4ef5430c26deedcb90d2554cb06b10af6603aeeee7d8cef8c9dc3cadfe72",
+      "view_bytes": 50100,
+      "exit_code": 0
+    },
+    {
+      "name": "ingest-references",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "view_evidence_id": "ev_128f73f1aedaeafbb36e67f6e15541a2af373936690c665a5cec98b14889e75b",
+      "request_sha256": "33c9564c6814eb9ec693de9cd96bc9c57ed6fc5d8997963269a92d2f4243d9d9",
+      "view_sha256": "a9fd7ecbcf1d773f1ca0b22f1296c43fb207efc153102ecca4bf4227bb743e85",
+      "view_bytes": 81918,
+      "exit_code": 0
+    },
+    {
+      "name": "publication-references-128",
+      "parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+      "view_evidence_id": "ev_6fed026e55eb07617010f9f742676d99ba9143df2c927f968f7e54d37e2958c5",
+      "request_sha256": "c877c669369ccbc1b95e6a32d58d89ec15e7838fccde322c2c6bcc0d3bf32492",
+      "view_sha256": "0d427890a2cbb78890a8b3a996d1cd855a5e53e264bb9ba22fcd9eb1acedec2d",
+      "view_bytes": 79368,
+      "exit_code": 0
+    },
+    {
+      "name": "publication-references-256",
+      "parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+      "view_evidence_id": "ev_6941b5d5a0836dc7d39e643d2a6a9e1ad3b5d0906babdcef324cacde5bf23dfe",
+      "request_sha256": "c807953b0f29a8e568f85bcf0bae17ab3421ed0bcbff4d80e53c097028bc7ec7",
+      "view_sha256": "7f3bad41faee83f02fede0fa528b0832a6ed52f606a50a75c4d6fb54aa696436",
+      "view_bytes": 80009,
+      "exit_code": 0
+    },
+    {
+      "name": "publication-references-384",
+      "parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+      "view_evidence_id": "ev_3bbe0c259c1587b3683f5f35607d29183a1bcabccee26c34ed03b9adf1311ea4",
+      "request_sha256": "a52a0ac851845f8abe26bd0ba3bc4dc5c5c39557bc40fb8f09605a8576b3feb8",
+      "view_sha256": "6c59912542399c0c5de02b31a2290eed1aac8c2f25a28eadf530857d0fb8b092",
+      "view_bytes": 26548,
+      "exit_code": 0
+    },
+    {
+      "name": "publication-references",
+      "parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+      "view_evidence_id": "ev_986aca1557a2b75c7251d89cbbbd91f18724a5f0b826c2bd93a0b8306ba6045d",
+      "request_sha256": "162379e539cfb66ce77ffc62b14093b8b48759d85e609c6d195602722c9c93b1",
+      "view_sha256": "ae78bf5210b42ee0e46d8b378dece6df22ee3e613bba4c555dcd592a3e9298af",
+      "view_bytes": 79945,
+      "exit_code": 0
+    },
+    {
+      "name": "relationships-references",
+      "parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+      "view_evidence_id": "ev_9136c473253ee62b7fdcb7ee0088381257985011ec92c232535aaad5c998ef42",
+      "request_sha256": "18a9b2cc150bc04baeffbfc6db559396488003634ad301d991826e8c9a29e0e6",
+      "view_sha256": "0ed15976c83d1cf8e284b48f50385c932e1a15b74ac5fe0d892bc385df87f626",
+      "view_bytes": 56820,
+      "exit_code": 0
+    }
+  ],
+  "searches": [
+    {
+      "kind": "exact-import-path-prefix",
+      "query": "packages/update-device/src/messages/DataLoader/helpers",
+      "indexed_sources_examined": 16913,
+      "archive_members_examined": 19031,
+      "indexed_path_matches": [],
+      "archive_member_matches": [],
+      "limitation": "No matching path in this index/archive; an equivalent export in a differently named file or absent carrier is not excluded."
+    },
+    {
+      "kind": "exact-import-path-prefix",
+      "query": "packages/update-device/src/infrastructure/repositories/on-prem-construct/types",
+      "indexed_sources_examined": 16913,
+      "archive_members_examined": 19031,
+      "indexed_path_matches": [],
+      "archive_member_matches": [],
+      "limitation": "No matching path in this index/archive; an equivalent export in a differently named file or absent carrier is not excluded."
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "L3ID110-C01",
+      "classification": "observed",
+      "claim": "The Cisco wrapper selects the show ip interface command base for IOS and IOS XE with an optional pipe helper, and dispatches both families to the IOS parser. It contains no numeric IOS XE release qualification.",
+      "anchors": [
+        {
+          "source_id": "L3ID110-S01",
+          "source_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showIpInterface/index.js",
+          "source_sha256": "7d36135bc11df5639e7db9ecefd2ba42648c56eae0be61478988876ecd8cc709",
+          "start_line": 12,
+          "end_line": 32,
+          "byte_range": [
+            474,
+            1223
+          ],
+          "slice_sha256": "fcc3069e000d91dda9560e6013a7571ea994fa0223dab0e42ef505ac686726f3",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_cffc241071a00ee12b426a51dec6d511bf70d58d9cd0b52998e91801b3e008a8",
+          "rea_references_view_evidence_id": "ev_c559aeb144c7dce1a9938d920fb05baaddb4b92d81f616c9482727e70bf030fa",
+          "rea_item_view_evidence_id": "ev_b2416483c6a16406001d7959d6b084afb5bd490dfbb9ba2cf9beea0650e5d95c"
+        },
+        {
+          "source_id": "L3ID110-S01",
+          "source_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showIpInterface/index.js",
+          "source_sha256": "7d36135bc11df5639e7db9ecefd2ba42648c56eae0be61478988876ecd8cc709",
+          "start_line": 36,
+          "end_line": 58,
+          "byte_range": [
+            1230,
+            1879
+          ],
+          "slice_sha256": "ad4082977f698875d35308f62cffe5fb1db07ab8e275c91882b223926c24c73b",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_cffc241071a00ee12b426a51dec6d511bf70d58d9cd0b52998e91801b3e008a8",
+          "rea_references_view_evidence_id": "ev_c559aeb144c7dce1a9938d920fb05baaddb4b92d81f616c9482727e70bf030fa",
+          "rea_item_view_evidence_id": "ev_b2416483c6a16406001d7959d6b084afb5bd490dfbb9ba2cf9beea0650e5d95c"
+        },
+        {
+          "source_id": "L3ID110-S01",
+          "source_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showIpInterface/index.js",
+          "source_sha256": "7d36135bc11df5639e7db9ecefd2ba42648c56eae0be61478988876ecd8cc709",
+          "start_line": 63,
+          "end_line": 76,
+          "byte_range": [
+            2004,
+            2369
+          ],
+          "slice_sha256": "aaacf92fe3592aec3fe950b5f2f21befc4d2094dd2623c36a1b30c2cd5aedfc1",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_cffc241071a00ee12b426a51dec6d511bf70d58d9cd0b52998e91801b3e008a8",
+          "rea_references_view_evidence_id": "ev_c559aeb144c7dce1a9938d920fb05baaddb4b92d81f616c9482727e70bf030fa",
+          "rea_item_view_evidence_id": "ev_b2416483c6a16406001d7959d6b084afb5bd490dfbb9ba2cf9beea0650e5d95c"
+        }
+      ]
+    },
+    {
+      "claim_id": "L3ID110-C02",
+      "classification": "observed",
+      "claim": "The IOS/IOS XE L3 task declares showIpInterface fatal alongside IPv6, ARP, FHRP and showInterfaces dependencies. The task wrapper separately declares a nonfatal task with an empty default and invokes dependency loading before mapping. These declarations do not establish a runtime schedule.",
+      "anchors": [
+        {
+          "source_id": "L3ID110-S05",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/l3Interfaces/cisco/getDependencies.js",
+          "source_sha256": "6c56ef73f9a6a7f2b7b0170c3efb652fbd580bec57a85e97dc1aac36ef3a2f95",
+          "start_line": 40,
+          "end_line": 52,
+          "byte_range": [
+            2411,
+            2735
+          ],
+          "slice_sha256": "1ae9fc379ab4dd5ff70b30bb9475c85948b51df848c038f0f9ae60426cb79481",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_bfab6c35c712f47ebdd5e4f12155efac6245941c0f6e6f2be71285b05cf151a4",
+          "rea_references_view_evidence_id": "ev_c559aeb144c7dce1a9938d920fb05baaddb4b92d81f616c9482727e70bf030fa"
+        },
+        {
+          "source_id": "L3ID110-S07",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/l3Interfaces/cisco/index.js",
+          "source_sha256": "74481da98e3d2d0bf71f706df2510f5b216e273b9fd4777bb6cecb852fcb83e3",
+          "start_line": 1,
+          "end_line": 2,
+          "byte_range": [
+            0,
+            86
+          ],
+          "slice_sha256": "af2eda96abbc6ff27fecf8f275d66b31c1de7cd7356a7d68e64df4b9b622198f",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_6e38b7147ed02905bb658574380b1892fda94004a49a5ca8240f2a28e55c398b",
+          "rea_references_view_evidence_id": "ev_7ddf0258c7552b1614f6bb05219f42cf89563368bafa653ae0465052f72fe7ef"
+        },
+        {
+          "source_id": "L3ID110-S08",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/l3Interfaces/index.js",
+          "source_sha256": "df9b58bbf82b065c92ddedd016cd0bb5208c27bd4ed61b4ed6ed3e78f85aaedf",
+          "start_line": 147,
+          "end_line": 162,
+          "byte_range": [
+            4039,
+            4561
+          ],
+          "slice_sha256": "c48def210b1c5e046d7516ef3cefefd2384ada4dd7b0fcc9d03a535a434026a2",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_e5a9de4ecf23ccb618ab08006338955adb7c62e5cb3315a5d659892b8380ec52",
+          "rea_references_view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2"
+        },
+        {
+          "source_id": "L3ID110-S08",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/l3Interfaces/index.js",
+          "source_sha256": "df9b58bbf82b065c92ddedd016cd0bb5208c27bd4ed61b4ed6ed3e78f85aaedf",
+          "start_line": 283,
+          "end_line": 293,
+          "byte_range": [
+            8779,
+            9121
+          ],
+          "slice_sha256": "4554b407b68d34133ac863d635c74da925e9d5a0fb6a76829e67eac3305837f1",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_e5a9de4ecf23ccb618ab08006338955adb7c62e5cb3315a5d659892b8380ec52",
+          "rea_references_view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2"
+        },
+        {
+          "source_id": "L3ID110-S08",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/l3Interfaces/index.js",
+          "source_sha256": "df9b58bbf82b065c92ddedd016cd0bb5208c27bd4ed61b4ed6ed3e78f85aaedf",
+          "start_line": 362,
+          "end_line": 377,
+          "byte_range": [
+            11313,
+            11705
+          ],
+          "slice_sha256": "02664fcfad0ec855e3974b79229e0e9e3836518690b8d53df2f80f9712629796",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_e5a9de4ecf23ccb618ab08006338955adb7c62e5cb3315a5d659892b8380ec52",
+          "rea_references_view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2"
+        },
+        {
+          "source_id": "L3ID110-S08",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/l3Interfaces/index.js",
+          "source_sha256": "df9b58bbf82b065c92ddedd016cd0bb5208c27bd4ed61b4ed6ed3e78f85aaedf",
+          "start_line": 403,
+          "end_line": 418,
+          "byte_range": [
+            12471,
+            12795
+          ],
+          "slice_sha256": "361fbb3f6f7724fa325cff94d347efc38958be2486c0fa351c07727d27c5e0b8",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_e5a9de4ecf23ccb618ab08006338955adb7c62e5cb3315a5d659892b8380ec52",
+          "rea_references_view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2"
+        }
+      ]
+    },
+    {
+      "claim_id": "L3ID110-C03",
+      "classification": "observed",
+      "claim": "The IOS parser splits at LF and starts records from an interface-name/line-protocol recognizer; a recognized header flushes the preceding record and resets the address list. The final named record is also flushed.",
+      "anchors": [
+        {
+          "source_id": "L3ID110-S02",
+          "source_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showIpInterface/parse/ios.js",
+          "source_sha256": "1730de590a79a65d749f9192299fbec758033d884bec8f45baa86fa56898cd51",
+          "start_line": 14,
+          "end_line": 31,
+          "byte_range": [
+            510,
+            921
+          ],
+          "slice_sha256": "e7e1d58d5dc4ab95c4b3eb9bab5aade27703679e1990c0c6f515dba26c508c16",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_fbe8d2d1d2f3b5440c1229725ae131fc5ba11e0e5ab9f71c2eb58f23b82e069a",
+          "rea_references_view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2",
+          "rea_item_view_evidence_id": "ev_9bfc66c0fb7634715f3a3e6755602958538ab1f9b867cac1e9e3e54e4428aab2"
+        },
+        {
+          "source_id": "L3ID110-S02",
+          "source_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showIpInterface/parse/ios.js",
+          "source_sha256": "1730de590a79a65d749f9192299fbec758033d884bec8f45baa86fa56898cd51",
+          "start_line": 33,
+          "end_line": 42,
+          "byte_range": [
+            922,
+            1284
+          ],
+          "slice_sha256": "49f26b783652996bb21ec91e743e593d2c989e871360f47a103d023dee63b7f7",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_fbe8d2d1d2f3b5440c1229725ae131fc5ba11e0e5ab9f71c2eb58f23b82e069a",
+          "rea_references_view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2",
+          "rea_item_view_evidence_id": "ev_9bfc66c0fb7634715f3a3e6755602958538ab1f9b867cac1e9e3e54e4428aab2"
+        },
+        {
+          "source_id": "L3ID110-S02",
+          "source_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showIpInterface/parse/ios.js",
+          "source_sha256": "1730de590a79a65d749f9192299fbec758033d884bec8f45baa86fa56898cd51",
+          "start_line": 74,
+          "end_line": 87,
+          "byte_range": [
+            2587,
+            3119
+          ],
+          "slice_sha256": "a07f84f9edd64a506b49bacaeb149924b459623bcf977dd0f6c8ccee74810afe",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_fbe8d2d1d2f3b5440c1229725ae131fc5ba11e0e5ab9f71c2eb58f23b82e069a",
+          "rea_references_view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2",
+          "rea_item_view_evidence_id": "ev_9bfc66c0fb7634715f3a3e6755602958538ab1f9b867cac1e9e3e54e4428aab2"
+        },
+        {
+          "source_id": "L3ID110-S02",
+          "source_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showIpInterface/parse/ios.js",
+          "source_sha256": "1730de590a79a65d749f9192299fbec758033d884bec8f45baa86fa56898cd51",
+          "start_line": 209,
+          "end_line": 215,
+          "byte_range": [
+            7155,
+            7307
+          ],
+          "slice_sha256": "fb84385a0171a357fe8f89822a87014832b3cf949dd26c6a071620c8c69631b6",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_fbe8d2d1d2f3b5440c1229725ae131fc5ba11e0e5ab9f71c2eb58f23b82e069a",
+          "rea_references_view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2",
+          "rea_item_view_evidence_id": "ev_9bfc66c0fb7634715f3a3e6755602958538ab1f9b867cac1e9e3e54e4428aab2"
+        }
+      ]
+    },
+    {
+      "claim_id": "L3ID110-C04",
+      "classification": "observed",
+      "claim": "Primary IPv4 forms include an Internet-address label followed by host/prefix or host/dotted mask. The parser records the host and a primary type and derives network, prefix length and numeric range fields.",
+      "anchors": [
+        {
+          "source_id": "L3ID110-S02",
+          "source_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showIpInterface/parse/ios.js",
+          "source_sha256": "1730de590a79a65d749f9192299fbec758033d884bec8f45baa86fa56898cd51",
+          "start_line": 40,
+          "end_line": 45,
+          "byte_range": [
+            1161,
+            1436
+          ],
+          "slice_sha256": "8b8b8daba2a4169b9470a9126f811c8c370e3b80c0c5f148c511b87d597f44d2",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_fbe8d2d1d2f3b5440c1229725ae131fc5ba11e0e5ab9f71c2eb58f23b82e069a",
+          "rea_references_view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2",
+          "rea_item_view_evidence_id": "ev_9bfc66c0fb7634715f3a3e6755602958538ab1f9b867cac1e9e3e54e4428aab2"
+        },
+        {
+          "source_id": "L3ID110-S02",
+          "source_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showIpInterface/parse/ios.js",
+          "source_sha256": "1730de590a79a65d749f9192299fbec758033d884bec8f45baa86fa56898cd51",
+          "start_line": 89,
+          "end_line": 121,
+          "byte_range": [
+            3127,
+            4234
+          ],
+          "slice_sha256": "19c160c4b97086453d541f6ccaf4f7eac7d85d977b52e3b1768650c284538063",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_fbe8d2d1d2f3b5440c1229725ae131fc5ba11e0e5ab9f71c2eb58f23b82e069a",
+          "rea_references_view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2",
+          "rea_item_view_evidence_id": "ev_9bfc66c0fb7634715f3a3e6755602958538ab1f9b867cac1e9e3e54e4428aab2"
+        }
+      ]
+    },
+    {
+      "claim_id": "L3ID110-C05",
+      "classification": "observed",
+      "claim": "Secondary IPv4 forms use a separate Secondary-address label with prefix or dotted mask, and emit secondary type entries with the corresponding network/range fields.",
+      "anchors": [
+        {
+          "source_id": "L3ID110-S02",
+          "source_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showIpInterface/parse/ios.js",
+          "source_sha256": "1730de590a79a65d749f9192299fbec758033d884bec8f45baa86fa56898cd51",
+          "start_line": 46,
+          "end_line": 51,
+          "byte_range": [
+            1436,
+            1725
+          ],
+          "slice_sha256": "73fc556cbed5f4b006adea6e6d585b364352ddad53b1be7fcaec29416d8f0eb0",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_fbe8d2d1d2f3b5440c1229725ae131fc5ba11e0e5ab9f71c2eb58f23b82e069a",
+          "rea_references_view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2",
+          "rea_item_view_evidence_id": "ev_9bfc66c0fb7634715f3a3e6755602958538ab1f9b867cac1e9e3e54e4428aab2"
+        },
+        {
+          "source_id": "L3ID110-S02",
+          "source_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showIpInterface/parse/ios.js",
+          "source_sha256": "1730de590a79a65d749f9192299fbec758033d884bec8f45baa86fa56898cd51",
+          "start_line": 122,
+          "end_line": 153,
+          "byte_range": [
+            4234,
+            5355
+          ],
+          "slice_sha256": "56e9625a2e4049781552e6f64522cb74ebf1fa2890851aee2319dddbbb3be68e",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_fbe8d2d1d2f3b5440c1229725ae131fc5ba11e0e5ab9f71c2eb58f23b82e069a",
+          "rea_references_view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2",
+          "rea_item_view_evidence_id": "ev_9bfc66c0fb7634715f3a3e6755602958538ab1f9b867cac1e9e3e54e4428aab2"
+        }
+      ]
+    },
+    {
+      "claim_id": "L3ID110-C06",
+      "classification": "observed",
+      "claim": "The unnumbered recognizer extracts a parenthesized IPv4 value into unnumbered and unnumberedLong properties. This recognizer does not retain a lending-interface name and does not itself emit a normal primary address.",
+      "anchors": [
+        {
+          "source_id": "L3ID110-S02",
+          "source_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showIpInterface/parse/ios.js",
+          "source_sha256": "1730de590a79a65d749f9192299fbec758033d884bec8f45baa86fa56898cd51",
+          "start_line": 52,
+          "end_line": 54,
+          "byte_range": [
+            1725,
+            1852
+          ],
+          "slice_sha256": "d7969d1329991bc859490e77d0cb1c687291327cf300c9028b2f0382d1a61d38",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_fbe8d2d1d2f3b5440c1229725ae131fc5ba11e0e5ab9f71c2eb58f23b82e069a",
+          "rea_references_view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2",
+          "rea_item_view_evidence_id": "ev_9bfc66c0fb7634715f3a3e6755602958538ab1f9b867cac1e9e3e54e4428aab2"
+        },
+        {
+          "source_id": "L3ID110-S02",
+          "source_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showIpInterface/parse/ios.js",
+          "source_sha256": "1730de590a79a65d749f9192299fbec758033d884bec8f45baa86fa56898cd51",
+          "start_line": 155,
+          "end_line": 159,
+          "byte_range": [
+            5363,
+            5555
+          ],
+          "slice_sha256": "fe9f02bfc03015023b52ee413a4497664187bfbf9abfd872c7abc68d6eb1e2f3",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_fbe8d2d1d2f3b5440c1229725ae131fc5ba11e0e5ab9f71c2eb58f23b82e069a",
+          "rea_references_view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2",
+          "rea_item_view_evidence_id": "ev_9bfc66c0fb7634715f3a3e6755602958538ab1f9b867cac1e9e3e54e4428aab2"
+        }
+      ]
+    },
+    {
+      "claim_id": "L3ID110-C07",
+      "classification": "observed",
+      "claim": "Ordinary VPN Routing/Forwarding output changes the interface VRF fields; the Tunnel-prefixed variant changes a distinct tunnel object. A name-containing-Tu branch initializes a tunnel native context before explicit output can replace it.",
+      "anchors": [
+        {
+          "source_id": "L3ID110-S02",
+          "source_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showIpInterface/parse/ios.js",
+          "source_sha256": "1730de590a79a65d749f9192299fbec758033d884bec8f45baa86fa56898cd51",
+          "start_line": 55,
+          "end_line": 57,
+          "byte_range": [
+            1852,
+            1958
+          ],
+          "slice_sha256": "1d94e3b91f2fbe9e1547496795d541eb3602dbac1fd68ae1a14a4e3ae363ff4a",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_fbe8d2d1d2f3b5440c1229725ae131fc5ba11e0e5ab9f71c2eb58f23b82e069a",
+          "rea_references_view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2",
+          "rea_item_view_evidence_id": "ev_9bfc66c0fb7634715f3a3e6755602958538ab1f9b867cac1e9e3e54e4428aab2"
+        },
+        {
+          "source_id": "L3ID110-S02",
+          "source_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showIpInterface/parse/ios.js",
+          "source_sha256": "1730de590a79a65d749f9192299fbec758033d884bec8f45baa86fa56898cd51",
+          "start_line": 71,
+          "end_line": 87,
+          "byte_range": [
+            2468,
+            3119
+          ],
+          "slice_sha256": "5bcba97ffbb844df7274975fc7c0cb1dfb8b8d8819ed40754d42b3f8e84dc417",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_fbe8d2d1d2f3b5440c1229725ae131fc5ba11e0e5ab9f71c2eb58f23b82e069a",
+          "rea_references_view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2",
+          "rea_item_view_evidence_id": "ev_9bfc66c0fb7634715f3a3e6755602958538ab1f9b867cac1e9e3e54e4428aab2"
+        },
+        {
+          "source_id": "L3ID110-S02",
+          "source_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showIpInterface/parse/ios.js",
+          "source_sha256": "1730de590a79a65d749f9192299fbec758033d884bec8f45baa86fa56898cd51",
+          "start_line": 161,
+          "end_line": 172,
+          "byte_range": [
+            5563,
+            5907
+          ],
+          "slice_sha256": "8f4f902bc945d749273e488e8110c36329aefa3b65387fbe284eb42e59124935",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_fbe8d2d1d2f3b5440c1229725ae131fc5ba11e0e5ab9f71c2eb58f23b82e069a",
+          "rea_references_view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2",
+          "rea_item_view_evidence_id": "ev_9bfc66c0fb7634715f3a3e6755602958538ab1f9b867cac1e9e3e54e4428aab2"
+        }
+      ]
+    },
+    {
+      "claim_id": "L3ID110-C08",
+      "classification": "observed",
+      "claim": "A new IOS parser record defaults vrf to an empty string and vrfStd to null. The native-VRF helper selects a vendor/family constant, and the selected constant for IOS/IOS XE is empty. This is source defaulting, not an explicit observed no-VRF output marker.",
+      "anchors": [
+        {
+          "source_id": "L3ID110-S02",
+          "source_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showIpInterface/parse/ios.js",
+          "source_sha256": "1730de590a79a65d749f9192299fbec758033d884bec8f45baa86fa56898cd51",
+          "start_line": 14,
+          "end_line": 19,
+          "byte_range": [
+            510,
+            596
+          ],
+          "slice_sha256": "dddd130a9d8c5008ecd57c42b4262a1fbce90a950dfadfb17a0b4c51a27aea70",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_fbe8d2d1d2f3b5440c1229725ae131fc5ba11e0e5ab9f71c2eb58f23b82e069a",
+          "rea_references_view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2",
+          "rea_item_view_evidence_id": "ev_9bfc66c0fb7634715f3a3e6755602958538ab1f9b867cac1e9e3e54e4428aab2"
+        },
+        {
+          "source_id": "L3ID110-S02",
+          "source_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showIpInterface/parse/ios.js",
+          "source_sha256": "1730de590a79a65d749f9192299fbec758033d884bec8f45baa86fa56898cd51",
+          "start_line": 71,
+          "end_line": 72,
+          "byte_range": [
+            2468,
+            2586
+          ],
+          "slice_sha256": "01bbf936337a90c0b8ceda06308221a6adc70a01f5192970e1a8e26b259fc326",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_fbe8d2d1d2f3b5440c1229725ae131fc5ba11e0e5ab9f71c2eb58f23b82e069a",
+          "rea_references_view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2",
+          "rea_item_view_evidence_id": "ev_9bfc66c0fb7634715f3a3e6755602958538ab1f9b867cac1e9e3e54e4428aab2"
+        },
+        {
+          "source_id": "L3ID110-S11",
+          "source_path": "packages/discovery-shared/src/lib/helpers/general.ts",
+          "source_sha256": "8fde8ea9042e6b8a7ba241cbcaefeae3334a073b77290ff530ba700ecee5eb00",
+          "start_line": 1726,
+          "end_line": 1746,
+          "byte_range": [
+            57776,
+            58408
+          ],
+          "slice_sha256": "b425c20e3a22a64ace5d781c340febf4bb7f4133fde6c9ed4c6d03e092122e4c",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_27c121fe7f1af4692c0963afd72b5a8f867d075d47213a08ceb06280ec5ecc91",
+          "rea_references_view_evidence_id": "ev_7ddf0258c7552b1614f6bb05219f42cf89563368bafa653ae0465052f72fe7ef",
+          "rea_item_view_evidence_id": "ev_c25fdf35a6492cbe6ae9f1b8064ddf4d894b9fb0bc513639dba62fdff152c2c3"
+        },
+        {
+          "source_id": "L3ID110-S12",
+          "source_path": "packages/discovery-shared/src/lib/helpers/consts.ts",
+          "source_sha256": "4c5728e7dc3773cf5fe8e679da03800109b9553ee3011ebe106564d6e1fddbab",
+          "start_line": 163,
+          "end_line": 175,
+          "byte_range": [
+            6040,
+            6681
+          ],
+          "slice_sha256": "565ddc7b21a7de0f62a21ea46fadd740c0d9410629de6cad50d64febaeb4b4b4",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_03258069199552a2b571e906ca8fc34bf7c4b7b397721f0085cbc0181c466083",
+          "rea_references_view_evidence_id": "ev_7ddf0258c7552b1614f6bb05219f42cf89563368bafa653ae0465052f72fe7ef"
+        }
+      ]
+    },
+    {
+      "claim_id": "L3ID110-C09",
+      "classification": "observed",
+      "claim": "Explicit Internet-protocol-processing-disabled output sets a flag. The record helper discards that record and also discards otherwise uninteresting records without addresses; omitted records therefore have more than one cause.",
+      "anchors": [
+        {
+          "source_id": "L3ID110-S02",
+          "source_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showIpInterface/parse/ios.js",
+          "source_sha256": "1730de590a79a65d749f9192299fbec758033d884bec8f45baa86fa56898cd51",
+          "start_line": 62,
+          "end_line": 64,
+          "byte_range": [
+            2132,
+            2246
+          ],
+          "slice_sha256": "454f4d9608ecadc754ddf75c841d5cdecb0f0f8e818e897c82fe754378e6b684",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_fbe8d2d1d2f3b5440c1229725ae131fc5ba11e0e5ab9f71c2eb58f23b82e069a",
+          "rea_references_view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2",
+          "rea_item_view_evidence_id": "ev_9bfc66c0fb7634715f3a3e6755602958538ab1f9b867cac1e9e3e54e4428aab2"
+        },
+        {
+          "source_id": "L3ID110-S02",
+          "source_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showIpInterface/parse/ios.js",
+          "source_sha256": "1730de590a79a65d749f9192299fbec758033d884bec8f45baa86fa56898cd51",
+          "start_line": 188,
+          "end_line": 190,
+          "byte_range": [
+            6356,
+            6462
+          ],
+          "slice_sha256": "7ec2426631d893bd89c9c37a11c94147f656eddbb103baf09f1f0a6b980b09aa",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_fbe8d2d1d2f3b5440c1229725ae131fc5ba11e0e5ab9f71c2eb58f23b82e069a",
+          "rea_references_view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2",
+          "rea_item_view_evidence_id": "ev_9bfc66c0fb7634715f3a3e6755602958538ab1f9b867cac1e9e3e54e4428aab2"
+        },
+        {
+          "source_id": "L3ID110-S03",
+          "source_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showIpInterface/parse/helpers.js",
+          "source_sha256": "70a9196c62eddb0a1eea2f41c58f0714a61fde8f5b45419e9aa15438f62254e8",
+          "start_line": 3,
+          "end_line": 28,
+          "byte_range": [
+            25,
+            675
+          ],
+          "slice_sha256": "da8d69e86124ee4c6b2601dc1269f1ca2319c199f8af6378181fb805d92dc256",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_d7b946c36a147448300f9bab5bd47d8f99084e3ec3bba30e934a268a1d831c4f",
+          "rea_references_view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2"
+        }
+      ]
+    },
+    {
+      "claim_id": "L3ID110-C10",
+      "classification": "observed",
+      "claim": "The command validator allows an optional address list and an array result with no minimum count. It checks field types and references the shared address-type/position and prefix-range schema. The source parser can return an empty list for blank input; source empty output is not sufficient proof of a complete empty inventory.",
+      "anchors": [
+        {
+          "source_id": "L3ID110-S02",
+          "source_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showIpInterface/parse/ios.js",
+          "source_sha256": "1730de590a79a65d749f9192299fbec758033d884bec8f45baa86fa56898cd51",
+          "start_line": 33,
+          "end_line": 38,
+          "byte_range": [
+            922,
+            1080
+          ],
+          "slice_sha256": "d607bc4f6d83b9021597236ef502b87921b7613a782ccf6888b229e84b1db266",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_fbe8d2d1d2f3b5440c1229725ae131fc5ba11e0e5ab9f71c2eb58f23b82e069a",
+          "rea_references_view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2",
+          "rea_item_view_evidence_id": "ev_9bfc66c0fb7634715f3a3e6755602958538ab1f9b867cac1e9e3e54e4428aab2"
+        },
+        {
+          "source_id": "L3ID110-S02",
+          "source_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showIpInterface/parse/ios.js",
+          "source_sha256": "1730de590a79a65d749f9192299fbec758033d884bec8f45baa86fa56898cd51",
+          "start_line": 209,
+          "end_line": 212,
+          "byte_range": [
+            7155,
+            7248
+          ],
+          "slice_sha256": "ca6b8fda56d8466b024df6b283bac1a3fd9564fee63b5fda24b069070c844102",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_fbe8d2d1d2f3b5440c1229725ae131fc5ba11e0e5ab9f71c2eb58f23b82e069a",
+          "rea_references_view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2",
+          "rea_item_view_evidence_id": "ev_9bfc66c0fb7634715f3a3e6755602958538ab1f9b867cac1e9e3e54e4428aab2"
+        },
+        {
+          "source_id": "L3ID110-S04",
+          "source_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showIpInterface/validate.ts",
+          "source_sha256": "6da0fda76122671d25eb53f0925774cc3d04083ccb57249e34a5dc90af117b83",
+          "start_line": 8,
+          "end_line": 37,
+          "byte_range": [
+            458,
+            1349
+          ],
+          "slice_sha256": "2b748b0c56230de36f3214127651575780c5c1301a024b56fd07551dd592b771",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_32a074290a6cc8fb981a7aa2b1d56ec5cafa5901d6bc92402a0657ef60d3e738",
+          "rea_references_view_evidence_id": "ev_7ddf0258c7552b1614f6bb05219f42cf89563368bafa653ae0465052f72fe7ef"
+        },
+        {
+          "source_id": "L3ID110-S04",
+          "source_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showIpInterface/validate.ts",
+          "source_sha256": "6da0fda76122671d25eb53f0925774cc3d04083ccb57249e34a5dc90af117b83",
+          "start_line": 43,
+          "end_line": 48,
+          "byte_range": [
+            1446,
+            1658
+          ],
+          "slice_sha256": "682b33486b9680779cef5efb73f97c6560127178bb497b7676cdde0732105da5",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_32a074290a6cc8fb981a7aa2b1d56ec5cafa5901d6bc92402a0657ef60d3e738",
+          "rea_references_view_evidence_id": "ev_7ddf0258c7552b1614f6bb05219f42cf89563368bafa653ae0465052f72fe7ef"
+        },
+        {
+          "source_id": "L3ID110-S10",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/l3Interfaces/validate.js",
+          "source_sha256": "847894c44d24a2353fc9415757a53f2119b49189ae1134edc80f5ecd1e01d5b4",
+          "start_line": 26,
+          "end_line": 51,
+          "byte_range": [
+            732,
+            1580
+          ],
+          "slice_sha256": "e9f421e999ce5be65df3b679df7fdc6220d68350537b11eb4ded531431dfc5b4",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_d98e35d22bbd7453085bcc94bd7dea03b4617cb4376f413bc4617b04d7459bad",
+          "rea_references_view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2"
+        },
+        {
+          "source_id": "L3ID110-S10",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/l3Interfaces/validate.js",
+          "source_sha256": "847894c44d24a2353fc9415757a53f2119b49189ae1134edc80f5ecd1e01d5b4",
+          "start_line": 88,
+          "end_line": 143,
+          "byte_range": [
+            2537,
+            4173
+          ],
+          "slice_sha256": "5f50fd28885d5ad13c7ca5589447b71156b53ca1280362b03c2649704e2b5d22",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_d98e35d22bbd7453085bcc94bd7dea03b4617cb4376f413bc4617b04d7459bad",
+          "rea_references_view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2"
+        }
+      ]
+    },
+    {
+      "claim_id": "L3ID110-C11",
+      "classification": "observed",
+      "claim": "The selected command validator asks getZodVrfProps for property schemas. That helper returns vrfProps rather than the configuration refineFn. A declared cross-field VRF refinement elsewhere must not be assumed to run on this command path.",
+      "anchors": [
+        {
+          "source_id": "L3ID110-S04",
+          "source_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showIpInterface/validate.ts",
+          "source_sha256": "6da0fda76122671d25eb53f0925774cc3d04083ccb57249e34a5dc90af117b83",
+          "start_line": 8,
+          "end_line": 10,
+          "byte_range": [
+            458,
+            600
+          ],
+          "slice_sha256": "7ae553e8798a57488a788f809b2fc812c842c56c744f85d910f577b12bf21354",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_32a074290a6cc8fb981a7aa2b1d56ec5cafa5901d6bc92402a0657ef60d3e738",
+          "rea_references_view_evidence_id": "ev_7ddf0258c7552b1614f6bb05219f42cf89563368bafa653ae0465052f72fe7ef"
+        },
+        {
+          "source_id": "L3ID110-S04",
+          "source_path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showIpInterface/validate.ts",
+          "source_sha256": "6da0fda76122671d25eb53f0925774cc3d04083ccb57249e34a5dc90af117b83",
+          "start_line": 28,
+          "end_line": 35,
+          "byte_range": [
+            1159,
+            1273
+          ],
+          "slice_sha256": "08dd7348518e0b8d546ba53fa1e217d25363546247b0c1c8fcf3a33202c01e9c",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_32a074290a6cc8fb981a7aa2b1d56ec5cafa5901d6bc92402a0657ef60d3e738",
+          "rea_references_view_evidence_id": "ev_7ddf0258c7552b1614f6bb05219f42cf89563368bafa653ae0465052f72fe7ef"
+        },
+        {
+          "source_id": "L3ID110-S13",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/_helpers/validation.ts",
+          "source_sha256": "7474360f05a0eb558f28afd07a634c90dfc9fda162570072314b32400d6820f4",
+          "start_line": 944,
+          "end_line": 970,
+          "byte_range": [
+            24374,
+            25177
+          ],
+          "slice_sha256": "1c5cfcdebf51cac355719004a40292fed0c0798608e238376c27c71d78b0b9a5",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_6ecf6a545a2cde9a29eb5e46a7830b299d16dc4c772716f3b1a4367345ca0f20",
+          "rea_references_view_evidence_id": "ev_7ddf0258c7552b1614f6bb05219f42cf89563368bafa653ae0465052f72fe7ef"
+        }
+      ]
+    },
+    {
+      "claim_id": "L3ID110-C12",
+      "classification": "observed",
+      "claim": "The Cisco mapper turns an IPv4 unnumbered reference into an address-list entry with unnumbered type and mask -1. Its IOS path also accepts matching-interface ARP entries with age -1 and, when status exists, interface status; it deduplicates those entries and assigns secondary type, with a copied matching range or mask -1.",
+      "anchors": [
+        {
+          "source_id": "L3ID110-S06",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/l3Interfaces/cisco/mapResult.js",
+          "source_sha256": "e6d0a9759e060b86df4b7531dfb9e257857feb46413af0140fd7bdedf2eaa85e",
+          "start_line": 40,
+          "end_line": 84,
+          "byte_range": [
+            1366,
+            2645
+          ],
+          "slice_sha256": "0f11ddd1f4d0b7b6ee18ef99d957778048ebfc8c9dc237095216a25dde6ca843",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_e51994af9a2591038ab3db64b66bba14d1c768fd22696b656c4326a593a06587",
+          "rea_references_view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2",
+          "rea_item_view_evidence_id": "ev_27bdb2d01dbba4e0c2dc849ef0dd9173d2483b6c2fd275dc841926f6cc408e54"
+        },
+        {
+          "source_id": "L3ID110-S06",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/l3Interfaces/cisco/mapResult.js",
+          "source_sha256": "e6d0a9759e060b86df4b7531dfb9e257857feb46413af0140fd7bdedf2eaa85e",
+          "start_line": 353,
+          "end_line": 373,
+          "byte_range": [
+            10959,
+            11887
+          ],
+          "slice_sha256": "091d19e834e54a60c6fad517a4fbb66abb5b2ec234c2c45042221f8946661953",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_e51994af9a2591038ab3db64b66bba14d1c768fd22696b656c4326a593a06587",
+          "rea_references_view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2",
+          "rea_item_view_evidence_id": "ev_27bdb2d01dbba4e0c2dc849ef0dd9173d2483b6c2fd275dc841926f6cc408e54"
+        }
+      ]
+    },
+    {
+      "claim_id": "L3ID110-C13",
+      "classification": "observed",
+      "claim": "The shared FHRP helper can relabel existing matching entries and add matching active/master HSRP or VRRP virtual entries when its predicates and address-range requirements hold. L3 address lists can therefore include virtual addresses in addition to parser-observed primary/secondary entries.",
+      "anchors": [
+        {
+          "source_id": "L3ID110-S09",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/l3Interfaces/helpers.js",
+          "source_sha256": "59dd779c9fc9915952cdad73587662eb0e46d2cb8154d8a2a0d9b660e3b64f37",
+          "start_line": 27,
+          "end_line": 96,
+          "byte_range": [
+            722,
+            3013
+          ],
+          "slice_sha256": "5d928e0b82f0055b2e592cb481bb7812e42f10a2862d6e2a5dc46c5ec34ba61e",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_5451a21d87d8ddcd11bac9803e86152390b6b4be3131c1678ec4573627a76f4e",
+          "rea_references_view_evidence_id": "ev_7ddf0258c7552b1614f6bb05219f42cf89563368bafa653ae0465052f72fe7ef"
+        },
+        {
+          "source_id": "L3ID110-S06",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/l3Interfaces/cisco/mapResult.js",
+          "source_sha256": "e6d0a9759e060b86df4b7531dfb9e257857feb46413af0140fd7bdedf2eaa85e",
+          "start_line": 364,
+          "end_line": 370,
+          "byte_range": [
+            11549,
+            11835
+          ],
+          "slice_sha256": "f8c89e55f4a1c01822347ebfa56d2508bf6675732ce8748cd0c8eabdaebcfe1f",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_e51994af9a2591038ab3db64b66bba14d1c768fd22696b656c4326a593a06587",
+          "rea_references_view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2",
+          "rea_item_view_evidence_id": "ev_27bdb2d01dbba4e0c2dc849ef0dd9173d2483b6c2fd275dc841926f6cc408e54"
+        }
+      ]
+    },
+    {
+      "claim_id": "L3ID110-C14",
+      "classification": "observed",
+      "claim": "The mapper joins IPv4, IPv6 and tunnel records by interface name; spread order favors IPv4 ordinary fields, while an available L2 tunnel object is applied last to tunnel fields. This is model precedence, not a proof of routing-context equivalence.",
+      "anchors": [
+        {
+          "source_id": "L3ID110-S06",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/l3Interfaces/cisco/mapResult.js",
+          "source_sha256": "e6d0a9759e060b86df4b7531dfb9e257857feb46413af0140fd7bdedf2eaa85e",
+          "start_line": 220,
+          "end_line": 268,
+          "byte_range": [
+            6288,
+            8028
+          ],
+          "slice_sha256": "f3afb667b4add5526d7a962cab7b64501319557f6dc4ef3e7c5e6fd73bade388",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_e51994af9a2591038ab3db64b66bba14d1c768fd22696b656c4326a593a06587",
+          "rea_references_view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2",
+          "rea_item_view_evidence_id": "ev_27bdb2d01dbba4e0c2dc849ef0dd9173d2483b6c2fd275dc841926f6cc408e54"
+        },
+        {
+          "source_id": "L3ID110-S06",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/l3Interfaces/cisco/mapResult.js",
+          "source_sha256": "e6d0a9759e060b86df4b7531dfb9e257857feb46413af0140fd7bdedf2eaa85e",
+          "start_line": 374,
+          "end_line": 392,
+          "byte_range": [
+            11887,
+            12461
+          ],
+          "slice_sha256": "e5040874286d996fa69ea0612143bfd2936debac909e2aa6b6fc98f6342c5dfe",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_e51994af9a2591038ab3db64b66bba14d1c768fd22696b656c4326a593a06587",
+          "rea_references_view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2",
+          "rea_item_view_evidence_id": "ev_27bdb2d01dbba4e0c2dc849ef0dd9173d2483b6c2fd275dc841926f6cc408e54"
+        }
+      ]
+    },
+    {
+      "claim_id": "L3ID110-C15",
+      "classification": "observed",
+      "claim": "The address sorter compares type classes rather than IP numerical order. Shared validation distinguishes first-position-only primary/unnumbered types from the other permitted types.",
+      "anchors": [
+        {
+          "source_id": "L3ID110-S09",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/l3Interfaces/helpers.js",
+          "source_sha256": "59dd779c9fc9915952cdad73587662eb0e46d2cb8154d8a2a0d9b660e3b64f37",
+          "start_line": 275,
+          "end_line": 289,
+          "byte_range": [
+            8621,
+            9059
+          ],
+          "slice_sha256": "a88ef41e1260c5733018a1761ece6eaac5de6b139ceffc1dfba1fd8ca9e641bc",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_5451a21d87d8ddcd11bac9803e86152390b6b4be3131c1678ec4573627a76f4e",
+          "rea_references_view_evidence_id": "ev_7ddf0258c7552b1614f6bb05219f42cf89563368bafa653ae0465052f72fe7ef"
+        },
+        {
+          "source_id": "L3ID110-S10",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/l3Interfaces/validate.js",
+          "source_sha256": "847894c44d24a2353fc9415757a53f2119b49189ae1134edc80f5ecd1e01d5b4",
+          "start_line": 26,
+          "end_line": 51,
+          "byte_range": [
+            732,
+            1580
+          ],
+          "slice_sha256": "e9f421e999ce5be65df3b679df7fdc6220d68350537b11eb4ded531431dfc5b4",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_d98e35d22bbd7453085bcc94bd7dea03b4617cb4376f413bc4617b04d7459bad",
+          "rea_references_view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2"
+        },
+        {
+          "source_id": "L3ID110-S10",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/l3Interfaces/validate.js",
+          "source_sha256": "847894c44d24a2353fc9415757a53f2119b49189ae1134edc80f5ecd1e01d5b4",
+          "start_line": 74,
+          "end_line": 77,
+          "byte_range": [
+            2147,
+            2285
+          ],
+          "slice_sha256": "1153a13c7afcbc6d79e294560cbc5358efe7bc5336087d28b4f91244bebcc0f5",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_d98e35d22bbd7453085bcc94bd7dea03b4617cb4376f413bc4617b04d7459bad",
+          "rea_references_view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2"
+        }
+      ]
+    },
+    {
+      "claim_id": "L3ID110-C16",
+      "classification": "observed",
+      "claim": "The writer consumes message L3 interfaces, stamps the snapshot, and supplies name plus device ID as the loader UID. It can synthesize name-only, empty-IP-list interfaces for missing OSPFv3 interface names. Its mapVlanId import remains outside the recovered closure.",
+      "anchors": [
+        {
+          "source_id": "L3ID110-S14",
+          "source_path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveIntL3.ts",
+          "source_sha256": "3adb672783461c6e70f09c6e64ce806c41708ef3b6a364d1ac741faa8f5243fb",
+          "start_line": 8,
+          "end_line": 9,
+          "byte_range": [
+            185,
+            295
+          ],
+          "slice_sha256": "17bd33a7c74dcb65b4e16591f2efff71cca97a4901e4aa8927d82215dbb1e183",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_86574fe0f877768b7f70adb80b7e61da0119cc503d282d8c5294c3fee4164b4c",
+          "rea_references_view_evidence_id": "ev_c559aeb144c7dce1a9938d920fb05baaddb4b92d81f616c9482727e70bf030fa",
+          "rea_item_view_evidence_id": "ev_bc6aaa48963a3c9741cdf85f394b7588671b2d7ba3060d890906fba590cfcd12"
+        },
+        {
+          "source_id": "L3ID110-S14",
+          "source_path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveIntL3.ts",
+          "source_sha256": "3adb672783461c6e70f09c6e64ce806c41708ef3b6a364d1ac741faa8f5243fb",
+          "start_line": 75,
+          "end_line": 95,
+          "byte_range": [
+            2003,
+            2834
+          ],
+          "slice_sha256": "bd799aa449f0869bcf5648eb05939416b1a0377a8e38d01c0df2337af1489455",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_86574fe0f877768b7f70adb80b7e61da0119cc503d282d8c5294c3fee4164b4c",
+          "rea_references_view_evidence_id": "ev_c559aeb144c7dce1a9938d920fb05baaddb4b92d81f616c9482727e70bf030fa",
+          "rea_item_view_evidence_id": "ev_bc6aaa48963a3c9741cdf85f394b7588671b2d7ba3060d890906fba590cfcd12"
+        },
+        {
+          "source_id": "L3ID110-S14",
+          "source_path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveIntL3.ts",
+          "source_sha256": "3adb672783461c6e70f09c6e64ce806c41708ef3b6a364d1ac741faa8f5243fb",
+          "start_line": 145,
+          "end_line": 192,
+          "byte_range": [
+            4465,
+            5829
+          ],
+          "slice_sha256": "e4300b8b48a0a89c553344a9e2ef212fe31406f0782eaf9be525662f1c2dbef4",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_86574fe0f877768b7f70adb80b7e61da0119cc503d282d8c5294c3fee4164b4c",
+          "rea_references_view_evidence_id": "ev_c559aeb144c7dce1a9938d920fb05baaddb4b92d81f616c9482727e70bf030fa",
+          "rea_item_view_evidence_id": "ev_bc6aaa48963a3c9741cdf85f394b7588671b2d7ba3060d890906fba590cfcd12"
+        }
+      ]
+    },
+    {
+      "claim_id": "L3ID110-C17",
+      "classification": "observed",
+      "claim": "The reused loader jobs table explicitly maps vIntL3 to its module; generic get/update dispatch selects jobs by collection. The reused provider looks up L3 rows by device ID, name and snapshot with LIMIT 2, without a VRF predicate.",
+      "anchors": [
+        {
+          "source_id": "L3ID110-R02",
+          "source_path": "packages/update-device/src/messages/DataLoader/jobs.js",
+          "source_sha256": "5cebe14aab7393fc2e2d6535fd7e42c9214ca048d62e17d92c816fc47bb2b01c",
+          "start_line": 1,
+          "end_line": 19,
+          "byte_range": [
+            0,
+            385
+          ],
+          "slice_sha256": "5cebe14aab7393fc2e2d6535fd7e42c9214ca048d62e17d92c816fc47bb2b01c",
+          "rea_parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+          "rea_source_module_id": "jag_node_5b3ce30638bfcdc989487a417ebe3abfc030afda5f61291f2ea87d0cc00af3eb",
+          "rea_references_view_evidence_id": "ev_b752570c21b90ad792bdba2174cf6097c59a4f678b7b29a8c14dce0687537e5d"
+        },
+        {
+          "source_id": "L3ID110-R01",
+          "source_path": "packages/update-device/src/messages/DataLoader/index.js",
+          "source_sha256": "0c0cb679b4e96504aa02b395fd5aa8cfce2ba3c591179f7484642a419691ce71",
+          "start_line": 65,
+          "end_line": 98,
+          "byte_range": [
+            2419,
+            3602
+          ],
+          "slice_sha256": "dd8c5e42cc99631226c2c2c18537bba16c87335502e95da21bc7bf1c1367c0f0",
+          "rea_parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+          "rea_source_module_id": "jag_node_01a2451a6087146b01bf0431a5625c2f1d64a6c396670797369b36afc782e908",
+          "rea_references_view_evidence_id": "ev_128f73f1aedaeafbb36e67f6e15541a2af373936690c665a5cec98b14889e75b"
+        },
+        {
+          "source_id": "L3ID110-S15",
+          "source_path": "packages/update-device/src/messages/DataLoader/vIntL3/index.js",
+          "source_sha256": "91522e8e6fe5e68620966e7bcf8171684c66dec27597ccc1a6f9753c7224f8a2",
+          "start_line": 20,
+          "end_line": 28,
+          "byte_range": [
+            548,
+            789
+          ],
+          "slice_sha256": "073854dab9b0d6ff039988e583cc9757ca0db0854733cf7b6358db134ba3c3a3",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_852d7192d75afdb9c04daa2e18ae755760820fcce421b6c8e74d2dea728deea5",
+          "rea_references_view_evidence_id": "ev_c559aeb144c7dce1a9938d920fb05baaddb4b92d81f616c9482727e70bf030fa",
+          "rea_item_view_evidence_id": "ev_a68adfee1e6b975873fece060fcec86a5252a42466dd1cf7f6cf095f5424751e"
+        },
+        {
+          "source_id": "L3ID110-S15",
+          "source_path": "packages/update-device/src/messages/DataLoader/vIntL3/index.js",
+          "source_sha256": "91522e8e6fe5e68620966e7bcf8171684c66dec27597ccc1a6f9753c7224f8a2",
+          "start_line": 60,
+          "end_line": 66,
+          "byte_range": [
+            1569,
+            1810
+          ],
+          "slice_sha256": "048a14fd987e3bc9d9eedf83a1833df439dc7769937fa7db21b9bc294169ed0c",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_852d7192d75afdb9c04daa2e18ae755760820fcce421b6c8e74d2dea728deea5",
+          "rea_references_view_evidence_id": "ev_c559aeb144c7dce1a9938d920fb05baaddb4b92d81f616c9482727e70bf030fa",
+          "rea_item_view_evidence_id": "ev_a68adfee1e6b975873fece060fcec86a5252a42466dd1cf7f6cf095f5424751e"
+        },
+        {
+          "source_id": "L3ID110-R03",
+          "source_path": "packages/postgres/src/lib/dataProviders/updater/postgresUpdaterDataProvider.ts",
+          "source_sha256": "f9de8b9be2961261d9b61380c97d902b2e050195fe2c204bba0d5eb0bf8f974b",
+          "start_line": 124,
+          "end_line": 145,
+          "byte_range": [
+            3973,
+            4614
+          ],
+          "slice_sha256": "aec49962c476a145bf6203439becdd0ec85faae3fc6f4ea20d50c90832b20508",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_e76cb494380b0bcdf59829ad3d0997acfa421490b52fde5142d2064e6807472a",
+          "rea_references_view_evidence_id": "ev_6941b5d5a0836dc7d39e643d2a6a9e1ad3b5d0906babdcef324cacde5bf23dfe"
+        }
+      ]
+    },
+    {
+      "claim_id": "L3ID110-C18",
+      "classification": "observed",
+      "claim": "On no existing row, the L3 loader opens a model transaction, creates the interface with default empty IPv4/IPv6 lists, creates the device-to-L3 relationship and normalizes address rows. One existing row is returned; multiple rows throw ABFatalError into the surrounding catch, which delegates to handleDataLoaderError. That handler is outside this selected body.",
+      "anchors": [
+        {
+          "source_id": "L3ID110-S15",
+          "source_path": "packages/update-device/src/messages/DataLoader/vIntL3/index.js",
+          "source_sha256": "91522e8e6fe5e68620966e7bcf8171684c66dec27597ccc1a6f9753c7224f8a2",
+          "start_line": 50,
+          "end_line": 103,
+          "byte_range": [
+            1291,
+            2822
+          ],
+          "slice_sha256": "81c403a5589c58307edc86c5d54c7ed3cdb1a8a2726eacc261e8b0a4a40fa738",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_852d7192d75afdb9c04daa2e18ae755760820fcce421b6c8e74d2dea728deea5",
+          "rea_references_view_evidence_id": "ev_c559aeb144c7dce1a9938d920fb05baaddb4b92d81f616c9482727e70bf030fa",
+          "rea_item_view_evidence_id": "ev_a68adfee1e6b975873fece060fcec86a5252a42466dd1cf7f6cf095f5424751e"
+        }
+      ]
+    },
+    {
+      "claim_id": "L3ID110-C19",
+      "classification": "observed",
+      "claim": "Address normalization concatenates the IPv4 and IPv6 lists without an address-role filter, takes item.ip.value when present, and supplies address, host/prefix network text, type, snapshot, device and L3 interface IDs. The generated address model declares INET address/network fields but no separate VRF column.",
+      "anchors": [
+        {
+          "source_id": "L3ID110-S15",
+          "source_path": "packages/update-device/src/messages/DataLoader/vIntL3/index.js",
+          "source_sha256": "91522e8e6fe5e68620966e7bcf8171684c66dec27597ccc1a6f9753c7224f8a2",
+          "start_line": 30,
+          "end_line": 48,
+          "byte_range": [
+            790,
+            1290
+          ],
+          "slice_sha256": "945cbe99bc74b5c1c7f5aea4475f6e79c1ccb19b92b48155e041047ced4a0b77",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_852d7192d75afdb9c04daa2e18ae755760820fcce421b6c8e74d2dea728deea5",
+          "rea_references_view_evidence_id": "ev_c559aeb144c7dce1a9938d920fb05baaddb4b92d81f616c9482727e70bf030fa",
+          "rea_item_view_evidence_id": "ev_a68adfee1e6b975873fece060fcec86a5252a42466dd1cf7f6cf095f5424751e"
+        },
+        {
+          "source_id": "L3ID110-S17",
+          "source_path": "packages/postgres/src/lib/models/postgres/vIntL3IpAddresses.ts",
+          "source_sha256": "25595c681e7ec85123c390e727f5568243bccf432746e5db13615af568f0b58d",
+          "start_line": 5,
+          "end_line": 28,
+          "byte_range": [
+            142,
+            669
+          ],
+          "slice_sha256": "e9e5888155e1ff0e3e3d02061e11807ad4bd97278980a1804c018dcc691cef1a",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_6b6357fde9abfa30e3c46a933a448f7c8a44e804d92af938ae4cd2af660ffc72",
+          "rea_references_view_evidence_id": "ev_7ddf0258c7552b1614f6bb05219f42cf89563368bafa653ae0465052f72fe7ef"
+        }
+      ]
+    },
+    {
+      "claim_id": "L3ID110-C20",
+      "classification": "observed",
+      "claim": "The L3 update branch runs inside a model transaction and replaces normalized address rows when either address list differs, deleting by snapshot/device/interface IDs before saving the updated lists.",
+      "anchors": [
+        {
+          "source_id": "L3ID110-S15",
+          "source_path": "packages/update-device/src/messages/DataLoader/vIntL3/index.js",
+          "source_sha256": "91522e8e6fe5e68620966e7bcf8171684c66dec27597ccc1a6f9753c7224f8a2",
+          "start_line": 106,
+          "end_line": 140,
+          "byte_range": [
+            2825,
+            3732
+          ],
+          "slice_sha256": "54a61282934a301a3660e539885eb609be2ea4c3088d1cf6aab1f50dc79576d0",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_852d7192d75afdb9c04daa2e18ae755760820fcce421b6c8e74d2dea728deea5",
+          "rea_references_view_evidence_id": "ev_c559aeb144c7dce1a9938d920fb05baaddb4b92d81f616c9482727e70bf030fa",
+          "rea_item_view_evidence_id": "ev_a68adfee1e6b975873fece060fcec86a5252a42466dd1cf7f6cf095f5424751e"
+        }
+      ]
+    },
+    {
+      "claim_id": "L3ID110-C21",
+      "classification": "observed",
+      "claim": "The generated L3 model declares separate address lists, unnumbered, device ID, VRF, standardized VRF and tunnel fields. The device-to-interface model declares snapshot, from and to IDs. Generated declarations alone do not prove deployed database constraints or migration state.",
+      "anchors": [
+        {
+          "source_id": "L3ID110-S16",
+          "source_path": "packages/postgres/src/lib/models/postgres/vIntL3.ts",
+          "source_sha256": "0ce3cef31536628e0fa227af36c6e88d599482ee2edf58112f5ded03412518cb",
+          "start_line": 5,
+          "end_line": 35,
+          "byte_range": [
+            142,
+            840
+          ],
+          "slice_sha256": "0678be33924279f34f12d2c799041972dc99fa0827b52bb33da00ca9b7b0d98a",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_47820415d1254e3e4071561348061cc2fc3247d0a48aef0ff33fd728b6e0b3cb",
+          "rea_references_view_evidence_id": "ev_7ddf0258c7552b1614f6bb05219f42cf89563368bafa653ae0465052f72fe7ef"
+        },
+        {
+          "source_id": "L3ID110-S16",
+          "source_path": "packages/postgres/src/lib/models/postgres/vIntL3.ts",
+          "source_sha256": "0ce3cef31536628e0fa227af36c6e88d599482ee2edf58112f5ded03412518cb",
+          "start_line": 38,
+          "end_line": 74,
+          "byte_range": [
+            844,
+            1582
+          ],
+          "slice_sha256": "d1f5db93c7f3c2f43ff1287c4c55d3e0c334e1021429937374077699e3c7f610",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_47820415d1254e3e4071561348061cc2fc3247d0a48aef0ff33fd728b6e0b3cb",
+          "rea_references_view_evidence_id": "ev_7ddf0258c7552b1614f6bb05219f42cf89563368bafa653ae0465052f72fe7ef"
+        },
+        {
+          "source_id": "L3ID110-S18",
+          "source_path": "packages/postgres/src/lib/models/postgres/eDevIntL3.ts",
+          "source_sha256": "91013b27ce836394c4bc3ef405450f33b7af3a70795fca0f496fc1ad368b9659",
+          "start_line": 5,
+          "end_line": 24,
+          "byte_range": [
+            142,
+            530
+          ],
+          "slice_sha256": "d66397073e8f2c73065185773f0d012026be797856e36039bf56931593881a59",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_510d782e6da360339ccdc175a18ec1a1bc994ee1e7b32fdf49967b66bfb1c247",
+          "rea_references_view_evidence_id": "ev_7ddf0258c7552b1614f6bb05219f42cf89563368bafa653ae0465052f72fe7ef"
+        }
+      ]
+    },
+    {
+      "claim_id": "L3ID110-C22",
+      "classification": "observed",
+      "claim": "Reused relationship SQL consults normalized L3 address rows for destination-port address matching and raw L3 IPv4 lists for neighbor-address matching. These selected joins include snapshot/device/interface constraints, but do not add address-type or VRF predicates.",
+      "anchors": [
+        {
+          "source_id": "L3ID110-R04",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 14,
+          "end_line": 64,
+          "byte_range": [
+            443,
+            2013
+          ],
+          "slice_sha256": "8edc45b1327b9dffb96f397082d6d7c691506af69cae0d77980050e4f084ed60",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_references_view_evidence_id": "ev_9136c473253ee62b7fdcb7ee0088381257985011ec92c232535aaad5c998ef42"
+        },
+        {
+          "source_id": "L3ID110-R04",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 71,
+          "end_line": 130,
+          "byte_range": [
+            2101,
+            4149
+          ],
+          "slice_sha256": "51c192b32e64ecff6fa1210d8522199340326825db20d4db97928cac4d73bbca",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_references_view_evidence_id": "ev_9136c473253ee62b7fdcb7ee0088381257985011ec92c232535aaad5c998ef42"
+        }
+      ]
+    },
+    {
+      "claim_id": "L3ID110-C23",
+      "classification": "inference",
+      "claim": "Because the mapper can add borrowed, ARP-derived and virtual entries and the selected relationship joins do not filter their types, L3 address membership is broader than exclusive physical-device ownership. This inference does not establish that a particular runtime row or link used one of those enriched entries.",
+      "anchors": [
+        {
+          "source_id": "L3ID110-S06",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/l3Interfaces/cisco/mapResult.js",
+          "source_sha256": "e6d0a9759e060b86df4b7531dfb9e257857feb46413af0140fd7bdedf2eaa85e",
+          "start_line": 40,
+          "end_line": 84,
+          "byte_range": [
+            1366,
+            2645
+          ],
+          "slice_sha256": "0f11ddd1f4d0b7b6ee18ef99d957778048ebfc8c9dc237095216a25dde6ca843",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_e51994af9a2591038ab3db64b66bba14d1c768fd22696b656c4326a593a06587",
+          "rea_references_view_evidence_id": "ev_983dc07cd738d265edab89192e26a488279be72481d17fcc8e4f4a0d309ee6c2",
+          "rea_item_view_evidence_id": "ev_27bdb2d01dbba4e0c2dc849ef0dd9173d2483b6c2fd275dc841926f6cc408e54"
+        },
+        {
+          "source_id": "L3ID110-S09",
+          "source_path": "packages/discovery-shared/src/worker/configuration/tasks/l3Interfaces/helpers.js",
+          "source_sha256": "59dd779c9fc9915952cdad73587662eb0e46d2cb8154d8a2a0d9b660e3b64f37",
+          "start_line": 27,
+          "end_line": 96,
+          "byte_range": [
+            722,
+            3013
+          ],
+          "slice_sha256": "5d928e0b82f0055b2e592cb481bb7812e42f10a2862d6e2a5dc46c5ec34ba61e",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_5451a21d87d8ddcd11bac9803e86152390b6b4be3131c1678ec4573627a76f4e",
+          "rea_references_view_evidence_id": "ev_7ddf0258c7552b1614f6bb05219f42cf89563368bafa653ae0465052f72fe7ef"
+        },
+        {
+          "source_id": "L3ID110-S15",
+          "source_path": "packages/update-device/src/messages/DataLoader/vIntL3/index.js",
+          "source_sha256": "91522e8e6fe5e68620966e7bcf8171684c66dec27597ccc1a6f9753c7224f8a2",
+          "start_line": 30,
+          "end_line": 48,
+          "byte_range": [
+            790,
+            1290
+          ],
+          "slice_sha256": "945cbe99bc74b5c1c7f5aea4475f6e79c1ccb19b92b48155e041047ced4a0b77",
+          "rea_parent_evidence_id": "ev_07215da662508e063056b7a6bcf313ec1a97f631a2a50ecf750a742e608fa981",
+          "rea_source_module_id": "jag_node_852d7192d75afdb9c04daa2e18ae755760820fcce421b6c8e74d2dea728deea5",
+          "rea_references_view_evidence_id": "ev_c559aeb144c7dce1a9938d920fb05baaddb4b92d81f616c9482727e70bf030fa",
+          "rea_item_view_evidence_id": "ev_a68adfee1e6b975873fece060fcec86a5252a42466dd1cf7f6cf095f5424751e"
+        },
+        {
+          "source_id": "L3ID110-R04",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 14,
+          "end_line": 64,
+          "byte_range": [
+            443,
+            2013
+          ],
+          "slice_sha256": "8edc45b1327b9dffb96f397082d6d7c691506af69cae0d77980050e4f084ed60",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_references_view_evidence_id": "ev_9136c473253ee62b7fdcb7ee0088381257985011ec92c232535aaad5c998ef42"
+        },
+        {
+          "source_id": "L3ID110-R04",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/voidCdpAssign/postgresTaskerVoidCdpAssignDataProvider.ts",
+          "source_sha256": "4f775efe55929f09645000e7175ddbd9c23ad04d2d9479c85a4a7cd57bc040f5",
+          "start_line": 71,
+          "end_line": 130,
+          "byte_range": [
+            2101,
+            4149
+          ],
+          "slice_sha256": "51c192b32e64ecff6fa1210d8522199340326825db20d4db97928cac4d73bbca",
+          "rea_parent_evidence_id": "ev_b569c7c39f4a5d44a0c4b431a74cc02d2e32f7655a39c2a45a8d23957dd16f75",
+          "rea_source_module_id": "jag_node_f9f155b87f2fcfb97c17d15bb55570e492ceafda1f52f0baea8298f8e2309d75",
+          "rea_references_view_evidence_id": "ev_9136c473253ee62b7fdcb7ee0088381257985011ec92c232535aaad5c998ef42"
+        }
+      ]
+    },
+    {
+      "claim_id": "L3ID110-C24",
+      "classification": "bounded-negative-search",
+      "claim": "The exact mapVlanId helper import prefix and on-prem construct type import prefix have no matching indexed path or archive member in this restored corpus.",
+      "search_indexes": [
+        0,
+        1
+      ],
+      "anchors": []
+    },
+    {
+      "claim_id": "L3ID110-C25",
+      "classification": "original-atlas-design",
+      "claim": "Atlas separately observes explicitly labeled primary/secondary IPv4 addresses, retains unnumbered references as borrowed, keeps absent ordinary VRF unknown and tunnel context separate, and does not extend topology correlation in v0.11.0.",
+      "anchors": []
+    },
+    {
+      "claim_id": "L3ID110-C26",
+      "classification": "provenance-boundary",
+      "claim": "Freshly rehashed selected source bytes match the restored source index. Index-supplied carrier and source-map digests are inherited metadata, not fresh original-carrier verification. Static analysis and authored fixtures do not establish hardware qualification or appliance runtime behavior.",
+      "anchors": []
+    }
+  ],
+  "claim_totals": {
+    "claims": 26,
+    "anchored_claims": 23,
+    "anchors": 69,
+    "unique_ranges": 63
+  },
+  "source_review_loops": [
+    {
+      "question": "Can existing show interfaces data establish local IP ownership?",
+      "result": "The selected L3 task uses the distinct showIpInterface command; Atlas therefore adds a separately attributed observation rather than treating L2 interface data as local-IP evidence."
+    },
+    {
+      "question": "Does a missing VRF label prove native context?",
+      "result": "The recovered parser defaults it. The reviewed native-VRF helper and constants explain that default; Atlas preserves unknown when no ordinary context label was observed."
+    },
+    {
+      "question": "Are all L3 list entries exclusive local addresses?",
+      "result": "Mapper review found unnumbered, ARP and FHRP enrichment; loader and relationship review found no address-role filter on the selected paths. Roles stay separate in Atlas."
+    },
+    {
+      "question": "Are proposed bindings complete?",
+      "result": "Loader job registration and provider lookup are reused by exact identity. Missing mapVlanId/type import prefixes remain explicitly bounded gaps."
+    }
+  ],
+  "independent_review": {
+    "reviewer": "rea_completion_110",
+    "status": "passed_after_corrections",
+    "report": "completion-reviews-identity.json",
+    "report_sha256": "0588223f365180e7e52a485b6f63c37c8d983bac31da032029639829b453fc58",
+    "reviewed_chapter_sha256": "826cac1ac261fce844218dc1ae62860548cf2db5fac35f4a1eba6795fd9762fc",
+    "claims_and_sources_sha256": "3a2fa9dfe99a478170cfd72f1f34854f819bc18f7a45b01caf395f4bd03837a1",
+    "claims_reviewed": 26,
+    "source_memberships_rehashed": 22,
+    "closed_findings": [
+      {
+        "id": "L3-REVIEW-01",
+        "resolution": "Opening now says enriched L3 list prepared for persistence and constructed list; later persistence and generic model boundaries remain explicit."
+      },
+      {
+        "id": "L3-REVIEW-02",
+        "resolution": "Claim and prose explicitly describe ABFatalError entering the surrounding catch and delegation to handleDataLoaderError; propagation is outside the selected loader body."
+      }
+    ],
+    "open_findings": 0,
+    "scope": "Independent selected-source semantic and byte-identity review. Atlas implementation and root anchor audits are separate checks."
+  },
+  "question_status": [
+    {
+      "question": "IOS/IOS XE command and selected IPv4 forms",
+      "status": "answered-within-selected-static-source"
+    },
+    {
+      "question": "Ordinary versus tunnel context and source defaults",
+      "status": "answered-within-selected-static-source"
+    },
+    {
+      "question": "List enrichment, loader identity and address materialization",
+      "status": "partial",
+      "remaining": "Missing writer helper, generic model internals, deployed database constraints and original runtime behavior."
+    },
+    {
+      "question": "Full device identity and XDP/chassis ownership",
+      "status": "unresolved",
+      "remaining": "The XDP identity producer is not selected in this study."
+    },
+    {
+      "question": "Hardware output qualification and complete IPv4/IPv6 inventory",
+      "status": "unresolved",
+      "remaining": "No hardware capture or IPv6 parser closure in this pass."
+    }
+  ],
+  "retained_artifacts": [
+    {
+      "bytes": 12599,
+      "sha256": "d40de81a98bcaf5331dff6fa0526fdf1372a1b9ccc9acbf15699592ce56289c5",
+      "name": "analysis-summary.json"
+    },
+    {
+      "bytes": 37151383,
+      "sha256": "e49bef21021736a66925c46637a8991b527969c4244c09ebc499fea66c642e48",
+      "name": "analysis-evidence.json"
+    },
+    {
+      "bytes": 24904,
+      "sha256": "5e9ae5cd1606174963155101a2d13379ec6f3f80df995a356cb97f1846b4ef0c",
+      "name": "analysis-stderr.log"
+    }
+  ],
+  "limitations": [
+    "Source-map and carrier hashes are inherited source-index metadata; original map and carrier bytes are absent.",
+    "Static source analysis never establishes appliance runtime reachability or Cisco hardware output qualification.",
+    "No source bodies or recovered customer/device output are intended for public delivery.",
+    "Boundary extraction covers unshadowed JSON/global coercions plus parse and validation method candidates.",
+    "Child-process extraction covers asynchronous node:child_process creation, literal argv/env/stdio options, exit/error listeners, and kill signals.",
+    "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+    "Configuration extraction covers process.env, process.argv, node:fs reads, and direct logical defaults.",
+    "Event extraction covers EventEmitter-style literal registrations, removals, and dispatch candidates; dynamic names remain unknown.",
+    "Function fingerprints are static candidates; equal digests can remain ambiguous and do not prove behavioral equivalence.",
+    "Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.",
+    "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+    "Local data flow does not claim control-flow-sensitive reaching definitions or arbitrary dynamic property resolution.",
+    "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+    "Request extraction covers fetch, WebSocket, node:http/node:https construction, direct option fields, and exact local response consumers.",
+    "Resource extraction covers built-in filesystem/network acquisition and exact local close/destroy/end handles.",
+    "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+    "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+    "The semantic graph contains static syntax observations and conservative relationship candidates; it does not claim runtime execution.",
+    "Timer extraction covers global or node:timers scheduling and exact local-handle cancellation.",
+    "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code.",
+    "REA application coverage is partial and semantic coverage unknown; one selected source has limited examination and two have unknown semantic coverage.",
+    "Manual byte-anchored source claims do not upgrade inferred import binding or static control flow into observed execution.",
+    "Runtime acceptance of a normalized network constructed with the internal -1 mask sentinel is not established.",
+    "The selected address joins do not supply proof of unique physical-device ownership, routing-domain equivalence or physical links."
+  ]
+}

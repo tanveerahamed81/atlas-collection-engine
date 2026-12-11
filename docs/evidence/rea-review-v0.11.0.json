@@ -1,0 +1,221 @@
+{
+  "schema": "atlas-v0110-review-summary-v1",
+  "date": "2026-12-11",
+  "status": "passed_after_corrections",
+  "review_style": "Independent selected-source cross-review, exact-byte audit and original-engine adversarial review",
+  "source_counts": {
+    "fresh_distinct_sources": 29,
+    "fresh_distinct_source_bytes": 299709,
+    "reused_distinct_sources": 7,
+    "reused_distinct_source_bytes": 125471,
+    "source_memberships": 36,
+    "anchor_instances": 111,
+    "distinct_byte_ranges": 102,
+    "claims": 54,
+    "anchored_claims": 49,
+    "exact_item_views": 16
+  },
+  "source_tracks": {
+    "completion": {
+      "claims": 28,
+      "anchored_claims": 26,
+      "unanchored_claims": 2,
+      "anchors": 42,
+      "source_memberships": 14
+    },
+    "l3-identity": {
+      "claims": 26,
+      "anchored_claims": 23,
+      "unanchored_claims": 3,
+      "anchors": 69,
+      "source_memberships": 22
+    }
+  },
+  "review_loops": [
+    {
+      "scope": "Completion source semantics",
+      "status": "passed_after_corrections",
+      "report": "rea-v110/review/model-reviews-completion.json",
+      "sha256": "91c909bee9b17fc081cc44707f50d5204166c0ea8bbac891835835b7d19da0b5",
+      "bytes": 3720,
+      "findings": [
+        {
+          "id": "COM-REVIEW-01",
+          "priority": "P2",
+          "location": "COM110-C25 and completion chapter section7",
+          "issue": "Resolved barrier-writing calls were described as recorded outcomes, omitting the swallowed foreign-key-violation path.",
+          "resolution": "Revised claim and chapter say attempts insertion; selected foreign-key violation resolves without inserting a barrier, other errors rethrow; missing retrieval fallback remains explicit.",
+          "status": "closed"
+        },
+        {
+          "id": "COM-REVIEW-02",
+          "priority": "P3",
+          "location": "completion chapter section7 missing-module table",
+          "issue": "Extensionless imports were presented as if the absent modules actual .ts filenames were recovered.",
+          "resolution": "Table now uses extensionless stems; .ts/.js/.mjs/.cjs/.tsx are expressly candidate search paths. Inventory negatives independently rechecked.",
+          "status": "closed"
+        },
+        {
+          "id": "COM-REVIEW-03",
+          "priority": "P3",
+          "location": "COM110-C14 and completion chapter section5",
+          "issue": "SQL status inequality wording could suggest NULL rows pass.",
+          "resolution": "Claim and chapter retain exact NOT done AND status <> scheduled predicate and exclude NULL status.",
+          "status": "closed"
+        }
+      ],
+      "claims_and_sources_sha256": "48a356d5bfe96ee6d95f2cbb1e0ffe130041ab2f7fc81594e272377505a42478",
+      "reviewed_files": []
+    },
+    {
+      "scope": "L3 source semantics",
+      "status": "passed_after_corrections",
+      "report": "rea-v110/review/completion-reviews-identity.json",
+      "sha256": "0588223f365180e7e52a485b6f63c37c8d983bac31da032029639829b453fc58",
+      "bytes": 10319,
+      "findings": [
+        {
+          "id": "L3-REVIEW-01",
+          "priority": "P2",
+          "location": "chapter opening ownership summary",
+          "issue": "Stored L3 address list could promote constructed mapper inputs into proven persistable or observed database state despite missing mapVlanId and unknown -1-mask/INET outcome.",
+          "resolution": "Opening now says enriched L3 list prepared for persistence and constructed list; later persistence and generic model boundaries remain explicit.",
+          "status": "closed"
+        },
+        {
+          "id": "L3-REVIEW-02",
+          "priority": "P3",
+          "location": "L3ID110-C18 and loader paragraph",
+          "issue": "Raises fatal error before loader error handling left exception handling ambiguous.",
+          "resolution": "Claim and prose explicitly describe ABFatalError entering the surrounding catch and delegation to handleDataLoaderError; propagation is outside the selected loader body.",
+          "status": "closed"
+        }
+      ],
+      "claims_and_sources_sha256": "3a2fa9dfe99a478170cfd72f1f34854f819bc18f7a45b01caf395f4bd03837a1",
+      "reviewed_files": []
+    },
+    {
+      "scope": "Original local-address implementation",
+      "status": "verified-after-repair",
+      "report": "rea-v110/review/identity-reviews-model.json",
+      "sha256": "0782316e56ed0da48b0938953fbc38ed085605389c72c275deab676fc446ab6f",
+      "bytes": 7654,
+      "findings": [
+        {
+          "id": "IDMODEL110-F01",
+          "severity": "medium",
+          "status": "verified-fixed",
+          "title": "Withheld duplicate-interface addresses leave the ambiguity denominator",
+          "location": "atlas_collector/local_addresses.py candidate withholding and occurrences index",
+          "reproduction": "Vlan10 blue 192.0.2.10/24; Gi1 blue 192.0.2.10/24; second Gi1 blue 192.0.2.11/24.",
+          "observed": "Duplicate Gi1 rows retain no published candidates; Vlan10 .10 stays observed and ambiguous_candidates is zero, despite its same-context competing observation.",
+          "impact": "Ambiguity reporting can understate known competition. All rows remain partial and eligible_for_correlation stays false, so the defect does not authorize discovery or topology changes.",
+          "requested_repair": "Retain bounded validated candidates in the collision denominator before row withholding, keep withheld rows empty, and mark surviving same-context/unknown-context counterparts ambiguous.",
+          "evidence": "identity-model-probes.json",
+          "implementer_acknowledged": true
+        }
+      ],
+      "claims_and_sources_sha256": null,
+      "reviewed_files": [
+        {
+          "path": "atlas_collector/ip_interfaces.py",
+          "sha256": "0311eba5951f6da72e3bd6a1af166575bcddad340f7f6018c7b7a66dbac1d44f",
+          "bytes": 12604
+        },
+        {
+          "path": "atlas_collector/local_addresses.py",
+          "sha256": "bc2c21cdae7c13e49342e43723a6242ab1f24912c12370b20922e7c20edf979e",
+          "bytes": 15140
+        },
+        {
+          "path": "atlas_collector/profiles.py",
+          "sha256": "58719b7e0ec9306b25aac1376d2c690ebe92b0486e5e2a1a6eba44f2fe5cbe50",
+          "bytes": 11664
+        },
+        {
+          "path": "atlas_collector/parsers.py",
+          "sha256": "5b5a9eeaa7d02c96049b96fab1d806ec798da2cd19b17ed6b1eda34fb36ae9a3",
+          "bytes": 8759
+        },
+        {
+          "path": "atlas_collector/models.py",
+          "sha256": "46f26c0e3ce8e76088d512c305b4780259ddcfeb13e072b996cd0f6302505db3",
+          "bytes": 1914
+        },
+        {
+          "path": "atlas_collector/provenance.py",
+          "sha256": "e7c6e315866aad46f50c789cd74440503ac741e77b5ffc81609e786f30480a98",
+          "bytes": 12784
+        },
+        {
+          "path": "atlas_collector/explain.py",
+          "sha256": "bb606a378e4ef9d4b6514300ee32783aa499d20a5b7fce431cb3f266032c6e14",
+          "bytes": 14043
+        },
+        {
+          "path": "atlas_collector/inspector.py",
+          "sha256": "af99fc032d079991c930a4a402d7c699eddc32e5086f85accbdf3d0a360d9121",
+          "bytes": 91335
+        },
+        {
+          "path": "atlas_collector/demo.py",
+          "sha256": "444c0ddd59c8e2893337e95fa0bb84b9f3a5068c18c23e447c984056f7c48a01",
+          "bytes": 9311
+        },
+        {
+          "path": "atlas_collector/engine.py",
+          "sha256": "76352825022e2cb9f27339630dc62a6a4bdcef797f70410fd23556dc763579b7",
+          "bytes": 23623
+        },
+        {
+          "path": "atlas_collector/topology.py",
+          "sha256": "c106d9983ce1528b0b062fcb61c848c1d777038178ae3568444071515433f99a",
+          "bytes": 23007
+        },
+        {
+          "path": "tests/test_ip_interfaces.py",
+          "sha256": "7d329d8fd89246a4874a7cc0cd957c81f144d06120c56d4860e6933319522459",
+          "bytes": 11143
+        },
+        {
+          "path": "tests/test_local_addresses.py",
+          "sha256": "1f04e44b6000a90a22516c1be7ffb55ef236de04864e90a1eaf6962bfb51e9b4",
+          "bytes": 17926
+        },
+        {
+          "path": "tests/test_local_address_delivery.py",
+          "sha256": "ab28bff68af8aca1921c3ad45a2e5d28bc2d1e1af8828f9657aedeec7f854fde",
+          "bytes": 9831
+        }
+      ]
+    }
+  ],
+  "open_findings": 0,
+  "root_delivery_repairs": [
+    {
+      "finding": "Conflict states were displayed like missing context",
+      "repair": "Display conflicting VRF and borrowed-reference states explicitly; expose per-address state and reason."
+    },
+    {
+      "finding": "Nested address source references could evade the interface-only preview limit",
+      "repair": "One 100-address budget across each local-address feature; preserve full counts and every row/list omission."
+    }
+  ],
+  "legacy_reader_probe": {
+    "report": "rea-v110/review/legacy-v0100-read.json",
+    "bytes": 63242,
+    "sha256": "22cb102406b4779af9fdd193522d6c2716905f2962918c16d3c0915948e23106",
+    "snapshots": 2,
+    "unchanged_files": 108,
+    "xe_capture_references": 31,
+    "xr_capture_references": 13,
+    "new_features_invented": false
+  },
+  "vendor_code_executed": false,
+  "limits": [
+    "Independent reviews cover named selections and contracts, not the entire appliance.",
+    "REA syntax and byte-identity checks do not establish complete semantics.",
+    "Original-engine tests use authored fixtures and local emulators; no hardware qualification.",
+    "Missing source/caller/carrier and final completion boundaries remain open."
+  ]
+}

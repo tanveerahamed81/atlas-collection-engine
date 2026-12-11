@@ -1,0 +1,2566 @@
+{
+  "schema": "atlas.reconstruction.completion.v1",
+  "version": "0.11.0",
+  "date": "2026-12-11",
+  "scope": "Post-discovery job planning, state presentation, base-job callbacks and missing completion coordinator boundaries.",
+  "execution_policy": "Static reading and REA inert-source analysis only. No vendor modules, vendor SQL, broker actions or recovered helpers executed.",
+  "archive": {
+    "name": "IP_Fabric_Appliance_Recovery_v20.zip",
+    "bytes": 35406091,
+    "sha256": "ed668874d5463ee158de4c19c810e14faff6ef7a4e1c8ce583ef02d20bbf1763",
+    "members": 19031
+  },
+  "source_index": {
+    "bytes": 19699075,
+    "sha256": "175473dd40cadb219e683459bed3abcd9e085e6e1df5b511d70e60ec6f7b9a04",
+    "bodies": 16913,
+    "verified_bytes": 35456999
+  },
+  "tool": {
+    "tool": "REA CLI",
+    "version": "6.10.1",
+    "skill_version": 63,
+    "entry_sha256": "029dbe9918c9af46f724915f255c94712b53afb8707a829fea35527a4d6a5576",
+    "execution_policy": "REA analyzes selected inert bytes; recovered/vendor code never imported or executed",
+    "sources": 11,
+    "bytes": 96903
+  },
+  "fresh_analysis": {
+    "parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+    "summary_evidence_id": "ev_b68d22ab17c4504e8a48ba6abad458afdfe3c172c391000e585bcb037830224e",
+    "artifact_sha256": "5ab6dd0508ae55bb073ea230d7b2f1218a552bd03470a228acff4355ebf512dd",
+    "statistics": {
+      "relevant_files": 11,
+      "nested_asar_containers": 0,
+      "text_bytes_read": 96903,
+      "invalid_utf8_files": 0,
+      "parsed_javascript_files": 11,
+      "skipped_javascript_files": 0,
+      "visited_ast_nodes": 11862,
+      "findings": 347,
+      "modules": 0,
+      "parse_failures": 0
+    },
+    "coverage": {
+      "static_sources": {
+        "sources": 11,
+        "unmeasured_sources": 0,
+        "syntax": {
+          "complete": 11,
+          "recovered": 0,
+          "failed": 0,
+          "not-examined": 0
+        },
+        "semantics": {
+          "unknown_sources": 2,
+          "unexamined_sources": 0
+        },
+        "examination": {
+          "complete": 10,
+          "limited": 1,
+          "not-examined": 0
+        },
+        "electron_applicability": {
+          "observed": 0,
+          "unknown": 11
+        }
+      },
+      "application": {
+        "status": "partial",
+        "truncated": false,
+        "omitted_count": null,
+        "limits": []
+      },
+      "semantic": {
+        "status": "unknown",
+        "truncated": false,
+        "omitted_nodes": 0,
+        "omitted_relations": 0,
+        "limits": [],
+        "controls": [
+          {
+            "control_kind": "parameter",
+            "parameter": "semantic_precision.alias_selections",
+            "effective_value": 512,
+            "unit": "count",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "default_value": 512,
+            "applies_at": "next_call"
+          }
+        ],
+        "families": [
+          {
+            "family": "boundary",
+            "status": "partial",
+            "retained_relations": 2,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "call-flow",
+            "status": "partial",
+            "retained_relations": 157,
+            "omitted_relations": 0,
+            "unknown_count": 534
+          },
+          {
+            "family": "child-process",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "closure",
+            "status": "partial",
+            "retained_relations": 356,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "configuration",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "data-flow",
+            "status": "partial",
+            "retained_relations": 4067,
+            "omitted_relations": 0,
+            "unknown_count": 2088
+          },
+          {
+            "family": "event",
+            "status": "partial",
+            "retained_relations": 3,
+            "omitted_relations": 0,
+            "unknown_count": 3
+          },
+          {
+            "family": "object-flow",
+            "status": "partial",
+            "retained_relations": 518,
+            "omitted_relations": 0,
+            "unknown_count": 625
+          },
+          {
+            "family": "promise-ownership",
+            "status": "partial",
+            "retained_relations": 144,
+            "omitted_relations": 0,
+            "unknown_count": 124
+          },
+          {
+            "family": "request",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "resource-lifecycle",
+            "status": "partial",
+            "retained_relations": 2,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "timer",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          }
+        ]
+      },
+      "application_unknowns": 0,
+      "semantic_unknowns": 3374
+    },
+    "canonical_module_rows": 168,
+    "canonical_source_modules": 11,
+    "retained_exact_module_views": 7
+  },
+  "reused_analysis": {
+    "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+    "sources": 3,
+    "retained_exact_module_views": 3,
+    "bundle": {
+      "path": "rea-v090/ingest/analysis-evidence.json",
+      "bytes": 21020932,
+      "sha256": "49f4ac6bcf7c00ac5cd445ac614c1967c93a16bd8f708f16ba5b24e9dcb50e03"
+    },
+    "fresh_producer_rerun": false
+  },
+  "source_identity_boundary": "Index carrier/source-map metadata is preserved attribution. Original carrier identity has not been rederived; no same-build join with historical iFn/iFe/iDr excerpts is claimed.",
+  "sources": [
+    {
+      "source_id": "SRC-COM01",
+      "source_path": "packages/backend-shared/src/lib/jobs/helpers.ts",
+      "source_sha256": "1c77b2b205866ef309e005925eedd2381b7567f171c9a6f457be746ec4528ff6",
+      "source_bytes": 11287,
+      "line_count": 412,
+      "archive_member": "baseline_v9/original-sources/packages/backend-shared/src/lib/jobs/helpers.ts",
+      "reuse": false,
+      "rea_module_id": "jag_node_8db8f228ce57130dce6d8920ce40429f8714d35611745d312f63392388ba4680",
+      "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+      "rea_item_view_evidence_id": "ev_28b262cc21667ec8e7457d571e77d59d6ccd5ca540f76cab54bda55ae1cb2ec3",
+      "rea_item_view_sha256": "f22b1a0a1805ed23375a6032e9963127373015038b17cbf00b5f927ae0c15a63",
+      "indexed_origin_attribution": {
+        "raw_source_path": "webpack://ipfabric/./packages/backend-shared/src/lib/jobs/helpers.ts?bda7",
+        "source_index": 2630,
+        "map_sha256": "2661594dfe6dc7ba5d76c6c668c8155a08d032486894168fe18f64d9a1a569c7",
+        "carrier_sha256": "77360a747bece091908f7e6f28a1c5ea65e77a795687088dfb67bf599d577f76",
+        "carrier_path": "./opt/ipf-discovery/lib/discovery-api-worker.js",
+        "package": "ipf-discovery",
+        "map_occurrence": 1851,
+        "occurrences": 3
+      }
+    },
+    {
+      "source_id": "SRC-COM02",
+      "source_path": "packages/backend-shared/src/lib/jobs/abstract.ts",
+      "source_sha256": "6a041f55d4e06b0293d0224ee6a10e64c7b4d2d53fff2539a4296fb25d6b91d6",
+      "source_bytes": 5282,
+      "line_count": 196,
+      "archive_member": "baseline_v9/original-sources/packages/backend-shared/src/lib/jobs/abstract.ts",
+      "reuse": false,
+      "rea_module_id": "jag_node_2517f4b3ccfad541a3db09cda34e6467af43ae0a93df86785c42998f37636519",
+      "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+      "rea_item_view_evidence_id": "ev_d775ab2fb9739affd591a7aa5acdfd0a316a98525ced1727d9b13f888ce2b986",
+      "rea_item_view_sha256": "fdc288dc60f89ea43b153452ef02fa5e95d827706d63a9b271a4f4a3e26b5512",
+      "indexed_origin_attribution": {
+        "raw_source_path": "webpack://ipfabric/./packages/backend-shared/src/lib/jobs/abstract.ts?623b",
+        "source_index": 1,
+        "map_sha256": "9e1ff3ac63c4b2fd15129c0998ccf898f407f1f372523f7487c75c6aa9f26969",
+        "carrier_sha256": "76329ec43bb962282b20ed05a7c8c9e67b784a495063b0e753cd72e9f47e98bd",
+        "carrier_path": "./opt/ipf-backend-cli-tools/lib/index.js",
+        "package": "ipf-backend-cli-tools",
+        "map_occurrence": 2166,
+        "occurrences": 1
+      }
+    },
+    {
+      "source_id": "SRC-COM03",
+      "source_path": "packages/backend-shared/src/lib/models/job.ts",
+      "source_sha256": "a389cab0ba022b73c90476a70502b78d22897cb555d81d614489131e0100c6d1",
+      "source_bytes": 24927,
+      "line_count": 912,
+      "archive_member": "baseline_v9/original-sources/packages/backend-shared/src/lib/models/job.ts",
+      "reuse": false,
+      "rea_module_id": "jag_node_3d16c8f0d93a9914eb0feba6d8fe1a471f38a22bd7f5971e258b8324ac03c5aa",
+      "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+      "rea_item_view_evidence_id": "ev_d957d9388b03e31d64486b5aae50bb9460e5975c86a2732ec9b57466bbfa1488",
+      "rea_item_view_sha256": "b7023e3c7d9e56185fdfdbd8575f0d115ac43b1348a66adbfb0e6551acc4833e",
+      "indexed_origin_attribution": {
+        "raw_source_path": "webpack://ipfabric/./packages/backend-shared/src/lib/models/job.ts?aeac",
+        "source_index": 0,
+        "map_sha256": "9fff68f311fb3fd762ce6b4a2bf7c7a52d5dac24c32dcdcc4eeeb7e3ef8cf108",
+        "carrier_sha256": "76329ec43bb962282b20ed05a7c8c9e67b784a495063b0e753cd72e9f47e98bd",
+        "carrier_path": "./opt/ipf-backend-cli-tools/lib/index.js",
+        "package": "ipf-backend-cli-tools",
+        "map_occurrence": 2152,
+        "occurrences": 1
+      }
+    },
+    {
+      "source_id": "SRC-COM04",
+      "source_path": "packages/backend-shared/src/lib/models/snapshot.ts",
+      "source_sha256": "8c5e4dec2e41bba0fbf5cbdf3c4c686c436508c0347e976944e18cc523d42383",
+      "source_bytes": 29839,
+      "line_count": 1014,
+      "archive_member": "baseline_v9/original-sources/packages/backend-shared/src/lib/models/snapshot.ts",
+      "reuse": false,
+      "rea_module_id": "jag_node_dc8acf0f6ef4977ec2407ec86aedeba38e51b8481b655dfe38bb72f6411e4508",
+      "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+      "rea_item_view_evidence_id": "ev_4d1e647bf005d2169d6dc74272d0fb5f13c495b498e4c00d2c34ea5d74a5fa1a",
+      "rea_item_view_sha256": "3e678f83b4e51fdbbf6a361d4733aec169a87b91dcd032c101a07e9fbb3c5a4d",
+      "indexed_origin_attribution": {
+        "raw_source_path": "webpack://ipfabric/./packages/backend-shared/src/lib/models/snapshot.ts?376f",
+        "source_index": 4,
+        "map_sha256": "9e1ff3ac63c4b2fd15129c0998ccf898f407f1f372523f7487c75c6aa9f26969",
+        "carrier_sha256": "76329ec43bb962282b20ed05a7c8c9e67b784a495063b0e753cd72e9f47e98bd",
+        "carrier_path": "./opt/ipf-backend-cli-tools/lib/index.js",
+        "package": "ipf-backend-cli-tools",
+        "map_occurrence": 2166,
+        "occurrences": 1
+      }
+    },
+    {
+      "source_id": "SRC-COM05",
+      "source_path": "packages/utils/src/lib/jobs.ts",
+      "source_sha256": "5935f023692849a6357cf7f32c96393077ffa1f39b7d76846d067d5edd684f17",
+      "source_bytes": 243,
+      "line_count": 9,
+      "archive_member": "baseline_v9/original-sources/packages/utils/src/lib/jobs.ts",
+      "reuse": false,
+      "rea_module_id": "jag_node_83302238bdd15465171257df8d2c6d4616cf85beeffceca918dc2fd94f5572a6",
+      "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+      "indexed_origin_attribution": {
+        "raw_source_path": "webpack://ipfabric/./packages/utils/src/lib/jobs.ts?1c11",
+        "source_index": 0,
+        "map_sha256": "1bc28c247dd3bcfa86b08125469468ace44b4ad473e4caddfde665fda1d76daf",
+        "carrier_sha256": "3a9f2cbdd22cdd9fa5b146f192f7ada6429d84844215cbbcbee7db32c2bf991b",
+        "carrier_path": "./opt/ipf-migrate/lib/standalone.js",
+        "package": "ipf-migrate",
+        "map_occurrence": 5054,
+        "occurrences": 2
+      }
+    },
+    {
+      "source_id": "SRC-COM06",
+      "source_path": "packages/utils/src/lib/settings/PostDiscoveryActions.ts",
+      "source_sha256": "bf6255d8b5209d49bede0b524c27aeff4fe1967b262228d2fad5984c9b776825",
+      "source_bytes": 924,
+      "line_count": 28,
+      "archive_member": "baseline_v9/original-sources/packages/utils/src/lib/settings/PostDiscoveryActions.ts",
+      "reuse": false,
+      "rea_module_id": "jag_node_7bc6f61883a31b834736ba43dfbb79b02fefb11fff6ac64405b2e859594b97dd",
+      "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+      "indexed_origin_attribution": {
+        "raw_source_path": "webpack://ipfabric/./packages/utils/src/lib/settings/PostDiscoveryActions.ts?f59d",
+        "source_index": 102,
+        "map_sha256": "7c01eceb22aca2a7d189b65b1e267ab3600b23bd9acf95bc0abf148c6d081f14",
+        "carrier_sha256": "d5edfe1ed9d4c54ccc3024028554779a8f29ef6ab0084c579e1d98bd3a5cbac0",
+        "carrier_path": "./opt/ipf-ssh-telnet/main.js",
+        "package": "ipf-ssh-telnet",
+        "map_occurrence": 1179,
+        "occurrences": 13
+      }
+    },
+    {
+      "source_id": "SRC-COM07",
+      "source_path": "packages/postgres/src/lib/models/postgres/vJob.ts",
+      "source_sha256": "644ec4be599422582e61dc854d38add9c936c64abb7138f77630d1d88f2a5527",
+      "source_bytes": 7016,
+      "line_count": 261,
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/models/postgres/vJob.ts",
+      "reuse": false,
+      "rea_module_id": "jag_node_ce5091590f435a8fc92aecf17c1b5821f5f68c3bd32574324f002d8bd7793f79",
+      "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+      "indexed_origin_attribution": {
+        "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/models/postgres/vJob.ts?ba06",
+        "source_index": 3030,
+        "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+        "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+        "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+        "package": "ipf-backend-extensions-orchestrator",
+        "map_occurrence": 1722,
+        "occurrences": 10
+      }
+    },
+    {
+      "source_id": "SRC-COM08",
+      "source_path": "packages/postgres/src/lib/models/postgres/vCollect.ts",
+      "source_sha256": "7feab6e5bbc38d5e42719421f1dd1d940e5a8b062eb2b9d9b593d0218b1f972e",
+      "source_bytes": 3581,
+      "line_count": 126,
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/models/postgres/vCollect.ts",
+      "reuse": false,
+      "rea_module_id": "jag_node_62f665ff203d6d8b5ac250f096ad63257a0de9455d0cc3743ad2a6cc1292fcfc",
+      "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+      "indexed_origin_attribution": {
+        "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/models/postgres/vCollect.ts?172e",
+        "source_index": 2989,
+        "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+        "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+        "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+        "package": "ipf-backend-extensions-orchestrator",
+        "map_occurrence": 1722,
+        "occurrences": 10
+      }
+    },
+    {
+      "source_id": "SRC-COM09",
+      "source_path": "packages/backend-shared/src/lib/dependenciesContainer.ts",
+      "source_sha256": "c96429d8761f01afc44ddf326201e5c41ec48114e9f3863993056568b04c7e75",
+      "source_bytes": 3135,
+      "line_count": 91,
+      "archive_member": "baseline_v9/original-sources/packages/backend-shared/src/lib/dependenciesContainer.ts",
+      "reuse": false,
+      "rea_module_id": "jag_node_f18876aae00414df83708f8930d76d660bd854b904fc07e00e1482a9600ecdad",
+      "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+      "rea_item_view_evidence_id": "ev_ded08ae3c704829adb5dd3b35101ede298c617af1ab8a6ba7250302be285cf88",
+      "rea_item_view_sha256": "a89bdf230bc4af429fcfc934e5ad616edeb8fda9c9468515dbcf6349a9377931",
+      "indexed_origin_attribution": {
+        "raw_source_path": "webpack://ipfabric/./packages/backend-shared/src/lib/dependenciesContainer.ts?d469",
+        "source_index": 2555,
+        "map_sha256": "7c01eceb22aca2a7d189b65b1e267ab3600b23bd9acf95bc0abf148c6d081f14",
+        "carrier_sha256": "d5edfe1ed9d4c54ccc3024028554779a8f29ef6ab0084c579e1d98bd3a5cbac0",
+        "carrier_path": "./opt/ipf-ssh-telnet/main.js",
+        "package": "ipf-ssh-telnet",
+        "map_occurrence": 1179,
+        "occurrences": 11
+      }
+    },
+    {
+      "source_id": "SRC-COM10",
+      "source_path": "packages/backend-shared/src/lib/services/collect.ts",
+      "source_sha256": "df0ce27ec0e11b47767f6ce0726e8953f53e3eee29c391eabc157467d33aa2f4",
+      "source_bytes": 9251,
+      "line_count": 293,
+      "archive_member": "baseline_v9/original-sources/packages/backend-shared/src/lib/services/collect.ts",
+      "reuse": false,
+      "rea_module_id": "jag_node_411e46429b32add7060c10e572e07bc776c8dc9345c235e11bc8a2dae237be2d",
+      "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+      "rea_item_view_evidence_id": "ev_a603d0c7adf291266b404839f77188163ecb110c00babd033223dcb319006cbb",
+      "rea_item_view_sha256": "76cc1cdbf66b748ca5161ce4ac86db9ba013e5a309568b7bd4d15a9077a9e69d",
+      "indexed_origin_attribution": {
+        "raw_source_path": "webpack://ipfabric/./packages/backend-shared/src/lib/services/collect.ts?b9c5",
+        "source_index": 2,
+        "map_sha256": "3fae447e5cf10b1193f566a6583e6d513d26c7a81cae715e2d1c48bfdc0ea8c9",
+        "carrier_sha256": "76329ec43bb962282b20ed05a7c8c9e67b784a495063b0e753cd72e9f47e98bd",
+        "carrier_path": "./opt/ipf-backend-cli-tools/lib/index.js",
+        "package": "ipf-backend-cli-tools",
+        "map_occurrence": 2196,
+        "occurrences": 1
+      }
+    },
+    {
+      "source_id": "SRC-COM11",
+      "source_path": "packages/backend-shared/src/lib/bindConcretions.ts",
+      "source_sha256": "d4afd4ac330decc533b830f0282c8321fb4df34fa31792e520272ca23509abca",
+      "source_bytes": 1418,
+      "line_count": 46,
+      "archive_member": "baseline_v9/original-sources/packages/backend-shared/src/lib/bindConcretions.ts",
+      "reuse": false,
+      "rea_module_id": "jag_node_e901c5283abd0adab35a5771f4da07c7743769c089c1d3dfbad4c501a3cb3318",
+      "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+      "rea_item_view_evidence_id": "ev_6943fc9d60df486e8b84404576b4b523d9f025a42052f4c655b0fc657f65b036",
+      "rea_item_view_sha256": "4cafa6a25ab199e7b222a90e8bee5eae804c2613a288fa0a4f941e6b16b62874",
+      "indexed_origin_attribution": {
+        "raw_source_path": "webpack://ipfabric/./packages/backend-shared/src/lib/bindConcretions.ts?85a6",
+        "source_index": 30,
+        "map_sha256": "bafd61ac344cd0a72ce6cbd449a35dc8886dddaa84b955b7860a35d2d1f06615",
+        "carrier_sha256": "76329ec43bb962282b20ed05a7c8c9e67b784a495063b0e753cd72e9f47e98bd",
+        "carrier_path": "./opt/ipf-backend-cli-tools/lib/index.js",
+        "package": "ipf-backend-cli-tools",
+        "map_occurrence": 2112,
+        "occurrences": 1
+      }
+    },
+    {
+      "source_id": "SRC-COMR01",
+      "source_path": "packages/postgres/src/lib/dataProviders/api/postgresApiDataProvider.ts",
+      "source_sha256": "48e4e9f3fcf1f1afe09bcdb63f3f5fb88539a75c263625b44b3c6d4f3b9b4812",
+      "source_bytes": 69271,
+      "line_count": 2219,
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/dataProviders/api/postgresApiDataProvider.ts",
+      "reuse": true,
+      "rea_module_id": "jag_node_b561d7fc1445f810608302693e5257e7713cee2de764613bd25b31d2129edffe",
+      "rea_parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "rea_item_view_evidence_id": "ev_2736888bbe15dccdd6da72ad2306a592592e74deff08cce719f300380d1e8da5",
+      "rea_item_view_sha256": "a728a206bc873fc91379be8fd038b1f382be59264e6a4a19262d1aead02a2402",
+      "prior_source_id": "SRC-ING06",
+      "prior_receipt": "docs/evidence/rea-ingestion-v0.9.0.json",
+      "indexed_origin_attribution": {
+        "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/dataProviders/api/postgresApiDataProvider.ts?a2ea",
+        "source_index": 3198,
+        "map_sha256": "f5f8ae02780df7476e10e11eefb4f482e8174f09fc5ae60d5746f19e04a4432b",
+        "carrier_sha256": "099f80e5785e7089a320b38754e79fda2bd02ec41e0ccb49bac8a3d04f41e954",
+        "carrier_path": "./opt/ipf-backend-extensions-orchestrator/lib/main.js",
+        "package": "ipf-backend-extensions-orchestrator",
+        "map_occurrence": 1722,
+        "occurrences": 10
+      }
+    },
+    {
+      "source_id": "SRC-COMR02",
+      "source_path": "packages/postgres/src/lib/dataProviders/api/apiTypes.ts",
+      "source_sha256": "9bbf2f80401ae154e70120758726db72d30c12a5ae326bd5a468ffce03e33f18",
+      "source_bytes": 5825,
+      "line_count": 232,
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/dataProviders/api/apiTypes.ts",
+      "reuse": true,
+      "rea_module_id": "jag_node_e0237cc75006c02a866ee0c6317b5efe3ea1aa115803484229d05e0c277c1f63",
+      "rea_parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "rea_item_view_evidence_id": "ev_deeb735ee0a7dd34341720b754ae12176589993eadbb3a0235e673954f001e8c",
+      "rea_item_view_sha256": "7002f025c96389084269237340e38359fcbe605137e5230d6271e014fa7247a6",
+      "prior_source_id": "SRC-ING05",
+      "prior_receipt": "docs/evidence/rea-ingestion-v0.9.0.json",
+      "indexed_origin_attribution": {
+        "raw_source_path": "webpack://ipfabric/./packages/postgres/src/lib/dataProviders/api/apiTypes.ts?f195",
+        "source_index": 0,
+        "map_sha256": "7f900b6efb45644ea08acff67c48ba51c7b0444e1dd3d2471ba59c0318ce6dec",
+        "carrier_sha256": "3a9f2cbdd22cdd9fa5b146f192f7ada6429d84844215cbbcbee7db32c2bf991b",
+        "carrier_path": "./opt/ipf-migrate/lib/standalone.js",
+        "package": "ipf-migrate",
+        "map_occurrence": 4106,
+        "occurrences": 1
+      }
+    },
+    {
+      "source_id": "SRC-COMR03",
+      "source_path": "packages/event-log/src/providers/kafka/consumer.ts",
+      "source_sha256": "6b73fe8c92febc453f22f8563042ee015a8007f4140acc3f27b7a5604250a6db",
+      "source_bytes": 7532,
+      "line_count": 247,
+      "archive_member": "baseline_v9/original-sources/packages/event-log/src/providers/kafka/consumer.ts",
+      "reuse": true,
+      "rea_module_id": "jag_node_ad65ebcfe881d9b22543fe3bacf00f3cf32b0507b8d60b4c3eb07280c64a029e",
+      "rea_parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "rea_item_view_evidence_id": "ev_495a983a0d56b01cfc23d7b87413561d3cb0bb99abaedb64619ca1d7b8341a07",
+      "rea_item_view_sha256": "25e6ccb3aff7c382643c8016f47450274d5450ce9db54452a46f855d24d2cc98",
+      "prior_source_id": "SRC-ING01",
+      "prior_receipt": "docs/evidence/rea-ingestion-v0.9.0.json",
+      "indexed_origin_attribution": {
+        "raw_source_path": "webpack://ipfabric/./packages/event-log/src/providers/kafka/consumer.ts?8afe",
+        "source_index": 2596,
+        "map_sha256": "df4137cc2d32c32df9244602eac551b6c1fb04c55d1eb4cf21e393c33fee35ab",
+        "carrier_sha256": "398920d11deb66ff43bf0219c241f33ec3615da73de042546a808ef4270155d0",
+        "carrier_path": "./opt/ipf-discovery/lib/discovery-syslogworker.js",
+        "package": "ipf-discovery",
+        "map_occurrence": 1996,
+        "occurrences": 2
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "COM110-C01",
+      "kind": "source_observation",
+      "statement": "getCollectStatus maps input done to status finishing and finishStatus run; canceled maps to canceled/canceled; every other input maps to error/error.",
+      "anchors": [
+        {
+          "source_id": "SRC-COM01",
+          "start_line": 396,
+          "end_line": 411,
+          "byte_start": 10471,
+          "byte_end_exclusive": 11285,
+          "byte_length": 814,
+          "slice_sha256": "b792ccf0d36df9839f7b23226be57db01ea505510144b500ceb42f2304e75a16",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_8db8f228ce57130dce6d8920ce40429f8714d35611745d312f63392388ba4680"
+        }
+      ],
+      "limitation": "This callable does not itself write a snapshot. No caller is established by this pass.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "COM110-C02",
+      "kind": "source_comment",
+      "statement": "A comment assigns the final done transition to the topology-calculation job and explains why discovery/load jobs should report finishing.",
+      "anchors": [
+        {
+          "source_id": "SRC-COM01",
+          "start_line": 400,
+          "end_line": 403,
+          "byte_start": 10569,
+          "byte_end_exclusive": 10970,
+          "byte_length": 401,
+          "slice_sha256": "7e0635693204f4b53016e8c97c64920375fa761868aa3d0aa9c5658b04eb3103",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_8db8f228ce57130dce6d8920ce40429f8714d35611745d312f63392388ba4680"
+        }
+      ],
+      "limitation": "Commented lifecycle intent is not the missing topology job implementation or observed invocation.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "COM110-C03",
+      "kind": "source_observation",
+      "statement": "schedulePostDiscoveryActions first awaits topology job creation unless triggerAction is changedSettings. The supplied priority is 3005; scheduledFromNewDiscovery is true only for triggerAction discovery and a truthy fromNewDiscovery input.",
+      "anchors": [
+        {
+          "source_id": "SRC-COM03",
+          "start_line": 642,
+          "end_line": 665,
+          "byte_start": 17236,
+          "byte_end_exclusive": 17943,
+          "byte_length": 707,
+          "slice_sha256": "db55128b4ca8bf5d16ecc3d707c5005b25f5841f79a3b6ffd76599a4e0d31b88",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_3d16c8f0d93a9914eb0feba6d8fe1a471f38a22bd7f5971e258b8324ac03c5aa"
+        },
+        {
+          "source_id": "SRC-COM03",
+          "start_line": 746,
+          "end_line": 770,
+          "byte_start": 19808,
+          "byte_end_exclusive": 20658,
+          "byte_length": 850,
+          "slice_sha256": "b29cc78215f3140997bfd78a854a70955f2f27ad5e79e40a4f6212e2d58ab5b5",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_3d16c8f0d93a9914eb0feba6d8fe1a471f38a22bd7f5971e258b8324ac03c5aa"
+        }
+      ],
+      "limitation": "This establishes scheduling arguments, not job execution or a barrier-dependent caller.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "COM110-C04",
+      "kind": "source_observation",
+      "statement": "After optional topology creation, the method awaits snapshot settings. With no supplied action filter, a nullish disabledPostDiscoveryActions field becomes an empty list. A truthy supplied filter instead disables the complement of the declared configurable action vocabulary.",
+      "anchors": [
+        {
+          "source_id": "SRC-COM03",
+          "start_line": 772,
+          "end_line": 784,
+          "byte_start": 20659,
+          "byte_end_exclusive": 21130,
+          "byte_length": 471,
+          "slice_sha256": "512c3930612cf1347dc3e6cebdd17aadff61e99800f5af8479dca56be95dd981",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_3d16c8f0d93a9914eb0feba6d8fe1a471f38a22bd7f5971e258b8324ac03c5aa"
+        },
+        {
+          "source_id": "SRC-COM06",
+          "start_line": 4,
+          "end_line": 16,
+          "byte_start": 49,
+          "byte_end_exclusive": 577,
+          "byte_length": 528,
+          "slice_sha256": "d0e48b43c2a7155f05e0cb30270a0a89dfc2e5948ea1f7d1b31091056f4e7c1e",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_7bc6f61883a31b834736ba43dfbb79b02fefb11fff6ac64405b2e859594b97dd"
+        }
+      ],
+      "limitation": "A supplied empty array is truthy and disables all three configurable actions; a supplied filter replaces rather than intersects the snapshot disable list.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "COM110-C05",
+      "kind": "source_observation",
+      "statement": "getSnapshotSettings reads the first loaded Collect matching the snapshot ID, obtains its settings, optionally merges/filters vendor API settings, and returns settings.",
+      "anchors": [
+        {
+          "source_id": "SRC-COM10",
+          "start_line": 43,
+          "end_line": 77,
+          "byte_start": 1071,
+          "byte_end_exclusive": 2376,
+          "byte_length": 1305,
+          "slice_sha256": "bc4cf6261005717fd701e9c48854f377588e770ebf9be2bedf5edb6a58424605",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_411e46429b32add7060c10e572e07bc776c8dc9345c235e11bc8a2dae237be2d"
+        }
+      ],
+      "limitation": "The selected method assumes a first result; database/runtime outcomes are not observed. REA reports a semantic alias-selection limit elsewhere in this source.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "COM110-C06",
+      "kind": "source_observation",
+      "statement": "Labels are scheduled at priority 3004 only when triggerAction is not changedSettings and ENABLE_LABELS is enabled. Graph cache, historical data, and report jobs are scheduled at 3003, 3002, and 3001 respectively when their configurable action is not disabled.",
+      "anchors": [
+        {
+          "source_id": "SRC-COM03",
+          "start_line": 786,
+          "end_line": 824,
+          "byte_start": 21131,
+          "byte_end_exclusive": 22369,
+          "byte_length": 1238,
+          "slice_sha256": "888f789fd1e709db007d4ac0f7c893a50e79c498ff4c1e9ee7a7758808bff6f0",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_3d16c8f0d93a9914eb0feba6d8fe1a471f38a22bd7f5971e258b8324ac03c5aa"
+        }
+      ],
+      "limitation": "Flag values are not measured. These are separate awaited scheduling calls, not proof of completion dependencies or deployment-wide serialization.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "COM110-C07",
+      "kind": "source_observation",
+      "statement": "If intentVerification is disabled, the method awaits ReportResult.setAllReportsToStatus with snapshot ID and numeric status 2 instead of scheduling a report job.",
+      "anchors": [
+        {
+          "source_id": "SRC-COM03",
+          "start_line": 818,
+          "end_line": 831,
+          "byte_start": 22112,
+          "byte_end_exclusive": 22510,
+          "byte_length": 398,
+          "slice_sha256": "ba6a1499e541fe74aa8468d3f93c1cc2809aaacab2b35bbefd54da4dda5a3b17",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_3d16c8f0d93a9914eb0feba6d8fe1a471f38a22bd7f5971e258b8324ac03c5aa"
+        }
+      ],
+      "limitation": "The meaning and implementation of report status 2 are not reconstructed here.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "COM110-C08",
+      "kind": "conditional_static_inference",
+      "statement": "The method awaits scheduling calls in sequence and shows no common transaction or rollback around them. A topology-creation promise may resolve before a later settings lookup or scheduling call rejects; this method does not undo the earlier call.",
+      "anchors": [
+        {
+          "source_id": "SRC-COM03",
+          "start_line": 746,
+          "end_line": 834,
+          "byte_start": 19808,
+          "byte_end_exclusive": 22541,
+          "byte_length": 2733,
+          "slice_sha256": "3f76a6125b6c18350ae5db858e5a17c25b9a5de7317b8f14b0177c3b4db1b763",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_3d16c8f0d93a9914eb0feba6d8fe1a471f38a22bd7f5971e258b8324ac03c5aa"
+        }
+      ],
+      "limitation": "This is a source-level failure possibility, not an observed partial schedule and not proof that an external transaction owner is absent.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "COM110-C09",
+      "kind": "source_observation",
+      "statement": "JobCollection.create prepares defaults including done false, status scheduled, and null start/finish times, then spreads caller data over them. It checks for an existing job using args, action, cronData, status, and vCollectId before calling createWithoutEmit, emitting creation, logging, and returning.",
+      "anchors": [
+        {
+          "source_id": "SRC-COM03",
+          "start_line": 109,
+          "end_line": 168,
+          "byte_start": 2883,
+          "byte_end_exclusive": 4656,
+          "byte_length": 1773,
+          "slice_sha256": "7feb2fd89e912d3029e0148150e709ad380278914f6b7f8799e479d7ed2abe3d",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_3d16c8f0d93a9914eb0feba6d8fe1a471f38a22bd7f5971e258b8324ac03c5aa"
+        }
+      ],
+      "limitation": "Caller data can override defaults. A read-before-insert check is not a proven uniqueness constraint, atomic claim or concurrency lock.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "COM110-C10",
+      "kind": "source_observation",
+      "statement": "hasTopologyCalculationRunSinceLastLoad fetches discovery, snapshotLoad and topologyCalculation jobs for the snapshot; it calculates max(0, creation times of discovery/load jobs) and returns whether any topology job has createdAt at or after that value.",
+      "anchors": [
+        {
+          "source_id": "SRC-COM03",
+          "start_line": 555,
+          "end_line": 574,
+          "byte_start": 15023,
+          "byte_end_exclusive": 15597,
+          "byte_length": 574,
+          "slice_sha256": "069d9f0a56851479c937699d49b3a9094970a9014477e3c45bdc32f2edaadc77",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_3d16c8f0d93a9914eb0feba6d8fe1a471f38a22bd7f5971e258b8324ac03c5aa"
+        }
+      ],
+      "limitation": "The predicate does not inspect job status, done, startedAt or finishedAt. A created/scheduled/failed topology job may satisfy it; this is not success evidence.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "COM110-C11",
+      "kind": "source_observation",
+      "statement": "getSnapshots exposes topologyCalculationAlreadyRun by calling that predicate only when the stored snapshot status is canceled.",
+      "anchors": [
+        {
+          "source_id": "SRC-COM04",
+          "start_line": 576,
+          "end_line": 587,
+          "byte_start": 16923,
+          "byte_end_exclusive": 17407,
+          "byte_length": 484,
+          "slice_sha256": "5d103ab0346dc4e7883081b910816e5f52f59c7de96fd83452baa16fcf65f912",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_dc8acf0f6ef4977ec2407ec86aedeba38e51b8481b655dfe38bb72f6411e4508"
+        }
+      ],
+      "limitation": "This closes a presentation call site. The manual topology-trigger admission handler is not recovered here.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "COM110-C12",
+      "kind": "source_observation",
+      "statement": "JobCollection.getNext and getNextParallel delegate to the injected API provider. bindConcretions sets the dataProvider dependency from getDataProvider(api), while the container getter rejects missing/null bindings.",
+      "anchors": [
+        {
+          "source_id": "SRC-COM03",
+          "start_line": 214,
+          "end_line": 230,
+          "byte_start": 5997,
+          "byte_end_exclusive": 6474,
+          "byte_length": 477,
+          "slice_sha256": "eb7a76d604672b8f0ebd034f8fec6fd3926f1d75b3b7cc5c2ddca41bebb1bbdd",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_3d16c8f0d93a9914eb0feba6d8fe1a471f38a22bd7f5971e258b8324ac03c5aa"
+        },
+        {
+          "source_id": "SRC-COM09",
+          "start_line": 45,
+          "end_line": 59,
+          "byte_start": 1582,
+          "byte_end_exclusive": 2059,
+          "byte_length": 477,
+          "slice_sha256": "c19bc5c7acfa1cd86b2a606cac2654dc2f582de08680109550f37e6f362e2c82",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_f18876aae00414df83708f8930d76d660bd854b904fc07e00e1482a9600ecdad"
+        },
+        {
+          "source_id": "SRC-COM09",
+          "start_line": 68,
+          "end_line": 72,
+          "byte_start": 2233,
+          "byte_end_exclusive": 2484,
+          "byte_length": 251,
+          "slice_sha256": "b75a8c4c3f92bceee0d1910540829b134aea15411c7fbd02449b28e08635fdcf",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_f18876aae00414df83708f8930d76d660bd854b904fc07e00e1482a9600ecdad"
+        },
+        {
+          "source_id": "SRC-COM11",
+          "start_line": 31,
+          "end_line": 38,
+          "byte_start": 952,
+          "byte_end_exclusive": 1261,
+          "byte_length": 309,
+          "slice_sha256": "c9b80d72ee3b6f4d10b99f0c0d4b32d781e3a6fd0807b0d3e48889c6f79712ff",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_e901c5283abd0adab35a5771f4da07c7743769c089c1d3dfbad4c501a3cb3318"
+        }
+      ],
+      "limitation": "This is selected source wiring, not proof a deployed process invokes that initializer or that an arbitrary injected provider has the selected PostgreSQL behavior.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "COM110-C13",
+      "kind": "source_observation",
+      "statement": "The reused PostgreSQL getNextJob query selects a not-done job scheduled strictly before now and outside caller-supplied excluded actions; getNextParallelJob instead requires membership in supplied parallel actions. Both order by priority descending, then scheduledAt, and return at most one row or null.",
+      "anchors": [
+        {
+          "source_id": "SRC-COMR01",
+          "start_line": 359,
+          "end_line": 406,
+          "byte_start": 10239,
+          "byte_end_exclusive": 11316,
+          "byte_length": 1077,
+          "slice_sha256": "cd47eeb0036d95db2922d05c6d8208bec199aa6a3a7a056646df68592e6901f5",
+          "rea_parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+          "rea_module_id": "jag_node_b561d7fc1445f810608302693e5257e7713cee2de764613bd25b31d2129edffe"
+        }
+      ],
+      "limitation": "The queries are selectors, with no status=scheduled requirement and no explicit atomic reservation/update in these methods. They do not establish worker ownership, serialized execution, or completion order.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "COM110-C14",
+      "kind": "source_observation",
+      "statement": "The API running-job query uses NOT done AND status <> scheduled, ordered by priority descending and scheduledAt; the status comparison does not admit NULL. Snapshot projection selects the first job for that snapshot outside the declared parallel-action list as its state job, and separately marks running only if one snapshot job has status running.",
+      "anchors": [
+        {
+          "source_id": "SRC-COMR01",
+          "start_line": 324,
+          "end_line": 332,
+          "byte_start": 9384,
+          "byte_end_exclusive": 9656,
+          "byte_length": 272,
+          "slice_sha256": "e0e49e811f992d52ad98aeec40e4b8677f788a449b2d28867601507872452028",
+          "rea_parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+          "rea_module_id": "jag_node_b561d7fc1445f810608302693e5257e7713cee2de764613bd25b31d2129edffe"
+        },
+        {
+          "source_id": "SRC-COM04",
+          "start_line": 518,
+          "end_line": 547,
+          "byte_start": 14817,
+          "byte_end_exclusive": 16161,
+          "byte_length": 1344,
+          "slice_sha256": "9bda004e43521135cef4daf706415932efe19a2d5616e8b8cfa21d0f218a9e3e",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_dc8acf0f6ef4977ec2407ec86aedeba38e51b8481b655dfe38bb72f6411e4508"
+        },
+        {
+          "source_id": "SRC-COM05",
+          "start_line": 1,
+          "end_line": 9,
+          "byte_start": 0,
+          "byte_end_exclusive": 243,
+          "byte_length": 243,
+          "slice_sha256": "5935f023692849a6357cf7f32c96393077ffa1f39b7d76846d067d5edd684f17",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_83302238bdd15465171257df8d2c6d4616cf85beeffceca918dc2fd94f5572a6"
+        }
+      ],
+      "limitation": "The running-job API name is broader than a status=running predicate; its returned rows and the projected running boolean are different facts.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "COM110-C15",
+      "kind": "source_observation",
+      "statement": "getSnapshotState prioritizes matching snapshotLoad, snapshotUnload, and discovery state jobs as loading, unloading, and discovering. Otherwise finishing maps to loading, unloaded to unloaded, any other truthy database status to loaded, and missing status throws.",
+      "anchors": [
+        {
+          "source_id": "SRC-COM04",
+          "start_line": 468,
+          "end_line": 497,
+          "byte_start": 13309,
+          "byte_end_exclusive": 14223,
+          "byte_length": 914,
+          "slice_sha256": "48c7951af315756a1c36ad953a237b8a0649a4b759792c5b977159ed34599938",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_dc8acf0f6ef4977ec2407ec86aedeba38e51b8481b655dfe38bb72f6411e4508"
+        }
+      ],
+      "limitation": "This is a presentation-state function, not a model-finalization operation.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "COM110-C16",
+      "kind": "source_observation",
+      "statement": "The returned snapshot status substitutes finishStatus, defaulting nullish finishStatus to done, only for a stored unloaded status; the finishStatus field is also returned separately.",
+      "anchors": [
+        {
+          "source_id": "SRC-COM04",
+          "start_line": 633,
+          "end_line": 646,
+          "byte_start": 18989,
+          "byte_end_exclusive": 19480,
+          "byte_length": 491,
+          "slice_sha256": "f9ae205f99d694e2ca167694968628ab734e49dd8322b5a57fa40aa5f384ec4b",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_dc8acf0f6ef4977ec2407ec86aedeba38e51b8481b655dfe38bb72f6411e4508"
+        },
+        {
+          "source_id": "SRC-COM08",
+          "start_line": 40,
+          "end_line": 67,
+          "byte_start": 1244,
+          "byte_end_exclusive": 1990,
+          "byte_length": 746,
+          "slice_sha256": "170215bde32001a8f1cf8023a9adc0cde5db46cc7879838cf8cf8cbd3036d459",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_62f665ff203d6d8b5ac250f096ad63257a0de9455d0cc3743ad2a6cc1292fcfc"
+        }
+      ],
+      "limitation": "Displayed status is not equivalent to the stored status. The selected projection does not write that value back.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "COM110-C17",
+      "kind": "source_observation",
+      "statement": "Each snapshot projection is inside a catch that logs an error and returns the prior accumulator, omitting that snapshot from the result if logging completes.",
+      "anchors": [
+        {
+          "source_id": "SRC-COM04",
+          "start_line": 534,
+          "end_line": 538,
+          "byte_start": 15529,
+          "byte_end_exclusive": 15730,
+          "byte_length": 201,
+          "slice_sha256": "6cd26a9f920213aa6728bc33e56e80bd71f6371751af76f505ba63caa1be0e87",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_dc8acf0f6ef4977ec2407ec86aedeba38e51b8481b655dfe38bb72f6411e4508"
+        },
+        {
+          "source_id": "SRC-COM04",
+          "start_line": 649,
+          "end_line": 657,
+          "byte_start": 19521,
+          "byte_end_exclusive": 19756,
+          "byte_length": 235,
+          "slice_sha256": "aa97f951b15f537e2231afe3d512a04c4150606f653685e24f32440cc856752f",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_dc8acf0f6ef4977ec2407ec86aedeba38e51b8481b655dfe38bb72f6411e4508"
+        }
+      ],
+      "limitation": "This is a conditional source path, not an observed missing snapshot; logger failure can still propagate.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "COM110-C18",
+      "kind": "source_observation",
+      "statement": "AbstractJob.attachRabbitListener ignores null messages; for a non-null message it calls channel.ack before entering the try that awaits the supplied callback. Callback rejection is converted into an error event by that catch.",
+      "anchors": [
+        {
+          "source_id": "SRC-COM02",
+          "start_line": 129,
+          "end_line": 149,
+          "byte_start": 3433,
+          "byte_end_exclusive": 4040,
+          "byte_length": 607,
+          "slice_sha256": "d249894dc751110853a633ce097801c2a452101eec55b6a6fb7ad15f1887a026",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_2517f4b3ccfad541a3db09cda34e6467af43ae0a93df86785c42998f37636519"
+        }
+      ],
+      "limitation": "The ACK call is outside that catch. This is a Rabbit helper, not the missing Kafka offset policy; successful broker acknowledgement is not measured.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "COM110-C19",
+      "kind": "conditional_static_inference",
+      "statement": "If channel.ack throws, the callback is not reached and this helper catch does not handle that throw. If error-event emission itself throws, it is not caught by another local handler in this helper.",
+      "anchors": [
+        {
+          "source_id": "SRC-COM02",
+          "start_line": 138,
+          "end_line": 147,
+          "byte_start": 3762,
+          "byte_end_exclusive": 4022,
+          "byte_length": 260,
+          "slice_sha256": "aed2aae4f82819429c80d9f970226782e842daf29dbbdbe399c7e22364d4f64b",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_2517f4b3ccfad541a3db09cda34e6467af43ae0a93df86785c42998f37636519"
+        }
+      ],
+      "limitation": "These are conditional control-flow consequences; actual listener and broker behavior is not observed.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "COM110-C20",
+      "kind": "source_observation",
+      "statement": "AbstractJob.clean awaits listener removal. Its default stop method emits done and returns a resolved promise, without an explicit database status write, run barrier or outstanding-callback drain in those bodies.",
+      "anchors": [
+        {
+          "source_id": "SRC-COM02",
+          "start_line": 81,
+          "end_line": 92,
+          "byte_start": 2275,
+          "byte_end_exclusive": 2574,
+          "byte_length": 299,
+          "slice_sha256": "93d093b31af0729a71161f850ca5aa5122485b18b385fe5c2485287c998cf186",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_2517f4b3ccfad541a3db09cda34e6467af43ae0a93df86785c42998f37636519"
+        }
+      ],
+      "limitation": "Subclasses and external event listeners may add behavior. Their execution is not established by the base methods.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "COM110-C21",
+      "kind": "source_observation",
+      "statement": "AbstractJob imports SnapshotCompletionEmitter, DeviceDeleteCompletionEmitter, JobCompletionEmitter and DataProducingScenario as types and receives those dependencies in its constructor, with the data-producing scenario defaulting to null.",
+      "anchors": [
+        {
+          "source_id": "SRC-COM02",
+          "start_line": 15,
+          "end_line": 18,
+          "byte_start": 485,
+          "byte_end_exclusive": 815,
+          "byte_length": 330,
+          "slice_sha256": "6f50ac2d3bf6d824a82fdbc46da0e4796b2d0a9fb24eec320588c347ff4a03f5",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_2517f4b3ccfad541a3db09cda34e6467af43ae0a93df86785c42998f37636519"
+        },
+        {
+          "source_id": "SRC-COM02",
+          "start_line": 38,
+          "end_line": 47,
+          "byte_start": 1227,
+          "byte_end_exclusive": 1645,
+          "byte_length": 418,
+          "slice_sha256": "818130f5b3a7bf0468eba67b379266b9c0c212b6adfdcc6e779c6246b766c02a",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_2517f4b3ccfad541a3db09cda34e6467af43ae0a93df86785c42998f37636519"
+        }
+      ],
+      "limitation": "Type names and constructor parameters do not establish the emitters' implementation, scenario list, registration or invocation.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "COM110-C22",
+      "kind": "source_comment",
+      "statement": "The dependency-container comment describes worker-only event-log consumer construction after Redis and completion emitters, and binding before a job loop that may immediately pick up a stopping job.",
+      "anchors": [
+        {
+          "source_id": "SRC-COM09",
+          "start_line": 7,
+          "end_line": 8,
+          "byte_start": 336,
+          "byte_end_exclusive": 450,
+          "byte_length": 114,
+          "slice_sha256": "d731f5e6b01f44e5f096588740067f3a1c8fe8854ae2c81e0280bd2a8797cc61",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_f18876aae00414df83708f8930d76d660bd854b904fc07e00e1482a9600ecdad"
+        },
+        {
+          "source_id": "SRC-COM09",
+          "start_line": 24,
+          "end_line": 33,
+          "byte_start": 730,
+          "byte_end_exclusive": 1348,
+          "byte_length": 618,
+          "slice_sha256": "2cda226c76200b8db6bead1954ea1cf46908257feb35a755b497e6ded314373b",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_f18876aae00414df83708f8930d76d660bd854b904fc07e00e1482a9600ecdad"
+        },
+        {
+          "source_id": "SRC-COM09",
+          "start_line": 68,
+          "end_line": 70,
+          "byte_start": 2233,
+          "byte_end_exclusive": 2393,
+          "byte_length": 160,
+          "slice_sha256": "b7d66dcd60ddf4cf1d79ab1bd58f4c4605b765b5d28c869e286956c5f9f01345",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_f18876aae00414df83708f8930d76d660bd854b904fc07e00e1482a9600ecdad"
+        }
+      ],
+      "limitation": "This documents intended ordering. The concrete worker bootstrap and consumer implementation are not supplied by that comment.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "COM110-C23",
+      "kind": "bounded_absence",
+      "statement": "Fresh searches across all 16,913 hash/length-verified indexed bodies found getCollectStatus and schedulePostDiscoveryActions only at their definitions; the four completion/scenario type names occur only in AbstractJob. Exact imported Kafka logical paths and selected same-stem extensions have no indexed or outer archive-suffix member.",
+      "anchors": [
+        {
+          "source_id": "SRC-COM02",
+          "start_line": 15,
+          "end_line": 18,
+          "byte_start": 485,
+          "byte_end_exclusive": 815,
+          "byte_length": 330,
+          "slice_sha256": "6f50ac2d3bf6d824a82fdbc46da0e4796b2d0a9fb24eec320588c347ff4a03f5",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_2517f4b3ccfad541a3db09cda34e6467af43ae0a93df86785c42998f37636519"
+        },
+        {
+          "source_id": "SRC-COM09",
+          "start_line": 7,
+          "end_line": 8,
+          "byte_start": 336,
+          "byte_end_exclusive": 450,
+          "byte_length": 114,
+          "slice_sha256": "d731f5e6b01f44e5f096588740067f3a1c8fe8854ae2c81e0280bd2a8797cc61",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_f18876aae00414df83708f8930d76d660bd854b904fc07e00e1482a9600ecdad"
+        }
+      ],
+      "limitation": "This does not exclude aliases, generated code, another package, a different filename, or missing carrier material.",
+      "search_receipts": [
+        "indexed-candidate-search.json",
+        "followup-symbol-search.json",
+        "missing-import-paths.json"
+      ]
+    },
+    {
+      "claim_id": "COM110-C24",
+      "kind": "bounded_absence",
+      "statement": "A fresh literal search over the 2,117 UTF-8 non-indexed outer members and the seven embedded ZIP members found no additional getCollectStatus, schedulePostDiscoveryActions, named completion/scenario path stems, expectedTopics, or topologyCalculation body.",
+      "anchors": [],
+      "limitation": "The single non-UTF8 outer ZIP was decoded one level; this is bounded by the recorded terms and member inventory, not an appliance-wide absence proof.",
+      "search_receipts": [
+        "outer-followup-search.json"
+      ]
+    },
+    {
+      "claim_id": "COM110-C25",
+      "kind": "source_observation",
+      "statement": "The reused barrier API attempts insertion for one supplied run/topic outcome or for caller-supplied topics. Both write methods catch the selected foreign-key-violation code and return without a recorded barrier from the failed insertion; other errors are rethrown. Retrieval returns job action plus ordered rows, defaulting to action null and an empty barrier list when no row is returned. The RunBarrierLog comment describes expected-set folding but does not supply that fold implementation.",
+      "anchors": [
+        {
+          "source_id": "SRC-COMR01",
+          "start_line": 2121,
+          "end_line": 2199,
+          "byte_start": 66534,
+          "byte_end_exclusive": 68692,
+          "byte_length": 2158,
+          "slice_sha256": "0a46ff0091ea8569caac356b7c2661c074cd114b4359f43c14e7083237c59721",
+          "rea_parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+          "rea_module_id": "jag_node_b561d7fc1445f810608302693e5257e7713cee2de764613bd25b31d2129edffe"
+        },
+        {
+          "source_id": "SRC-COMR02",
+          "start_line": 208,
+          "end_line": 232,
+          "byte_start": 4713,
+          "byte_end_exclusive": 5825,
+          "byte_length": 1112,
+          "slice_sha256": "2d0a3840b6db4215b86c88f2e5db60277914379d5d7c3721a8006e1c683c35b9",
+          "rea_parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+          "rea_module_id": "jag_node_e0237cc75006c02a866ee0c6317b5efe3ea1aa115803484229d05e0c277c1f63"
+        }
+      ],
+      "limitation": "This pass does not recover expected-topic derivation or connect the barrier log to post-discovery scheduling and the final snapshot transition.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "COM110-C26",
+      "kind": "source_observation",
+      "statement": "The reused generic Kafka wrapper subscribes to a supplied topic, normalizes a batch and awaits caller-supplied eachBatch; its autocommit/isolation expressions remain wrapper configuration, not application acknowledgement evidence.",
+      "anchors": [
+        {
+          "source_id": "SRC-COMR03",
+          "start_line": 61,
+          "end_line": 78,
+          "byte_start": 1668,
+          "byte_end_exclusive": 2461,
+          "byte_length": 793,
+          "slice_sha256": "c691fe3968614957fc8a1f263c2a3fb6ca93c68585aba77f96c5b0f2e478a99e",
+          "rea_parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+          "rea_module_id": "jag_node_ad65ebcfe881d9b22543fe3bacf00f3cf32b0507b8d60b4c3eb07280c64a029e"
+        },
+        {
+          "source_id": "SRC-COMR03",
+          "start_line": 144,
+          "end_line": 179,
+          "byte_start": 4612,
+          "byte_end_exclusive": 5731,
+          "byte_length": 1119,
+          "slice_sha256": "8deb61ccddf76fbf545e4d27906f47751c6f56db6248e5ccc31171e4ab968250",
+          "rea_parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+          "rea_module_id": "jag_node_ad65ebcfe881d9b22543fe3bacf00f3cf32b0507b8d60b4c3eb07280c64a029e"
+        }
+      ],
+      "limitation": "Neither this wrapper nor AbstractJob's separate Rabbit helper binds the historical iFn consumer to an application runner.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "COM110-C27",
+      "kind": "source_observation",
+      "statement": "The vJob model declares done, status, startedAt and finishedAt separately, while vCollect declares status and finishStatus separately. The selected scheduling, timestamp guard and presentation functions inspect different subsets of those fields.",
+      "anchors": [
+        {
+          "source_id": "SRC-COM07",
+          "start_line": 201,
+          "end_line": 228,
+          "byte_start": 5689,
+          "byte_end_exclusive": 6283,
+          "byte_length": 594,
+          "slice_sha256": "ce128b85b34e973527fb48e893466d680447e24779d5cc3eeea633d98f811a99",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_ce5091590f435a8fc92aecf17c1b5821f5f68c3bd32574324f002d8bd7793f79"
+        },
+        {
+          "source_id": "SRC-COM08",
+          "start_line": 40,
+          "end_line": 67,
+          "byte_start": 1244,
+          "byte_end_exclusive": 1990,
+          "byte_length": 746,
+          "slice_sha256": "170215bde32001a8f1cf8023a9adc0cde5db46cc7879838cf8cf8cbd3036d459",
+          "rea_parent_evidence_id": "ev_20e0a1087e517642ff085513d5342004967d715a039f763ebc87b12488dc6f51",
+          "rea_module_id": "jag_node_62f665ff203d6d8b5ac250f096ad63257a0de9455d0cc3743ad2a6cc1292fcfc"
+        }
+      ],
+      "limitation": "Schema/type declarations do not establish live database consistency or a finalization invariant.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "COM110-C28",
+      "kind": "tool_metadata",
+      "statement": "One fresh REA producer analyzed 11 exact selected sources totaling 96,903 bytes. Syntax was complete for all 11 with zero parse failures/skipped/invalid-UTF8 files; examination was complete for 10 and limited for services/collect.ts by the alias-selection budget. Application coverage is partial, semantic coverage unknown, with 3,374 semantic unknowns retained. Two reference pages exhausted 168 module-role rows; all 11 canonical source-module hashes were verified.",
+      "anchors": [],
+      "limitation": "Selected-source syntax coverage and page exhaustion are not complete appliance or semantic coverage. Recovered code was never executed.",
+      "search_receipts": []
+    }
+  ],
+  "claim_counts": {
+    "bounded_absence": 2,
+    "conditional_static_inference": 2,
+    "source_comment": 2,
+    "source_observation": 21,
+    "tool_metadata": 1
+  },
+  "search_receipts": [
+    {
+      "receipt": "indexed-candidate-search.json",
+      "bytes": 18314,
+      "sha256": "14c2c872c408f55fe4b81a5fba3505ac3db772f389414281f12e2ad4c1ba3e56",
+      "scope": "Every indexed body, exact source-index digest/length verified before UTF-8 regex search; archive paths and prior source identity retained. No vendor source executed.",
+      "patterns_or_terms": {
+        "expected_topic_shape": "expected.{0,20}[Tt]opics|[Tt]opics.{0,20}expected",
+        "snapshot_run_finalizer_shape": "(?:[Ff]inaliz|[Cc]omplet|[Ff]inish)[A-Za-z_]*(?:[Ss]napshot|[Rr]un)|(?:[Ss]napshot|[Rr]un)[A-Za-z_]*(?:[Ff]inaliz|[Cc]omplet|[Ff]inish)",
+        "finish_status_field": "finishStatus",
+        "kafka_consumer_factory": "createKafkaEventLogConsumer",
+        "offset_resolution_shapes": "resolveOffset|commitOffsets|autoCommit",
+        "run_completion_event_literal": "ipf\\.run\\.completed",
+        "job_terminal_fields": "job\\.done|job\\?\\.done|doneAt|finishedAt|completedAt"
+      },
+      "results": {
+        "expected_topic_shape": [],
+        "snapshot_run_finalizer_shape": [
+          {
+            "source_path": "packages/backend-shared/src/lib/jobs/abstract.ts",
+            "sha256": "6a041f55d4e06b0293d0224ee6a10e64c7b4d2d53fff2539a4296fb25d6b91d6",
+            "bytes": 5282,
+            "matches": [
+              {
+                "line": 18,
+                "matched_text": "SnapshotComplet"
+              },
+              {
+                "line": 18,
+                "matched_text": "snapshotComplet"
+              },
+              {
+                "line": 43,
+                "matched_text": "SnapshotComplet"
+              }
+            ]
+          },
+          {
+            "source_path": "packages/backend-shared/src/lib/modules/snapshots/SnapshotsModule.ts",
+            "sha256": "acda6a899ec2745c194e58e47cdcf87842b4fc81125023e38cf258e35ba4784d",
+            "bytes": 222,
+            "matches": [
+              {
+                "line": 1,
+                "matched_text": "finishedSnapshot"
+              },
+              {
+                "line": 4,
+                "matched_text": "finishedSnapshot"
+              }
+            ]
+          },
+          {
+            "source_path": "packages/backend-shared/src/lib/modules/snapshots/domain/scenarios/update-snapshot-status/update-unfinished-snapshot-status-scenario.ts",
+            "sha256": "001d3d933c7178d8af9b3c5e8558f043967b49a0d4988113919cf3320d8112e7",
+            "bytes": 308,
+            "matches": [
+              {
+                "line": 3,
+                "matched_text": "finishedSnapshot"
+              }
+            ]
+          },
+          {
+            "source_path": "packages/discovery-shared/src/lib/events/events.ts",
+            "sha256": "93256ce4871780b158df7b14e36bec501bcc92ea7a9ab9300810a01518d0a6dd",
+            "bytes": 2219,
+            "matches": [
+              {
+                "line": 33,
+                "matched_text": "RunComplet"
+              },
+              {
+                "line": 35,
+                "matched_text": "RunComplet"
+              },
+              {
+                "line": 37,
+                "matched_text": "RunComplet"
+              },
+              {
+                "line": 41,
+                "matched_text": "RunComplet"
+              },
+              {
+                "line": 46,
+                "matched_text": "RunComplet"
+              }
+            ]
+          },
+          {
+            "source_path": "packages/discovery-shared/src/lib/events/publisher.ts",
+            "sha256": "076f229c9170dd0fab51867506eb8449801116494c307c8ceaa01468e8e7bb4e",
+            "bytes": 6474,
+            "matches": [
+              {
+                "line": 8,
+                "matched_text": "RunComplet"
+              },
+              {
+                "line": 9,
+                "matched_text": "RunComplet"
+              },
+              {
+                "line": 16,
+                "matched_text": "RunComplet"
+              },
+              {
+                "line": 17,
+                "matched_text": "RunComplet"
+              },
+              {
+                "line": 155,
+                "matched_text": "RunComplet"
+              },
+              {
+                "line": 182,
+                "matched_text": "RunComplet"
+              }
+            ]
+          },
+          {
+            "source_path": "services/discovery-afterrestart/src/main.ts",
+            "sha256": "1e195a9ff18a4b4629456877674df06c435fe89445cd8bea4cac990554746dbd",
+            "bytes": 857,
+            "matches": [
+              {
+                "line": 17,
+                "matched_text": "finishedSnapshot"
+              }
+            ]
+          }
+        ],
+        "finish_status_field": [
+          {
+            "source_path": "packages/backend-shared/src/lib/jobs/helpers.ts",
+            "sha256": "1c77b2b205866ef309e005925eedd2381b7567f171c9a6f457be746ec4528ff6",
+            "bytes": 11287,
+            "matches": [
+              {
+                "line": 398,
+                "matched_text": "finishStatus"
+              },
+              {
+                "line": 398,
+                "matched_text": "finishStatus"
+              },
+              {
+                "line": 406,
+                "matched_text": "finishStatus"
+              },
+              {
+                "line": 409,
+                "matched_text": "finishStatus"
+              },
+              {
+                "line": 411,
+                "matched_text": "finishStatus"
+              }
+            ]
+          },
+          {
+            "source_path": "packages/backend-shared/src/lib/models/snapshot.ts",
+            "sha256": "8c5e4dec2e41bba0fbf5cbdf3c4c686c436508c0347e976944e18cc523d42383",
+            "bytes": 29839,
+            "matches": [
+              {
+                "line": 212,
+                "matched_text": "finishStatus"
+              },
+              {
+                "line": 639,
+                "matched_text": "finishStatus"
+              },
+              {
+                "line": 641,
+                "matched_text": "finishStatus"
+              },
+              {
+                "line": 641,
+                "matched_text": "finishStatus"
+              },
+              {
+                "line": 682,
+                "matched_text": "finishStatus"
+              }
+            ]
+          },
+          {
+            "source_path": "packages/backend-shared/src/lib/modules/snapshots/infrastructure/repositories/snapshots-repository.ts",
+            "sha256": "94f5401b9ef342f0b5180e3e72ec7eae5dc1e0beead311fc0f5dcdd3963d063e",
+            "bytes": 563,
+            "matches": [
+              {
+                "line": 13,
+                "matched_text": "finishStatus"
+              }
+            ]
+          },
+          {
+            "source_path": "packages/backend-shared/src/lib/routes/tables/management/snapshots.ts",
+            "sha256": "96df692c706fadcd62484d29e569e4ae51932d286a5f584f3cb92d3f1fbfdc70",
+            "bytes": 5016,
+            "matches": [
+              {
+                "line": 43,
+                "matched_text": "finishStatus"
+              },
+              {
+                "line": 52,
+                "matched_text": "finishStatus"
+              },
+              {
+                "line": 56,
+                "matched_text": "finishStatus"
+              },
+              {
+                "line": 68,
+                "matched_text": "finishStatus"
+              },
+              {
+                "line": 69,
+                "matched_text": "finishStatus"
+              }
+            ]
+          },
+          {
+            "source_path": "packages/discovery-shared/src/tasker/app.js",
+            "sha256": "b47a9588faac8fa64852820a9a9f7552f7208c75eb9006cad3b92bfd5e0894c2",
+            "bytes": 95457,
+            "matches": [
+              {
+                "line": 223,
+                "matched_text": "finishStatus"
+              },
+              {
+                "line": 242,
+                "matched_text": "finishStatus"
+              },
+              {
+                "line": 326,
+                "matched_text": "finishStatus"
+              },
+              {
+                "line": 392,
+                "matched_text": "finishStatus"
+              },
+              {
+                "line": 394,
+                "matched_text": "finishStatus"
+              },
+              {
+                "line": 415,
+                "matched_text": "finishStatus"
+              },
+              {
+                "line": 492,
+                "matched_text": "finishStatus"
+              },
+              {
+                "line": 1164,
+                "matched_text": "finishStatus"
+              },
+              {
+                "line": 1631,
+                "matched_text": "finishStatus"
+              },
+              {
+                "line": 1639,
+                "matched_text": "finishStatus"
+              }
+            ]
+          },
+          {
+            "source_path": "packages/postgres/src/lib/dataProviders/api/apiTypes.ts",
+            "sha256": "9bbf2f80401ae154e70120758726db72d30c12a5ae326bd5a468ffce03e33f18",
+            "bytes": 5825,
+            "matches": [
+              {
+                "line": 86,
+                "matched_text": "finishStatus"
+              },
+              {
+                "line": 86,
+                "matched_text": "finishStatus"
+              }
+            ]
+          },
+          {
+            "source_path": "packages/postgres/src/lib/models/postgres/vCollect.ts",
+            "sha256": "7feab6e5bbc38d5e42719421f1dd1d940e5a8b062eb2b9d9b593d0218b1f972e",
+            "bytes": 3581,
+            "matches": [
+              {
+                "line": 44,
+                "matched_text": "finishStatus"
+              },
+              {
+                "line": 90,
+                "matched_text": "finishStatus"
+              }
+            ]
+          },
+          {
+            "source_path": "packages/postgres/src/lib/transformers/vCollect.ts",
+            "sha256": "b83f20d0206127dcd759e80afadcd229039dfac2c36a6c41ecf930ba7c53221f",
+            "bytes": 3682,
+            "matches": [
+              {
+                "line": 27,
+                "matched_text": "finishStatus"
+              },
+              {
+                "line": 27,
+                "matched_text": "finishStatus"
+              }
+            ]
+          },
+          {
+            "source_path": "services/migrations/src/migrations/8_1_0/replaceForceStoppedSnapshotStatusWithCanceled.ts",
+            "sha256": "47bcd9d577a935470fb00d0d5429eddcfd075237a02d528e55176da1521f68e5",
+            "bytes": 948,
+            "matches": [
+              {
+                "line": 12,
+                "matched_text": "finishStatus"
+              },
+              {
+                "line": 24,
+                "matched_text": "finishStatus"
+              },
+              {
+                "line": 28,
+                "matched_text": "finishStatus"
+              }
+            ]
+          }
+        ],
+        "kafka_consumer_factory": [
+          {
+            "source_path": "packages/event-log/src/providers/kafka/index.ts",
+            "sha256": "9d29b1c5b87206f6bcaf72d612595c5ea177ee5fec946b9bef9f9116f8b52907",
+            "bytes": 1753,
+            "matches": [
+              {
+                "line": 45,
+                "matched_text": "createKafkaEventLogConsumer"
+              }
+            ]
+          }
+        ],
+        "offset_resolution_shapes": [
+          {
+            "source_path": "packages/event-log/src/providers/kafka/consumer.ts",
+            "sha256": "6b73fe8c92febc453f22f8563042ee015a8007f4140acc3f27b7a5604250a6db",
+            "bytes": 7532,
+            "matches": [
+              {
+                "line": 61,
+                "matched_text": "autoCommit"
+              },
+              {
+                "line": 65,
+                "matched_text": "autoCommit"
+              },
+              {
+                "line": 65,
+                "matched_text": "autoCommit"
+              },
+              {
+                "line": 65,
+                "matched_text": "autoCommit"
+              },
+              {
+                "line": 70,
+                "matched_text": "autoCommit"
+              },
+              {
+                "line": 71,
+                "matched_text": "autoCommit"
+              },
+              {
+                "line": 71,
+                "matched_text": "autoCommit"
+              }
+            ]
+          }
+        ],
+        "run_completion_event_literal": [
+          {
+            "source_path": "packages/discovery-shared/src/lib/events/events.ts",
+            "sha256": "93256ce4871780b158df7b14e36bec501bcc92ea7a9ab9300810a01518d0a6dd",
+            "bytes": 2219,
+            "matches": [
+              {
+                "line": 31,
+                "matched_text": "ipf.run.completed"
+              }
+            ]
+          },
+          {
+            "source_path": "packages/discovery-shared/src/lib/events/publisher.ts",
+            "sha256": "076f229c9170dd0fab51867506eb8449801116494c307c8ceaa01468e8e7bb4e",
+            "bytes": 6474,
+            "matches": [
+              {
+                "line": 99,
+                "matched_text": "ipf.run.completed"
+              }
+            ]
+          },
+          {
+            "source_path": "packages/discovery-shared/src/tasker/app.js",
+            "sha256": "b47a9588faac8fa64852820a9a9f7552f7208c75eb9006cad3b92bfd5e0894c2",
+            "bytes": 95457,
+            "matches": [
+              {
+                "line": 105,
+                "matched_text": "ipf.run.completed"
+              }
+            ]
+          },
+          {
+            "source_path": "packages/postgres/src/lib/dataProviders/api/apiTypes.ts",
+            "sha256": "9bbf2f80401ae154e70120758726db72d30c12a5ae326bd5a468ffce03e33f18",
+            "bytes": 5825,
+            "matches": [
+              {
+                "line": 211,
+                "matched_text": "ipf.run.completed"
+              }
+            ]
+          }
+        ],
+        "job_terminal_fields": [
+          {
+            "source_path": "packages/backend-shared/src/lib/models/job.ts",
+            "sha256": "a389cab0ba022b73c90476a70502b78d22897cb555d81d614489131e0100c6d1",
+            "bytes": 24927,
+            "matches": [
+              {
+                "line": 93,
+                "matched_text": "finishedAt"
+              },
+              {
+                "line": 93,
+                "matched_text": "finishedAt"
+              },
+              {
+                "line": 125,
+                "matched_text": "finishedAt"
+              }
+            ]
+          },
+          {
+            "source_path": "packages/backend-shared/src/lib/routes/tables/jobs.ts",
+            "sha256": "4da958550bb6f133e37b04157581f314fb51cfed3483d875fd7acb2277bfd05b",
+            "bytes": 2496,
+            "matches": [
+              {
+                "line": 17,
+                "matched_text": "job.done"
+              },
+              {
+                "line": 19,
+                "matched_text": "finishedAt"
+              },
+              {
+                "line": 19,
+                "matched_text": "finishedAt"
+              },
+              {
+                "line": 20,
+                "matched_text": "job.done"
+              },
+              {
+                "line": 39,
+                "matched_text": "finishedAt"
+              },
+              {
+                "line": 43,
+                "matched_text": "finishedAt"
+              },
+              {
+                "line": 45,
+                "matched_text": "finishedAt"
+              },
+              {
+                "line": 53,
+                "matched_text": "finishedAt"
+              },
+              {
+                "line": 53,
+                "matched_text": "finishedAt"
+              }
+            ]
+          },
+          {
+            "source_path": "packages/backend-shared/src/lib/services/appliance-configuration/infrastructure/database/repositories/configuration-repository.ts",
+            "sha256": "882516cd2a3d842567039d64169de46495cb4b611c6cca2a8a0e271226f9fa45",
+            "bytes": 5580,
+            "matches": [
+              {
+                "line": 162,
+                "matched_text": "finishedAt"
+              }
+            ]
+          },
+          {
+            "source_path": "packages/discovery-shared/src/worker/configuration/commands/hpe/_arubaNewCentral/cli/batch.ts",
+            "sha256": "78bebe6159872a175cc512832a20496dfdb98d84dc0c2ced8a06dd10d06f1885",
+            "bytes": 7005,
+            "matches": [
+              {
+                "line": 139,
+                "matched_text": "job.done"
+              },
+              {
+                "line": 174,
+                "matched_text": "job.done"
+              }
+            ]
+          },
+          {
+            "source_path": "packages/discovery-shared/src/worker/configuration/commands/loadDependencyHelpers.ts",
+            "sha256": "f0179fedefa6fb91d1bb8230f762927c7122c0fa700d747b251840dfd0f61c26",
+            "bytes": 4063,
+            "matches": [
+              {
+                "line": 47,
+                "matched_text": "finishedAt"
+              },
+              {
+                "line": 48,
+                "matched_text": "finishedAt"
+              },
+              {
+                "line": 55,
+                "matched_text": "finishedAt"
+              }
+            ]
+          },
+          {
+            "source_path": "packages/postgres/src/lib/dataProviders/api/postgresApiDataProvider.ts",
+            "sha256": "48e4e9f3fcf1f1afe09bcdb63f3f5fb88539a75c263625b44b3c6d4f3b9b4812",
+            "bytes": 69271,
+            "matches": [
+              {
+                "line": 347,
+                "matched_text": "job.done"
+              },
+              {
+                "line": 349,
+                "matched_text": "finishedAt"
+              }
+            ]
+          },
+          {
+            "source_path": "packages/postgres/src/lib/models/postgres/discoveryApiJobs.ts",
+            "sha256": "588b87e72b3071b25d5943c70d7a7a96eadfd71f93b72c29e81978e6c90cb306",
+            "bytes": 717,
+            "matches": [
+              {
+                "line": 10,
+                "matched_text": "finishedAt"
+              },
+              {
+                "line": 19,
+                "matched_text": "finishedAt"
+              }
+            ]
+          },
+          {
+            "source_path": "packages/postgres/src/lib/models/postgres/vJob.ts",
+            "sha256": "644ec4be599422582e61dc854d38add9c936c64abb7138f77630d1d88f2a5527",
+            "bytes": 7016,
+            "matches": [
+              {
+                "line": 210,
+                "matched_text": "finishedAt"
+              },
+              {
+                "line": 244,
+                "matched_text": "finishedAt"
+              }
+            ]
+          },
+          {
+            "source_path": "packages/postgres/src/lib/transformers/discoveryApiJobs.ts",
+            "sha256": "0977580b02ee72cbf493fbf287ea81fe0a13b2289e4a61610d5bb492c0349bcf",
+            "bytes": 694,
+            "matches": [
+              {
+                "line": 15,
+                "matched_text": "finishedAt"
+              },
+              {
+                "line": 15,
+                "matched_text": "finishedAt"
+              }
+            ]
+          },
+          {
+            "source_path": "packages/postgres/src/lib/transformers/vJob.ts",
+            "sha256": "fdcfa0197ca054b5d4feab19f66f6aaab98937a6d97fedafc9920aba0dcc3a89",
+            "bytes": 2340,
+            "matches": [
+              {
+                "line": 31,
+                "matched_text": "finishedAt"
+              },
+              {
+                "line": 31,
+                "matched_text": "finishedAt"
+              }
+            ]
+          },
+          {
+            "source_path": "packages/postgres/src/lib/utils/jobs.ts",
+            "sha256": "8fb1855adac4cb56155d1880e46a20805e78b80ed3386336760abc77f2b9e3ff",
+            "bytes": 6540,
+            "matches": [
+              {
+                "line": 32,
+                "matched_text": "finishedAt"
+              }
+            ]
+          },
+          {
+            "source_path": "services/migrations/src/actions/dumpDBAction.ts",
+            "sha256": "11288220b852f2bd2443a8abf41d1a1a040aa7b5316b99a8ec92dd654bd7cf2a",
+            "bytes": 12691,
+            "matches": [
+              {
+                "line": 166,
+                "matched_text": "finishedAt"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "receipt": "followup-symbol-search.json",
+      "bytes": 6423,
+      "sha256": "3f386fb5051ca18962c847be50c6f0f4b74f4e6a69812d980368eab20257d0ff",
+      "scope": "all16913 indexed bodies, exact case-sensitive literal matches; identities rechecked; no code execution",
+      "patterns_or_terms": [
+        "getCollectStatus",
+        "schedulePostDiscoveryActions",
+        "SnapshotCompletionEmitter",
+        "JobCompletionEmitter",
+        "DeviceDeleteCompletionEmitter",
+        "DataProducingScenario",
+        "PARALLEL_JOB_ACTIONS",
+        "postDiscoveryActions",
+        "hasTopologyCalculationRunSinceLastLoad",
+        "getNextJob",
+        "getNextParallelJob",
+        "topologyCalculation"
+      ],
+      "results": {
+        "getCollectStatus": [
+          {
+            "source_path": "packages/backend-shared/src/lib/jobs/helpers.ts",
+            "lines": [
+              404
+            ],
+            "sha256": "1c77b2b205866ef309e005925eedd2381b7567f171c9a6f457be746ec4528ff6"
+          }
+        ],
+        "schedulePostDiscoveryActions": [
+          {
+            "source_path": "packages/backend-shared/src/lib/models/job.ts",
+            "lines": [
+              746
+            ],
+            "sha256": "a389cab0ba022b73c90476a70502b78d22897cb555d81d614489131e0100c6d1"
+          }
+        ],
+        "SnapshotCompletionEmitter": [
+          {
+            "source_path": "packages/backend-shared/src/lib/jobs/abstract.ts",
+            "lines": [
+              18,
+              43
+            ],
+            "sha256": "6a041f55d4e06b0293d0224ee6a10e64c7b4d2d53fff2539a4296fb25d6b91d6"
+          }
+        ],
+        "JobCompletionEmitter": [
+          {
+            "source_path": "packages/backend-shared/src/lib/jobs/abstract.ts",
+            "lines": [
+              17,
+              45
+            ],
+            "sha256": "6a041f55d4e06b0293d0224ee6a10e64c7b4d2d53fff2539a4296fb25d6b91d6"
+          }
+        ],
+        "DeviceDeleteCompletionEmitter": [
+          {
+            "source_path": "packages/backend-shared/src/lib/jobs/abstract.ts",
+            "lines": [
+              16,
+              44
+            ],
+            "sha256": "6a041f55d4e06b0293d0224ee6a10e64c7b4d2d53fff2539a4296fb25d6b91d6"
+          }
+        ],
+        "DataProducingScenario": [
+          {
+            "source_path": "packages/backend-shared/src/lib/jobs/abstract.ts",
+            "lines": [
+              15,
+              46
+            ],
+            "sha256": "6a041f55d4e06b0293d0224ee6a10e64c7b4d2d53fff2539a4296fb25d6b91d6"
+          }
+        ],
+        "PARALLEL_JOB_ACTIONS": [
+          {
+            "source_path": "packages/backend-shared/src/lib/models/snapshot.ts",
+            "lines": [
+              23,
+              544
+            ],
+            "sha256": "8c5e4dec2e41bba0fbf5cbdf3c4c686c436508c0347e976944e18cc523d42383"
+          },
+          {
+            "source_path": "packages/utils/src/lib/jobs.ts",
+            "lines": [
+              1,
+              9
+            ],
+            "sha256": "5935f023692849a6357cf7f32c96393077ffa1f39b7d76846d067d5edd684f17"
+          }
+        ],
+        "postDiscoveryActions": [
+          {
+            "source_path": "packages/backend-shared/src/lib/models/job.ts",
+            "lines": [
+              780
+            ],
+            "sha256": "a389cab0ba022b73c90476a70502b78d22897cb555d81d614489131e0100c6d1"
+          },
+          {
+            "source_path": "packages/utils/src/lib/settings/PostDiscoveryActions.ts",
+            "lines": [
+              8,
+              14,
+              20,
+              24
+            ],
+            "sha256": "bf6255d8b5209d49bede0b524c27aeff4fe1967b262228d2fad5984c9b776825"
+          }
+        ],
+        "hasTopologyCalculationRunSinceLastLoad": [
+          {
+            "source_path": "packages/backend-shared/src/lib/models/job.ts",
+            "lines": [
+              555
+            ],
+            "sha256": "a389cab0ba022b73c90476a70502b78d22897cb555d81d614489131e0100c6d1"
+          },
+          {
+            "source_path": "packages/backend-shared/src/lib/models/snapshot.ts",
+            "lines": [
+              582
+            ],
+            "sha256": "8c5e4dec2e41bba0fbf5cbdf3c4c686c436508c0347e976944e18cc523d42383"
+          }
+        ],
+        "getNextJob": [
+          {
+            "source_path": "packages/backend-shared/src/lib/models/job.ts",
+            "lines": [
+              220
+            ],
+            "sha256": "a389cab0ba022b73c90476a70502b78d22897cb555d81d614489131e0100c6d1"
+          },
+          {
+            "source_path": "packages/postgres/src/lib/dataProviders/api/apiDataProvider.ts",
+            "lines": [
+              132
+            ],
+            "sha256": "dc8d26eef30af74d9a961e8b6ccf6c42a96bed916e414144280a1f1dec0b2f17"
+          },
+          {
+            "source_path": "packages/postgres/src/lib/dataProviders/api/postgresApiDataProvider.ts",
+            "lines": [
+              359
+            ],
+            "sha256": "48e4e9f3fcf1f1afe09bcdb63f3f5fb88539a75c263625b44b3c6d4f3b9b4812"
+          }
+        ],
+        "getNextParallelJob": [
+          {
+            "source_path": "packages/backend-shared/src/lib/models/job.ts",
+            "lines": [
+              229
+            ],
+            "sha256": "a389cab0ba022b73c90476a70502b78d22897cb555d81d614489131e0100c6d1"
+          },
+          {
+            "source_path": "packages/postgres/src/lib/dataProviders/api/apiDataProvider.ts",
+            "lines": [
+              136
+            ],
+            "sha256": "dc8d26eef30af74d9a961e8b6ccf6c42a96bed916e414144280a1f1dec0b2f17"
+          },
+          {
+            "source_path": "packages/postgres/src/lib/dataProviders/api/postgresApiDataProvider.ts",
+            "lines": [
+              383
+            ],
+            "sha256": "48e4e9f3fcf1f1afe09bcdb63f3f5fb88539a75c263625b44b3c6d4f3b9b4812"
+          }
+        ],
+        "topologyCalculation": [
+          {
+            "source_path": "packages/backend-shared/src/lib/models/job.ts",
+            "lines": [
+              105,
+              551,
+              560,
+              567,
+              573,
+              659,
+              757
+            ],
+            "sha256": "a389cab0ba022b73c90476a70502b78d22897cb555d81d614489131e0100c6d1"
+          },
+          {
+            "source_path": "packages/backend-shared/src/lib/models/snapshot.ts",
+            "lines": [
+              578,
+              581,
+              643
+            ],
+            "sha256": "8c5e4dec2e41bba0fbf5cbdf3c4c686c436508c0347e976944e18cc523d42383"
+          },
+          {
+            "source_path": "packages/postgres/src/lib/dataProviders/api/apiTypes.ts",
+            "lines": [
+              87
+            ],
+            "sha256": "9bbf2f80401ae154e70120758726db72d30c12a5ae326bd5a468ffce03e33f18"
+          },
+          {
+            "source_path": "packages/postgres/src/lib/models/postgres/vJob.ts",
+            "lines": [
+              193
+            ],
+            "sha256": "644ec4be599422582e61dc854d38add9c936c64abb7138f77630d1d88f2a5527"
+          },
+          {
+            "source_path": "services/migrations/src/migrations/7_11_0/extendJobActionEnum.ts",
+            "lines": [
+              6,
+              9
+            ],
+            "sha256": "f6c6331a735e8659813fd0356701a4555e3ee7708499ed3f131f34bdd7d6b8e0"
+          }
+        ]
+      }
+    },
+    {
+      "receipt": "outer-followup-search.json",
+      "bytes": 3918,
+      "sha256": "b2e6b50c4c6dfe081bf8405bc4a423e3b147a68d258a59b62d097f6037b2ebb0",
+      "scope": "All non-indexed outer members (baseline_v9/original-sources excluded), UTF-8 strict; embedded ZIP members inventoried and UTF-8 decoded one level; opaque non-UTF8 retained as skipped, not searched. No code executed.",
+      "patterns_or_terms": [
+        "getCollectStatus",
+        "schedulePostDiscoveryActions",
+        "snapshotCompletionEmitter",
+        "jobCompletionEmitter",
+        "deviceDeleteCompletionEmitter",
+        "dataProducingScenario",
+        "expectedTopics",
+        "topologyCalculation",
+        "getEventLogConsumer",
+        "bindConcretions"
+      ],
+      "results": {
+        "getCollectStatus": [],
+        "schedulePostDiscoveryActions": [],
+        "snapshotCompletionEmitter": [],
+        "jobCompletionEmitter": [],
+        "deviceDeleteCompletionEmitter": [],
+        "dataProducingScenario": [],
+        "expectedTopics": [],
+        "topologyCalculation": [],
+        "getEventLogConsumer": [],
+        "bindConcretions": [
+          {
+            "member": "baseline_v9/v9/recovered/source-index.json",
+            "scope": "nonindexed_outer",
+            "sha256": "175473dd40cadb219e683459bed3abcd9e085e6e1df5b511d70e60ec6f7b9a04",
+            "bytes": 19699075,
+            "line_count": 346955,
+            "match_lines": [
+              145,
+              146,
+              161
+            ]
+          },
+          {
+            "member": "ipfabric_v20/source_catalog/RECOVERED_SOURCE_CATALOG.json",
+            "scope": "nonindexed_outer",
+            "sha256": "72e4d331f473d5a3573a9aa74759c9c30a1de23e98aeeb18e92f9965e663e76f",
+            "bytes": 13096349,
+            "line_count": 219950,
+            "match_lines": [
+              172,
+              173
+            ]
+          },
+          {
+            "member": "ipfabric_v20/release/GLOBAL_MEMBER_MANIFEST.json",
+            "scope": "nonindexed_outer",
+            "sha256": "3a2dbda72c4e15e9287f47d484ae3e749ce291ef82712567cee96014e397397e",
+            "bytes": 6050603,
+            "line_count": 114191,
+            "match_lines": [
+              95
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "receipt": "missing-import-paths.json",
+      "bytes": 3759,
+      "sha256": "c283bc43f094669a4178f5196223292924d1c42758226e8b33e59bde29cb85d7",
+      "scope": "Extensionless imported logical stems and candidate TS/JS/MJS/CJS/TSX extensions compared with the full original index and archive member suffixes. Candidate extensions are search inputs, not recovered module filenames. This inventory search does not rule out aliases or differently named equivalents.",
+      "patterns_or_terms": [
+        {
+          "variants": [
+            "packages/backend-shared/src/lib/kafka/dataProducingScenario.ts",
+            "packages/backend-shared/src/lib/kafka/dataProducingScenario.js",
+            "packages/backend-shared/src/lib/kafka/dataProducingScenario.mjs",
+            "packages/backend-shared/src/lib/kafka/dataProducingScenario.cjs",
+            "packages/backend-shared/src/lib/kafka/dataProducingScenario.tsx"
+          ],
+          "indexed_matches": [],
+          "archive_suffix_matches": [],
+          "initial_candidate": "packages/backend-shared/src/lib/kafka/dataProducingScenario.ts",
+          "imported_logical_stem": "packages/backend-shared/src/lib/kafka/dataProducingScenario"
+        },
+        {
+          "variants": [
+            "packages/backend-shared/src/lib/kafka/deviceDeleteCompletionEmitter.ts",
+            "packages/backend-shared/src/lib/kafka/deviceDeleteCompletionEmitter.js",
+            "packages/backend-shared/src/lib/kafka/deviceDeleteCompletionEmitter.mjs",
+            "packages/backend-shared/src/lib/kafka/deviceDeleteCompletionEmitter.cjs",
+            "packages/backend-shared/src/lib/kafka/deviceDeleteCompletionEmitter.tsx"
+          ],
+          "indexed_matches": [],
+          "archive_suffix_matches": [],
+          "initial_candidate": "packages/backend-shared/src/lib/kafka/deviceDeleteCompletionEmitter.ts",
+          "imported_logical_stem": "packages/backend-shared/src/lib/kafka/deviceDeleteCompletionEmitter"
+        },
+        {
+          "variants": [
+            "packages/backend-shared/src/lib/kafka/jobCompletionEmitter.ts",
+            "packages/backend-shared/src/lib/kafka/jobCompletionEmitter.js",
+            "packages/backend-shared/src/lib/kafka/jobCompletionEmitter.mjs",
+            "packages/backend-shared/src/lib/kafka/jobCompletionEmitter.cjs",
+            "packages/backend-shared/src/lib/kafka/jobCompletionEmitter.tsx"
+          ],
+          "indexed_matches": [],
+          "archive_suffix_matches": [],
+          "initial_candidate": "packages/backend-shared/src/lib/kafka/jobCompletionEmitter.ts",
+          "imported_logical_stem": "packages/backend-shared/src/lib/kafka/jobCompletionEmitter"
+        },
+        {
+          "variants": [
+            "packages/backend-shared/src/lib/kafka/snapshotCompletionEmitter.ts",
+            "packages/backend-shared/src/lib/kafka/snapshotCompletionEmitter.js",
+            "packages/backend-shared/src/lib/kafka/snapshotCompletionEmitter.mjs",
+            "packages/backend-shared/src/lib/kafka/snapshotCompletionEmitter.cjs",
+            "packages/backend-shared/src/lib/kafka/snapshotCompletionEmitter.tsx"
+          ],
+          "indexed_matches": [],
+          "archive_suffix_matches": [],
+          "initial_candidate": "packages/backend-shared/src/lib/kafka/snapshotCompletionEmitter.ts",
+          "imported_logical_stem": "packages/backend-shared/src/lib/kafka/snapshotCompletionEmitter"
+        },
+        {
+          "variants": [
+            "packages/backend-shared/src/lib/kafka/eventLogConsumer.ts",
+            "packages/backend-shared/src/lib/kafka/eventLogConsumer.js",
+            "packages/backend-shared/src/lib/kafka/eventLogConsumer.mjs",
+            "packages/backend-shared/src/lib/kafka/eventLogConsumer.cjs",
+            "packages/backend-shared/src/lib/kafka/eventLogConsumer.tsx"
+          ],
+          "indexed_matches": [],
+          "archive_suffix_matches": [],
+          "initial_candidate": "packages/backend-shared/src/lib/kafka/eventLogConsumer.ts",
+          "imported_logical_stem": "packages/backend-shared/src/lib/kafka/eventLogConsumer"
+        }
+      ],
+      "results": [
+        {
+          "variants": [
+            "packages/backend-shared/src/lib/kafka/dataProducingScenario.ts",
+            "packages/backend-shared/src/lib/kafka/dataProducingScenario.js",
+            "packages/backend-shared/src/lib/kafka/dataProducingScenario.mjs",
+            "packages/backend-shared/src/lib/kafka/dataProducingScenario.cjs",
+            "packages/backend-shared/src/lib/kafka/dataProducingScenario.tsx"
+          ],
+          "indexed_matches": [],
+          "archive_suffix_matches": [],
+          "initial_candidate": "packages/backend-shared/src/lib/kafka/dataProducingScenario.ts",
+          "imported_logical_stem": "packages/backend-shared/src/lib/kafka/dataProducingScenario"
+        },
+        {
+          "variants": [
+            "packages/backend-shared/src/lib/kafka/deviceDeleteCompletionEmitter.ts",
+            "packages/backend-shared/src/lib/kafka/deviceDeleteCompletionEmitter.js",
+            "packages/backend-shared/src/lib/kafka/deviceDeleteCompletionEmitter.mjs",
+            "packages/backend-shared/src/lib/kafka/deviceDeleteCompletionEmitter.cjs",
+            "packages/backend-shared/src/lib/kafka/deviceDeleteCompletionEmitter.tsx"
+          ],
+          "indexed_matches": [],
+          "archive_suffix_matches": [],
+          "initial_candidate": "packages/backend-shared/src/lib/kafka/deviceDeleteCompletionEmitter.ts",
+          "imported_logical_stem": "packages/backend-shared/src/lib/kafka/deviceDeleteCompletionEmitter"
+        },
+        {
+          "variants": [
+            "packages/backend-shared/src/lib/kafka/jobCompletionEmitter.ts",
+            "packages/backend-shared/src/lib/kafka/jobCompletionEmitter.js",
+            "packages/backend-shared/src/lib/kafka/jobCompletionEmitter.mjs",
+            "packages/backend-shared/src/lib/kafka/jobCompletionEmitter.cjs",
+            "packages/backend-shared/src/lib/kafka/jobCompletionEmitter.tsx"
+          ],
+          "indexed_matches": [],
+          "archive_suffix_matches": [],
+          "initial_candidate": "packages/backend-shared/src/lib/kafka/jobCompletionEmitter.ts",
+          "imported_logical_stem": "packages/backend-shared/src/lib/kafka/jobCompletionEmitter"
+        },
+        {
+          "variants": [
+            "packages/backend-shared/src/lib/kafka/snapshotCompletionEmitter.ts",
+            "packages/backend-shared/src/lib/kafka/snapshotCompletionEmitter.js",
+            "packages/backend-shared/src/lib/kafka/snapshotCompletionEmitter.mjs",
+            "packages/backend-shared/src/lib/kafka/snapshotCompletionEmitter.cjs",
+            "packages/backend-shared/src/lib/kafka/snapshotCompletionEmitter.tsx"
+          ],
+          "indexed_matches": [],
+          "archive_suffix_matches": [],
+          "initial_candidate": "packages/backend-shared/src/lib/kafka/snapshotCompletionEmitter.ts",
+          "imported_logical_stem": "packages/backend-shared/src/lib/kafka/snapshotCompletionEmitter"
+        },
+        {
+          "variants": [
+            "packages/backend-shared/src/lib/kafka/eventLogConsumer.ts",
+            "packages/backend-shared/src/lib/kafka/eventLogConsumer.js",
+            "packages/backend-shared/src/lib/kafka/eventLogConsumer.mjs",
+            "packages/backend-shared/src/lib/kafka/eventLogConsumer.cjs",
+            "packages/backend-shared/src/lib/kafka/eventLogConsumer.tsx"
+          ],
+          "indexed_matches": [],
+          "archive_suffix_matches": [],
+          "initial_candidate": "packages/backend-shared/src/lib/kafka/eventLogConsumer.ts",
+          "imported_logical_stem": "packages/backend-shared/src/lib/kafka/eventLogConsumer"
+        }
+      ]
+    }
+  ],
+  "outer_search_counts": {
+    "outer_members": 2118,
+    "outer_utf8_members": 2117,
+    "outer_utf8_bytes": 168760107
+  },
+  "nested_search": [
+    {
+      "member": "ipfabric_v20/release/FIRST_READER_DRAFT.zip",
+      "sha256": "c4c0f44ab97b3627182fdf69212a94263f1647669ff7533ac1f71e235e1d07f1",
+      "members": [
+        {
+          "name": "IP_Fabric_Actual_Recovery_v20.html",
+          "bytes": 9836232,
+          "sha256": "b235078f00871087211bb866efe7019c3e13fca35a1b412cc3ce2905af7eff65",
+          "utf8": true
+        },
+        {
+          "name": "IP_Fabric_Actual_Recovery_Evidence_v20.json",
+          "bytes": 9790460,
+          "sha256": "752e3fe07bfb68549529d77a9cf9ec9f9e5db9f143671004aec9c79c06f7e7e4",
+          "utf8": true
+        },
+        {
+          "name": "README_IP_Fabric_Recovery_v20.txt",
+          "bytes": 10231,
+          "sha256": "73d362c9a9f9fc69888d494ddfa235c0c8d98dd910666eff69c589464791137e",
+          "utf8": true
+        },
+        {
+          "name": "ipfabric_v20/report/BUILD_RECEIPT.json",
+          "bytes": 560,
+          "sha256": "6142c5d85ae4346d404ac1e1346e1bf3e99af13a9fb59ea8b615b90ce4dbd58d",
+          "utf8": true
+        },
+        {
+          "name": "ipfabric_v20/report/template.html",
+          "bytes": 26212,
+          "sha256": "308553fad91414f948769fad2f2c3ac45641da9739f806a8b860ba91237026d3",
+          "utf8": true
+        },
+        {
+          "name": "ipfabric_v20/report/reader.js",
+          "bytes": 11241,
+          "sha256": "3ec27b27dc19b74fb6f3f7cd38b9055d2fe296375fb3c17eacf8b814e6161f86",
+          "utf8": true
+        },
+        {
+          "name": "ipfabric_v20/report/style.css",
+          "bytes": 5729,
+          "sha256": "5a0f06879273af2485341ed1ac2043ff802b6b4114d100b95c7b2568190c60af",
+          "utf8": true
+        }
+      ]
+    }
+  ],
+  "retained_artifacts": [
+    {
+      "path": "rea-v110/completion/analysis.evidence.json",
+      "bytes": 13195597,
+      "sha256": "48676617956df39f33c12294ddb4d645b84a4cf7a1778d85dd646b728371a00b"
+    },
+    {
+      "path": "rea-v110/completion/analysis.summary.json",
+      "bytes": 11733,
+      "sha256": "cf1808e0300ea795f61811c9741b89bdbeb52c6bea583218f72623f6a6d2064c"
+    },
+    {
+      "path": "rea-v110/completion/producer-invocation.json",
+      "bytes": 860,
+      "sha256": "73350aa484084796aaa70ed7abaf658970b6e99c0908967ae4895842e17d9e33"
+    },
+    {
+      "path": "rea-v110/completion/module-references-0.json",
+      "bytes": 77402,
+      "sha256": "7cb0a11ec945d74eab0faccf726947716324278177d22152667056f497fecb86"
+    },
+    {
+      "path": "rea-v110/completion/module-references-128.json",
+      "bytes": 30760,
+      "sha256": "7e0ad4c5d43d04974bcd56e0b2c45796679bace2dfd15e9933c6595a6da86a1d"
+    },
+    {
+      "path": "rea-v110/completion/source-coverage.json",
+      "bytes": 7267,
+      "sha256": "5e849c9871ccfa5da4a2969b2b9f19f04b77b09db294e1616e810a3f22f733dc"
+    },
+    {
+      "path": "rea-v110/completion/indexed-candidate-search.json",
+      "bytes": 18314,
+      "sha256": "14c2c872c408f55fe4b81a5fba3505ac3db772f389414281f12e2ad4c1ba3e56"
+    },
+    {
+      "path": "rea-v110/completion/indexed-source-verification.json",
+      "bytes": 6233370,
+      "sha256": "1e556bd9f6707e93f380b09a97fed7ba030a1e9a6e9c20be785189b718849e52"
+    },
+    {
+      "path": "rea-v110/completion/followup-symbol-search.json",
+      "bytes": 6423,
+      "sha256": "3f386fb5051ca18962c847be50c6f0f4b74f4e6a69812d980368eab20257d0ff"
+    },
+    {
+      "path": "rea-v110/completion/outer-followup-search.json",
+      "bytes": 3918,
+      "sha256": "b2e6b50c4c6dfe081bf8405bc4a423e3b147a68d258a59b62d097f6037b2ebb0"
+    },
+    {
+      "path": "rea-v110/completion/missing-import-paths.json",
+      "bytes": 3759,
+      "sha256": "c283bc43f094669a4178f5196223292924d1c42758226e8b33e59bde29cb85d7"
+    },
+    {
+      "path": "rea-v110/completion/SRC-COM01.module.json",
+      "bytes": 11391,
+      "sha256": "f22b1a0a1805ed23375a6032e9963127373015038b17cbf00b5f927ae0c15a63"
+    },
+    {
+      "path": "rea-v110/completion/SRC-COM02.module.json",
+      "bytes": 11046,
+      "sha256": "fdc288dc60f89ea43b153452ef02fa5e95d827706d63a9b271a4f4a3e26b5512"
+    },
+    {
+      "path": "rea-v110/completion/SRC-COM03.module.json",
+      "bytes": 11116,
+      "sha256": "b7023e3c7d9e56185fdfdbd8575f0d115ac43b1348a66adbfb0e6551acc4833e"
+    },
+    {
+      "path": "rea-v110/completion/SRC-COM04.module.json",
+      "bytes": 11537,
+      "sha256": "3e678f83b4e51fdbbf6a361d4733aec169a87b91dcd032c101a07e9fbb3c5a4d"
+    },
+    {
+      "path": "rea-v110/completion/SRC-COM09.module.json",
+      "bytes": 11447,
+      "sha256": "a89bdf230bc4af429fcfc934e5ad616edeb8fda9c9468515dbcf6349a9377931"
+    },
+    {
+      "path": "rea-v110/completion/SRC-COM10.module.json",
+      "bytes": 11595,
+      "sha256": "76cc1cdbf66b748ca5161ce4ac86db9ba013e5a309568b7bd4d15a9077a9e69d"
+    },
+    {
+      "path": "rea-v110/completion/SRC-COM11.module.json",
+      "bytes": 11049,
+      "sha256": "4cafa6a25ab199e7b222a90e8bee5eae804c2613a288fa0a4f941e6b16b62874"
+    },
+    {
+      "path": "rea-v110/completion/SRC-COMR01.module.json",
+      "bytes": 11218,
+      "sha256": "a728a206bc873fc91379be8fd038b1f382be59264e6a4a19262d1aead02a2402"
+    },
+    {
+      "path": "rea-v110/completion/SRC-COMR02.module.json",
+      "bytes": 11521,
+      "sha256": "7002f025c96389084269237340e38359fcbe605137e5230d6271e014fa7247a6"
+    },
+    {
+      "path": "rea-v110/completion/SRC-COMR03.module.json",
+      "bytes": 11050,
+      "sha256": "25e6ccb3aff7c382643c8016f47450274d5450ce9db54452a46f855d24d2cc98"
+    }
+  ],
+  "source_review": {
+    "schema": "atlas-v0110-independent-completion-source-review-v1",
+    "reviewer": "rea_model_110",
+    "author": "rea_completion_110",
+    "status": "passed_after_corrections",
+    "open_findings": [],
+    "findings": [
+      {
+        "id": "COM-REVIEW-01",
+        "priority": "P2",
+        "location": "COM110-C25 and completion chapter section7",
+        "issue": "Resolved barrier-writing calls were described as recorded outcomes, omitting the swallowed foreign-key-violation path.",
+        "resolution": "Revised claim and chapter say attempts insertion; selected foreign-key violation resolves without inserting a barrier, other errors rethrow; missing retrieval fallback remains explicit.",
+        "status": "closed"
+      },
+      {
+        "id": "COM-REVIEW-02",
+        "priority": "P3",
+        "location": "completion chapter section7 missing-module table",
+        "issue": "Extensionless imports were presented as if the absent modules actual .ts filenames were recovered.",
+        "resolution": "Table now uses extensionless stems; .ts/.js/.mjs/.cjs/.tsx are expressly candidate search paths. Inventory negatives independently rechecked.",
+        "status": "closed"
+      },
+      {
+        "id": "COM-REVIEW-03",
+        "priority": "P3",
+        "location": "COM110-C14 and completion chapter section5",
+        "issue": "SQL status inequality wording could suggest NULL rows pass.",
+        "resolution": "Claim and chapter retain exact NOT done AND status <> scheduled predicate and exclude NULL status.",
+        "status": "closed"
+      }
+    ],
+    "reviewed_public_receipt_sha256": "4bb670f542f86733cee5ef150d25bb5cd1fabf71662fe868b74244f835d3eb4c",
+    "reviewed_chapter_sha256": "925c34106cda91c9002835f3b510332ddc8ac6deeaa5b7c0a95ad9695ef093f8",
+    "claims_and_sources_sha256": "48a356d5bfe96ee6d95f2cbb1e0ffe130041ab2f7fc81594e272377505a42478",
+    "claim_count": 28,
+    "anchor_count": 42,
+    "source_count": 14,
+    "all_anchor_hashes_and_line_offsets_verified": true,
+    "all_source_archive_index_and_canonical_rea_identities_verified": true,
+    "indexed_negative_search_verified": {
+      "source_count": 16913,
+      "source_bytes": 35456999,
+      "literal_terms": 12,
+      "result": "exact resultsets equal author ledger"
+    },
+    "semantic_focus": [
+      "status mapper executable body versus adjacent topology ownership comment",
+      "conditional scheduled priorities versus runtime serialization",
+      "empty allow-list truthiness and separate topology/labels conditions",
+      "separate awaits and partial scheduling versus transaction guarantees",
+      "topology createdAt predicate versus success or exactly-once execution",
+      "presentation state versus persisted completion",
+      "Rabbit ACK before try and local error-event boundaries",
+      "typed completion dependencies versus absent constructor/bootstrap",
+      "barrier insertion exception paths and caller-supplied expected-topic gap",
+      "source parser/examination/semantic coverage and retained unknowns"
+    ],
+    "evidence_files": [
+      "model-completion-source-checks.json",
+      "model-completion-search-check.json",
+      "model-completion-anchor-check.json"
+    ],
+    "vendor_code_executed": false,
+    "rea_producer_rerun": false,
+    "scope_limits": [
+      "Static source reconstruction only; no broker, SQL, appliance process or recovered module was executed.",
+      "Negative search is limited to exact recorded terms and candidate paths in the supplied indexed/archive corpus; aliases and omitted carriers remain unknown.",
+      "Acceptance applies to the reviewed claims and evidence, not to a recovered end-to-end snapshot finalizer.",
+      "Final source_review metadata can change the whole-file receipt hash; the canonical claims-and-sources digest pins the reviewed content independently."
+    ],
+    "private_review_receipt": {
+      "path": "rea-v110/review/model-reviews-completion.json",
+      "sha256": "91c909bee9b17fc081cc44707f50d5204166c0ea8bbac891835835b7d19da0b5",
+      "bytes": 3720
+    }
+  },
+  "limitations": [
+    "Priority and sequential scheduling awaits do not establish job execution serialization, atomic scheduling, causal dependencies, successful topology completion or a distributed commit.",
+    "The topology-created-at guard is not a success or once-only execution predicate.",
+    "Expected-topic calculation, barrier folding, concrete consumer registration, Kafka commit policy and final topology job remain unclosed.",
+    "Type-only imports and comments preserve names and intended lifecycle, not runtime construction or same-build identity.",
+    "Exact searches are bounded by terms, indexed bytes, UTF-8 outer members and the recorded nested ZIP inventory; aliases and omitted artifacts can evade them.",
+    "REA application and semantic coverage remain partial/unknown. No live broker, database, hardware or appliance validation was performed."
+  ]
+}
