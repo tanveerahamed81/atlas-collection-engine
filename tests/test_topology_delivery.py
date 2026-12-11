@@ -125,7 +125,7 @@ class TopologyPublicationTests(unittest.IsolatedAsyncioTestCase):
             config, report, opened = await self.collect(root, 'iosxe')
             self.assertEqual(len(opened), 3)
             captures = sum(len(c.get('attempts', [])) for d in report['devices'] for c in d.get('commands', []))
-            self.assertEqual(captures, 31)
+            self.assertEqual(captures, 33)
             self.assertEqual(report['topology']['schema'], 'atlas-neighbor-projection-v1')
             self.assertEqual(report['topology']['network_commands_added'], 0)
             self.assertFalse(report['topology']['physical_link_certified'])

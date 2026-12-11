@@ -20,7 +20,7 @@ from atlas_collector.transport import ReplaySession
 
 
 XE_COMMANDS = ['show version', 'terminal length 0', 'show ip arp', 'show mac-address',
-               'show mac address-table', 'show lldp neighbors detail', 'show interfaces',
+               'show mac address-table', 'show lldp neighbors detail', 'show interfaces', 'show ip interface',
                'show cdp neighbors detail', 'show inventory', 'show interface switchport',
                'show vlan brief', 'show vrf detail', 'show ip route']
 XR_COMMANDS = ['show version', 'terminal length 0', 'show lldp neighbors detail',

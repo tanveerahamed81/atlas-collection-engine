@@ -19,7 +19,7 @@ import unittest
 
 from atlas_collector.config import Config
 from atlas_collector.contracts import CollectionError
-from atlas_collector.demo import ARP, MAC, VERSION, INTERFACES, INVENTORY, SWITCHPORT, VLANS, VRFS, ROUTES, cdp, demo_config, fixtures, lldp
+from atlas_collector.demo import ARP, MAC, VERSION, INTERFACES, IP_INTERFACES, INVENTORY, SWITCHPORT, VLANS, VRFS, ROUTES, cdp, demo_config, fixtures, lldp
 from atlas_collector.engine import Collector
 from atlas_collector.evidence import EvidenceStore
 from atlas_collector.scope import Scope
@@ -542,6 +542,7 @@ class SSHCollectorIntegrationTests(unittest.IsolatedAsyncioTestCase):
                    'show mac address-table': MAC,
                    'show lldp neighbors detail': 'Total entries displayed: 0\n',
                    'show interfaces': INTERFACES,
+                   'show ip interface': IP_INTERFACES,
                    'show cdp neighbors detail': 'Total cdp entries displayed : 0\n',
                    'show inventory': INVENTORY,
                    'show interface switchport': SWITCHPORT, 'show vlan brief': VLANS,
@@ -604,7 +605,7 @@ class SSHCollectorIntegrationTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(report['snapshot']['counts']['complete'], 1)
         self.assertEqual(self.commands, ['show version', 'terminal length 0', 'show ip arp', 'show mac-address',
                                          'show mac address-table', 'show lldp neighbors detail',
-                                         'show interfaces', 'show cdp neighbors detail', 'show inventory',
+                                         'show interfaces', 'show ip interface', 'show cdp neighbors detail', 'show inventory',
                                          'show interface switchport', 'show vlan brief',
                                          'show vrf detail', 'show ip route'])
         device = report['devices'][0]

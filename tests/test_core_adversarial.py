@@ -20,7 +20,7 @@ from atlas_collector.contracts import CollectionError, CommandResult, CommandSpe
 from atlas_collector.engine import Collector
 from atlas_collector.evidence import EvidenceStore, atomic_write, digest, safe_path
 from atlas_collector.parsers import parse_arp, parse_mac, parse_lldp, neighbors_from_lldp
-from atlas_collector.demo import INTERFACES, INVENTORY, SWITCHPORT, VLANS, VRFS, ROUTES
+from atlas_collector.demo import INTERFACES, IP_INTERFACES, INVENTORY, SWITCHPORT, VLANS, VRFS, ROUTES
 from atlas_collector.profiles import fingerprint, order_plan, resolve_plan
 from atlas_collector.scope import Scope, canonical_address
 from atlas_collector.state import StateStore
@@ -394,6 +394,7 @@ class FakeSession:
         values = {'show version': VERSION, 'terminal length 0': '', 'show ip arp': ARP,
                   'show mac address-table': MAC, 'show lldp neighbors detail': LLDP_EMPTY,
                   'show interfaces': INTERFACES,
+                  'show ip interface': IP_INTERFACES,
                   'show cdp neighbors detail': 'Total cdp entries displayed : 0\n',
                   'show inventory': INVENTORY,
                   'show interface switchport': SWITCHPORT, 'show vlan brief': VLANS,
@@ -429,7 +430,7 @@ class EngineTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(report['snapshot']['status'], 'complete')
         self.assertEqual(session.commands, ['show version', 'terminal length 0', 'show ip arp', 'show mac-address',
                                             'show mac address-table', 'show lldp neighbors detail',
-                                            'show interfaces', 'show cdp neighbors detail', 'show inventory',
+                                            'show interfaces', 'show ip interface', 'show cdp neighbors detail', 'show inventory',
                                             'show interface switchport', 'show vlan brief',
                                             'show vrf detail', 'show ip route'])
         mac = next(c for c in report['devices'][0]['commands'] if c['key'] == 'mac')
