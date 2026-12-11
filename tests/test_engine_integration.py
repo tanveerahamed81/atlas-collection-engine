@@ -497,9 +497,10 @@ class ReplayIntegrationTests(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(verification['ok'])
         self.assertTrue(any(f['path'] == attempt['raw_path'] for f in verification['failures']))
         manifest_before = (self.output / 'manifest.json').read_bytes()
-        resumed = self.collector(cfg, lambda address: self.fail('tampered resume opened a session'))
         with self.assertRaises(CollectionError):
-            await resumed.run()
+            # A persisted intent makes evidence validation part of read-only
+            # constructor preflight, ahead of the former run-time check.
+            self.collector(cfg, lambda address: self.fail('tampered resume opened a session'))
         self.assertEqual((self.output / 'manifest.json').read_bytes(), manifest_before)
 
     async def test_report_and_offline_inspector_represent_the_same_result(self):

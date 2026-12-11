@@ -82,11 +82,9 @@ class AsyncDeliveryTests(unittest.IsolatedAsyncioTestCase):
             original_manifest = (Path(output) / 'manifest.json').read_bytes()
             report_path = Path(output) / 'report.json'
             report_path.write_text('{}')
-            collector = Collector(demo_config(), Path(output), session_factory)
-            try:
-                with self.assertRaisesRegex(CollectionError, 'existing_manifest_verification_failed'):
-                    await collector.run()
-                self.assertEqual((Path(output) / 'manifest.json').read_bytes(), original_manifest)
-                self.assertEqual(report_path.read_text(), '{}')
-            finally:
-                collector.close()
+            # Seal intent now rejects this conflict in read-only construction,
+            # before a queue writer or device session can be opened.
+            with self.assertRaisesRegex(CollectionError, 'seal_publication_conflict'):
+                Collector(demo_config(), Path(output), session_factory)
+            self.assertEqual((Path(output) / 'manifest.json').read_bytes(), original_manifest)
+            self.assertEqual(report_path.read_text(), '{}')
