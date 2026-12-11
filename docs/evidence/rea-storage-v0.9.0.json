@@ -1,0 +1,1436 @@
+{
+  "schema": "atlas-rea-storage-evidence-receipt-v1",
+  "version": "0.9.0",
+  "date": "2026-12-11",
+  "scope": "Artifact name/base path, filesystem provider and file-URL reader; selected-source static reconstruction",
+  "disclosure": {
+    "metadata_only": true,
+    "source_bodies_published": false,
+    "complete_parent_and_views_retained_privately": true,
+    "vendor_code_executed": false
+  },
+  "input_provenance": {
+    "archive": {
+      "name": "IP_Fabric_Appliance_Recovery_v20.zip",
+      "sha256": "ed668874d5463ee158de4c19c810e14faff6ef7a4e1c8ce583ef02d20bbf1763",
+      "members": 19031
+    },
+    "source_index": {
+      "sha256": "175473dd40cadb219e683459bed3abcd9e085e6e1df5b511d70e60ec6f7b9a04",
+      "sources": 16913
+    },
+    "identity_checks": "Each selected or reused source was checked against indexed SHA-256, archive member bytes and canonical REA source-module identity.",
+    "carrier_and_source_map_bytes_available": false
+  },
+  "producer": {
+    "tool": "REA",
+    "version": "6.10.1",
+    "transport": "supported installed CLI",
+    "operation": "analyze_javascript_application",
+    "artifact_format": "directory",
+    "fresh_parent_evidence_id": "ev_53fb43fc52c14d660d607177af6235d669ff95bbed2f36bf00791395f36a15ce",
+    "complete_bundle": {
+      "name": "analysis-evidence.json",
+      "sha256": "43f69cf8ef8a13cee8f3f87e51de8fc20a0dbebc94c4a39fc01e14541bf4071b",
+      "bytes": 2326286
+    },
+    "root_artifact_sha256": "f8b8bdabe982ccd9e507180538bfe4f1a167b2d4099800a0bace31431212cfc8",
+    "fresh_source_count": 12,
+    "statistics": {
+      "relevant_files": 12,
+      "nested_asar_containers": 0,
+      "text_bytes_read": 15035,
+      "invalid_utf8_files": 0,
+      "parsed_javascript_files": 12,
+      "skipped_javascript_files": 0,
+      "visited_ast_nodes": 1855,
+      "findings": 66,
+      "modules": 0,
+      "parse_failures": 0
+    },
+    "coverage": {
+      "static_sources": {
+        "sources": 12,
+        "unmeasured_sources": 0,
+        "syntax": {
+          "complete": 12,
+          "recovered": 0,
+          "failed": 0,
+          "not-examined": 0
+        },
+        "semantics": {
+          "unknown_sources": 0,
+          "unexamined_sources": 0
+        },
+        "examination": {
+          "complete": 12,
+          "limited": 0,
+          "not-examined": 0
+        },
+        "electron_applicability": {
+          "observed": 0,
+          "unknown": 12
+        }
+      },
+      "application": {
+        "status": "complete",
+        "truncated": false,
+        "omitted_count": 0,
+        "limits": []
+      },
+      "semantic": {
+        "status": "unknown",
+        "truncated": false,
+        "omitted_nodes": 0,
+        "omitted_relations": 0,
+        "limits": [],
+        "families": [
+          {
+            "family": "boundary",
+            "status": "partial",
+            "retained_relations": 2,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "call-flow",
+            "status": "partial",
+            "retained_relations": 1,
+            "omitted_relations": 0,
+            "unknown_count": 115
+          },
+          {
+            "family": "child-process",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "closure",
+            "status": "partial",
+            "retained_relations": 29,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "configuration",
+            "status": "partial",
+            "retained_relations": 1,
+            "omitted_relations": 0,
+            "unknown_count": 1
+          },
+          {
+            "family": "data-flow",
+            "status": "partial",
+            "retained_relations": 568,
+            "omitted_relations": 0,
+            "unknown_count": 312
+          },
+          {
+            "family": "event",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "object-flow",
+            "status": "partial",
+            "retained_relations": 60,
+            "omitted_relations": 0,
+            "unknown_count": 109
+          },
+          {
+            "family": "promise-ownership",
+            "status": "partial",
+            "retained_relations": 36,
+            "omitted_relations": 0,
+            "unknown_count": 32
+          },
+          {
+            "family": "request",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "resource-lifecycle",
+            "status": "partial",
+            "retained_relations": 2,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "timer",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          }
+        ]
+      },
+      "application_unknowns": 0,
+      "semantic_unknowns": 569
+    },
+    "semantic_unknown_count": 569,
+    "finding_count_is_not_a_vulnerability_count": true,
+    "selection_boundary": "Complete analysis within these 12 inert selected files; no whole-appliance completeness or runtime equivalence claim.",
+    "retained_requests": [
+      {
+        "name": "SRC-ST01.request.json",
+        "sha256": "4b46c550624b20e574aa8e666e23ef82161cde9441d047012f25c0961490470a",
+        "bytes": 327
+      },
+      {
+        "name": "SRC-ST02.request.json",
+        "sha256": "bd308bcd47abbdcc9db19d323c9c48a5d71d0c8f7b8f30871159f166d286a781",
+        "bytes": 327
+      },
+      {
+        "name": "SRC-ST03.request.json",
+        "sha256": "50746ddd1483600e393bec13aa369d3c2470a9e99df4d36b23c26aec9aedd98f",
+        "bytes": 327
+      },
+      {
+        "name": "SRC-ST04.request.json",
+        "sha256": "75a3ece31d16e1856098f618a87163770c7fefee44d7bbd612e2db22ed1bcd29",
+        "bytes": 327
+      },
+      {
+        "name": "SRC-ST05.request.json",
+        "sha256": "77759762ab660d5fe7d6177a855d3e19cfaeb70cb3907010a6862bbc6c613a85",
+        "bytes": 327
+      },
+      {
+        "name": "SRC-ST10.request.json",
+        "sha256": "08be50066774fbfb25f801e49f0c9f83a374d63245cab7bf75f2919fcf7584cc",
+        "bytes": 327
+      },
+      {
+        "name": "source-references.request.json",
+        "sha256": "df52ebd3f4e6cf029c7428975646bbb586bc1db01756c585b67638bbaba1bfb6",
+        "bytes": 338
+      },
+      {
+        "name": "analysis-request.json",
+        "sha256": "3489ff0f06bb8bdcbb63c04d60e1637000d1ddb6cebf1965b32153ff5e851109",
+        "bytes": 1331
+      }
+    ],
+    "views": [
+      {
+        "name": "source-references.view.json",
+        "sha256": "470d4ff97dbe217c1f9f0e1ece3193d822e91bec3a86ca408bf62ce79d4f65ac",
+        "bytes": 33778,
+        "evidence_id": "ev_20f1d7d23e2ea5fb52080c87171ec6051d1219008a5427424cb4ad9f19573fb8",
+        "parent_evidence_id": "ev_53fb43fc52c14d660d607177af6235d669ff95bbed2f36bf00791395f36a15ce",
+        "request": {
+          "kind": "javascript",
+          "collection": "modules",
+          "projection": "references",
+          "where": {
+            "kind": "javascript-module"
+          },
+          "offset": 0,
+          "limit": 100
+        },
+        "coverage": {
+          "status": "page",
+          "examined": 44,
+          "total": 44,
+          "next_offset": null,
+          "exhausted": true
+        }
+      },
+      {
+        "name": "SRC-ST01.view.json",
+        "sha256": "ebe23fd85f0de03a789ac79bfa216a9f32176793b209f5c0305e392fceb309b6",
+        "bytes": 10714,
+        "evidence_id": "ev_8212b424ccab18278c227dad8e70fa279669d05fb2aa8390c13a696f40d1cc58",
+        "parent_evidence_id": "ev_53fb43fc52c14d660d607177af6235d669ff95bbed2f36bf00791395f36a15ce",
+        "request": {
+          "kind": "item",
+          "collection": "modules",
+          "selector": {
+            "node_id": "jag_node_ecbdd0c42670f0f0291bce07f4a1c634eda8da54944849a09273a0d90bfb7ebd"
+          }
+        },
+        "coverage": {
+          "status": "complete-within-view",
+          "examined": 1,
+          "total": 1,
+          "next_offset": null,
+          "exhausted": true
+        }
+      },
+      {
+        "name": "SRC-ST02.view.json",
+        "sha256": "feb2e19ab13f4ce009de6571d84989c577bdc1f2b29e58549c1b3099ea3cf9f8",
+        "bytes": 10734,
+        "evidence_id": "ev_d2b8121f8b7cfd9be8c69a4c951082f7d280901f1eb5591067c1ad3d711e3bfb",
+        "parent_evidence_id": "ev_53fb43fc52c14d660d607177af6235d669ff95bbed2f36bf00791395f36a15ce",
+        "request": {
+          "kind": "item",
+          "collection": "modules",
+          "selector": {
+            "node_id": "jag_node_b608dd467ceb65619dcc06f1695f7b185e155efefc37caa7b77bbf7ca65f5fed"
+          }
+        },
+        "coverage": {
+          "status": "complete-within-view",
+          "examined": 1,
+          "total": 1,
+          "next_offset": null,
+          "exhausted": true
+        }
+      },
+      {
+        "name": "SRC-ST03.view.json",
+        "sha256": "6a9dc044f50b3a8dbae9b12fb6e4c17108d578ff0c6c2b8624d3e414d363e58c",
+        "bytes": 10781,
+        "evidence_id": "ev_0c6a9c0e2d999caaad5d9c5360d42b595f834c1e97c86adeeba5a2f73790117f",
+        "parent_evidence_id": "ev_53fb43fc52c14d660d607177af6235d669ff95bbed2f36bf00791395f36a15ce",
+        "request": {
+          "kind": "item",
+          "collection": "modules",
+          "selector": {
+            "node_id": "jag_node_025f8bbf209381121fba574f2e17d74d6c3e4c894a233e3a71b618ea01ad85ca"
+          }
+        },
+        "coverage": {
+          "status": "complete-within-view",
+          "examined": 1,
+          "total": 1,
+          "next_offset": null,
+          "exhausted": true
+        }
+      },
+      {
+        "name": "SRC-ST04.view.json",
+        "sha256": "85de07f38dc4529eaf7d858523c690381495a11b849b1e77edb444504e39ee35",
+        "bytes": 10692,
+        "evidence_id": "ev_bef622b8f96624cc0a684c283c978528aa19af11d824e9968b8d3f86eb1d9048",
+        "parent_evidence_id": "ev_53fb43fc52c14d660d607177af6235d669ff95bbed2f36bf00791395f36a15ce",
+        "request": {
+          "kind": "item",
+          "collection": "modules",
+          "selector": {
+            "node_id": "jag_node_25d456b306e43a0c0bf2410ee190c149235d9204ab7f85c78cb471c1c2b41040"
+          }
+        },
+        "coverage": {
+          "status": "complete-within-view",
+          "examined": 1,
+          "total": 1,
+          "next_offset": null,
+          "exhausted": true
+        }
+      },
+      {
+        "name": "SRC-ST05.view.json",
+        "sha256": "d66ed36999c9b20eea321214a9aeecd38181d42dc47dfc2e56901f7d1eae62d2",
+        "bytes": 10772,
+        "evidence_id": "ev_f2326a808ad01408138bd74bf0350e765cc5718eec30e0735b2fcc131014ac01",
+        "parent_evidence_id": "ev_53fb43fc52c14d660d607177af6235d669ff95bbed2f36bf00791395f36a15ce",
+        "request": {
+          "kind": "item",
+          "collection": "modules",
+          "selector": {
+            "node_id": "jag_node_6d2330c3a5bb5c9e20fa3e1a4c0349f87ffb8bd244afd7ff940b7bd207341842"
+          }
+        },
+        "coverage": {
+          "status": "complete-within-view",
+          "examined": 1,
+          "total": 1,
+          "next_offset": null,
+          "exhausted": true
+        }
+      },
+      {
+        "name": "SRC-ST10.view.json",
+        "sha256": "c8879f524945b73ea480b227a8418799bafb5f58887d2f7f936f777e4cd04159",
+        "bytes": 11064,
+        "evidence_id": "ev_f031ebe242b13c332730f0f9a63c564265b2c0ca51c4224ca236d80b000f4be1",
+        "parent_evidence_id": "ev_53fb43fc52c14d660d607177af6235d669ff95bbed2f36bf00791395f36a15ce",
+        "request": {
+          "kind": "item",
+          "collection": "modules",
+          "selector": {
+            "node_id": "jag_node_c6346b8ff1f904fbba38c94dcbcbefbc2514c8ba0720ad4cf9bc16448af83ce4"
+          }
+        },
+        "coverage": {
+          "status": "complete-within-view",
+          "examined": 1,
+          "total": 1,
+          "next_offset": null,
+          "exhausted": true
+        }
+      }
+    ],
+    "reference_rows": {
+      "returned_module_roles": 44,
+      "canonical_source_modules": 12,
+      "exhausted": true
+    },
+    "rea_limitations": [
+      "Boundary extraction covers unshadowed JSON/global coercions plus parse and validation method candidates.",
+      "Child-process extraction covers asynchronous node:child_process creation, literal argv/env/stdio options, exit/error listeners, and kill signals.",
+      "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+      "Configuration extraction covers process.env, process.argv, node:fs reads, and direct logical defaults.",
+      "Event extraction covers EventEmitter-style literal registrations, removals, and dispatch candidates; dynamic names remain unknown.",
+      "Function fingerprints are static candidates; equal digests can remain ambiguous and do not prove behavioral equivalence.",
+      "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+      "Local data flow does not claim control-flow-sensitive reaching definitions or arbitrary dynamic property resolution.",
+      "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+      "Request extraction covers fetch, WebSocket, node:http/node:https construction, direct option fields, and exact local response consumers.",
+      "Resource extraction covers built-in filesystem/network acquisition and exact local close/destroy/end handles.",
+      "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+      "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+      "The semantic graph contains static syntax observations and conservative relationship candidates; it does not claim runtime execution.",
+      "Timer extraction covers global or node:timers scheduling and exact local-handle cancellation.",
+      "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code."
+    ]
+  },
+  "sources": {
+    "fresh": [
+      {
+        "source_path": "packages/object-storage/src/ObjectStorageReader.ts",
+        "source_sha256": "a2baef5077cd767e79143287fe7270ae1e523b6d7cf60daaaf007555fc44c10b",
+        "source_bytes": 1708,
+        "archive_member": "baseline_v9/original-sources/packages/object-storage/src/ObjectStorageReader.ts",
+        "source_id": "SRC-ST01",
+        "node_id": "jag_node_ecbdd0c42670f0f0291bce07f4a1c634eda8da54944849a09273a0d90bfb7ebd",
+        "parent_evidence_id": "ev_53fb43fc52c14d660d607177af6235d669ff95bbed2f36bf00791395f36a15ce",
+        "line_count": 59,
+        "basis": [
+          {
+            "authority": "ast-static-analysis",
+            "state": "observed",
+            "confidence": "exact"
+          }
+        ]
+      },
+      {
+        "source_path": "packages/object-storage/src/ObjectStorageRegistry.ts",
+        "source_sha256": "ee8f7f7e11de189c57beef4f22cb61da899618426c66f7b592c426cbb4fe629c",
+        "source_bytes": 2394,
+        "archive_member": "baseline_v9/original-sources/packages/object-storage/src/ObjectStorageRegistry.ts",
+        "source_id": "SRC-ST02",
+        "node_id": "jag_node_b608dd467ceb65619dcc06f1695f7b185e155efefc37caa7b77bbf7ca65f5fed",
+        "parent_evidence_id": "ev_53fb43fc52c14d660d607177af6235d669ff95bbed2f36bf00791395f36a15ce",
+        "line_count": 91,
+        "basis": [
+          {
+            "authority": "ast-static-analysis",
+            "state": "observed",
+            "confidence": "exact"
+          }
+        ]
+      },
+      {
+        "source_path": "packages/object-storage/src/providers/fs/FsObjectStorage.ts",
+        "source_sha256": "3ff86f68055d2c29882eedc22456824d5a121c12feca715cdf41546a428199f0",
+        "source_bytes": 6639,
+        "archive_member": "baseline_v9/original-sources/packages/object-storage/src/providers/fs/FsObjectStorage.ts",
+        "source_id": "SRC-ST03",
+        "node_id": "jag_node_025f8bbf209381121fba574f2e17d74d6c3e4c894a233e3a71b618ea01ad85ca",
+        "parent_evidence_id": "ev_53fb43fc52c14d660d607177af6235d669ff95bbed2f36bf00791395f36a15ce",
+        "line_count": 236,
+        "basis": [
+          {
+            "authority": "ast-static-analysis",
+            "state": "observed",
+            "confidence": "exact"
+          }
+        ]
+      },
+      {
+        "source_path": "packages/object-storage/src/utils/normalizeKey.ts",
+        "source_sha256": "c0f8c90f8e8b58fc21503d7b34a52f3f2f1f01659a56008bdd50321c4bbd892f",
+        "source_bytes": 1370,
+        "archive_member": "baseline_v9/original-sources/packages/object-storage/src/utils/normalizeKey.ts",
+        "source_id": "SRC-ST04",
+        "node_id": "jag_node_25d456b306e43a0c0bf2410ee190c149235d9204ab7f85c78cb471c1c2b41040",
+        "parent_evidence_id": "ev_53fb43fc52c14d660d607177af6235d669ff95bbed2f36bf00791395f36a15ce",
+        "line_count": 39,
+        "basis": [
+          {
+            "authority": "ast-static-analysis",
+            "state": "observed",
+            "confidence": "exact"
+          }
+        ]
+      },
+      {
+        "source_path": "packages/utils/src/lib/formatter/getDeviceSnapshotFile.ts",
+        "source_sha256": "893eb68002ed3a9ab9fb325ff0298de0f6a08c675e0031239f142bf16082c499",
+        "source_bytes": 109,
+        "archive_member": "baseline_v9/original-sources/packages/utils/src/lib/formatter/getDeviceSnapshotFile.ts",
+        "source_id": "SRC-ST05",
+        "node_id": "jag_node_6d2330c3a5bb5c9e20fa3e1a4c0349f87ffb8bd244afd7ff940b7bd207341842",
+        "parent_evidence_id": "ev_53fb43fc52c14d660d607177af6235d669ff95bbed2f36bf00791395f36a15ce",
+        "line_count": 3,
+        "basis": [
+          {
+            "authority": "ast-static-analysis",
+            "state": "observed",
+            "confidence": "exact"
+          }
+        ]
+      },
+      {
+        "source_path": "packages/backend-utils/src/lib/utils/arangoIdUtils.ts",
+        "source_sha256": "24e7dd75a62f902b4bc8379bfc08422ec22e00df9d784e35bdff264ee0ccea24",
+        "source_bytes": 290,
+        "archive_member": "baseline_v9/original-sources/packages/backend-utils/src/lib/utils/arangoIdUtils.ts",
+        "source_id": "SRC-ST06",
+        "node_id": "jag_node_c7d2e06a3018f3e2caa6b366fd4a90784e388894c1048dca28a8752ff8dca4a7",
+        "parent_evidence_id": "ev_53fb43fc52c14d660d607177af6235d669ff95bbed2f36bf00791395f36a15ce",
+        "line_count": 9,
+        "basis": [
+          {
+            "authority": "ast-static-analysis",
+            "state": "observed",
+            "confidence": "exact"
+          }
+        ]
+      },
+      {
+        "source_path": "packages/discovery-shared/src/lib/config/worker.js",
+        "source_sha256": "ddaffc5497b50023fe04f017a1ee3cbdd5761d2353b6b067207f13501433d935",
+        "source_bytes": 119,
+        "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/lib/config/worker.js",
+        "source_id": "SRC-ST07",
+        "node_id": "jag_node_447c34f9ad565ea63a37aeca8b8e33d42b1828a33a776991003928be3b6ea6e2",
+        "parent_evidence_id": "ev_53fb43fc52c14d660d607177af6235d669ff95bbed2f36bf00791395f36a15ce",
+        "line_count": 7,
+        "basis": [
+          {
+            "authority": "ast-static-analysis",
+            "state": "observed",
+            "confidence": "exact"
+          }
+        ]
+      },
+      {
+        "source_path": "packages/update-device/src/index.ts",
+        "source_sha256": "59534572a45d3525ce54df2d8a05d6f69f6126cf8b26949053dcd11537508db3",
+        "source_bytes": 658,
+        "archive_member": "baseline_v9/original-sources/packages/update-device/src/index.ts",
+        "source_id": "SRC-ST08",
+        "node_id": "jag_node_1e58b86a4063237383155162d96d5398a2cfafa7cdbd1cdb68d80e94ae10f1ca",
+        "parent_evidence_id": "ev_53fb43fc52c14d660d607177af6235d669ff95bbed2f36bf00791395f36a15ce",
+        "line_count": 12,
+        "basis": [
+          {
+            "authority": "ast-static-analysis",
+            "state": "observed",
+            "confidence": "exact"
+          }
+        ]
+      },
+      {
+        "source_path": "packages/update-device/src/infrastructure/operations/get-message-construct-type.ts",
+        "source_sha256": "8be4885cb1d3dde737cf8ad6b367b4276e321cb7e05071fa2d3bbec5f68bb042",
+        "source_bytes": 341,
+        "archive_member": "baseline_v9/original-sources/packages/update-device/src/infrastructure/operations/get-message-construct-type.ts",
+        "source_id": "SRC-ST09",
+        "node_id": "jag_node_efccb1b04deb961e4bbefae6c31ba371ab72f8873d0b395087210497de6a67ad",
+        "parent_evidence_id": "ev_53fb43fc52c14d660d607177af6235d669ff95bbed2f36bf00791395f36a15ce",
+        "line_count": 13,
+        "basis": [
+          {
+            "authority": "ast-static-analysis",
+            "state": "observed",
+            "confidence": "exact"
+          }
+        ]
+      },
+      {
+        "source_path": "packages/update-device/src/infrastructure/operations/get-snapshot-file-path-from-message.ts",
+        "source_sha256": "1f49237a1ced9834020f4e4255bbc01a736b1e5b15771d28b646d0d11f5b945d",
+        "source_bytes": 345,
+        "archive_member": "baseline_v9/original-sources/packages/update-device/src/infrastructure/operations/get-snapshot-file-path-from-message.ts",
+        "source_id": "SRC-ST10",
+        "node_id": "jag_node_c6346b8ff1f904fbba38c94dcbcbefbc2514c8ba0720ad4cf9bc16448af83ce4",
+        "parent_evidence_id": "ev_53fb43fc52c14d660d607177af6235d669ff95bbed2f36bf00791395f36a15ce",
+        "line_count": 11,
+        "basis": [
+          {
+            "authority": "ast-static-analysis",
+            "state": "observed",
+            "confidence": "exact"
+          }
+        ]
+      },
+      {
+        "source_path": "packages/update-device/src/infrastructure/operations/get-snapshot-folder-from-message.ts",
+        "source_sha256": "e984af74079a077465bd30384802e9bf6a79efd6223c2e5e823ad40ef0d42544",
+        "source_bytes": 334,
+        "archive_member": "baseline_v9/original-sources/packages/update-device/src/infrastructure/operations/get-snapshot-folder-from-message.ts",
+        "source_id": "SRC-ST11",
+        "node_id": "jag_node_cf2a49dee57ad409b556918a5fc00cb58596c8e601121f58fa299baffdca1f26",
+        "parent_evidence_id": "ev_53fb43fc52c14d660d607177af6235d669ff95bbed2f36bf00791395f36a15ce",
+        "line_count": 13,
+        "basis": [
+          {
+            "authority": "ast-static-analysis",
+            "state": "observed",
+            "confidence": "exact"
+          }
+        ]
+      },
+      {
+        "source_path": "packages/discovery-shared/src/lib/config/sharedSettings.js",
+        "source_sha256": "491e9158b915667f09ba87a9866f3ce63d09fdc055fa5aa1da5df9e5940a38a0",
+        "source_bytes": 728,
+        "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/lib/config/sharedSettings.js",
+        "source_id": "SRC-ST12",
+        "node_id": "jag_node_d7ee38ca8f0d0aab1ccef6b09252c85c3b1de4ae693d7e2fe521b924597cbc32",
+        "parent_evidence_id": "ev_53fb43fc52c14d660d607177af6235d669ff95bbed2f36bf00791395f36a15ce",
+        "line_count": 23,
+        "basis": [
+          {
+            "authority": "ast-static-analysis",
+            "state": "observed",
+            "confidence": "exact"
+          }
+        ]
+      }
+    ],
+    "reused": [
+      {
+        "source_id": "SRC-STR01",
+        "source_path": "packages/discovery-shared/src/lib/infrastructure/storage/saveMsgIntoSnapshot.ts",
+        "source_sha256": "4812d3cda7ab1082d88e158d29e5e22b79561063c46211164390832561a8ad03",
+        "source_bytes": 2987,
+        "line_count": 91,
+        "node_id": "jag_node_5669599af50e974fce16f8b1b8988afa74f14ce9215ab65611b7b6513c2fbeb2",
+        "parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+        "previous_source_id": "SRC-PUB07"
+      },
+      {
+        "source_id": "SRC-STR02",
+        "source_path": "packages/discovery-shared/src/worker/app.js",
+        "source_sha256": "e9dbc21821f47c35393e9408d66c735e6f1ba32df24891f4db981a633b0c544f",
+        "source_bytes": 80325,
+        "line_count": 2509,
+        "node_id": "jag_node_ace02f86e0211486479d2fd3ddc79ac9ffaaffd071af7fbf2576dd79e669c15b",
+        "parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+        "previous_source_id": "SRC-PUB03"
+      },
+      {
+        "source_id": "SRC-STR03",
+        "source_path": "packages/discovery-shared/src/tasker/app.js",
+        "source_sha256": "b47a9588faac8fa64852820a9a9f7552f7208c75eb9006cad3b92bfd5e0894c2",
+        "source_bytes": 95457,
+        "line_count": 2955,
+        "node_id": "jag_node_3e1aeccd4a5c7a2a6667fa6aa1dce6bd1f4a1aa06d58e3c743c0c4af66cd00e9",
+        "parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+        "previous_source_id": "SRC-PUB09"
+      }
+    ]
+  },
+  "overlap": {
+    "source_path": "packages/update-device/src/index.ts",
+    "other_fresh_track": "ingest",
+    "instruction": "Deduplicate this source and its bytes when reporting aggregate release coverage."
+  },
+  "claims": [
+    {
+      "claim_id": "ST090-C01",
+      "kind": "source_observation",
+      "statement": "The worker enters success-artifact storage only for status ok, sets an artifact name, awaits saveMsgIntoSnapshot, then puts the returned URL href into the notification.",
+      "anchors": [
+        {
+          "source_id": "SRC-STR02",
+          "start_line": 406,
+          "end_line": 456,
+          "source_path": "packages/discovery-shared/src/worker/app.js",
+          "source_sha256": "e9dbc21821f47c35393e9408d66c735e6f1ba32df24891f4db981a633b0c544f",
+          "line_excerpt_sha256": "12005a2e5fd60747036bb09c06dc211a4591ff802a9d388cb575dfb2b49b1d28"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "claim_id": "ST090-C02",
+      "kind": "source_observation",
+      "statement": "AIM collectorType has priority over the cloud flag; the corresponding folder is aim, cloud, or devices.",
+      "anchors": [
+        {
+          "source_id": "SRC-ST09",
+          "start_line": 3,
+          "end_line": 13,
+          "source_path": "packages/update-device/src/infrastructure/operations/get-message-construct-type.ts",
+          "source_sha256": "8be4885cb1d3dde737cf8ad6b367b4276e321cb7e05071fa2d3bbec5f68bb042",
+          "line_excerpt_sha256": "14f7635a1932d33e8ca4ccf6086ca52e4935484f4198db5b23513f9a88570554"
+        },
+        {
+          "source_id": "SRC-ST11",
+          "start_line": 3,
+          "end_line": 13,
+          "source_path": "packages/update-device/src/infrastructure/operations/get-snapshot-folder-from-message.ts",
+          "source_sha256": "e984af74079a077465bd30384802e9bf6a79efd6223c2e5e823ad40ef0d42544",
+          "line_excerpt_sha256": "99917e47929cfc8895e2fb3d766157bcdb50291bd78957f98777cfdd0b1450dd"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "claim_id": "ST090-C03",
+      "kind": "source_observation",
+      "statement": "Cloud and AIM use versionDetail.api.id as target path; the on-prem path uses message.sn.sn.",
+      "anchors": [
+        {
+          "source_id": "SRC-ST10",
+          "start_line": 3,
+          "end_line": 11,
+          "source_path": "packages/update-device/src/infrastructure/operations/get-snapshot-file-path-from-message.ts",
+          "source_sha256": "1f49237a1ced9834020f4e4255bbc01a736b1e5b15771d28b646d0d11f5b945d",
+          "line_excerpt_sha256": "6816d2beed7fe4d2269442fa72b308678697cfcc9458521f6266e4f46ea0ead6"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "claim_id": "ST090-C04",
+      "kind": "source_observation",
+      "statement": "The filename helper replaces runs of slash and backslash with underscore, then appends .json; it does not add a content hash or attempt token.",
+      "anchors": [
+        {
+          "source_id": "SRC-ST05",
+          "start_line": 1,
+          "end_line": 3,
+          "source_path": "packages/utils/src/lib/formatter/getDeviceSnapshotFile.ts",
+          "source_sha256": "893eb68002ed3a9ab9fb325ff0298de0f6a08c675e0031239f142bf16082c499",
+          "line_excerpt_sha256": "893eb68002ed3a9ab9fb325ff0298de0f6a08c675e0031239f142bf16082c499"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "claim_id": "ST090-C05",
+      "kind": "source_observation",
+      "statement": "The adapter replaces the snapshotFolder placeholder using arangoIdToKey(vCollectId), then joins the selected target folder. arangoIdToKey returns the second slash-separated component when nonempty, otherwise the entire string conversion.",
+      "anchors": [
+        {
+          "source_id": "SRC-STR01",
+          "start_line": 63,
+          "end_line": 72,
+          "source_path": "packages/discovery-shared/src/lib/infrastructure/storage/saveMsgIntoSnapshot.ts",
+          "source_sha256": "4812d3cda7ab1082d88e158d29e5e22b79561063c46211164390832561a8ad03",
+          "line_excerpt_sha256": "4dcfebf3bb9d5b18b4b7aef7fb3c14d00acb74caa334b7c79a262d74ec94582d"
+        },
+        {
+          "source_id": "SRC-ST06",
+          "start_line": 1,
+          "end_line": 9,
+          "source_path": "packages/backend-utils/src/lib/utils/arangoIdUtils.ts",
+          "source_sha256": "24e7dd75a62f902b4bc8379bfc08422ec22e00df9d784e35bdff264ee0ccea24",
+          "line_excerpt_sha256": "24e7dd75a62f902b4bc8379bfc08422ec22e00df9d784e35bdff264ee0ccea24"
+        },
+        {
+          "source_id": "SRC-ST07",
+          "start_line": 1,
+          "end_line": 7,
+          "source_path": "packages/discovery-shared/src/lib/config/worker.js",
+          "source_sha256": "ddaffc5497b50023fe04f017a1ee3cbdd5761d2353b6b067207f13501433d935",
+          "line_excerpt_sha256": "ddaffc5497b50023fe04f017a1ee3cbdd5761d2353b6b067207f13501433d935"
+        },
+        {
+          "source_id": "SRC-ST12",
+          "start_line": 1,
+          "end_line": 3,
+          "source_path": "packages/discovery-shared/src/lib/config/sharedSettings.js",
+          "source_sha256": "491e9158b915667f09ba87a9866f3ce63d09fdc055fa5aa1da5df9e5940a38a0",
+          "line_excerpt_sha256": "5157fb881a2ec5f7126b9cc1b8d0d919a8731f09d22071ee1d2d5db411d17021"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "claim_id": "ST090-C06",
+      "kind": "source_observation",
+      "statement": "The adapter caches a filesystem provider by basePath after awaited creation; creation requests createIfNotExists true.",
+      "anchors": [
+        {
+          "source_id": "SRC-STR01",
+          "start_line": 13,
+          "end_line": 25,
+          "source_path": "packages/discovery-shared/src/lib/infrastructure/storage/saveMsgIntoSnapshot.ts",
+          "source_sha256": "4812d3cda7ab1082d88e158d29e5e22b79561063c46211164390832561a8ad03",
+          "line_excerpt_sha256": "b267e44eecca7f59cce1916cf508c73f6c520eb1b0403ec011895b5f787fcdc9"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "claim_id": "ST090-C07",
+      "kind": "source_observation",
+      "statement": "The adapter structured-clones the result, then conditionally prefixes truthy string vCollectId and vTaskId using a startsWith(tableName) predicate. The provider serializes the clone with JSON.stringify.",
+      "anchors": [
+        {
+          "source_id": "SRC-STR01",
+          "start_line": 42,
+          "end_line": 54,
+          "source_path": "packages/discovery-shared/src/lib/infrastructure/storage/saveMsgIntoSnapshot.ts",
+          "source_sha256": "4812d3cda7ab1082d88e158d29e5e22b79561063c46211164390832561a8ad03",
+          "line_excerpt_sha256": "a2f9b2dbddb30b3fd3747aedee649d5f08f99564d442dcc11feae2ee73575f0b"
+        },
+        {
+          "source_id": "SRC-STR01",
+          "start_line": 74,
+          "end_line": 83,
+          "source_path": "packages/discovery-shared/src/lib/infrastructure/storage/saveMsgIntoSnapshot.ts",
+          "source_sha256": "4812d3cda7ab1082d88e158d29e5e22b79561063c46211164390832561a8ad03",
+          "line_excerpt_sha256": "c669b2592e74908c90b5ae7d6247843bdcd5d3857ba1c81be233e32df88c02db"
+        },
+        {
+          "source_id": "SRC-ST03",
+          "start_line": 69,
+          "end_line": 81,
+          "source_path": "packages/object-storage/src/providers/fs/FsObjectStorage.ts",
+          "source_sha256": "3ff86f68055d2c29882eedc22456824d5a121c12feca715cdf41546a428199f0",
+          "line_excerpt_sha256": "a0882be8d4709e902abd4e5dcbaa099545bf70e2fd886f9fe031abd6980a375c"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "claim_id": "ST090-C08",
+      "kind": "source_observation",
+      "statement": "Adapter failures are logged and rethrown. In the worker catch, status becomes error. RangeError additionally disables tryDeviceAgain and appends the selected serialization-size error reason before notification retry.",
+      "anchors": [
+        {
+          "source_id": "SRC-STR01",
+          "start_line": 84,
+          "end_line": 89,
+          "source_path": "packages/discovery-shared/src/lib/infrastructure/storage/saveMsgIntoSnapshot.ts",
+          "source_sha256": "4812d3cda7ab1082d88e158d29e5e22b79561063c46211164390832561a8ad03",
+          "line_excerpt_sha256": "c8ea926a528980676fdc1bd6af344c5e7c706e7caa281c90e87daab503e80c82"
+        },
+        {
+          "source_id": "SRC-STR02",
+          "start_line": 454,
+          "end_line": 483,
+          "source_path": "packages/discovery-shared/src/worker/app.js",
+          "source_sha256": "e9dbc21821f47c35393e9408d66c735e6f1ba32df24891f4db981a633b0c544f",
+          "line_excerpt_sha256": "775b3f6fdf124aa3d67961fd0b98f81e3e52ad3f5d51bd8a28a5fccb9aae6c83"
+        }
+      ],
+      "limitation": "This does not prove every serialization failure is RangeError or that logging/publishing succeeds."
+    },
+    {
+      "claim_id": "ST090-C09",
+      "kind": "source_observation",
+      "statement": "Provider creation awaits directory initialization. Missing base directories require createIfNotExists; missing nested write directories are created recursively. Other stat errors or an existing nondirectory fail.",
+      "anchors": [
+        {
+          "source_id": "SRC-ST03",
+          "start_line": 34,
+          "end_line": 47,
+          "source_path": "packages/object-storage/src/providers/fs/FsObjectStorage.ts",
+          "source_sha256": "3ff86f68055d2c29882eedc22456824d5a121c12feca715cdf41546a428199f0",
+          "line_excerpt_sha256": "dcf7926ab637970be33e2f0d5f7e7a99cd0e4ffb25ba3bac12563c7347fc22b3"
+        },
+        {
+          "source_id": "SRC-ST03",
+          "start_line": 199,
+          "end_line": 225,
+          "source_path": "packages/object-storage/src/providers/fs/FsObjectStorage.ts",
+          "source_sha256": "3ff86f68055d2c29882eedc22456824d5a121c12feca715cdf41546a428199f0",
+          "line_excerpt_sha256": "f4669cb598738f73208ba91f9f55729e51377bc92436cd88758c95b5b4051747"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "claim_id": "ST090-C10",
+      "kind": "source_observation",
+      "statement": "Key normalization condenses whitespace and slashes, transforms three-or-more-dot slash forms, rejects exact .. slash tokens, strips selected dot/slash patterns, and rejects an empty normalized result.",
+      "anchors": [
+        {
+          "source_id": "SRC-ST04",
+          "start_line": 1,
+          "end_line": 39,
+          "source_path": "packages/object-storage/src/utils/normalizeKey.ts",
+          "source_sha256": "c0f8c90f8e8b58fc21503d7b34a52f3f2f1f01659a56008bdd50321c4bbd892f",
+          "line_excerpt_sha256": "c0f8c90f8e8b58fc21503d7b34a52f3f2f1f01659a56008bdd50321c4bbd892f"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "claim_id": "ST090-C11",
+      "kind": "source_observation",
+      "statement": "writeJson writes directly to the normalized final path with awaited writeFile(JSON.stringify(value), {flush:true}) and then returns a file URL.",
+      "anchors": [
+        {
+          "source_id": "SRC-ST03",
+          "start_line": 69,
+          "end_line": 82,
+          "source_path": "packages/object-storage/src/providers/fs/FsObjectStorage.ts",
+          "source_sha256": "3ff86f68055d2c29882eedc22456824d5a121c12feca715cdf41546a428199f0",
+          "line_excerpt_sha256": "d9890c5712b74529cb009cb4d676ec4ff7646ff7efb5227da132b5f3e8c50ab8"
+        },
+        {
+          "source_id": "SRC-ST03",
+          "start_line": 227,
+          "end_line": 229,
+          "source_path": "packages/object-storage/src/providers/fs/FsObjectStorage.ts",
+          "source_sha256": "3ff86f68055d2c29882eedc22456824d5a121c12feca715cdf41546a428199f0",
+          "line_excerpt_sha256": "1d4471ab76b008b67add9f8480891cbe47f6a0c49a5a54a7acdac20190871bb9"
+        }
+      ],
+      "limitation": "The source requests flushing; exact runtime support, filesystem/device persistence and directory durability are not observed."
+    },
+    {
+      "claim_id": "ST090-C12",
+      "kind": "bounded_absence",
+      "statement": "The selected writeJson/writeStream methods ignore their PutOptions parameter and contain no temporary-name publication, rename, exclusive-create flag, conditional version check or content-digest comparison.",
+      "anchors": [
+        {
+          "source_id": "SRC-ST03",
+          "start_line": 69,
+          "end_line": 99,
+          "source_path": "packages/object-storage/src/providers/fs/FsObjectStorage.ts",
+          "source_sha256": "3ff86f68055d2c29882eedc22456824d5a121c12feca715cdf41546a428199f0",
+          "line_excerpt_sha256": "42207619efb9df2aab4185ab6ea5e80669bdd790a0be76b3c101873f0f9913b7"
+        }
+      ],
+      "limitation": "Limited to these methods. Unseen callers or other storage implementations can differ."
+    },
+    {
+      "claim_id": "ST090-C13",
+      "kind": "source_observation",
+      "statement": "writeStream opens the final destination with flush true and awaits pipeline before returning its URL.",
+      "anchors": [
+        {
+          "source_id": "SRC-ST03",
+          "start_line": 84,
+          "end_line": 99,
+          "source_path": "packages/object-storage/src/providers/fs/FsObjectStorage.ts",
+          "source_sha256": "3ff86f68055d2c29882eedc22456824d5a121c12feca715cdf41546a428199f0",
+          "line_excerpt_sha256": "dd5b9b7620043ca9d58bd177e155ed0802d86f6d7215ff773d665284dba93ef1"
+        }
+      ],
+      "limitation": "Internal Node stream destruction/close/flush behavior is not executed or reconstructed from the recovered source."
+    },
+    {
+      "claim_id": "ST090-C14",
+      "kind": "source_observation",
+      "statement": "copy ensures the destination directory and awaits copyFile. move awaits copy and then delete; it is not expressed as rename.",
+      "anchors": [
+        {
+          "source_id": "SRC-ST03",
+          "start_line": 169,
+          "end_line": 181,
+          "source_path": "packages/object-storage/src/providers/fs/FsObjectStorage.ts",
+          "source_sha256": "3ff86f68055d2c29882eedc22456824d5a121c12feca715cdf41546a428199f0",
+          "line_excerpt_sha256": "7f0a2cd504558ac0154d242e75011d3c4738b9504f88a30ed8ecfea5f3699c65"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "claim_id": "ST090-C15",
+      "kind": "static_inference",
+      "statement": "A failure after successful copy but before completed delete can leave both paths. A retry-safe or atomic move cannot be inferred from this sequence.",
+      "anchors": [
+        {
+          "source_id": "SRC-ST03",
+          "start_line": 169,
+          "end_line": 181,
+          "source_path": "packages/object-storage/src/providers/fs/FsObjectStorage.ts",
+          "source_sha256": "3ff86f68055d2c29882eedc22456824d5a121c12feca715cdf41546a428199f0",
+          "line_excerpt_sha256": "7f0a2cd504558ac0154d242e75011d3c4738b9504f88a30ed8ecfea5f3699c65"
+        }
+      ],
+      "limitation": "Conditional reasoning; no vendor filesystem fault was executed."
+    },
+    {
+      "claim_id": "ST090-C16",
+      "kind": "source_observation",
+      "statement": "readJson reads the normalized path as UTF-8 and passes the resulting text to JSON.parse without a schema validator or capture digest check in this provider method.",
+      "anchors": [
+        {
+          "source_id": "SRC-ST03",
+          "start_line": 49,
+          "end_line": 53,
+          "source_path": "packages/object-storage/src/providers/fs/FsObjectStorage.ts",
+          "source_sha256": "3ff86f68055d2c29882eedc22456824d5a121c12feca715cdf41546a428199f0",
+          "line_excerpt_sha256": "4b694cc3a33481918ef41d26a28f611e2d68bd74408bc3544401784693969523"
+        }
+      ],
+      "limitation": "A generic TypeScript return type is not runtime validation; downstream validation may still occur elsewhere."
+    },
+    {
+      "claim_id": "ST090-C17",
+      "kind": "source_observation",
+      "statement": "The reader obtains a provider from its registry and extracts the key from the URL. The selected createStorage and extractKey switches accept file only and reject other schemes; the separate getCacheKey switch returns an empty string for unsupported schemes. Registry file storage uses basePath slash and one file:// cache key.",
+      "anchors": [
+        {
+          "source_id": "SRC-ST01",
+          "start_line": 8,
+          "end_line": 17,
+          "source_path": "packages/object-storage/src/ObjectStorageReader.ts",
+          "source_sha256": "a2baef5077cd767e79143287fe7270ae1e523b6d7cf60daaaf007555fc44c10b",
+          "line_excerpt_sha256": "7fc6da6da6cd54b3024f62554899827391b6c18555cb6d0f2d67d9a92f2581cd"
+        },
+        {
+          "source_id": "SRC-ST01",
+          "start_line": 45,
+          "end_line": 51,
+          "source_path": "packages/object-storage/src/ObjectStorageReader.ts",
+          "source_sha256": "a2baef5077cd767e79143287fe7270ae1e523b6d7cf60daaaf007555fc44c10b",
+          "line_excerpt_sha256": "6ede18165e86d178171ab490c7f867825662d04eabbee4d118f00ec42972a9b2"
+        },
+        {
+          "source_id": "SRC-ST02",
+          "start_line": 68,
+          "end_line": 90,
+          "source_path": "packages/object-storage/src/ObjectStorageRegistry.ts",
+          "source_sha256": "ee8f7f7e11de189c57beef4f22cb61da899618426c66f7b592c426cbb4fe629c",
+          "line_excerpt_sha256": "4f5112f24703a54ada9012aeb099215617698e5068f41c9dbe16db7cd537f1ea"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "claim_id": "ST090-C18",
+      "kind": "source_observation",
+      "statement": "The registry tests its cache before awaited provider creation and stores the completed instance afterward.",
+      "anchors": [
+        {
+          "source_id": "SRC-ST02",
+          "start_line": 15,
+          "end_line": 24,
+          "source_path": "packages/object-storage/src/ObjectStorageRegistry.ts",
+          "source_sha256": "ee8f7f7e11de189c57beef4f22cb61da899618426c66f7b592c426cbb4fe629c",
+          "line_excerpt_sha256": "2659a00428e97bf8938ba73c6408c236fd34a82294a5b81bd39fba80b146b8d2"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "claim_id": "ST090-C19",
+      "kind": "static_inference",
+      "statement": "Concurrent first calls can both pass an empty provider-cache check before either awaited creation is stored; the selected caches do not store an in-flight promise or use a lock.",
+      "anchors": [
+        {
+          "source_id": "SRC-STR01",
+          "start_line": 15,
+          "end_line": 25,
+          "source_path": "packages/discovery-shared/src/lib/infrastructure/storage/saveMsgIntoSnapshot.ts",
+          "source_sha256": "4812d3cda7ab1082d88e158d29e5e22b79561063c46211164390832561a8ad03",
+          "line_excerpt_sha256": "2bfc41f3c7c701fa2cc099165f538cf4f328577f55d4238448f425b237b4df0e"
+        },
+        {
+          "source_id": "SRC-ST02",
+          "start_line": 15,
+          "end_line": 24,
+          "source_path": "packages/object-storage/src/ObjectStorageRegistry.ts",
+          "source_sha256": "ee8f7f7e11de189c57beef4f22cb61da899618426c66f7b592c426cbb4fe629c",
+          "line_excerpt_sha256": "2659a00428e97bf8938ba73c6408c236fd34a82294a5b81bd39fba80b146b8d2"
+        }
+      ],
+      "limitation": "A possible interleaving, not an observed duplicate or a resource-leak claim. FsObjectStorage.destroy is a no-op."
+    },
+    {
+      "claim_id": "ST090-C20",
+      "kind": "source_observation",
+      "statement": "Provider exists returns false only for its selected ENOENT classification; other access errors propagate. readStream checks existence before returning a created stream.",
+      "anchors": [
+        {
+          "source_id": "SRC-ST03",
+          "start_line": 55,
+          "end_line": 67,
+          "source_path": "packages/object-storage/src/providers/fs/FsObjectStorage.ts",
+          "source_sha256": "3ff86f68055d2c29882eedc22456824d5a121c12feca715cdf41546a428199f0",
+          "line_excerpt_sha256": "af86e0030f6a1f0e010ceb08bf9ed4a82ed5d8eb955ad463d13b351ca0b7bdab"
+        },
+        {
+          "source_id": "SRC-ST03",
+          "start_line": 116,
+          "end_line": 134,
+          "source_path": "packages/object-storage/src/providers/fs/FsObjectStorage.ts",
+          "source_sha256": "3ff86f68055d2c29882eedc22456824d5a121c12feca715cdf41546a428199f0",
+          "line_excerpt_sha256": "ad2ab5b8c6747e3917437c9d8eca5827606cf00f1a690b6b200e7f5de9523dc9"
+        },
+        {
+          "source_id": "SRC-ST03",
+          "start_line": 231,
+          "end_line": 235,
+          "source_path": "packages/object-storage/src/providers/fs/FsObjectStorage.ts",
+          "source_sha256": "3ff86f68055d2c29882eedc22456824d5a121c12feca715cdf41546a428199f0",
+          "line_excerpt_sha256": "f3402cf6ea6222d792f38992278bd1aa085d90cadbf384e68679c1ded9391a0a"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "claim_id": "ST090-C21",
+      "kind": "static_inference",
+      "statement": "The existence check and stream creation are separate operations; the selected code does not establish a stable read across concurrent replacement or deletion.",
+      "anchors": [
+        {
+          "source_id": "SRC-ST03",
+          "start_line": 55,
+          "end_line": 67,
+          "source_path": "packages/object-storage/src/providers/fs/FsObjectStorage.ts",
+          "source_sha256": "3ff86f68055d2c29882eedc22456824d5a121c12feca715cdf41546a428199f0",
+          "line_excerpt_sha256": "af86e0030f6a1f0e010ceb08bf9ed4a82ed5d8eb955ad463d13b351ca0b7bdab"
+        }
+      ],
+      "limitation": "No concurrent filesystem event was executed."
+    },
+    {
+      "claim_id": "ST090-C22",
+      "kind": "source_observation",
+      "statement": "head returns key, byte size and modification time; healthCheck tests read/write access on the base directory and maps errors to DOWN.",
+      "anchors": [
+        {
+          "source_id": "SRC-ST03",
+          "start_line": 159,
+          "end_line": 167,
+          "source_path": "packages/object-storage/src/providers/fs/FsObjectStorage.ts",
+          "source_sha256": "3ff86f68055d2c29882eedc22456824d5a121c12feca715cdf41546a428199f0",
+          "line_excerpt_sha256": "da7b87ef6ac46c44ffc6fe8457acce0b5b11fe9b45f57d3b5d9c7aec5171d863"
+        },
+        {
+          "source_id": "SRC-ST03",
+          "start_line": 183,
+          "end_line": 192,
+          "source_path": "packages/object-storage/src/providers/fs/FsObjectStorage.ts",
+          "source_sha256": "3ff86f68055d2c29882eedc22456824d5a121c12feca715cdf41546a428199f0",
+          "line_excerpt_sha256": "a3f0698137bf5f593befeebeb75c622d669e93ae01e8df329363943505fb715e"
+        }
+      ],
+      "limitation": "Neither function proves full content integrity, capacity, atomic publication or downstream ingestion."
+    },
+    {
+      "claim_id": "ST090-C23",
+      "kind": "source_observation",
+      "statement": "list joins basePath with its prefix directly, then recursively enumerates directory/file entries. This method does not call getFilePath/normalizeKey on its prefix.",
+      "anchors": [
+        {
+          "source_id": "SRC-ST03",
+          "start_line": 136,
+          "end_line": 157,
+          "source_path": "packages/object-storage/src/providers/fs/FsObjectStorage.ts",
+          "source_sha256": "3ff86f68055d2c29882eedc22456824d5a121c12feca715cdf41546a428199f0",
+          "line_excerpt_sha256": "72ac1fdabc8579691dcdb1c68969620b14bff7a0eefa6b2da21706b4bbe44927"
+        }
+      ],
+      "limitation": "This is a different code path, not a general claim that untrusted prefixes are exposed by the product."
+    },
+    {
+      "claim_id": "ST090-C24",
+      "kind": "source_observation",
+      "statement": "Provider destroy immediately resolves with no cleanup. Adapter cleanup invokes cached providers destroy then removes cache entries; registry clear awaits provider destroy before clearing.",
+      "anchors": [
+        {
+          "source_id": "SRC-ST03",
+          "start_line": 194,
+          "end_line": 197,
+          "source_path": "packages/object-storage/src/providers/fs/FsObjectStorage.ts",
+          "source_sha256": "3ff86f68055d2c29882eedc22456824d5a121c12feca715cdf41546a428199f0",
+          "line_excerpt_sha256": "3271fa1184b70362f3af47f82a87f61fbe93122e8f8291e642357da57f70cc89"
+        },
+        {
+          "source_id": "SRC-STR01",
+          "start_line": 27,
+          "end_line": 34,
+          "source_path": "packages/discovery-shared/src/lib/infrastructure/storage/saveMsgIntoSnapshot.ts",
+          "source_sha256": "4812d3cda7ab1082d88e158d29e5e22b79561063c46211164390832561a8ad03",
+          "line_excerpt_sha256": "e9d7b6594ac0dd5d5f14fcf139ad3aa334afee7a36cd69ffbaab78df7f273802"
+        },
+        {
+          "source_id": "SRC-ST02",
+          "start_line": 51,
+          "end_line": 56,
+          "source_path": "packages/object-storage/src/ObjectStorageRegistry.ts",
+          "source_sha256": "ee8f7f7e11de189c57beef4f22cb61da899618426c66f7b592c426cbb4fe629c",
+          "line_excerpt_sha256": "1c79d6a8165a2f046cecb21292bf53c3002e19366be421952c1012fd8f942c13"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "claim_id": "ST090-C25",
+      "kind": "static_inference",
+      "statement": "Provider destroy contains no active-write tracking or drain barrier. Its successful return cannot establish that separately active write calls have completed.",
+      "anchors": [
+        {
+          "source_id": "SRC-ST03",
+          "start_line": 69,
+          "end_line": 99,
+          "source_path": "packages/object-storage/src/providers/fs/FsObjectStorage.ts",
+          "source_sha256": "3ff86f68055d2c29882eedc22456824d5a121c12feca715cdf41546a428199f0",
+          "line_excerpt_sha256": "42207619efb9df2aab4185ab6ea5e80669bdd790a0be76b3c101873f0f9913b7"
+        },
+        {
+          "source_id": "SRC-ST03",
+          "start_line": 194,
+          "end_line": 197,
+          "source_path": "packages/object-storage/src/providers/fs/FsObjectStorage.ts",
+          "source_sha256": "3ff86f68055d2c29882eedc22456824d5a121c12feca715cdf41546a428199f0",
+          "line_excerpt_sha256": "3271fa1184b70362f3af47f82a87f61fbe93122e8f8291e642357da57f70cc89"
+        }
+      ],
+      "limitation": "Caller lifecycle ordering can supply additional guarantees; no global lifecycle absence is claimed."
+    },
+    {
+      "claim_id": "ST090-C26",
+      "kind": "static_inference",
+      "statement": "Different logical names can normalize to the same final filename: slash/backslash replacement is not injective, and whitespace condensation can also merge names. The selected filename helper does not append a task-attempt suffix.",
+      "anchors": [
+        {
+          "source_id": "SRC-ST05",
+          "start_line": 1,
+          "end_line": 3,
+          "source_path": "packages/utils/src/lib/formatter/getDeviceSnapshotFile.ts",
+          "source_sha256": "893eb68002ed3a9ab9fb325ff0298de0f6a08c675e0031239f142bf16082c499",
+          "line_excerpt_sha256": "893eb68002ed3a9ab9fb325ff0298de0f6a08c675e0031239f142bf16082c499"
+        },
+        {
+          "source_id": "SRC-ST04",
+          "start_line": 8,
+          "end_line": 11,
+          "source_path": "packages/object-storage/src/utils/normalizeKey.ts",
+          "source_sha256": "c0f8c90f8e8b58fc21503d7b34a52f3f2f1f01659a56008bdd50321c4bbd892f",
+          "line_excerpt_sha256": "ee546e72532606adb0682814b5970aab5b1320f9a4845c5922a7e6fd74c3b427"
+        },
+        {
+          "source_id": "SRC-ST03",
+          "start_line": 227,
+          "end_line": 229,
+          "source_path": "packages/object-storage/src/providers/fs/FsObjectStorage.ts",
+          "source_sha256": "3ff86f68055d2c29882eedc22456824d5a121c12feca715cdf41546a428199f0",
+          "line_excerpt_sha256": "1d4471ab76b008b67add9f8480891cbe47f6a0c49a5a54a7acdac20190871bb9"
+        }
+      ],
+      "limitation": "Examples assume the inputs reach these helpers. Upstream identity validation and uniqueness policy remain separate."
+    },
+    {
+      "claim_id": "ST090-C27",
+      "kind": "source_observation",
+      "statement": "Tasker constructs ObjectStorageReader and reads the artifact URI through readJson for selected non-cloud/non-AIM discovery bookkeeping.",
+      "anchors": [
+        {
+          "source_id": "SRC-STR03",
+          "start_line": 180,
+          "end_line": 196,
+          "source_path": "packages/discovery-shared/src/tasker/app.js",
+          "source_sha256": "b47a9588faac8fa64852820a9a9f7552f7208c75eb9006cad3b92bfd5e0894c2",
+          "line_excerpt_sha256": "452f965ccec641ffce48b975505f970cf555228df299e93eaa69f7ead50cd33b"
+        },
+        {
+          "source_id": "SRC-STR03",
+          "start_line": 950,
+          "end_line": 985,
+          "source_path": "packages/discovery-shared/src/tasker/app.js",
+          "source_sha256": "b47a9588faac8fa64852820a9a9f7552f7208c75eb9006cad3b92bfd5e0894c2",
+          "line_excerpt_sha256": "e598b792eab4a6df2f507c22b48e06f7bab4f799e514f5e6b18416005f9a7b5e"
+        }
+      ],
+      "limitation": "This reader path is not proof that the missing Platform event consumer applies the artifact."
+    },
+    {
+      "claim_id": "ST090-C28",
+      "kind": "bounded_absence",
+      "statement": "The selected provider contains no explicit file-handle fsync call, parent-directory sync, realpath/lstat ownership check, recovery journal or manifest seal. It requests write flushing through Node options.",
+      "anchors": [
+        {
+          "source_id": "SRC-ST03",
+          "start_line": 1,
+          "end_line": 236,
+          "source_path": "packages/object-storage/src/providers/fs/FsObjectStorage.ts",
+          "source_sha256": "3ff86f68055d2c29882eedc22456824d5a121c12feca715cdf41546a428199f0",
+          "line_excerpt_sha256": "3ff86f68055d2c29882eedc22456824d5a121c12feca715cdf41546a428199f0"
+        }
+      ],
+      "limitation": "Bounded file-level observation, not a claim about Node implementation, mount semantics, other providers or entire appliance durability."
+    }
+  ],
+  "claim_counts": {
+    "claims": 28,
+    "anchor_instances": 49
+  },
+  "independent_review": {
+    "method": "Two separate reviewers read selected source bodies and challenged specific claims; source-observation checks, not runtime tests.",
+    "root_claims_reviewed": [
+      "ST090-C09",
+      "ST090-C10",
+      "ST090-C11",
+      "ST090-C12",
+      "ST090-C13",
+      "ST090-C14",
+      "ST090-C15",
+      "ST090-C16",
+      "ST090-C17",
+      "ST090-C18",
+      "ST090-C19",
+      "ST090-C20",
+      "ST090-C21",
+      "ST090-C22",
+      "ST090-C23",
+      "ST090-C24",
+      "ST090-C25",
+      "ST090-C28"
+    ],
+    "ingest_review_checks": [
+      {
+        "claim_ids": [
+          "ST090-C11",
+          "ST090-C12",
+          "ST090-C13",
+          "ST090-C28"
+        ],
+        "outcome": "supported_with_limits",
+        "reason": "writeJson/writeStream target final normalized pathname directly and request flush true; optional PutOptions are unused. No temp/rename/conditional-version/digest protocol occurs in these methods. Node flush internals and actual runtime durability remain outside this source observation."
+      },
+      {
+        "claim_ids": [
+          "ST090-C14",
+          "ST090-C15"
+        ],
+        "outcome": "supported_with_limits",
+        "reason": "move awaits copy then delete, so a conditional interleaving after completed copy and before completed unlink can leave two paths; no executed failure claim."
+      },
+      {
+        "claim_ids": [
+          "ST090-C17"
+        ],
+        "outcome": "supported",
+        "reason": "Reader extracts fileURLToPath; registry supports file only, one file:// key and basePath slash. This closes the reader provider and not a platform consumer."
+      },
+      {
+        "claim_ids": [
+          "ST090-C18",
+          "ST090-C19"
+        ],
+        "outcome": "supported_with_limits",
+        "reason": "Adapter and registry check cache before awaited provider creation, and retain only completed provider. Duplicate concurrent initialization is a possible interleaving, not observed leakage."
+      },
+      {
+        "claim_ids": [
+          "ST090-C24",
+          "ST090-C25"
+        ],
+        "outcome": "supported_with_limits",
+        "reason": "Provider destroy returns Promise.resolve without tracking writes; registry/adapter cleanup cannot themselves prove active-write completion. Caller ordering remains separate."
+      },
+      {
+        "claim_ids": [
+          "ST090-C26"
+        ],
+        "outcome": "wording_repair_requested",
+        "reason": "The filename helper does not append a task-attempt suffix. Saying the resulting filename contains no suffix is stronger: an input identifier might already contain one. Retain conditional static normalization collisions, do not claim observed product collisions.",
+        "requested_replacement": "The selected filename helper does not append a task-attempt suffix."
+      }
+    ],
+    "distinct_claim_ids_reviewed": [
+      "ST090-C09",
+      "ST090-C10",
+      "ST090-C11",
+      "ST090-C12",
+      "ST090-C13",
+      "ST090-C14",
+      "ST090-C15",
+      "ST090-C16",
+      "ST090-C17",
+      "ST090-C18",
+      "ST090-C19",
+      "ST090-C20",
+      "ST090-C21",
+      "ST090-C22",
+      "ST090-C23",
+      "ST090-C24",
+      "ST090-C25",
+      "ST090-C26",
+      "ST090-C28"
+    ],
+    "resolution_receipt": {
+      "schema": "atlas-review-resolution-v1",
+      "initial_ledger": {
+        "name": "claim-ledger-before-review.json",
+        "sha256": "3b9888d2c5c55890986dfa3e25daefca3e2f03694bee7a2a4582d0356c5488c0",
+        "bytes": 27186
+      },
+      "final_ledger": {
+        "name": "claim-ledger.json",
+        "sha256": "61be69c2ad3b5ef2c97876d3bf98c1f686078b5a04e9b649f1149f8080b030e8",
+        "bytes": 27324
+      },
+      "reviews": [
+        {
+          "name": "root-storage-review.json",
+          "sha256": "5094b58ef5de6fa9a89b81049165273425578eb57fcb030356dfa368c3708c44",
+          "bytes": 2034
+        },
+        {
+          "name": "independent-storage-review.json",
+          "sha256": "9c0fd4bed555fcf2af61e145f5aaca53edd3b6bb4e2252e7e33dcd15953dba96",
+          "bytes": 4014
+        }
+      ],
+      "repairs": [
+        {
+          "claim_id": "ST090-C17",
+          "reviewer": "root",
+          "issue": "Both selected protocol switches wording could hide the third getCacheKey switch.",
+          "resolution": "Name createStorage and extractKey as rejecting unsupported protocols; state getCacheKey returns empty string in its own default.",
+          "status": "independently_verified_resolved"
+        },
+        {
+          "claim_id": "ST090-C26",
+          "reviewer": "rea_ingest_090",
+          "issue": "A claim about what a filename contains was stronger than the helper's transformation proves.",
+          "resolution": "The selected filename helper does not append a task-attempt suffix.",
+          "status": "independently_verified_resolved"
+        }
+      ],
+      "unresolved_findings": 0,
+      "vendor_code_executed": false
+    },
+    "review_coverage_limit": "Not every numbered claim received two independent reviews; lists above identify the actual reviewed subsets."
+  },
+  "bounded_absence_search": {
+    "schema": "atlas-bounded-absence-search-v1",
+    "scope": "Exact relative imported storage type .ts source paths only",
+    "indexed_source_count": 16913,
+    "archive_member_count": 19031,
+    "results": [
+      {
+        "source_path": "packages/object-storage/src/types/HealthCheckStatus.ts",
+        "index_exact_hits": 0,
+        "archive_suffix_hits": []
+      },
+      {
+        "source_path": "packages/object-storage/src/types/ObjectStorage.ts",
+        "index_exact_hits": 0,
+        "archive_suffix_hits": []
+      },
+      {
+        "source_path": "packages/object-storage/src/providers/fs/FsObjectStorageOptions.ts",
+        "index_exact_hits": 0,
+        "archive_suffix_hits": []
+      }
+    ],
+    "limitation": "Other extensions, generated type declarations or installed external packages may differ; this does not establish runtime behavior."
+  },
+  "limitations": [
+    "Selected recovered source only; no vendor code, device connection or filesystem fault execution.",
+    "REA source analysis has complete examination of the selected container but semantic coverage unknown; external Node behavior and omitted module/type declarations remain open.",
+    "The inspected index contains no ObjectStorage, FsObjectStorageOptions or HealthCheckStatus type-body source at the relative imported paths.",
+    "Original carrier and source-map bytes are absent, so exact shipped-build and binary equivalence cannot be rederived.",
+    "Runtime settings/mounts/permissions/storage hardware and Node version are not qualified.",
+    "Storage provider behavior does not close the missing Platform consumer/transaction or downstream applied-artifact confirmation."
+  ]
+}

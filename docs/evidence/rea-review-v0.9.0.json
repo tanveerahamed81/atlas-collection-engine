@@ -1,0 +1,314 @@
+{
+  "schema": "atlas-v090-review-v1",
+  "date": "2026-12-11",
+  "source_review": {
+    "source_claim_corrections": 7,
+    "chapters": {
+      "storage": "rea-storage-v0.9.0.json",
+      "ingestion": "rea-ingestion-v0.9.0.json",
+      "validation": "rea-validation-v0.9.0.json"
+    },
+    "coverage": "Actual reviewed subsets recorded in each source receipt; not every source claim received two independent reviews.",
+    "aggregate_verification": {
+      "bytes": 130591,
+      "sha256": "20ae47ff35b82875d3e1465da56a2e468bffb2f4f2fd423e8178705f1b123381"
+    }
+  },
+  "implementation_findings": [
+    {
+      "id": "REC-TREE-001",
+      "finding": "os.walk default can omit inaccessible subtree",
+      "correction": "Explicit onerror refusal plus count/depth limits; forced scandir denial regression."
+    },
+    {
+      "id": "REC-MODE-001",
+      "finding": "Initial replay/live enumeration rejected actual existing demo/SSH modes",
+      "correction": "Opaque exact-bound nonblank printable ASCII mode up to128characters."
+    },
+    {
+      "id": "REC-MANIFEST-001",
+      "finding": "Existing manifest preflight could open nonregular FIFO before the new bounded reader",
+      "correction": "Bounded regular stable read before parse; preserves original identity-error priority and has portable no-payload-open regression."
+    }
+  ],
+  "reviewed_implementation_files": [
+    {
+      "path": "atlas_collector/finalization.py",
+      "bytes": 16321,
+      "sha256": "15bac02a176b74e3b4cec099dc01d32dabd2e3ddcd86b87313d8b93b5bce4494"
+    },
+    {
+      "path": "atlas_collector/evidence.py",
+      "bytes": 11078,
+      "sha256": "db0e31ed614a97d87a90dae2727ffb2b557e32bb8c5da51ddb1f3c1fc30ee474"
+    },
+    {
+      "path": "atlas_collector/build_identity.py",
+      "bytes": 11639,
+      "sha256": "4feb4568968cf6594da042a1f0694e57fd2c79bdbf3170502c055bed71bb3fd3"
+    },
+    {
+      "path": "tests/test_finalization.py",
+      "bytes": 14667,
+      "sha256": "5cfe40d3c620dae304c4d85a9d49735ab57f2368a0b9cd79da5c341ce450295a"
+    },
+    {
+      "path": "tests/test_delivery.py",
+      "bytes": 5191,
+      "sha256": "ae8d1fa04858f7e6cc1147e42aca57b22ca0b500de944e65f217e97cc6eff596"
+    },
+    {
+      "path": "tests/test_engine_integration.py",
+      "bytes": 37403,
+      "sha256": "5ea4f3cd11a2f5a99878f3ee79efaa4a7627c9cdab37f9f0b9df32c458c0845f"
+    }
+  ],
+  "independent_cli_cases": {
+    "process_exit": {
+      "schema": "atlas-process-crash-review-v1",
+      "cases": [
+        {
+          "case": "stage",
+          "injected_exit": 73,
+          "resume_exit": 2,
+          "repeat_resume_exit": 2,
+          "command_attempts": 31,
+          "raw_capture_files": 31,
+          "accepted_device_artifacts": 3,
+          "existing_publication_bytes_unchanged": true,
+          "no_new_capture_or_device_artifact": true,
+          "verify_exit": 0,
+          "explain_exit": 0,
+          "final_files": {
+            "report.json": {
+              "bytes": 203439,
+              "sha256": "91196fa1de3f229b683ac3426244790f6a0ccfac2b86fa00114901bf3ccfe463"
+            },
+            "manifest.json": {
+              "bytes": 19167,
+              "sha256": "902e8d43a09a906d651b88a8710e84ab48fc22a40f63b2ae25d8a8e7e4228e31"
+            },
+            "seal-intent.json": {
+              "bytes": 20246,
+              "sha256": "d96a4282c6add7760e3137bf4defa3711697b3fd1976bd960118fa9a13cacff1"
+            },
+            "seal-complete.json": {
+              "bytes": 304,
+              "sha256": "7962dbda1aac63f461de4bb78169162ae86dc9ae4fde2f32bdc72765de6ff086"
+            }
+          }
+        },
+        {
+          "case": "intent",
+          "injected_exit": 73,
+          "resume_exit": 2,
+          "repeat_resume_exit": 2,
+          "command_attempts": 31,
+          "raw_capture_files": 31,
+          "accepted_device_artifacts": 3,
+          "existing_publication_bytes_unchanged": true,
+          "no_new_capture_or_device_artifact": true,
+          "verify_exit": 0,
+          "explain_exit": 0,
+          "final_files": {
+            "report.json": {
+              "bytes": 203434,
+              "sha256": "80369628ce0eccb45b62a7323b537df87c8f387b5a11752b6c4aa5f3547689b2"
+            },
+            "manifest.json": {
+              "bytes": 19167,
+              "sha256": "449d76b255e640057ef4c620f9c87fbd23412e594107cba81cd28a20ec76250d"
+            },
+            "seal-intent.json": {
+              "bytes": 20246,
+              "sha256": "8a4dcbf748a5cc4b6787783a7dbe8e9cc08e5c75658afabc3e19c9a6d5187c84"
+            },
+            "seal-complete.json": {
+              "bytes": 304,
+              "sha256": "d78adea8a893b98ff55cfaa828e4b5b3bb85da5d43de9a93ef2748d5e45169a0"
+            }
+          }
+        },
+        {
+          "case": "report",
+          "injected_exit": 73,
+          "resume_exit": 2,
+          "repeat_resume_exit": 2,
+          "command_attempts": 31,
+          "raw_capture_files": 31,
+          "accepted_device_artifacts": 3,
+          "existing_publication_bytes_unchanged": true,
+          "no_new_capture_or_device_artifact": true,
+          "verify_exit": 0,
+          "explain_exit": 0,
+          "final_files": {
+            "report.json": {
+              "bytes": 203435,
+              "sha256": "0b13afdc7f6a12c1c4e2dd6d352871d9a57f550593b87b9ccd2d9e12bfed44c2"
+            },
+            "manifest.json": {
+              "bytes": 19167,
+              "sha256": "9199c9b5357f87dbdfb40d011d0c0cfa5e9a1a910632e14d6738ba85cc4ed1da"
+            },
+            "seal-intent.json": {
+              "bytes": 20246,
+              "sha256": "ef97efa373019d9534d9edab100c2bf1547e51c66cfb10a5bbff3425c2773537"
+            },
+            "seal-complete.json": {
+              "bytes": 304,
+              "sha256": "a5838813d1ad6474cbb74de04ca2bce818aaafc14a3a16832d0ac16717476ca7"
+            }
+          }
+        },
+        {
+          "case": "manifest",
+          "injected_exit": 73,
+          "resume_exit": 2,
+          "repeat_resume_exit": 2,
+          "command_attempts": 31,
+          "raw_capture_files": 31,
+          "accepted_device_artifacts": 3,
+          "existing_publication_bytes_unchanged": true,
+          "no_new_capture_or_device_artifact": true,
+          "verify_exit": 0,
+          "explain_exit": 0,
+          "final_files": {
+            "report.json": {
+              "bytes": 203438,
+              "sha256": "3c56f0433589ccc491da4d3a3007505fc3d78ea1e149de7378c7471fa49f5c4c"
+            },
+            "manifest.json": {
+              "bytes": 19167,
+              "sha256": "0083bf087e65356d886b4d31d1b1865c2ae3f8e618de8796c05e04f6f4ef0015"
+            },
+            "seal-intent.json": {
+              "bytes": 20246,
+              "sha256": "542f77b3c116aa967045927a5a219566acb36fe237cf98dd8137b6ec36284834"
+            },
+            "seal-complete.json": {
+              "bytes": 304,
+              "sha256": "e1244609a2cbc0bf8ef0a75675b884ed438c9fc5dcb934ae70b89a94013e811a"
+            }
+          }
+        },
+        {
+          "case": "complete",
+          "injected_exit": 73,
+          "resume_exit": 2,
+          "repeat_resume_exit": 2,
+          "command_attempts": 31,
+          "raw_capture_files": 31,
+          "accepted_device_artifacts": 3,
+          "existing_publication_bytes_unchanged": true,
+          "no_new_capture_or_device_artifact": true,
+          "verify_exit": 0,
+          "explain_exit": 0,
+          "final_files": {
+            "report.json": {
+              "bytes": 203439,
+              "sha256": "a2fd117ea4b3eff2b8f738c27ff1257b8a3a707d55db31129d1d477d2b727533"
+            },
+            "manifest.json": {
+              "bytes": 19167,
+              "sha256": "0dd1a443f61a94c42209eadab6978b118ca77bff6043c7ba4a1ed1245fc02a4b"
+            },
+            "seal-intent.json": {
+              "bytes": 20246,
+              "sha256": "6ea651760fecc59f07541e971ddfa8fe6b13cf416c557b7b7f32fb63540dafec"
+            },
+            "seal-complete.json": {
+              "bytes": 304,
+              "sha256": "68a14c501c9debab8c96616ae86af48fb90c57c773735ec1f30e3bd3acf53955"
+            }
+          }
+        }
+      ],
+      "case_count": 5,
+      "mechanism": "os._exit(73) immediately after each actual atomic publication; fresh CLI process resumes and verifies",
+      "scope": "authored IOS XE replay; abrupt process termination, not hardware power-loss qualification",
+      "vendor_code_executed": false,
+      "live_network_targets": false
+    },
+    "boundaries": {
+      "cases": [
+        {
+          "case": "fifo_manifest",
+          "exit": 1,
+          "error": {
+            "error": "resume_manifest_identity_invalid_use_new_directory"
+          },
+          "regular_file_bytes_unchanged": true,
+          "timeout_seconds": 8,
+          "timed_out": false
+        },
+        {
+          "case": "conflicting_report",
+          "exit": 1,
+          "error": {
+            "error": "seal_publication_conflict"
+          },
+          "regular_file_bytes_unchanged": true,
+          "timeout_seconds": 8,
+          "timed_out": false
+        },
+        {
+          "case": "v080_saved_snapshot_explanation",
+          "exit": 0,
+          "regular_file_bytes_unchanged": true,
+          "legacy_manifest_without_intent": true
+        }
+      ],
+      "case_count": 3,
+      "production_network": false,
+      "original_vendor_code_executed": false
+    },
+    "distinct_case_count": 8,
+    "not_added_to_unittest_count": true
+  },
+  "private_records": {
+    "review/process_crash_review.py": {
+      "bytes": 4325,
+      "sha256": "c387375a4714e433e323df073c096f9a37bce5a8cc5886f092986161465aaf68"
+    },
+    "review/process-crash-review-results.json": {
+      "bytes": 5412,
+      "sha256": "396f3e8b25b5da091e8f47af30168dc6c395e585332553fd2f34ec74717f6397"
+    },
+    "review/independent-cli-boundaries.json": {
+      "bytes": 768,
+      "sha256": "787d9d4426e4907ce6c131599aea54276a2486e5715badd63b103e62231fdf3d"
+    },
+    "review/process-crash-initial-failure.json": {
+      "bytes": 631,
+      "sha256": "3086f36f7f1811a15857b7ee683ea730462324773c02363926fa2f24d1827187"
+    },
+    "recovery/implementation-validation.json": {
+      "bytes": 3362,
+      "sha256": "c12174b4414326c33414997d98c61321349e33e64d7fe0acc710853c708c4f7d"
+    },
+    "review/aggregate-source-verification.json": {
+      "bytes": 130591,
+      "sha256": "20ae47ff35b82875d3e1465da56a2e468bffb2f4f2fd423e8178705f1b123381"
+    },
+    "ingest/protocol-guide-review.json": {
+      "bytes": 2724,
+      "sha256": "f5ce58e5d2ffbfcfb6b7504becd1ac09498c8e58f16eba78d047f404851edad6"
+    },
+    "review/release-document-review.json": {
+      "bytes": 6956,
+      "sha256": "876d358b98723ec7b3ba281e0d1e8ecffa6446867086170f29630d2666aedd80"
+    }
+  },
+  "limits": [
+    "Process exits injected after successful atomic_write returns, not at every instruction inside atomic_write.",
+    "Unexpected staging-directory content including possible abandoned temporary files causes refusal; no automatic cleanup claim.",
+    "Unsigned local records, no cross-process finalization lock or arbitrary-filesystem power-loss certification.",
+    "No recovered vendor code or live production targets executed.",
+    "Legacy explanation case does not establish cross-version collection resume."
+  ],
+  "documentation_review": {
+    "protocol_guide_correction": "Distinguish manifest identity preflight refusal from a later identity-passing byte conflict.",
+    "release_overview_corrections": "Precisely characterize original draft omissions, correct validation claim references and bound recovery wording.",
+    "unresolved_findings": 0
+  }
+}

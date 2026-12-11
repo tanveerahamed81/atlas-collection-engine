@@ -1,0 +1,2633 @@
+{
+  "schema": "atlas-rea-ingestion-evidence-v1",
+  "version": "0.9.0",
+  "date": "2026-12-11",
+  "scope": "Producer contract, generic consumer wrapper, applied-artifact admission/confirmation and run-barrier API, separately bounded callable on-prem writer and model transaction semantics.",
+  "tool": {
+    "name": "rea-agents",
+    "version": "6.10.1",
+    "skill_version": "63"
+  },
+  "execution_policy": {
+    "recovered_code_executed": false,
+    "vendor_database_executed": false,
+    "vendor_broker_contacted": false,
+    "source_bodies_published": false
+  },
+  "archive": {
+    "name": "IP_Fabric_Appliance_Recovery_v20.zip",
+    "sha256": "ed668874d5463ee158de4c19c810e14faff6ef7a4e1c8ce583ef02d20bbf1763"
+  },
+  "source_index": {
+    "sha256": "175473dd40cadb219e683459bed3abcd9e085e6e1df5b511d70e60ec6f7b9a04",
+    "bytes": 19699075
+  },
+  "source_identity_verification": {
+    "indexed_source_bodies_search_verified": 16913,
+    "indexed_source_bytes_search_verified": 35456999,
+    "fresh_sources_verified": 29,
+    "reused_sources_verified": 5,
+    "canonical_parent_nodes_verified": 34,
+    "line_anchors_checked": 61
+  },
+  "fresh_analysis": {
+    "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+    "summary_evidence_id": "ev_8e183ce67dd0047551a743ee5f44e9aeb796e283d2ed2d0b504f785d94c873f6",
+    "artifact_sha256": "e5821e6f0a3c18a228ef2ad0d00843b7cceaecde60821995b7e9f8a770b9d05f",
+    "statistics": {
+      "relevant_files": 29,
+      "nested_asar_containers": 0,
+      "text_bytes_read": 184929,
+      "invalid_utf8_files": 0,
+      "parsed_javascript_files": 29,
+      "skipped_javascript_files": 0,
+      "visited_ast_nodes": 18291,
+      "findings": 672,
+      "modules": 0,
+      "parse_failures": 0
+    },
+    "coverage": {
+      "static_sources": {
+        "sources": 29,
+        "unmeasured_sources": 0,
+        "syntax": {
+          "complete": 29,
+          "recovered": 0,
+          "failed": 0,
+          "not-examined": 0
+        },
+        "semantics": {
+          "unknown_sources": 2,
+          "unexamined_sources": 0
+        },
+        "examination": {
+          "complete": 29,
+          "limited": 0,
+          "not-examined": 0
+        },
+        "electron_applicability": {
+          "observed": 0,
+          "unknown": 29
+        }
+      },
+      "application": {
+        "status": "partial",
+        "truncated": false,
+        "omitted_count": null,
+        "limits": []
+      },
+      "semantic": {
+        "status": "unknown",
+        "truncated": false,
+        "omitted_nodes": 0,
+        "omitted_relations": 0,
+        "limits": [],
+        "families": [
+          {
+            "family": "boundary",
+            "status": "partial",
+            "retained_relations": 8,
+            "omitted_relations": 0,
+            "unknown_count": 1
+          },
+          {
+            "family": "call-flow",
+            "status": "partial",
+            "retained_relations": 191,
+            "omitted_relations": 0,
+            "unknown_count": 829
+          },
+          {
+            "family": "child-process",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "closure",
+            "status": "partial",
+            "retained_relations": 597,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "configuration",
+            "status": "partial",
+            "retained_relations": 1,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "data-flow",
+            "status": "partial",
+            "retained_relations": 6149,
+            "omitted_relations": 0,
+            "unknown_count": 3210
+          },
+          {
+            "family": "event",
+            "status": "partial",
+            "retained_relations": 1,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "object-flow",
+            "status": "partial",
+            "retained_relations": 652,
+            "omitted_relations": 0,
+            "unknown_count": 1124
+          },
+          {
+            "family": "promise-ownership",
+            "status": "partial",
+            "retained_relations": 183,
+            "omitted_relations": 0,
+            "unknown_count": 176
+          },
+          {
+            "family": "request",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "resource-lifecycle",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "timer",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          }
+        ]
+      },
+      "application_unknowns": 0,
+      "semantic_unknowns": 5340
+    },
+    "request": {
+      "sha256": "b9ab7d16399069e5f8f314c635a42d39356c91e3826b9c3901afd7a643098904",
+      "bytes": 2330
+    },
+    "summary": {
+      "sha256": "5628a47f447772c9248a787922f4d0c58a1e2012692b53437260aa9e6a326c56",
+      "bytes": 12730
+    },
+    "exit_code": 0,
+    "runtime_seconds": 7.932682514190674
+  },
+  "producers": [
+    {
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "use": "fresh",
+      "operation": "analyze_javascript_application",
+      "provider": {
+        "id": "rea-javascript-application",
+        "name": "REA JavaScript application analyzer",
+        "version": "1"
+      },
+      "analysis_profile": null,
+      "artifact_sha256": "e5821e6f0a3c18a228ef2ad0d00843b7cceaecde60821995b7e9f8a770b9d05f",
+      "complete_retained_evidence": {
+        "sha256": "49f4ac6bcf7c00ac5cd445ac614c1967c93a16bd8f708f16ba5b24e9dcb50e03",
+        "bytes": 21020932
+      },
+      "source_ids_used": [
+        "SRC-ING01",
+        "SRC-ING02",
+        "SRC-ING03",
+        "SRC-ING04",
+        "SRC-ING05",
+        "SRC-ING06",
+        "SRC-ING07",
+        "SRC-ING08",
+        "SRC-ING09",
+        "SRC-ING10",
+        "SRC-ING11",
+        "SRC-ING12",
+        "SRC-ING13",
+        "SRC-ING14",
+        "SRC-ING15",
+        "SRC-ING16",
+        "SRC-ING17",
+        "SRC-ING18",
+        "SRC-ING19",
+        "SRC-ING20",
+        "SRC-ING21",
+        "SRC-ING22",
+        "SRC-ING23",
+        "SRC-ING24",
+        "SRC-ING25",
+        "SRC-ING26",
+        "SRC-ING27",
+        "SRC-ING28",
+        "SRC-ING29"
+      ]
+    },
+    {
+      "parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+      "use": "reuse_unchanged_parent",
+      "operation": "analyze_javascript_application",
+      "provider": {
+        "id": "rea-javascript-application",
+        "name": "REA JavaScript application analyzer",
+        "version": "1"
+      },
+      "analysis_profile": null,
+      "artifact_sha256": "f1a05e74ae6e50c14cac4432539a6dcf5787b6e660d808f141d5991a90862cef",
+      "complete_retained_evidence": {
+        "sha256": "5b54679b49e3be93102c93c0262d9304bc7f27e580106f80c505fb816e8e13a9",
+        "bytes": 38697466
+      },
+      "source_ids_used": [
+        "SRC-INGR01",
+        "SRC-INGR02",
+        "SRC-INGR03",
+        "SRC-INGR04"
+      ]
+    },
+    {
+      "parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+      "use": "reuse_unchanged_parent",
+      "operation": "analyze_javascript_application",
+      "provider": {
+        "id": "rea-javascript-application",
+        "name": "REA JavaScript application analyzer",
+        "version": "1"
+      },
+      "analysis_profile": null,
+      "artifact_sha256": "f6a6a820ca152127340f5b399b0d52b84687f3da2f12d0239b240ffbcd7a17ae",
+      "complete_retained_evidence": {
+        "sha256": "8a29d0c34e7f381fb0ad30d21a1007b171bf2d7138d4dfda00e68a54abfc7aae",
+        "bytes": 29567607
+      },
+      "source_ids_used": [
+        "SRC-INGR05"
+      ]
+    }
+  ],
+  "canonical_reference_pages": [
+    {
+      "evidence_id": "ev_4bf555c80a7937fb928db09ed5f01775c3349fcc62dad8e0fa5fa08fe94651f5",
+      "request": {
+        "sha256": "d0d99c039ff140dfff779358659e0b30469a93b96385915c2a5bfcb9c79bbf87",
+        "bytes": 338
+      },
+      "retained_view": {
+        "sha256": "efd53772fc5c7d0d6530ff2b44de55b1b53c76712169f49a1ee0d8da2b24f43f",
+        "bytes": 82462
+      },
+      "coverage": {
+        "status": "page",
+        "examined": 128,
+        "total": 427,
+        "next_offset": 128,
+        "exhausted": false
+      }
+    },
+    {
+      "evidence_id": "ev_caa483d37b7e4100d75cf228e03ac0234bd23800d166335e40c626d99ae230b7",
+      "request": {
+        "sha256": "33d8b1d5123cb37e3a37e37785bfb99ac01082a5d43fea4b129116926c5f5369",
+        "bytes": 340
+      },
+      "retained_view": {
+        "sha256": "457b25c108754ae05e77267ed3eada38ecd593d4e1a49256614d446c143d6291",
+        "bytes": 178877
+      },
+      "coverage": {
+        "status": "page",
+        "examined": 299,
+        "total": 427,
+        "next_offset": null,
+        "exhausted": true
+      }
+    }
+  ],
+  "retained_exact_module_views": [
+    {
+      "source_id": "SRC-ING01",
+      "evidence_id": "ev_495a983a0d56b01cfc23d7b87413561d3cb0bb99abaedb64619ca1d7b8341a07",
+      "node_id": "jag_node_ad65ebcfe881d9b22543fe3bacf00f3cf32b0507b8d60b4c3eb07280c64a029e",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "request": {
+        "sha256": "a7c9f9bd27e6c16e31a6ef2e08ec1dd90a13657c201aa78ec48c2182b2d02e4b",
+        "bytes": 327
+      },
+      "retained_view": {
+        "sha256": "25e6ccb3aff7c382643c8016f47450274d5450ce9db54452a46f855d24d2cc98",
+        "bytes": 11050
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "exit_code": 0
+    },
+    {
+      "source_id": "SRC-ING06",
+      "evidence_id": "ev_2736888bbe15dccdd6da72ad2306a592592e74deff08cce719f300380d1e8da5",
+      "node_id": "jag_node_b561d7fc1445f810608302693e5257e7713cee2de764613bd25b31d2129edffe",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "request": {
+        "sha256": "4e1d491fa2287caf138719a27ac6727fb6066ec85b23078a35cda2558075ed2d",
+        "bytes": 327
+      },
+      "retained_view": {
+        "sha256": "a728a206bc873fc91379be8fd038b1f382be59264e6a4a19262d1aead02a2402",
+        "bytes": 11218
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "exit_code": 0
+    },
+    {
+      "source_id": "SRC-ING09",
+      "evidence_id": "ev_d36c42f4212b7eaba96d3f3ba71f46607f6cbafd9da17fc748493ba116ad7536",
+      "node_id": "jag_node_95d7b91efc980be36ac1ac06800c670f3733b7a1bc70f499b117e4026a545d3b",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "request": {
+        "sha256": "237aaf2fc53be213e4f81b3e0d6865225b2608acbf4f2f3b1a65b3bd97e53534",
+        "bytes": 327
+      },
+      "retained_view": {
+        "sha256": "9e5444fd08fabd0f6602494ac4cd5d739c6fabb07eeea7aa75651cbd04dc4068",
+        "bytes": 11287
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "exit_code": 0
+    },
+    {
+      "source_id": "SRC-ING11",
+      "evidence_id": "ev_8bbaa5d55ad58199b3323432251486c5480ede4079db46ee430328a0480f13dd",
+      "node_id": "jag_node_1dd6f5fca823a2734e32f5878e38e78497ce7fe8dbd8226b900693501abaf89c",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "request": {
+        "sha256": "702e58eab76dc619b56be94ccc470d1dd694708b7d4879518b70bace5cc859b4",
+        "bytes": 327
+      },
+      "retained_view": {
+        "sha256": "10a98f6149d9e1520cd611c04ba16e84c3c5d6974afabf7d4f0dcca7c8cfae87",
+        "bytes": 11204
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "exit_code": 0
+    },
+    {
+      "source_id": "SRC-ING15",
+      "evidence_id": "ev_3a0d34c413a124ba8d4751e34844485a4bdf3c962115bb1f05ae288ccb5075e6",
+      "node_id": "jag_node_5cb080e791513c30ba336f6dd7f9cd82f538bddf2ebc697a2e2e77201d1916b8",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "request": {
+        "sha256": "b352c9c7d9121010b545da29de2018696584d6e7287f2558296ac68ea77b8841",
+        "bytes": 327
+      },
+      "retained_view": {
+        "sha256": "e82c86403ca736c9806c78869f360b3844c5fee59fbd08c77ca6090671bef78c",
+        "bytes": 11327
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "exit_code": 0
+    },
+    {
+      "source_id": "SRC-ING22",
+      "evidence_id": "ev_f150169daebf15babb0b99ff637a925794cfd3b7163a36b4a0d5caf0313dae23",
+      "node_id": "jag_node_01a2451a6087146b01bf0431a5625c2f1d64a6c396670797369b36afc782e908",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "request": {
+        "sha256": "7be0b720b2de426f6edd751db39e5b149d87970fa6e98eb933fa3e5190f5233b",
+        "bytes": 327
+      },
+      "retained_view": {
+        "sha256": "cc84b28b404fafc2ca573a26fd4cee8ff00a0f51a859aa018d4469d49394d4db",
+        "bytes": 11058
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "exit_code": 0
+    },
+    {
+      "source_id": "SRC-ING27",
+      "evidence_id": "ev_52614596a0c14548d97362767aad20eb1cc52e151dea0921b2b175441cfb5d37",
+      "node_id": "jag_node_66e9bc46031f149ec34d26549773d53549a3e838cb5e478216ffbe8146d72381",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "request": {
+        "sha256": "9bde0d5f5c3fcdeee545a67fc464dc72f97e223908c1d1b80d952eb27d406585",
+        "bytes": 327
+      },
+      "retained_view": {
+        "sha256": "8dee968d51ae67eaa551117aca2c0aee4ad7cad2a8a58b79c0ce614fec7e7b8a",
+        "bytes": 11118
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "exit_code": 0
+    }
+  ],
+  "cross_track_overlap": [
+    {
+      "other_track": "storage",
+      "source_path": "packages/update-device/src/index.ts",
+      "source_sha256": "59534572a45d3525ce54df2d8a05d6f69f6126cf8b26949053dcd11537508db3",
+      "source_bytes": 658,
+      "note": "Analyzed by both fresh producers; do not count as two distinct sources."
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "SRC-ING01",
+      "source_path": "packages/event-log/src/providers/kafka/consumer.ts",
+      "source_sha256": "6b73fe8c92febc453f22f8563042ee015a8007f4140acc3f27b7a5604250a6db",
+      "source_bytes": 7532,
+      "line_count": 247,
+      "archive_member": "baseline_v9/original-sources/packages/event-log/src/providers/kafka/consumer.ts",
+      "node_id": "jag_node_ad65ebcfe881d9b22543fe3bacf00f3cf32b0507b8d60b4c3eb07280c64a029e",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "basis": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact"
+        }
+      ],
+      "reuse": false
+    },
+    {
+      "source_id": "SRC-ING02",
+      "source_path": "packages/event-log/src/providers/kafka/index.ts",
+      "source_sha256": "9d29b1c5b87206f6bcaf72d612595c5ea177ee5fec946b9bef9f9116f8b52907",
+      "source_bytes": 1753,
+      "line_count": 51,
+      "archive_member": "baseline_v9/original-sources/packages/event-log/src/providers/kafka/index.ts",
+      "node_id": "jag_node_e409d43559082481003d61be85fc5990568cd3e43010150960040730c4e09621",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "basis": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact"
+        }
+      ],
+      "reuse": false
+    },
+    {
+      "source_id": "SRC-ING03",
+      "source_path": "packages/event-log/src/types/index.ts",
+      "source_sha256": "41b05b067550a276e3131054aec59de0ce3b0ff32f3ea089916e7e3a03a56fe9",
+      "source_bytes": 815,
+      "line_count": 41,
+      "archive_member": "baseline_v9/original-sources/packages/event-log/src/types/index.ts",
+      "node_id": "jag_node_2b6ed2516c670e4fc935d416c01bd21ddfdb094c58a9d614bbb777968ee17ee3",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "basis": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact"
+        }
+      ],
+      "reuse": false
+    },
+    {
+      "source_id": "SRC-ING04",
+      "source_path": "packages/postgres/src/lib/dataProviders/api/apiDataProvider.ts",
+      "source_sha256": "dc8d26eef30af74d9a961e8b6ccf6c42a96bed916e414144280a1f1dec0b2f17",
+      "source_bytes": 9518,
+      "line_count": 295,
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/dataProviders/api/apiDataProvider.ts",
+      "node_id": "jag_node_b4c604125e61a296d21c58ab66d1300d1a85f454c69f3ae49fb78ce72d7f5323",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "basis": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact"
+        }
+      ],
+      "reuse": false
+    },
+    {
+      "source_id": "SRC-ING05",
+      "source_path": "packages/postgres/src/lib/dataProviders/api/apiTypes.ts",
+      "source_sha256": "9bbf2f80401ae154e70120758726db72d30c12a5ae326bd5a468ffce03e33f18",
+      "source_bytes": 5825,
+      "line_count": 232,
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/dataProviders/api/apiTypes.ts",
+      "node_id": "jag_node_e0237cc75006c02a866ee0c6317b5efe3ea1aa115803484229d05e0c277c1f63",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "basis": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact"
+        }
+      ],
+      "reuse": false
+    },
+    {
+      "source_id": "SRC-ING06",
+      "source_path": "packages/postgres/src/lib/dataProviders/api/postgresApiDataProvider.ts",
+      "source_sha256": "48e4e9f3fcf1f1afe09bcdb63f3f5fb88539a75c263625b44b3c6d4f3b9b4812",
+      "source_bytes": 69271,
+      "line_count": 2219,
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/dataProviders/api/postgresApiDataProvider.ts",
+      "node_id": "jag_node_b561d7fc1445f810608302693e5257e7713cee2de764613bd25b31d2129edffe",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "basis": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact"
+        }
+      ],
+      "reuse": false
+    },
+    {
+      "source_id": "SRC-ING07",
+      "source_path": "packages/postgres/src/lib/models/index.ts",
+      "source_sha256": "cced5fc94297c96435117376d1ab66f53e9f91758b661e50bb54750231143f5a",
+      "source_bytes": 2169,
+      "line_count": 70,
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/models/index.ts",
+      "node_id": "jag_node_ee6ad1cde76d9aa79b3d50459ba3c5bface5680783dd88bc698033b1bf19d43e",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "basis": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact"
+        }
+      ],
+      "reuse": false
+    },
+    {
+      "source_id": "SRC-ING08",
+      "source_path": "packages/postgres/src/lib/models/postgres/vRunBarrier.ts",
+      "source_sha256": "c8f13271c43864f1301c3077f4fd703194dcca6dbf4c9add99aa71559bfb6e85",
+      "source_bytes": 620,
+      "line_count": 26,
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/models/postgres/vRunBarrier.ts",
+      "node_id": "jag_node_4c5af08b10d26bde2293cdf3efa717892b8732a90f75c4b942acee7e1fe069f7",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "basis": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact"
+        }
+      ],
+      "reuse": false
+    },
+    {
+      "source_id": "SRC-ING09",
+      "source_path": "packages/postgres/src/lib/models/postgresBaseModel.ts",
+      "source_sha256": "8172103c3cade27e8de113ddb4bce18d7d1f080e1d25bd1ae0077762b1e44004",
+      "source_bytes": 20675,
+      "line_count": 696,
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/models/postgresBaseModel.ts",
+      "node_id": "jag_node_95d7b91efc980be36ac1ac06800c670f3733b7a1bc70f499b117e4026a545d3b",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "basis": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact"
+        }
+      ],
+      "reuse": false
+    },
+    {
+      "source_id": "SRC-ING10",
+      "source_path": "packages/postgres/src/lib/pg/index.ts",
+      "source_sha256": "6774379bef0de6ab7371d8978b0557a4f77bebded51e3eed83a52ebf7e537e6c",
+      "source_bytes": 116,
+      "line_count": 4,
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/pg/index.ts",
+      "node_id": "jag_node_dc91af28cea4cd2113a0e9c3bd80a436fdac4c20eca0efd50227c010ebb61bdc",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "basis": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact"
+        }
+      ],
+      "reuse": false
+    },
+    {
+      "source_id": "SRC-ING11",
+      "source_path": "packages/postgres/src/lib/pg/pg.ts",
+      "source_sha256": "52e9c92841ddc8a33e1c92fa26d26835d3f733b321ac6c498771b4ceed916130",
+      "source_bytes": 24438,
+      "line_count": 816,
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/pg/pg.ts",
+      "node_id": "jag_node_1dd6f5fca823a2734e32f5878e38e78497ce7fe8dbd8226b900693501abaf89c",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "basis": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact"
+        }
+      ],
+      "reuse": false
+    },
+    {
+      "source_id": "SRC-ING12",
+      "source_path": "packages/postgres/src/lib/pg/pgFactory.ts",
+      "source_sha256": "3800e456da2f8ea66886bc970210d6337cbef1e4066216471365c480998c85d5",
+      "source_bytes": 708,
+      "line_count": 20,
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/pg/pgFactory.ts",
+      "node_id": "jag_node_7547e20510ab0faeb360b735e82fa5bf41f1814c8ebe96bbf6a6248e4ac8819d",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "basis": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact"
+        }
+      ],
+      "reuse": false
+    },
+    {
+      "source_id": "SRC-ING13",
+      "source_path": "packages/postgres/src/lib/transformers/vSnapshotArtifactApplied.ts",
+      "source_sha256": "ebffc8b1f05509bf552c906e48415577917366b3da5508666d50c5b15dabf6ec",
+      "source_bytes": 702,
+      "line_count": 18,
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/transformers/vSnapshotArtifactApplied.ts",
+      "node_id": "jag_node_71d682d16fce95888aa863fa0a14ea62d4820b64171b31adec37cc5a7c57ca9c",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "basis": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact"
+        }
+      ],
+      "reuse": false
+    },
+    {
+      "source_id": "SRC-ING14",
+      "source_path": "packages/update-device/src/index.ts",
+      "source_sha256": "59534572a45d3525ce54df2d8a05d6f69f6126cf8b26949053dcd11537508db3",
+      "source_bytes": 658,
+      "line_count": 12,
+      "archive_member": "baseline_v9/original-sources/packages/update-device/src/index.ts",
+      "node_id": "jag_node_844cb0896d79470e63b179c6071baa3a849e1090070cd8f4a515a23bfc550551",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "basis": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact"
+        }
+      ],
+      "reuse": false
+    },
+    {
+      "source_id": "SRC-ING15",
+      "source_path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/updateDevice.ts",
+      "source_sha256": "e4568504aa2480f481ae52d8aded1e6f93aa356603104ae815452352f147dc5a",
+      "source_bytes": 8448,
+      "line_count": 237,
+      "archive_member": "baseline_v9/original-sources/packages/update-device/src/infrastructure/repositories/on-prem-construct/updateDevice.ts",
+      "node_id": "jag_node_5cb080e791513c30ba336f6dd7f9cd82f538bddf2ebc697a2e2e77201d1916b8",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "basis": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact"
+        }
+      ],
+      "reuse": false
+    },
+    {
+      "source_id": "SRC-ING16",
+      "source_path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveDevice.ts",
+      "source_sha256": "cc51a89c48ae861051158d07de8cd9e0d00f5f3220f2f76f33c9030cbf4047dd",
+      "source_bytes": 8622,
+      "line_count": 295,
+      "archive_member": "baseline_v9/original-sources/packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveDevice.ts",
+      "node_id": "jag_node_0b11b89deabb672dc0d02b32ff04efac2101c8bf98697b7896567a6c3b13be11",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "basis": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact"
+        }
+      ],
+      "reuse": false
+    },
+    {
+      "source_id": "SRC-ING17",
+      "source_path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveIntL2.ts",
+      "source_sha256": "ef3b262a095d6884ee84e2c9e07a673381840d7d2ea3cdffe745417b1c8307d2",
+      "source_bytes": 5385,
+      "line_count": 173,
+      "archive_member": "baseline_v9/original-sources/packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveIntL2.ts",
+      "node_id": "jag_node_30496515a63e130cae9fb88e203a639241b3f21d2d53247bb020e794fb52c72a",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "basis": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact"
+        }
+      ],
+      "reuse": false
+    },
+    {
+      "source_id": "SRC-ING18",
+      "source_path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveNeighbors.ts",
+      "source_sha256": "6ac56c3421e9799e8ce6b77b70284fa2be6e3de0fa4d8ad94cf02351ffda4109",
+      "source_bytes": 1435,
+      "line_count": 59,
+      "archive_member": "baseline_v9/original-sources/packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveNeighbors.ts",
+      "node_id": "jag_node_0d05c11447ac9b9db0990434adcc4c4f2301293c308c7d28d7f355d84a0fdcb7",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "basis": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact"
+        }
+      ],
+      "reuse": false
+    },
+    {
+      "source_id": "SRC-ING19",
+      "source_path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveVlan.ts",
+      "source_sha256": "f1ebd3725bccf989dd28001ca972005ecba1d0af945bd57fad73983e8a9ca075",
+      "source_bytes": 1170,
+      "line_count": 48,
+      "archive_member": "baseline_v9/original-sources/packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveVlan.ts",
+      "node_id": "jag_node_69ed3aefd90bee8d9c399775116fedf660a5004710b86a0cc6c0a33eabf37f40",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "basis": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact"
+        }
+      ],
+      "reuse": false
+    },
+    {
+      "source_id": "SRC-ING20",
+      "source_path": "packages/update-device/src/lib/dataHelpers.js",
+      "source_sha256": "7fe7082d0c72f97d59363124e3505810800d9f79e5546f4f621abc449638d434",
+      "source_bytes": 664,
+      "line_count": 20,
+      "archive_member": "baseline_v9/original-sources/packages/update-device/src/lib/dataHelpers.js",
+      "node_id": "jag_node_8c120282b7bc089cf75e61f37cc014ac701f67f828566eed36edabe073f9f696",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "basis": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact"
+        }
+      ],
+      "reuse": false
+    },
+    {
+      "source_id": "SRC-ING21",
+      "source_path": "packages/update-device/src/messages/DataLoader/errors.js",
+      "source_sha256": "8f281a8810636081ecaf81d79376d95caec06d6a9efe77744529704927e90c58",
+      "source_bytes": 475,
+      "line_count": 21,
+      "archive_member": "baseline_v9/original-sources/packages/update-device/src/messages/DataLoader/errors.js",
+      "node_id": "jag_node_7585e640108d1f5cb27cdf1bdec254efc667160de2df8593f97b95379af5c213",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "basis": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact"
+        }
+      ],
+      "reuse": false
+    },
+    {
+      "source_id": "SRC-ING22",
+      "source_path": "packages/update-device/src/messages/DataLoader/index.js",
+      "source_sha256": "0c0cb679b4e96504aa02b395fd5aa8cfce2ba3c591179f7484642a419691ce71",
+      "source_bytes": 3720,
+      "line_count": 106,
+      "archive_member": "baseline_v9/original-sources/packages/update-device/src/messages/DataLoader/index.js",
+      "node_id": "jag_node_01a2451a6087146b01bf0431a5625c2f1d64a6c396670797369b36afc782e908",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "basis": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact"
+        }
+      ],
+      "reuse": false
+    },
+    {
+      "source_id": "SRC-ING23",
+      "source_path": "packages/update-device/src/messages/DataLoader/jobs.js",
+      "source_sha256": "5cebe14aab7393fc2e2d6535fd7e42c9214ca048d62e17d92c816fc47bb2b01c",
+      "source_bytes": 385,
+      "line_count": 19,
+      "archive_member": "baseline_v9/original-sources/packages/update-device/src/messages/DataLoader/jobs.js",
+      "node_id": "jag_node_5b3ce30638bfcdc989487a417ebe3abfc030afda5f61291f2ea87d0cc00af3eb",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "basis": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact"
+        }
+      ],
+      "reuse": false
+    },
+    {
+      "source_id": "SRC-ING24",
+      "source_path": "packages/update-device/src/messages/DataLoader/vIntL2/index.js",
+      "source_sha256": "6ca4a8c9f9283a212ed79493c068afe6ae0186616c5adac44c1e5f791371ebdb",
+      "source_bytes": 1930,
+      "line_count": 75,
+      "archive_member": "baseline_v9/original-sources/packages/update-device/src/messages/DataLoader/vIntL2/index.js",
+      "node_id": "jag_node_b063d307b20da4c998a72c633e6af294c24264af21fd7d4357919d42eb9af947",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "basis": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact"
+        }
+      ],
+      "reuse": false
+    },
+    {
+      "source_id": "SRC-ING25",
+      "source_path": "packages/update-device/src/messages/DataLoader/vVlan/index.js",
+      "source_sha256": "98f38775ed8803f71ee7fab5cec1251c2764f741080a3221962583d68ca1e7c7",
+      "source_bytes": 1686,
+      "line_count": 63,
+      "archive_member": "baseline_v9/original-sources/packages/update-device/src/messages/DataLoader/vVlan/index.js",
+      "node_id": "jag_node_54c9192026f64226d2d43f22a7a8f89f9cc77fcd80c7e717ab4589b890fb41bc",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "basis": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact"
+        }
+      ],
+      "reuse": false
+    },
+    {
+      "source_id": "SRC-ING26",
+      "source_path": "packages/update-device/src/messages/DataLoader/validate.js",
+      "source_sha256": "b90fcb93abc53fec1c7fad6aa27b690d10daa1ae67fbae0f86827f316b4df4f1",
+      "source_bytes": 324,
+      "line_count": 15,
+      "archive_member": "baseline_v9/original-sources/packages/update-device/src/messages/DataLoader/validate.js",
+      "node_id": "jag_node_bfb3e46a7c9d1fc898b4d1b557107fdbc26c1d40bac5683694f09f80129dc420",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "basis": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact"
+        }
+      ],
+      "reuse": false
+    },
+    {
+      "source_id": "SRC-ING27",
+      "source_path": "packages/update-device/src/scenarios/onPremDeviceMessage.ts",
+      "source_sha256": "28927b739da7e568338a3a734d2f372f9d49572bf735b9275af7ede14c8d0786",
+      "source_bytes": 4708,
+      "line_count": 156,
+      "archive_member": "baseline_v9/original-sources/packages/update-device/src/scenarios/onPremDeviceMessage.ts",
+      "node_id": "jag_node_66e9bc46031f149ec34d26549773d53549a3e838cb5e478216ffbe8146d72381",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "basis": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact"
+        }
+      ],
+      "reuse": false
+    },
+    {
+      "source_id": "SRC-ING28",
+      "source_path": "packages/update-device/src/utils/constants.ts",
+      "source_sha256": "15b36c7a34145396d064540a403aaa02466484dfbabb9e23e46d514060df2963",
+      "source_bytes": 690,
+      "line_count": 19,
+      "archive_member": "baseline_v9/original-sources/packages/update-device/src/utils/constants.ts",
+      "node_id": "jag_node_5d024a174fee1e4819ff4f3adce10ffc356e2deb25ff72dcd554d91dc34d4ce6",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "basis": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact"
+        }
+      ],
+      "reuse": false
+    },
+    {
+      "source_id": "SRC-ING29",
+      "source_path": "services/migrations/src/migrations/8_2_0/createRunBarrierTable.ts",
+      "source_sha256": "c2ce2c6038850e0adcf31ffaba8b7c80310c47f7a4bf3f3c6cecb64757874e64",
+      "source_bytes": 487,
+      "line_count": 19,
+      "archive_member": "baseline_v9/original-sources/services/migrations/src/migrations/8_2_0/createRunBarrierTable.ts",
+      "node_id": "jag_node_ffc20f3072a1b82e6526ce5c70e6681e9856bec82d12aeeade6dcefcd312dd81",
+      "parent_evidence_id": "ev_d5818ee90928fbfcdf16fc746ef9ed8ea5b2501e1de7f9ae6bab05540faa3652",
+      "basis": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact"
+        }
+      ],
+      "reuse": false
+    },
+    {
+      "source_id": "SRC-INGR01",
+      "previous_source_id": "SRC-PUB09",
+      "source_path": "packages/discovery-shared/src/tasker/app.js",
+      "source_sha256": "b47a9588faac8fa64852820a9a9f7552f7208c75eb9006cad3b92bfd5e0894c2",
+      "source_bytes": 95457,
+      "line_count": 2955,
+      "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/tasker/app.js",
+      "node_id": "jag_node_3e1aeccd4a5c7a2a6667fa6aa1dce6bd1f4a1aa06d58e3c743c0c4af66cd00e9",
+      "parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+      "basis": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact"
+        }
+      ],
+      "reuse": true
+    },
+    {
+      "source_id": "SRC-INGR02",
+      "previous_source_id": "SRC-PUB12",
+      "source_path": "packages/discovery-shared/src/lib/events/events.ts",
+      "source_sha256": "93256ce4871780b158df7b14e36bec501bcc92ea7a9ab9300810a01518d0a6dd",
+      "source_bytes": 2219,
+      "line_count": 72,
+      "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/lib/events/events.ts",
+      "node_id": "jag_node_f42ee5ba026a76e0c83e3ebc3987e0f9cad1fb9dee151c154853004bc27ae1f9",
+      "parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+      "basis": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact"
+        }
+      ],
+      "reuse": true
+    },
+    {
+      "source_id": "SRC-INGR03",
+      "previous_source_id": "SRC-PUB21",
+      "source_path": "packages/postgres/src/lib/models/postgres/vSnapshotArtifactApplied.ts",
+      "source_sha256": "cd117514a5ed6c39434e859fbe675fd6684a361fdbd9391a5272ca5691cbddb4",
+      "source_bytes": 678,
+      "line_count": 26,
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/models/postgres/vSnapshotArtifactApplied.ts",
+      "node_id": "jag_node_a0bc94c0012332c7136ab4f19e814671f9015170ed8088f604ba1c1cffd34d43",
+      "parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+      "basis": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact"
+        }
+      ],
+      "reuse": true
+    },
+    {
+      "source_id": "SRC-INGR04",
+      "previous_source_id": "SRC-PUB22",
+      "source_path": "services/migrations/src/migrations/8_1_0/createSnapshotArtifactAppliedTable.ts",
+      "source_sha256": "1aad862315034fe9d5deac606b3c99dc871736939b66dc65c1772ce04638bb88",
+      "source_bytes": 533,
+      "line_count": 19,
+      "archive_member": "baseline_v9/original-sources/services/migrations/src/migrations/8_1_0/createSnapshotArtifactAppliedTable.ts",
+      "node_id": "jag_node_7701e2c08b2ca38abe4dc7575a75b327749a037f51228db881c02d25229fedfa",
+      "parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+      "basis": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact"
+        }
+      ],
+      "reuse": true
+    },
+    {
+      "source_id": "SRC-INGR05",
+      "previous_source_id": "SRC-EXEC09",
+      "source_path": "packages/backend-utils/src/lib/promise.ts",
+      "source_sha256": "86d821632dbf8ce2a8dc29a071f5bc611577f532859597fc05e40f7718dd7a12",
+      "source_bytes": 4239,
+      "line_count": 131,
+      "archive_member": "baseline_v9/original-sources/packages/backend-utils/src/lib/promise.ts",
+      "node_id": "jag_node_92567c1908317b85ad4762e2fa14727f7f85701f4b0b94796646852cf3ee5c76",
+      "parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+      "basis": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact"
+        }
+      ],
+      "reuse": true
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "ING090-C01",
+      "kind": "source_observation",
+      "statement": "Tasker publishes ARTIFACTS_EVENT_TYPES.CREATED on KAFKA_TOPICS.IPF_ARTIFACTS only in its status-ok artifact branch, supplying type, name, objectUri, snapshotId and runId. The event constant is ipf.artifact.created.",
+      "anchors": [
+        {
+          "source_id": "SRC-INGR01",
+          "start_line": 927,
+          "end_line": 955
+        },
+        {
+          "source_id": "SRC-INGR02",
+          "start_line": 53,
+          "end_line": 56
+        }
+      ],
+      "limitation": null,
+      "search_receipts": []
+    },
+    {
+      "claim_id": "ING090-C02",
+      "kind": "bounded_absence",
+      "statement": "Exact case-sensitive searches across all 16,913 indexed source bodies found declarations and Tasker publication, but did not recover an application artifact-created consumer. The applied-artifact admission/confirmation and run-barrier write method names occur in the API interface and implementation, with no recovered call sites under those literal names.",
+      "anchors": [],
+      "limitation": "Search applies to supplied indexed recovered source, not all deployed code. Aliasing, generated dispatch, external packages or omitted services can evade exact-literal search.",
+      "search_receipts": [
+        "bounded-content-search.json",
+        "followup-content-search.json"
+      ]
+    },
+    {
+      "claim_id": "ING090-C03",
+      "kind": "source_observation",
+      "statement": "The generic Kafka consumer requires initialized state and a topic, subscribes to one supplied topic, defaults partitionsConsumedConcurrently to 1, normalizes each batch and awaits the caller-supplied eachBatch callback.",
+      "anchors": [
+        {
+          "source_id": "SRC-ING01",
+          "start_line": 144,
+          "end_line": 179
+        }
+      ],
+      "limitation": "No selected application callback binds this wrapper to artifact application.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "ING090-C04",
+      "kind": "source_observation",
+      "statement": "The wrapper config requests fromBeginning true; autocommit is enabled unless the supplied value is false, with object configuration supplying its interval; isolation defaults to READ_COMMITTED.",
+      "anchors": [
+        {
+          "source_id": "SRC-ING01",
+          "start_line": 61,
+          "end_line": 78
+        }
+      ],
+      "limitation": "These are wrapper configuration expressions, not observations of committed Kafka offsets, consumer-group history or broker behavior.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "ING090-C05",
+      "kind": "source_observation",
+      "statement": "Message normalization converts offset and timestamp through BigInt, decodes non-null values through JSON.parse and passes null through as null.",
+      "anchors": [
+        {
+          "source_id": "SRC-ING01",
+          "start_line": 219,
+          "end_line": 237
+        }
+      ],
+      "limitation": "The generic decoder does not establish artifact contract validation or a commit/application ordering guarantee.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "ING090-C06",
+      "kind": "source_observation",
+      "statement": "The applied-artifact SQL identity is (_ci, runId, type, name). Admission inserts confirmed=false; on conflict it preserves the existing confirmed value and returns that value. The recovered model declares the corresponding identity fields and boolean confirmed field.",
+      "anchors": [
+        {
+          "source_id": "SRC-ING06",
+          "start_line": 2077,
+          "end_line": 2100
+        },
+        {
+          "source_id": "SRC-INGR03",
+          "start_line": 5,
+          "end_line": 25
+        }
+      ],
+      "limitation": "The SQL expresses a conflict target; actual database constraints are not established because the referenced DDL was not recovered.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "ING090-C07",
+      "kind": "static_inference",
+      "statement": "For normal rows returned by the declared SQL, new and existing pending artifacts both return true from admission, while confirmed artifacts return false. Repeating admission of an unconfirmed identity is therefore permitted by this API.",
+      "anchors": [
+        {
+          "source_id": "SRC-ING06",
+          "start_line": 2086,
+          "end_line": 2100
+        }
+      ],
+      "limitation": "This is evaluation of the source expression, not a database execution. No returned row also evaluates true due to optional chaining; no normal database result is invented.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "ING090-C08",
+      "kind": "static_inference",
+      "statement": "Admission is not by itself an exclusive claim or lease: two processors that see the same still-pending identity can both be admitted. Any serialization must come from another layer.",
+      "anchors": [
+        {
+          "source_id": "SRC-ING06",
+          "start_line": 2086,
+          "end_line": 2100
+        }
+      ],
+      "limitation": "A possible interleaving inferred from the SQL contract; no concurrency incident or missing global coordination is claimed.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "ING090-C09",
+      "kind": "source_observation",
+      "statement": "Confirmation is a separate awaited UPDATE matching the same four identity fields and confirmed=false, setting confirmed=true; the method does not check an affected-row count or expose a transaction argument.",
+      "anchors": [
+        {
+          "source_id": "SRC-ING06",
+          "start_line": 2103,
+          "end_line": 2119
+        }
+      ],
+      "limitation": "The caller and its conditions for invoking confirmation remain unrecovered.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "ING090-C10",
+      "kind": "bounded_absence",
+      "statement": "The two recovered migration wrappers reference createSnapshotArtifactAppliedTable.sql and createRunBarrierTable.sql. No archive member name contains either exact basename in the 19,031-member inventory.",
+      "anchors": [
+        {
+          "source_id": "SRC-INGR04",
+          "start_line": 8,
+          "end_line": 18
+        },
+        {
+          "source_id": "SRC-ING29",
+          "start_line": 8,
+          "end_line": 18
+        }
+      ],
+      "limitation": "Index declarations and SQL query conflict targets do not substitute for missing DDL, actual indexes, foreign keys, defaults or deployed database schema.",
+      "search_receipts": [
+        "migration-resource-search.json"
+      ]
+    },
+    {
+      "claim_id": "ING090-C11",
+      "kind": "source_observation",
+      "statement": "recordRunBarrier inserts one run/topic/status/message row; releaseRun inserts rows from the supplied topics array through UNNEST. Each catches the selected foreign-key-violation code and returns; other errors are rethrown.",
+      "anchors": [
+        {
+          "source_id": "SRC-ING06",
+          "start_line": 2121,
+          "end_line": 2166
+        }
+      ],
+      "limitation": "The methods do not themselves decide the expected topic set or an all-topics-success condition.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "ING090-C12",
+      "kind": "source_observation",
+      "statement": "getRunBarriers joins a run job to its barrier rows and orders aggregation by barrier _id, returning action=null and an empty list if there is no result. deleteRunBarriers deletes only rows joined to done jobs and older than the supplied recordedAt threshold, returning distinct run IDs.",
+      "anchors": [
+        {
+          "source_id": "SRC-ING06",
+          "start_line": 2168,
+          "end_line": 2217
+        }
+      ],
+      "limitation": null,
+      "search_receipts": []
+    },
+    {
+      "claim_id": "ING090-C13",
+      "kind": "source_observation",
+      "statement": "RunBarrierStatus is declared as done, error or canceled. The model fields are _id, runId, topic, status, message and recordedAt. Comments describe an append-only log and expected-set folding, while the selected methods provide insertion/retrieval rather than the folding policy.",
+      "anchors": [
+        {
+          "source_id": "SRC-ING05",
+          "start_line": 208,
+          "end_line": 232
+        },
+        {
+          "source_id": "SRC-ING08",
+          "start_line": 5,
+          "end_line": 25
+        }
+      ],
+      "limitation": "Commented intent is distinguished from executable gating; actual constraints and consumer fold implementation are not recovered.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "ING090-C14",
+      "kind": "source_observation",
+      "statement": "The update-device package exports onPremDeviceMessage. Its implementation calls validation, enters updateDevice for status ok unless skipSavingController is set, and does no write in the status-error branch.",
+      "anchors": [
+        {
+          "source_id": "SRC-ING14",
+          "start_line": 1,
+          "end_line": 12
+        },
+        {
+          "source_id": "SRC-ING27",
+          "start_line": 66,
+          "end_line": 86
+        },
+        {
+          "source_id": "SRC-ING27",
+          "start_line": 149,
+          "end_line": 155
+        }
+      ],
+      "limitation": "This callable writer path is not proven to be the missing Platform artifact event consumer. Validation-wrapper details are reconstructed separately.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "ING090-C15",
+      "kind": "source_observation",
+      "statement": "The on-prem path recursively processes AP messages with configured concurrency 20, using a mutex key composed from snapshot key and AP serial; the recursive call receives the validated AP message and an optional parent device.",
+      "anchors": [
+        {
+          "source_id": "SRC-ING27",
+          "start_line": 97,
+          "end_line": 145
+        }
+      ],
+      "limitation": "Lock provider scope and deployment-wide concurrency are not established by this call site.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "ING090-C16",
+      "kind": "source_observation",
+      "statement": "AP failures and the outer device-message failure are caught and logged without an explicit rethrow in those catches. A downstream write rejection can therefore be converted into an ordinarily resolved onPremDeviceMessage promise.",
+      "anchors": [
+        {
+          "source_id": "SRC-ING27",
+          "start_line": 130,
+          "end_line": 155
+        }
+      ],
+      "limitation": "Resolution assumes logging/error-formatting returns normally; it is not an unconditional no-throw guarantee or proof that a consumer treats it as success.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "ING090-C17",
+      "kind": "source_observation",
+      "statement": "updateDevice returns null before device creation for the selected global-vsys, Checkpoint VSX-without-currentVsys and FortiGate context-collection cases.",
+      "anchors": [
+        {
+          "source_id": "SRC-ING15",
+          "start_line": 87,
+          "end_line": 109
+        }
+      ],
+      "limitation": "Imported null-property helper semantics and live input distributions are not evaluated.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "ING090-C18",
+      "kind": "source_observation",
+      "statement": "updateDevice awaits saveDevice, creates separate get and getCommon loader closures, then awaits five writer waves in order. saveIntL2 is in wave 1, saveNeighbors and saveVlan in wave 4, and STP/CEF/MAC/IGMP work in wave 5.",
+      "anchors": [
+        {
+          "source_id": "SRC-ING15",
+          "start_line": 111,
+          "end_line": 167
+        },
+        {
+          "source_id": "SRC-ING15",
+          "start_line": 169,
+          "end_line": 187
+        },
+        {
+          "source_id": "SRC-ING15",
+          "start_line": 189,
+          "end_line": 236
+        }
+      ],
+      "limitation": "Imported writer names and ordering are observed; most writer implementations and downstream topology calculation remain outside this slice.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "ING090-C19",
+      "kind": "source_observation",
+      "statement": "Both writer concurrency environment variables have literal default string 0 and are passed through parseConcurrency. The reused promiseMap helper handles numeric 0 in series, positive infinity through Promise.all, and other values through Bluebird.map.",
+      "anchors": [
+        {
+          "source_id": "SRC-ING28",
+          "start_line": 1,
+          "end_line": 19
+        },
+        {
+          "source_id": "SRC-INGR05",
+          "start_line": 35,
+          "end_line": 44
+        },
+        {
+          "source_id": "SRC-INGR05",
+          "start_line": 65,
+          "end_line": 80
+        }
+      ],
+      "limitation": "safeParseDecimalInt is an unclosed import in this slice. Serial behavior is exact for numeric 0; evaluating the default string or arbitrary environment values is not a witnessed runtime fact.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "ING090-C20",
+      "kind": "source_observation",
+      "statement": "saveDevice queries by snapshot _ci and serial sn with limit 1 while awaiting its inventory update helper in Promise.all; it creates and emits device-saved only when no device was returned, then optionally writes an AP parent edge. An existing device is returned without a device update in this function.",
+      "anchors": [
+        {
+          "source_id": "SRC-ING16",
+          "start_line": 234,
+          "end_line": 295
+        },
+        {
+          "source_id": "SRC-ING16",
+          "start_line": 188,
+          "end_line": 231
+        }
+      ],
+      "limitation": "This does not establish a unique database constraint or close the inventory provider implementation.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "ING090-C21",
+      "kind": "source_observation",
+      "statement": "saveIntL2 combines l2Interfaces with named optional enrichments; its loader identity is name plus vDeviceId and the supplied record carries snapshot _ci. It awaits the interface record before invoking saveCounters with that record hash and input counters.",
+      "anchors": [
+        {
+          "source_id": "SRC-ING17",
+          "start_line": 64,
+          "end_line": 106
+        },
+        {
+          "source_id": "SRC-ING17",
+          "start_line": 119,
+          "end_line": 145
+        },
+        {
+          "source_id": "SRC-ING17",
+          "start_line": 163,
+          "end_line": 172
+        }
+      ],
+      "limitation": "mapVlanId, counters and imported transforms are not closed here; this is not complete interface semantics or counter-storage reconstruction.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "ING090-C22",
+      "kind": "source_observation",
+      "statement": "The vIntL2 loader queries by _ci, vDeviceId and name with limit 2. It creates on zero results, reuses one result, and raises a fatal error on multiple results. It strips counters from the create/update record; update requests mergeObjects=false.",
+      "anchors": [
+        {
+          "source_id": "SRC-ING24",
+          "start_line": 18,
+          "end_line": 69
+        }
+      ],
+      "limitation": "A prior query is not a proven uniqueness lock, and actual DB uniqueness constraints remain outside this source observation.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "ING090-C23",
+      "kind": "source_observation",
+      "statement": "The DataLoader getKey helper reads snapshot and serial from item.params, but its caller passes only collection and uidRecord. On this call the two looked-up values are undefined and the key shape is undefined_<collection>_<uid hash>.",
+      "anchors": [
+        {
+          "source_id": "SRC-ING22",
+          "start_line": 11,
+          "end_line": 19
+        },
+        {
+          "source_id": "SRC-ING22",
+          "start_line": 56,
+          "end_line": 78
+        }
+      ],
+      "limitation": null,
+      "search_receipts": []
+    },
+    {
+      "claim_id": "ING090-C24",
+      "kind": "static_inference",
+      "statement": "The missing params argument broadens the intended global lock prefix, but does not alone prove cross-factory cache contamination: each initDataLoader call creates a new UpdaterCache, uidRecord still contributes to the key, and record callbacks still receive closure params.",
+      "anchors": [
+        {
+          "source_id": "SRC-ING22",
+          "start_line": 26,
+          "end_line": 36
+        },
+        {
+          "source_id": "SRC-ING22",
+          "start_line": 56,
+          "end_line": 78
+        },
+        {
+          "source_id": "SRC-ING22",
+          "start_line": 91,
+          "end_line": 102
+        }
+      ],
+      "limitation": "No contention, data mix-up, race or performance impact was measured. The external lock helper and hash package are not executed.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "ING090-C25",
+      "kind": "source_observation",
+      "statement": "saveNeighbors resolves or creates the local L2 interface by name/device through the loader, builds eCdp rows with _from equal to that local ID and _to equal to l2Void._id, then calls createMany.",
+      "anchors": [
+        {
+          "source_id": "SRC-ING18",
+          "start_line": 7,
+          "end_line": 11
+        },
+        {
+          "source_id": "SRC-ING18",
+          "start_line": 46,
+          "end_line": 58
+        }
+      ],
+      "limitation": "These rows are not yet evidence of resolved remote-peer topology; the source of l2Void and later resolution remain open.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "ING090-C26",
+      "kind": "source_observation",
+      "statement": "saveVlan maps input id to vlanId, supplies snapshot and device IDs, computes a declared hash input from serial and VLAN ID, and calls createMany with conflict ignore on _ci/vDeviceId/vlanId.",
+      "anchors": [
+        {
+          "source_id": "SRC-ING19",
+          "start_line": 28,
+          "end_line": 47
+        }
+      ],
+      "limitation": "The getHash implementation and deployed supporting unique constraint are not established by this writer source.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "ING090-C27",
+      "kind": "source_observation",
+      "statement": "BaseModel create attaches only an explicitly supplied transaction. createMany returns immediately for empty data; for nonempty data it chunks records, applies requested conflict handling and runs its insertion callback in a new local Knex transaction unless a transaction was explicitly supplied.",
+      "anchors": [
+        {
+          "source_id": "SRC-ING09",
+          "start_line": 110,
+          "end_line": 129
+        },
+        {
+          "source_id": "SRC-ING09",
+          "start_line": 150,
+          "end_line": 229
+        }
+      ],
+      "limitation": "A transaction local to one createMany call does not make all writer stages or artifact confirmation atomic.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "ING090-C28",
+      "kind": "source_observation",
+      "statement": "Pg.query defaults to empty options and guarded=false. On that ordinary path it selects options.trx or the Knex handle, including in cancellation-aware execution. A guarded request can enter withAclScope and recurse with a generated scopeTrx. Applied-artifact admission and confirmation supply no options, so they do not request that branch or an explicit transaction.",
+      "anchors": [
+        {
+          "source_id": "SRC-ING11",
+          "start_line": 212,
+          "end_line": 256
+        },
+        {
+          "source_id": "SRC-ING11",
+          "start_line": 367,
+          "end_line": 406
+        },
+        {
+          "source_id": "SRC-ING06",
+          "start_line": 2077,
+          "end_line": 2119
+        }
+      ],
+      "limitation": "Runtime patching, unseen caller behavior and external connection configuration are not asserted.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "ING090-C29",
+      "kind": "bounded_absence",
+      "statement": "The selected callable on-prem writer orchestration does not open or pass a common transaction across all writer calls; selected device/interface/neighbor/VLAN calls do not pass one. The recovered admission and confirmation methods do not establish a common transaction with those writes.",
+      "anchors": [
+        {
+          "source_id": "SRC-ING15",
+          "start_line": 111,
+          "end_line": 236
+        },
+        {
+          "source_id": "SRC-ING16",
+          "start_line": 257,
+          "end_line": 291
+        },
+        {
+          "source_id": "SRC-ING24",
+          "start_line": 27,
+          "end_line": 69
+        },
+        {
+          "source_id": "SRC-ING18",
+          "start_line": 46,
+          "end_line": 58
+        },
+        {
+          "source_id": "SRC-ING19",
+          "start_line": 43,
+          "end_line": 47
+        },
+        {
+          "source_id": "SRC-ING06",
+          "start_line": 2077,
+          "end_line": 2119
+        }
+      ],
+      "limitation": "This is a bounded path observation, not proof that the entire deployed product lacks a transaction coordinator.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "ING090-C30",
+      "kind": "static_inference",
+      "statement": "Selected replay behavior differs across record kinds: device existence reuses an earlier row, vIntL2 can compare/update, VLAN requests conflict-ignore, and neighbor insertion does not request a conflict policy. No uniform exactly-once result follows from these calls or the separate confirmed marker.",
+      "anchors": [
+        {
+          "source_id": "SRC-ING16",
+          "start_line": 257,
+          "end_line": 291
+        },
+        {
+          "source_id": "SRC-ING22",
+          "start_line": 75,
+          "end_line": 99
+        },
+        {
+          "source_id": "SRC-ING19",
+          "start_line": 43,
+          "end_line": 47
+        },
+        {
+          "source_id": "SRC-ING18",
+          "start_line": 58,
+          "end_line": 58
+        },
+        {
+          "source_id": "SRC-ING06",
+          "start_line": 2086,
+          "end_line": 2119
+        }
+      ],
+      "limitation": "The missing consumer could supply ordering or coordination. This comparison neither predicts a deployed failure nor proves end-to-end idempotence.",
+      "search_receipts": []
+    },
+    {
+      "claim_id": "ING090-C31",
+      "kind": "bounded_absence",
+      "statement": "Within the verified indexed source search, onPremDeviceMessage occurs as its package export, definition and recursive AP call. The recovered source does not bind the new artifact-created event to that callable path.",
+      "anchors": [
+        {
+          "source_id": "SRC-ING14",
+          "start_line": 1,
+          "end_line": 12
+        },
+        {
+          "source_id": "SRC-ING27",
+          "start_line": 66,
+          "end_line": 69
+        },
+        {
+          "source_id": "SRC-ING27",
+          "start_line": 124,
+          "end_line": 128
+        }
+      ],
+      "limitation": "Renamed or generated entry points and omitted services remain possible.",
+      "search_receipts": [
+        "bounded-content-search.json",
+        "followup-content-search.json"
+      ]
+    }
+  ],
+  "search_receipts": [
+    {
+      "receipt_name": "bounded-content-search.json",
+      "sha256": "964b606af1c3b85fbf5db749c5f6c932522959de0a5072f1518fae49212ea484",
+      "bytes": 6992,
+      "result": {
+        "source_index_sha256": "175473dd40cadb219e683459bed3abcd9e085e6e1df5b511d70e60ec6f7b9a04",
+        "indexed_source_count": 16913,
+        "verified_sources": 16913,
+        "verified_source_bytes": 35456999,
+        "terms": {
+          "ipf.artifact.created": [
+            {
+              "path": "packages/discovery-shared/src/lib/events/events.ts",
+              "sha256": "93256ce4871780b158df7b14e36bec501bcc92ea7a9ab9300810a01518d0a6dd",
+              "lines": [
+                54
+              ]
+            }
+          ],
+          "ARTIFACTS_EVENT_TYPES": [
+            {
+              "path": "packages/discovery-shared/src/lib/events/events.ts",
+              "sha256": "93256ce4871780b158df7b14e36bec501bcc92ea7a9ab9300810a01518d0a6dd",
+              "lines": [
+                53
+              ]
+            },
+            {
+              "path": "packages/discovery-shared/src/tasker/app.js",
+              "sha256": "b47a9588faac8fa64852820a9a9f7552f7208c75eb9006cad3b92bfd5e0894c2",
+              "lines": [
+                32,
+                947
+              ]
+            }
+          ],
+          "IPF_ARTIFACTS": [
+            {
+              "path": "packages/discovery-shared/src/lib/events/events.ts",
+              "sha256": "93256ce4871780b158df7b14e36bec501bcc92ea7a9ab9300810a01518d0a6dd",
+              "lines": [
+                4,
+                18
+              ]
+            },
+            {
+              "path": "packages/discovery-shared/src/lib/events/messages.ts",
+              "sha256": "0241f42fc6c582231c6e67c1abaf1f4a25aae7badc5bbe6486ed1b5250a0a2be",
+              "lines": [
+                16
+              ]
+            },
+            {
+              "path": "packages/discovery-shared/src/lib/events/topics.ts",
+              "sha256": "21342f244612bac9cdd7498dd5523c731475b40dbb2628cad16203304fdc37c1",
+              "lines": [
+                2
+              ]
+            },
+            {
+              "path": "packages/discovery-shared/src/tasker/app.js",
+              "sha256": "b47a9588faac8fa64852820a9a9f7552f7208c75eb9006cad3b92bfd5e0894c2",
+              "lines": [
+                108,
+                946
+              ]
+            }
+          ],
+          "vSnapshotArtifactApplied": [
+            {
+              "path": "packages/postgres/src/lib/dataProviders/api/postgresApiDataProvider.ts",
+              "sha256": "48e4e9f3fcf1f1afe09bcdb63f3f5fb88539a75c263625b44b3c6d4f3b9b4812",
+              "lines": [
+                2089,
+                2092,
+                2112
+              ]
+            },
+            {
+              "path": "packages/postgres/src/lib/models/postgres/index.ts",
+              "sha256": "37c52e5152cf8396d6e3592f0da242618d55bad78925d4b08c2aecbbfdb0eacf",
+              "lines": [
+                241,
+                506
+              ]
+            },
+            {
+              "path": "packages/postgres/src/lib/models/postgres/vSnapshotArtifactApplied.ts",
+              "sha256": "cd117514a5ed6c39434e859fbe675fd6684a361fdbd9391a5272ca5691cbddb4",
+              "lines": [
+                5,
+                14,
+                23,
+                24,
+                25
+              ]
+            },
+            {
+              "path": "packages/postgres/src/lib/models/types.ts",
+              "sha256": "71ff0129581075cf48e0fe914f2758579c08a9681d1ae483a2b4095da4db466a",
+              "lines": [
+                240,
+                505,
+                770
+              ]
+            },
+            {
+              "path": "packages/postgres/src/lib/transformers/index.ts",
+              "sha256": "b724d8c3d12886b85f9e631d9e84638720f94a7f90521ba45741148c16f0e451",
+              "lines": [
+                239,
+                454
+              ]
+            },
+            {
+              "path": "packages/postgres/src/lib/transformers/vSnapshotArtifactApplied.ts",
+              "sha256": "ebffc8b1f05509bf552c906e48415577917366b3da5508666d50c5b15dabf6ec",
+              "lines": [
+                5
+              ]
+            },
+            {
+              "path": "services/migrations/src/migrations/8_1_0/createSnapshotArtifactAppliedTable.ts",
+              "sha256": "1aad862315034fe9d5deac606b3c99dc871736939b66dc65c1772ce04638bb88",
+              "lines": [
+                10
+              ]
+            }
+          ],
+          "SnapshotArtifactApplied": [
+            {
+              "path": "packages/postgres/src/lib/dataProviders/api/postgresApiDataProvider.ts",
+              "sha256": "48e4e9f3fcf1f1afe09bcdb63f3f5fb88539a75c263625b44b3c6d4f3b9b4812",
+              "lines": [
+                2089,
+                2092,
+                2112
+              ]
+            },
+            {
+              "path": "packages/postgres/src/lib/models/postgres/index.ts",
+              "sha256": "37c52e5152cf8396d6e3592f0da242618d55bad78925d4b08c2aecbbfdb0eacf",
+              "lines": [
+                241,
+                506
+              ]
+            },
+            {
+              "path": "packages/postgres/src/lib/models/postgres/vSnapshotArtifactApplied.ts",
+              "sha256": "cd117514a5ed6c39434e859fbe675fd6684a361fdbd9391a5272ca5691cbddb4",
+              "lines": [
+                5,
+                14,
+                23,
+                24,
+                25
+              ]
+            },
+            {
+              "path": "packages/postgres/src/lib/models/types.ts",
+              "sha256": "71ff0129581075cf48e0fe914f2758579c08a9681d1ae483a2b4095da4db466a",
+              "lines": [
+                240,
+                505,
+                770
+              ]
+            },
+            {
+              "path": "packages/postgres/src/lib/transformers/index.ts",
+              "sha256": "b724d8c3d12886b85f9e631d9e84638720f94a7f90521ba45741148c16f0e451",
+              "lines": [
+                239,
+                454
+              ]
+            },
+            {
+              "path": "packages/postgres/src/lib/transformers/vSnapshotArtifactApplied.ts",
+              "sha256": "ebffc8b1f05509bf552c906e48415577917366b3da5508666d50c5b15dabf6ec",
+              "lines": [
+                5
+              ]
+            },
+            {
+              "path": "services/migrations/src/migrations/8_1_0/createSnapshotArtifactAppliedTable.ts",
+              "sha256": "1aad862315034fe9d5deac606b3c99dc871736939b66dc65c1772ce04638bb88",
+              "lines": [
+                8,
+                10,
+                16
+              ]
+            },
+            {
+              "path": "services/migrations/src/migrations/8_1_0/index.ts",
+              "sha256": "87be225b49f019e184aa675b48c9c54fc4920303d564f8f262884c2e9f3f73f9",
+              "lines": [
+                49,
+                151
+              ]
+            }
+          ],
+          "onPremDeviceMessage": [
+            {
+              "path": "packages/update-device/src/index.ts",
+              "sha256": "59534572a45d3525ce54df2d8a05d6f69f6126cf8b26949053dcd11537508db3",
+              "lines": [
+                10
+              ]
+            },
+            {
+              "path": "packages/update-device/src/scenarios/onPremDeviceMessage.ts",
+              "sha256": "28927b739da7e568338a3a734d2f372f9d49572bf735b9275af7ede14c8d0786",
+              "lines": [
+                66,
+                124
+              ]
+            }
+          ],
+          "@ipfabric/update-device": [
+            {
+              "path": "packages/discovery-shared/src/worker/app.js",
+              "sha256": "e9dbc21821f47c35393e9408d66c735e6f1ba32df24891f4db981a633b0c544f",
+              "lines": [
+                46
+              ]
+            },
+            {
+              "path": "packages/update-device/src/index.ts",
+              "sha256": "59534572a45d3525ce54df2d8a05d6f69f6126cf8b26949053dcd11537508db3",
+              "lines": [
+                1
+              ]
+            },
+            {
+              "path": "services/discovery-api-worker/src/module/infrastructure/operations/send-api-task-result.ts",
+              "sha256": "3fea0dbcf60688e93787a1aa6b80dcd87b983dff9b391adcd32bd4e77819c048",
+              "lines": [
+                6
+              ]
+            }
+          ]
+        },
+        "scope": "All 16,913 index-identified recovered source bodies; exact case-sensitive literals. No runtime resolution or external consumer code."
+      }
+    },
+    {
+      "receipt_name": "followup-content-search.json",
+      "sha256": "8ad30aae0764171f0629a8af8516756112ad3143968a08045ee2a6a8579ee225",
+      "bytes": 5112,
+      "result": {
+        "scope": "All 16,913 index-identified recovered source bodies; exact case-sensitive literals. No runtime resolution or external consumer code.",
+        "terms": {
+          "tryRecordProcessedArtifact": [
+            {
+              "path": "packages/postgres/src/lib/dataProviders/api/apiDataProvider.ts",
+              "sha256": "dc8d26eef30af74d9a961e8b6ccf6c42a96bed916e414144280a1f1dec0b2f17",
+              "lines": [
+                269
+              ]
+            },
+            {
+              "path": "packages/postgres/src/lib/dataProviders/api/postgresApiDataProvider.ts",
+              "sha256": "48e4e9f3fcf1f1afe09bcdb63f3f5fb88539a75c263625b44b3c6d4f3b9b4812",
+              "lines": [
+                2077,
+                2088
+              ]
+            }
+          ],
+          "confirmProcessedArtifact": [
+            {
+              "path": "packages/postgres/src/lib/dataProviders/api/apiDataProvider.ts",
+              "sha256": "dc8d26eef30af74d9a961e8b6ccf6c42a96bed916e414144280a1f1dec0b2f17",
+              "lines": [
+                275
+              ]
+            },
+            {
+              "path": "packages/postgres/src/lib/dataProviders/api/postgresApiDataProvider.ts",
+              "sha256": "48e4e9f3fcf1f1afe09bcdb63f3f5fb88539a75c263625b44b3c6d4f3b9b4812",
+              "lines": [
+                2103,
+                2111
+              ]
+            }
+          ],
+          "recordRunBarrier": [
+            {
+              "path": "packages/postgres/src/lib/dataProviders/api/apiDataProvider.ts",
+              "sha256": "dc8d26eef30af74d9a961e8b6ccf6c42a96bed916e414144280a1f1dec0b2f17",
+              "lines": [
+                281
+              ]
+            },
+            {
+              "path": "packages/postgres/src/lib/dataProviders/api/postgresApiDataProvider.ts",
+              "sha256": "48e4e9f3fcf1f1afe09bcdb63f3f5fb88539a75c263625b44b3c6d4f3b9b4812",
+              "lines": [
+                2121,
+                2130
+              ]
+            }
+          ],
+          "releaseRun": [
+            {
+              "path": "packages/postgres/src/lib/dataProviders/api/apiDataProvider.ts",
+              "sha256": "dc8d26eef30af74d9a961e8b6ccf6c42a96bed916e414144280a1f1dec0b2f17",
+              "lines": [
+                287
+              ]
+            },
+            {
+              "path": "packages/postgres/src/lib/dataProviders/api/postgresApiDataProvider.ts",
+              "sha256": "48e4e9f3fcf1f1afe09bcdb63f3f5fb88539a75c263625b44b3c6d4f3b9b4812",
+              "lines": [
+                2144
+              ]
+            }
+          ],
+          "onPremDeviceMessage": [
+            {
+              "path": "packages/update-device/src/index.ts",
+              "sha256": "59534572a45d3525ce54df2d8a05d6f69f6126cf8b26949053dcd11537508db3",
+              "lines": [
+                10
+              ]
+            },
+            {
+              "path": "packages/update-device/src/scenarios/onPremDeviceMessage.ts",
+              "sha256": "28927b739da7e568338a3a734d2f372f9d49572bf735b9275af7ede14c8d0786",
+              "lines": [
+                66,
+                124
+              ]
+            }
+          ],
+          "initDataLoader": [
+            {
+              "path": "packages/update-device/src/infrastructure/repositories/cloud-construct/updateCloudConstruct.ts",
+              "sha256": "5c0959258c5e9c559126ad8f3706b4e1607fbec88277f24eb117ac795053f5bb",
+              "lines": [
+                4,
+                79,
+                80
+              ]
+            },
+            {
+              "path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/updateDevice.ts",
+              "sha256": "e4568504aa2480f481ae52d8aded1e6f93aa356603104ae815452352f147dc5a",
+              "lines": [
+                6,
+                118,
+                119
+              ]
+            }
+          ],
+          "CREATE TABLE \"vSnapshotArtifactApplied\"": [],
+          "vRunBarrier": [
+            {
+              "path": "packages/backend-shared/src/lib/constants.ts",
+              "sha256": "3c8b7d7fbba697bb00664cf20b932590fe9d49565dedae2ab853af496830f958",
+              "lines": [
+                67
+              ]
+            },
+            {
+              "path": "packages/postgres/src/lib/dataProviders/api/apiTypes.ts",
+              "sha256": "9bbf2f80401ae154e70120758726db72d30c12a5ae326bd5a468ffce03e33f18",
+              "lines": [
+                17,
+                209,
+                231
+              ]
+            },
+            {
+              "path": "packages/postgres/src/lib/dataProviders/api/postgresApiDataProvider.ts",
+              "sha256": "48e4e9f3fcf1f1afe09bcdb63f3f5fb88539a75c263625b44b3c6d4f3b9b4812",
+              "lines": [
+                30,
+                2131,
+                2154,
+                2170,
+                2190,
+                2205
+              ]
+            },
+            {
+              "path": "packages/postgres/src/lib/models/postgres/index.ts",
+              "sha256": "37c52e5152cf8396d6e3592f0da242618d55bad78925d4b08c2aecbbfdb0eacf",
+              "lines": [
+                226,
+                491
+              ]
+            },
+            {
+              "path": "packages/postgres/src/lib/models/postgres/vRunBarrier.ts",
+              "sha256": "c8f13271c43864f1301c3077f4fd703194dcca6dbf4c9add99aa71559bfb6e85",
+              "lines": [
+                5,
+                14,
+                23,
+                24,
+                25
+              ]
+            },
+            {
+              "path": "packages/postgres/src/lib/models/types.ts",
+              "sha256": "71ff0129581075cf48e0fe914f2758579c08a9681d1ae483a2b4095da4db466a",
+              "lines": [
+                225,
+                490,
+                755
+              ]
+            },
+            {
+              "path": "services/migrations/src/migrations/8_2_0/createRunBarrierTable.ts",
+              "sha256": "c2ce2c6038850e0adcf31ffaba8b7c80310c47f7a4bf3f3c6cecb64757874e64",
+              "lines": [
+                10
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "receipt_name": "migration-resource-search.json",
+      "sha256": "d40b9521d10219c5cb5d56b03d73bcf63adb9031d30c80feb2820f0a6384d351",
+      "bytes": 162,
+      "result": {
+        "archive_members": 19031,
+        "exact_basename_substring_matches": {
+          "createSnapshotArtifactAppliedTable.sql": [],
+          "createRunBarrierTable.sql": []
+        }
+      }
+    }
+  ],
+  "source_review": {
+    "independent_review_receipt": {
+      "sha256": "754ebfe5503ac6ee36c0e0f3e898fe34e4a55a4a86bcd70d2d66c663436a427d",
+      "bytes": 12433
+    },
+    "independent_review": {
+      "schema": "atlas-independent-source-review-v1",
+      "reviewer": "rea_storage_090",
+      "owner": "rea_ingest_090",
+      "method": "Direct source review with five predeclared outcome questions, independent of owner conclusions; no recovered source execution.",
+      "files": [
+        {
+          "key": "artifact_provider",
+          "bytes": 69271,
+          "sha256": "48e4e9f3fcf1f1afe09bcdb63f3f5fb88539a75c263625b44b3c6d4f3b9b4812",
+          "source_path": "packages/postgres/src/lib/dataProviders/api/postgresApiDataProvider.ts"
+        },
+        {
+          "key": "scenario",
+          "bytes": 4708,
+          "sha256": "28927b739da7e568338a3a734d2f372f9d49572bf735b9275af7ede14c8d0786",
+          "source_path": "packages/update-device/src/scenarios/onPremDeviceMessage.ts"
+        },
+        {
+          "key": "writer",
+          "bytes": 8448,
+          "sha256": "e4568504aa2480f481ae52d8aded1e6f93aa356603104ae815452352f147dc5a",
+          "source_path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/updateDevice.ts"
+        },
+        {
+          "key": "concurrency",
+          "bytes": 690,
+          "sha256": "15b36c7a34145396d064540a403aaa02466484dfbabb9e23e46d514060df2963",
+          "source_path": "packages/update-device/src/utils/constants.ts"
+        },
+        {
+          "key": "promise_map",
+          "bytes": 4239,
+          "sha256": "86d821632dbf8ce2a8dc29a071f5bc611577f532859597fc05e40f7718dd7a12",
+          "source_path": "packages/backend-utils/src/lib/promise.ts"
+        },
+        {
+          "key": "neighbors",
+          "bytes": 1435,
+          "sha256": "6ac56c3421e9799e8ce6b77b70284fa2be6e3de0fa4d8ad94cf02351ffda4109",
+          "source_path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveNeighbors.ts"
+        },
+        {
+          "key": "loader",
+          "bytes": 3720,
+          "sha256": "0c0cb679b4e96504aa02b395fd5aa8cfce2ba3c591179f7484642a419691ce71",
+          "source_path": "packages/update-device/src/messages/DataLoader/index.js"
+        }
+      ],
+      "questions_answered": 5,
+      "answers": [
+        {
+          "id": "ING-REVIEW-ST01",
+          "question": "Does processed-artifact insertion exclude pending processing?",
+          "result": "New/pending confirmed=false returns true; confirmed=true returns false. Existing pending rows remain pending. This helper alone is not exclusive processor ownership.",
+          "anchors": [
+            {
+              "file": "artifact_provider",
+              "lines": [
+                2077,
+                2118
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ING-REVIEW-ST02",
+          "question": "Does the scenario propagate writer rejection?",
+          "result": "Outer catch logs without rethrow; normally resolves undefined if error formatting/logging returns. Logging itself can still throw.",
+          "anchors": [
+            {
+              "file": "scenario",
+              "lines": [
+                66,
+                86
+              ]
+            },
+            {
+              "file": "scenario",
+              "lines": [
+                149,
+                156
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ING-REVIEW-ST03",
+          "question": "Are writer waves parallel by default?",
+          "result": "Five awaited waves. Declared concurrency env defaults are string zero; numeric zero selects promiseMapSeries. Runtime overrides alter intra-wave behavior. safeParseDecimalInt body remains an owner closure question.",
+          "anchors": [
+            {
+              "file": "writer",
+              "lines": [
+                111,
+                236
+              ]
+            },
+            {
+              "file": "concurrency",
+              "lines": [
+                1,
+                19
+              ]
+            },
+            {
+              "file": "promise_map",
+              "lines": [
+                34,
+                83
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ING-REVIEW-ST04",
+          "question": "Does the neighbor writer resolve the remote peer?",
+          "result": "It resolves the local interface using name+vDeviceId, then writes _from=localId and _to=l2Void._id. Remote matching is not present in this writer.",
+          "anchors": [
+            {
+              "file": "neighbors",
+              "lines": [
+                7,
+                11
+              ]
+            },
+            {
+              "file": "neighbors",
+              "lines": [
+                46,
+                59
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ING-REVIEW-ST05",
+          "question": "Does missing getKey params contaminate cross-factory cache values?",
+          "result": "Call supplies collection/uidRecord only, so _ci and sn are undefined in key construction. This broadens the global lock namespace. Each initDataLoader invocation creates a fresh UpdaterCache, so cross-factory cache contamination is not established by this mismatch.",
+          "anchors": [
+            {
+              "file": "loader",
+              "lines": [
+                11,
+                19
+              ]
+            },
+            {
+              "file": "loader",
+              "lines": [
+                26,
+                36
+              ]
+            },
+            {
+              "file": "loader",
+              "lines": [
+                56,
+                78
+              ]
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        "Bounded selected-source review; missing Platform event consumer remains open.",
+        "Imported safeParseDecimalInt and runtime env values not read by this reviewer.",
+        "No runtime SQL/Node/device execution."
+      ],
+      "transaction_followup_review": {
+        "ledger_sha256": "ab852bc8719c120ae9edb3353d585b8ae170755d92d1d312ccf781aa1b678547",
+        "claims_reviewed": 4,
+        "checks": [
+          {
+            "claim_id": "ING090-C27",
+            "status": "supported_after_revision",
+            "anchors": [
+              {
+                "source_id": "SRC-ING09",
+                "start_line": 110,
+                "end_line": 129,
+                "source_path": "packages/postgres/src/lib/models/postgresBaseModel.ts",
+                "source_sha256": "8172103c3cade27e8de113ddb4bce18d7d1f080e1d25bd1ae0077762b1e44004"
+              },
+              {
+                "source_id": "SRC-ING09",
+                "start_line": 150,
+                "end_line": 229,
+                "source_path": "packages/postgres/src/lib/models/postgresBaseModel.ts",
+                "source_sha256": "8172103c3cade27e8de113ddb4bce18d7d1f080e1d25bd1ae0077762b1e44004"
+              }
+            ],
+            "initial_status": "supported_with_wording_note"
+          },
+          {
+            "claim_id": "ING090-C28",
+            "status": "supported_after_revision",
+            "anchors": [
+              {
+                "source_id": "SRC-ING11",
+                "start_line": 212,
+                "end_line": 256,
+                "source_path": "packages/postgres/src/lib/pg/pg.ts",
+                "source_sha256": "52e9c92841ddc8a33e1c92fa26d26835d3f733b321ac6c498771b4ceed916130"
+              },
+              {
+                "source_id": "SRC-ING11",
+                "start_line": 367,
+                "end_line": 406,
+                "source_path": "packages/postgres/src/lib/pg/pg.ts",
+                "source_sha256": "52e9c92841ddc8a33e1c92fa26d26835d3f733b321ac6c498771b4ceed916130"
+              },
+              {
+                "source_id": "SRC-ING06",
+                "start_line": 2077,
+                "end_line": 2119,
+                "source_path": "packages/postgres/src/lib/dataProviders/api/postgresApiDataProvider.ts",
+                "source_sha256": "48e4e9f3fcf1f1afe09bcdb63f3f5fb88539a75c263625b44b3c6d4f3b9b4812"
+              }
+            ],
+            "initial_status": "scope_repair_requested"
+          },
+          {
+            "claim_id": "ING090-C29",
+            "status": "supported_with_stated_limitations",
+            "anchors": [
+              {
+                "source_id": "SRC-ING15",
+                "start_line": 111,
+                "end_line": 236,
+                "source_path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/updateDevice.ts",
+                "source_sha256": "e4568504aa2480f481ae52d8aded1e6f93aa356603104ae815452352f147dc5a"
+              },
+              {
+                "source_id": "SRC-ING16",
+                "start_line": 257,
+                "end_line": 291,
+                "source_path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveDevice.ts",
+                "source_sha256": "cc51a89c48ae861051158d07de8cd9e0d00f5f3220f2f76f33c9030cbf4047dd"
+              },
+              {
+                "source_id": "SRC-ING24",
+                "start_line": 27,
+                "end_line": 69,
+                "source_path": "packages/update-device/src/messages/DataLoader/vIntL2/index.js",
+                "source_sha256": "6ca4a8c9f9283a212ed79493c068afe6ae0186616c5adac44c1e5f791371ebdb"
+              },
+              {
+                "source_id": "SRC-ING18",
+                "start_line": 46,
+                "end_line": 58,
+                "source_path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveNeighbors.ts",
+                "source_sha256": "6ac56c3421e9799e8ce6b77b70284fa2be6e3de0fa4d8ad94cf02351ffda4109"
+              },
+              {
+                "source_id": "SRC-ING19",
+                "start_line": 43,
+                "end_line": 47,
+                "source_path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveVlan.ts",
+                "source_sha256": "f1ebd3725bccf989dd28001ca972005ecba1d0af945bd57fad73983e8a9ca075"
+              },
+              {
+                "source_id": "SRC-ING06",
+                "start_line": 2077,
+                "end_line": 2119,
+                "source_path": "packages/postgres/src/lib/dataProviders/api/postgresApiDataProvider.ts",
+                "source_sha256": "48e4e9f3fcf1f1afe09bcdb63f3f5fb88539a75c263625b44b3c6d4f3b9b4812"
+              }
+            ]
+          },
+          {
+            "claim_id": "ING090-C30",
+            "status": "supported_with_stated_limitations",
+            "anchors": [
+              {
+                "source_id": "SRC-ING16",
+                "start_line": 257,
+                "end_line": 291,
+                "source_path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveDevice.ts",
+                "source_sha256": "cc51a89c48ae861051158d07de8cd9e0d00f5f3220f2f76f33c9030cbf4047dd"
+              },
+              {
+                "source_id": "SRC-ING22",
+                "start_line": 75,
+                "end_line": 99,
+                "source_path": "packages/update-device/src/messages/DataLoader/index.js",
+                "source_sha256": "0c0cb679b4e96504aa02b395fd5aa8cfce2ba3c591179f7484642a419691ce71"
+              },
+              {
+                "source_id": "SRC-ING19",
+                "start_line": 43,
+                "end_line": 47,
+                "source_path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveVlan.ts",
+                "source_sha256": "f1ebd3725bccf989dd28001ca972005ecba1d0af945bd57fad73983e8a9ca075"
+              },
+              {
+                "source_id": "SRC-ING18",
+                "start_line": 58,
+                "end_line": 58,
+                "source_path": "packages/update-device/src/infrastructure/repositories/on-prem-construct/writers/saveNeighbors.ts",
+                "source_sha256": "6ac56c3421e9799e8ce6b77b70284fa2be6e3de0fa4d8ad94cf02351ffda4109"
+              },
+              {
+                "source_id": "SRC-ING06",
+                "start_line": 2086,
+                "end_line": 2119,
+                "source_path": "packages/postgres/src/lib/dataProviders/api/postgresApiDataProvider.ts",
+                "source_sha256": "48e4e9f3fcf1f1afe09bcdb63f3f5fb88539a75c263625b44b3c6d4f3b9b4812"
+              }
+            ]
+          }
+        ],
+        "findings": [
+          {
+            "id": "ING-REVIEW-ST06",
+            "claim": "ING090-C27",
+            "issue": "createMany returns without transaction for empty input at lines 156\u2013158.",
+            "requested_resolution": "Qualify local transaction as nonempty createMany path.",
+            "status": "resolved_in_owner_revision"
+          },
+          {
+            "id": "ING-REVIEW-ST07",
+            "claim": "ING090-C28",
+            "issue": "guarded=true can call withAclScope and recurse with scopeTrx at lines 224\u2013233, so trx-or-Knex wording needs default/ordinary path scope. Applied-artifact methods use default guarded=false.",
+            "requested_resolution": "Mention guarded scoped transaction path and bound ordinary trx-or-Knex selection to default guarded=false path.",
+            "status": "resolved_in_owner_revision"
+          }
+        ],
+        "vendor_code_executed": false,
+        "final_review": {
+          "ledger_sha256": "9cabdcb06dcdfe0c642f78a4d9d3ed48bbe04ae58918c3cfdced32e5251f5215",
+          "rechecked_claim_ids": [
+            "ING090-C27",
+            "ING090-C28"
+          ],
+          "unresolved_findings": 0,
+          "source_execution": false
+        }
+      }
+    },
+    "owner_resolutions": {
+      "schema": "atlas-source-review-resolutions-v1",
+      "owner": "rea_ingest_090",
+      "reviewer": "rea_storage_090",
+      "original_ledger_sha256": "ab852bc8719c120ae9edb3353d585b8ae170755d92d1d312ccf781aa1b678547",
+      "final_ledger_sha256": "9cabdcb06dcdfe0c642f78a4d9d3ed48bbe04ae58918c3cfdced32e5251f5215",
+      "repairs": [
+        {
+          "claim_id": "ING090-C19",
+          "issue": "Default parsing body is not selected.",
+          "resolution": "Separate literal string defaults from numeric-zero series behavior; preserve unclosed safeParseDecimalInt import.",
+          "status": "resolved"
+        },
+        {
+          "claim_id": "ING090-C27",
+          "issue": "Empty createMany input returns before local transaction.",
+          "resolution": "Qualify local bulk transaction to nonempty data.",
+          "status": "resolved"
+        },
+        {
+          "claim_id": "ING090-C28",
+          "issue": "Guarded query branch can introduce a scoped transaction.",
+          "resolution": "Describe guarded recursion explicitly and bound applied-artifact calls to the default guarded=false path.",
+          "status": "resolved"
+        }
+      ],
+      "reviewer_rechecked_final_ledger": true,
+      "unresolved_review_findings": 0,
+      "source_execution": false
+    },
+    "owner_resolutions_receipt": {
+      "sha256": "b206f49b3bb070604006fb9406855f7862503e272939a701af8f6c9012f280fe",
+      "bytes": 1190
+    },
+    "cross_review_of_storage_receipt": {
+      "sha256": "9c0fd4bed555fcf2af61e145f5aaca53edd3b6bb4e2252e7e33dcd15953dba96",
+      "bytes": 4014
+    },
+    "cross_review_of_storage": {
+      "schema": "atlas-independent-source-review-v1",
+      "reviewer": "rea_ingest_090",
+      "reviewed_track": "storage",
+      "method": "Read retained ledger and exact source bodies directly; independently check the challenged inference against each method; no recovered code execution.",
+      "sources": [
+        {
+          "source_id": "SRC-ST01",
+          "path": "packages/object-storage/src/ObjectStorageReader.ts",
+          "sha256": "a2baef5077cd767e79143287fe7270ae1e523b6d7cf60daaaf007555fc44c10b",
+          "bytes": 1708,
+          "line_count": 59
+        },
+        {
+          "source_id": "SRC-ST02",
+          "path": "packages/object-storage/src/ObjectStorageRegistry.ts",
+          "sha256": "ee8f7f7e11de189c57beef4f22cb61da899618426c66f7b592c426cbb4fe629c",
+          "bytes": 2394,
+          "line_count": 91
+        },
+        {
+          "source_id": "SRC-ST03",
+          "path": "packages/object-storage/src/providers/fs/FsObjectStorage.ts",
+          "sha256": "3ff86f68055d2c29882eedc22456824d5a121c12feca715cdf41546a428199f0",
+          "bytes": 6639,
+          "line_count": 236
+        },
+        {
+          "source_id": "SRC-ST04",
+          "path": "packages/object-storage/src/utils/normalizeKey.ts",
+          "sha256": "c0f8c90f8e8b58fc21503d7b34a52f3f2f1f01659a56008bdd50321c4bbd892f",
+          "bytes": 1370,
+          "line_count": 39
+        },
+        {
+          "source_id": "SRC-ST05",
+          "path": "packages/utils/src/lib/formatter/getDeviceSnapshotFile.ts",
+          "sha256": "893eb68002ed3a9ab9fb325ff0298de0f6a08c675e0031239f142bf16082c499",
+          "bytes": 109,
+          "line_count": 3
+        },
+        {
+          "source_id": "SRC-STR01",
+          "path": "packages/discovery-shared/src/lib/infrastructure/storage/saveMsgIntoSnapshot.ts",
+          "sha256": "4812d3cda7ab1082d88e158d29e5e22b79561063c46211164390832561a8ad03",
+          "bytes": 2987,
+          "line_count": 91
+        }
+      ],
+      "checks": [
+        {
+          "claim_ids": [
+            "ST090-C11",
+            "ST090-C12",
+            "ST090-C13",
+            "ST090-C28"
+          ],
+          "outcome": "supported_with_limits",
+          "reason": "writeJson/writeStream target final normalized pathname directly and request flush true; optional PutOptions are unused. No temp/rename/conditional-version/digest protocol occurs in these methods. Node flush internals and actual runtime durability remain outside this source observation."
+        },
+        {
+          "claim_ids": [
+            "ST090-C14",
+            "ST090-C15"
+          ],
+          "outcome": "supported_with_limits",
+          "reason": "move awaits copy then delete, so a conditional interleaving after completed copy and before completed unlink can leave two paths; no executed failure claim."
+        },
+        {
+          "claim_ids": [
+            "ST090-C17"
+          ],
+          "outcome": "supported",
+          "reason": "Reader extracts fileURLToPath; registry supports file only, one file:// key and basePath slash. This closes the reader provider and not a platform consumer."
+        },
+        {
+          "claim_ids": [
+            "ST090-C18",
+            "ST090-C19"
+          ],
+          "outcome": "supported_with_limits",
+          "reason": "Adapter and registry check cache before awaited provider creation, and retain only completed provider. Duplicate concurrent initialization is a possible interleaving, not observed leakage."
+        },
+        {
+          "claim_ids": [
+            "ST090-C24",
+            "ST090-C25"
+          ],
+          "outcome": "supported_with_limits",
+          "reason": "Provider destroy returns Promise.resolve without tracking writes; registry/adapter cleanup cannot themselves prove active-write completion. Caller ordering remains separate."
+        },
+        {
+          "claim_ids": [
+            "ST090-C26"
+          ],
+          "outcome": "wording_repair_requested",
+          "reason": "The filename helper does not append a task-attempt suffix. Saying the resulting filename contains no suffix is stronger: an input identifier might already contain one. Retain conditional static normalization collisions, do not claim observed product collisions.",
+          "requested_replacement": "The selected filename helper does not append a task-attempt suffix."
+        }
+      ],
+      "body_execution": false
+    },
+    "storage_repair_closure": {
+      "claim_id": "ST090-C26",
+      "final_statement": "Different logical names can normalize to the same final filename: slash/backslash replacement is not injective, and whitespace condensation can also merge names. The selected filename helper does not append a task-attempt suffix.",
+      "final_storage_ledger_sha256": "61be69c2ad3b5ef2c97876d3bf98c1f686078b5a04e9b649f1149f8080b030e8",
+      "status": "source_review_repair_verified"
+    }
+  },
+  "claim_ledger": {
+    "sha256": "9cabdcb06dcdfe0c642f78a4d9d3ed48bbe04ae58918c3cfdced32e5251f5215",
+    "bytes": 50797
+  },
+  "limitations": [
+    "Recovered source was hashed and parsed as inert text; no vendor code, broker, database or device was executed.",
+    "The actual Platform artifact-created consumer, its offset policy, URI acquisition, call to writers, confirmation policy and run-barrier fold remain unrecovered.",
+    "No exact deployed schema, omitted SQL DDL, full writer set, counter pipeline, resolved topology or crash/restart runtime is reconstructed.",
+    "Original carrier and source-map bytes are absent; exact shipped-build and binary equivalence cannot be rederived.",
+    "REA fully examined the selected syntax but reports partial application coverage and unknown semantic coverage with 5,340 semantic unknowns.",
+    "The fresh source scope overlaps storage on update-device/src/index.ts (658 bytes); overlap is reported rather than counted as distinct source."
+  ]
+}

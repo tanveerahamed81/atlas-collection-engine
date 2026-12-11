@@ -1,0 +1,491 @@
+{
+  "schema": "atlas-rea-validation-receipt-v1",
+  "version": "0.9.0",
+  "date": "2026-12-11",
+  "source_scope": "Four newly selected recovered sources plus exact reused worker and L2 validator callers",
+  "producer": {
+    "tool": "REA 6.10.1 analyze-javascript-application",
+    "parent_evidence_id": "ev_164164da6f9e90bdf7fd0e55eb39218e48f196bbbb2178e8911843ccfb93bbe3",
+    "complete_parent_sha256": "e5ad0816ae26cb6e6e1e0111faf88abaa45b0c22c297dacefaa1aa721c8f6bbb",
+    "complete_parent_bytes": 1009745,
+    "statistics": {
+      "relevant_files": 4,
+      "nested_asar_containers": 0,
+      "text_bytes_read": 11483,
+      "invalid_utf8_files": 0,
+      "parsed_javascript_files": 4,
+      "skipped_javascript_files": 0,
+      "visited_ast_nodes": 936,
+      "findings": 40,
+      "modules": 0,
+      "parse_failures": 0
+    },
+    "coverage": {
+      "static_sources": {
+        "sources": 4,
+        "unmeasured_sources": 0,
+        "syntax": {
+          "complete": 4,
+          "recovered": 0,
+          "failed": 0,
+          "not-examined": 0
+        },
+        "semantics": {
+          "unknown_sources": 0,
+          "unexamined_sources": 0
+        },
+        "examination": {
+          "complete": 4,
+          "limited": 0,
+          "not-examined": 0
+        },
+        "electron_applicability": {
+          "observed": 0,
+          "unknown": 4
+        }
+      },
+      "application": {
+        "status": "complete",
+        "truncated": false,
+        "omitted_count": 0,
+        "limits": []
+      },
+      "semantic": {
+        "status": "unknown",
+        "truncated": false,
+        "omitted_nodes": 0,
+        "omitted_relations": 0,
+        "limits": [],
+        "families": [
+          {
+            "family": "boundary",
+            "status": "partial",
+            "retained_relations": 3,
+            "omitted_relations": 0,
+            "unknown_count": 3
+          },
+          {
+            "family": "call-flow",
+            "status": "partial",
+            "retained_relations": 20,
+            "omitted_relations": 0,
+            "unknown_count": 25
+          },
+          {
+            "family": "child-process",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "closure",
+            "status": "partial",
+            "retained_relations": 19,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "configuration",
+            "status": "partial",
+            "retained_relations": 1,
+            "omitted_relations": 0,
+            "unknown_count": 1
+          },
+          {
+            "family": "data-flow",
+            "status": "partial",
+            "retained_relations": 286,
+            "omitted_relations": 0,
+            "unknown_count": 130
+          },
+          {
+            "family": "event",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "object-flow",
+            "status": "partial",
+            "retained_relations": 20,
+            "omitted_relations": 0,
+            "unknown_count": 44
+          },
+          {
+            "family": "promise-ownership",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "request",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "resource-lifecycle",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "timer",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          }
+        ]
+      },
+      "application_unknowns": 0,
+      "semantic_unknowns": 203
+    }
+  },
+  "fresh_sources": [
+    {
+      "id": "VAL090-S01",
+      "path": "packages/backend-utils/src/lib/featureFlag.ts",
+      "bytes": 782,
+      "sha256": "2051964a342285963e63be642259bcdb23ea6d045cfa78525126e53ed9969ccb",
+      "node_id": "jag_node_84db260c78fbdb861d6cfac628be59a577ad279bb7665c0099a0829980d15709"
+    },
+    {
+      "id": "VAL090-S02",
+      "path": "packages/discovery-shared/src/lib/validation/schemaRegistry.ts",
+      "bytes": 3433,
+      "sha256": "34ce99d5e494587fb19eb3676cdedd4797282a25924af1a6b954cb390589c0e7",
+      "node_id": "jag_node_606d06f8309dd026effe80a3e3f38c3ae256a715de0a472a792ac736b6e4792a"
+    },
+    {
+      "id": "VAL090-S03",
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/validation.js",
+      "bytes": 1664,
+      "sha256": "c38d1550b5403fb78aa54f2c3d81e82b44d8b80f428820aee383763d11024a90",
+      "node_id": "jag_node_017c7d28845991aff0b085a81e07f4173e8356456169f334cd41ce5a94cca041"
+    },
+    {
+      "id": "VAL090-S04",
+      "path": "packages/utils/src/lib/featureFlag.ts",
+      "bytes": 5604,
+      "sha256": "ad58a4e66c7c134c47f8a31c29777278112d093f454fec3deabedb4698b7f6d6",
+      "node_id": "jag_node_5304ee590f26fdca33852432fb503a2f564ba6a3a670a17f4f0a4da56668bdbc"
+    }
+  ],
+  "reused_sources": [
+    {
+      "path": "packages/discovery-shared/src/worker/app.js",
+      "parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+      "anchors": [
+        [
+          377,
+          405
+        ],
+        [
+          431,
+          455
+        ]
+      ],
+      "sha256": "e9dbc21821f47c35393e9408d66c735e6f1ba32df24891f4db981a633b0c544f",
+      "bytes": 80325
+    },
+    {
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/l2Interfaces/validate.js",
+      "parent_evidence_id": "ev_4d26e7a39e82ced01dbc0951b2126392902e0a855c00319b866b1bd048920c59",
+      "anchors": [
+        [
+          199,
+          224
+        ]
+      ],
+      "sha256": "de4e1b31fc9a38c2ab5a17eea62638db55115fd0b7bcadc275fbf7f6330890e7",
+      "bytes": 8040
+    }
+  ],
+  "claims": [
+    {
+      "id": "VAL090-C01",
+      "classification": "source_observation",
+      "claim": "The contract version is taken from the external version schema const and asserted semver-valid during module initialization; its literal is unknown because the imported JSON body is absent.",
+      "anchors": [
+        {
+          "source_id": "VAL090-S02",
+          "path": "packages/discovery-shared/src/lib/validation/schemaRegistry.ts",
+          "start_line": 1,
+          "end_line": 16,
+          "source_sha256": "34ce99d5e494587fb19eb3676cdedd4797282a25924af1a6b954cb390589c0e7",
+          "line_excerpt_sha256": "5ba4a4f942e0c889a978db63cfa94a641635b3e4b8f35cd79e8b1ecb7f99cbf7"
+        }
+      ]
+    },
+    {
+      "id": "VAL090-C02",
+      "classification": "source_observation",
+      "claim": "SchemaRegistry requests Ajv2020 with allErrors=true and strict=true, then caller options override these defaults; addFormats is called.",
+      "anchors": [
+        {
+          "source_id": "VAL090-S02",
+          "path": "packages/discovery-shared/src/lib/validation/schemaRegistry.ts",
+          "start_line": 47,
+          "end_line": 59,
+          "source_sha256": "34ce99d5e494587fb19eb3676cdedd4797282a25924af1a6b954cb390589c0e7",
+          "line_excerpt_sha256": "80e102b90a1245ea9787541f34b98f45853a189f225f46b2ff574e58b5fe1c7e"
+        }
+      ]
+    },
+    {
+      "id": "VAL090-C03",
+      "classification": "source_observation",
+      "claim": "Compiled validators are cached under string schema.$id; lookup precedes compile and does not compare schema body hashes.",
+      "anchors": [
+        {
+          "source_id": "VAL090-S02",
+          "path": "packages/discovery-shared/src/lib/validation/schemaRegistry.ts",
+          "start_line": 60,
+          "end_line": 79,
+          "source_sha256": "34ce99d5e494587fb19eb3676cdedd4797282a25924af1a6b954cb390589c0e7",
+          "line_excerpt_sha256": "accb62b736288836e70755aa38399e31c98bcbdc8394f974f49c98129f8e1986"
+        }
+      ]
+    },
+    {
+      "id": "VAL090-C04",
+      "classification": "source_observation",
+      "claim": "validate defaults throwOnError=false, returns the same data reference on success, returns an error result on invalid data, or throws when throwOnError=true. Compile/validator exceptions have no local catch. Same reference does not establish immutable contents.",
+      "anchors": [
+        {
+          "source_id": "VAL090-S02",
+          "path": "packages/discovery-shared/src/lib/validation/schemaRegistry.ts",
+          "start_line": 80,
+          "end_line": 118,
+          "source_sha256": "34ce99d5e494587fb19eb3676cdedd4797282a25924af1a6b954cb390589c0e7",
+          "line_excerpt_sha256": "7516158fd913fcdee366af6e0a5039b161057c2598c84525dd46b4c79cd8b319"
+        }
+      ]
+    },
+    {
+      "id": "VAL090-C05",
+      "classification": "source_observation",
+      "claim": "The shared singleton is initialized with no custom options and reused thereafter.",
+      "anchors": [
+        {
+          "source_id": "VAL090-S02",
+          "path": "packages/discovery-shared/src/lib/validation/schemaRegistry.ts",
+          "start_line": 120,
+          "end_line": 126,
+          "source_sha256": "34ce99d5e494587fb19eb3676cdedd4797282a25924af1a6b954cb390589c0e7",
+          "line_excerpt_sha256": "d4f9022ec7db60a4dcfe69a3c35d21b370ec6945c82c5cde8c37588a1c50455b"
+        }
+      ]
+    },
+    {
+      "id": "VAL090-C06",
+      "classification": "source_observation",
+      "claim": "Task validation creates a distinct registry requesting removeAdditional=true, separate from the shared artifact registry.",
+      "anchors": [
+        {
+          "source_id": "VAL090-S03",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/validation.js",
+          "start_line": 1,
+          "end_line": 7,
+          "source_sha256": "c38d1550b5403fb78aa54f2c3d81e82b44d8b80f428820aee383763d11024a90",
+          "line_excerpt_sha256": "c07fa2aa04244a34cc8f9132363aefbed950cd4128f3ce81f335093938fd1c7f"
+        }
+      ]
+    },
+    {
+      "id": "VAL090-C07",
+      "classification": "source_observation",
+      "claim": "Task validation chooses structural safeParse first, a string $schema second, and otherwise calls Joi-style validate. The first branch throws only on success===false; JSON-schema invalid data uses throwOnError=true; Joi error throws. Structural shape does not authenticate schema origin.",
+      "anchors": [
+        {
+          "source_id": "VAL090-S03",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/validation.js",
+          "start_line": 16,
+          "end_line": 30,
+          "source_sha256": "c38d1550b5403fb78aa54f2c3d81e82b44d8b80f428820aee383763d11024a90",
+          "line_excerpt_sha256": "ac73454c2eb4c7006e9bd5c239e143c024873ef914f0e51f48fba65721cf8457"
+        },
+        {
+          "source_id": "VAL090-S03",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/validation.js",
+          "start_line": 32,
+          "end_line": 60,
+          "source_sha256": "c38d1550b5403fb78aa54f2c3d81e82b44d8b80f428820aee383763d11024a90",
+          "line_excerpt_sha256": "33a8b245fe0533b08cfc9496904039ffa61df8410d8a4e29ff792b1c38273999"
+        }
+      ]
+    },
+    {
+      "id": "VAL090-C08",
+      "classification": "source_observation",
+      "claim": "Default Joi options request unknown object property stripping while arrays=false; callers can replace that option argument. Zod/Joi branches return their parsed data/value, and JSON branch returns the registry data reference.",
+      "anchors": [
+        {
+          "source_id": "VAL090-S03",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/validation.js",
+          "start_line": 32,
+          "end_line": 60,
+          "source_sha256": "c38d1550b5403fb78aa54f2c3d81e82b44d8b80f428820aee383763d11024a90",
+          "line_excerpt_sha256": "33a8b245fe0533b08cfc9496904039ffa61df8410d8a4e29ff792b1c38273999"
+        }
+      ]
+    },
+    {
+      "id": "VAL090-C09",
+      "classification": "source_observation",
+      "claim": "For declared featureFlagNames, environment values are lowercased without trimming: exact true/false select booleans; other values use the declared default. The generic string parameter uses the in operator on a normal object, so inherited-property names can enter the default branch; its return is not independently constrained to boolean in that case.",
+      "anchors": [
+        {
+          "source_id": "VAL090-S01",
+          "path": "packages/backend-utils/src/lib/featureFlag.ts",
+          "start_line": 18,
+          "end_line": 32,
+          "source_sha256": "2051964a342285963e63be642259bcdb23ea6d045cfa78525126e53ed9969ccb",
+          "line_excerpt_sha256": "fe64497e2e0cd19f5f5af921fcc408ffb32e14752e91e98c709ffcd30852b384"
+        }
+      ]
+    },
+    {
+      "id": "VAL090-C10",
+      "classification": "source_observation",
+      "claim": "Declared defaults initialize flags to false, then set new-cloud-model and WLC-fast-discovery true. JSON-schema-task-validation stays false by this declaration.",
+      "anchors": [
+        {
+          "source_id": "VAL090-S04",
+          "path": "packages/utils/src/lib/featureFlag.ts",
+          "start_line": 124,
+          "end_line": 136,
+          "source_sha256": "ad58a4e66c7c134c47f8a31c29777278112d093f454fec3deabedb4698b7f6d6",
+          "line_excerpt_sha256": "2a9f35a00ad5435ffb98aa9665353fe68b8f734275442e29e0dec44a7fe45155"
+        }
+      ]
+    },
+    {
+      "id": "VAL090-C11",
+      "classification": "bounded_search",
+      "claim": "No imported version/device/cloud/AIM/L2/entry JSON schema body was found by exact filename/path suffix in the 16913 indexed sources or 19031 archive members. Required fields and complete mutation semantics remain unestablished.",
+      "anchors": []
+    },
+    {
+      "id": "VAL090-C12",
+      "classification": "static_inference",
+      "claim": "At the reused worker caller, invalid-data result logs and returns, but schema compilation or validator exceptions can escape into the enclosing publication catch; permissiveness is conditional on the ordinary invalid-result path.",
+      "anchors": [
+        {
+          "source_id": "VAL090-S02",
+          "path": "packages/discovery-shared/src/lib/validation/schemaRegistry.ts",
+          "start_line": 99,
+          "end_line": 118,
+          "source_sha256": "34ce99d5e494587fb19eb3676cdedd4797282a25924af1a6b954cb390589c0e7",
+          "line_excerpt_sha256": "39cd32b47e7ffeae707a28d7ea04ec51805fb49c50769b8a0356b46b8bfb544c"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Imported external JSON schema bodies absent in bounded search",
+    "Ajv/Joi/Zod/semver/isNonNullable runtime bodies not executed or qualified",
+    "Actual deployed environment and registry content unobserved",
+    "REA application complete only within four-file extracted container; semantic coverage unknown,203unknowns",
+    "Artifact vs task caller consequences require retained prior source parents; aliases not automatically linked by analyzer"
+  ],
+  "schema_search": {
+    "indexed_sources": 16913,
+    "archive_members": 19031,
+    "scope": "exact imported schema filename/path suffixes in indexed source paths and archive member names; no runtime resolution attempted",
+    "searches": [
+      {
+        "suffix": "version.schema.json",
+        "indexed_matches": [],
+        "archive_matches": []
+      },
+      {
+        "suffix": "data/device.schema.json",
+        "indexed_matches": [],
+        "archive_matches": []
+      },
+      {
+        "suffix": "data/cloud.schema.json",
+        "indexed_matches": [],
+        "archive_matches": []
+      },
+      {
+        "suffix": "data/aim.schema.json",
+        "indexed_matches": [],
+        "archive_matches": []
+      },
+      {
+        "suffix": "task/l2Interfaces.schema.json",
+        "indexed_matches": [],
+        "archive_matches": []
+      },
+      {
+        "suffix": "l2Interfaces/entry.schema.json",
+        "indexed_matches": [],
+        "archive_matches": []
+      }
+    ]
+  },
+  "retained_views": [
+    {
+      "source_id": "VAL090-S01",
+      "evidence_id": "ev_72fd759e8c8f89b040e3882218dab2d78807e03f833922c8d17541209122ddf4",
+      "parent_evidence_id": "ev_164164da6f9e90bdf7fd0e55eb39218e48f196bbbb2178e8911843ccfb93bbe3",
+      "bytes": 10721,
+      "sha256": "4abca22da026a5d326dd8d5f347d5bd12279f4243e33b465828a7a83aef8ca58"
+    },
+    {
+      "source_id": "VAL090-S02",
+      "evidence_id": "ev_ca5cd76c0922666cf5680c2e8f6bfb91768154e1f7068fdbe1998dff8df9d784",
+      "parent_evidence_id": "ev_164164da6f9e90bdf7fd0e55eb39218e48f196bbbb2178e8911843ccfb93bbe3",
+      "bytes": 10996,
+      "sha256": "93706e40502e610f15cfb033434c0beffbd177b14d75e540c7d30dcfb8aecc72"
+    },
+    {
+      "source_id": "VAL090-S03",
+      "evidence_id": "ev_a974a047c6c89475479a9bcf0474d72b37ac2f5b08a48da747cc68c74de5fe5f",
+      "parent_evidence_id": "ev_164164da6f9e90bdf7fd0e55eb39218e48f196bbbb2178e8911843ccfb93bbe3",
+      "bytes": 10855,
+      "sha256": "c8c4e29af6942962c830f9be75fdf0201de09d1ff18cec63e5a640078dfc532a"
+    },
+    {
+      "source_id": "VAL090-S04",
+      "evidence_id": "ev_5b458104770b784e692a857d827d76075a47f9a79b90a4b8158a987c3d521cb2",
+      "parent_evidence_id": "ev_164164da6f9e90bdf7fd0e55eb39218e48f196bbbb2178e8911843ccfb93bbe3",
+      "bytes": 10755,
+      "sha256": "c9d539803fbd701960266a977513af31dd2ae26697777d3d70faa664ff2e6298"
+    }
+  ],
+  "review": {
+    "independent_review_sha256": "d28f3c22855f5910f4a771eb21715dcf09acf7361988308bdb78d62ff7ec1b7d",
+    "corrections": [
+      {
+        "id": "VAL090-R01",
+        "claim": "VAL090-C09",
+        "issue": "Initial generalization silently assumed own-property membership for arbitrary string flag names.",
+        "resolution": "Scope normal examples to declared flags and state inherited-property caveat explicitly."
+      },
+      {
+        "id": "VAL090-R02",
+        "claim": "VAL090-C04",
+        "issue": "Original data wording could imply no mutation.",
+        "resolution": "State same-reference return without immutability claim."
+      },
+      {
+        "id": "VAL090-R03",
+        "claim": "VAL090-C07",
+        "issue": "Generic Zod-failure wording hid exact strict comparison and structural dispatch boundary.",
+        "resolution": "State success===false and distinguish shape from authentic schema origin."
+      }
+    ],
+    "unresolved_findings": 0
+  },
+  "recovered_source_bodies_included": false,
+  "vendor_code_executed": false
+}
