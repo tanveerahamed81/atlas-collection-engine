@@ -32,6 +32,15 @@ class DeliveryTests(unittest.TestCase):
             self.assertEqual(result['counts']['unsupported'], 1)
             self.assertEqual(main(['verify', '--output', output]), 0)
             self.assertTrue((Path(output) / 'index.html').is_file())
+            report = json.loads((Path(output) / 'report.json').read_text())
+            device = next(d for d in report['devices'] if d['address'] == '192.0.2.1')
+            self.assertTrue(device['facts']['vrf_route_plan']['enabled'])
+            self.assertEqual(device['facts']['vrf_route_plan']['planned_count'], 2)
+            tables = [device['facts'][key] for key in ('routes', 'routes_vrf_0001', 'routes_vrf_0002')]
+            self.assertEqual([table['context']['vrf'] for table in tables], [None, 'BLUE', 'GREEN'])
+            shared = [next(r for r in table['rows'] if r['prefix'] == '198.51.100.0/24') for table in tables]
+            self.assertEqual([row['next_hops'][0]['metric'] for row in shared], [20, 20, 0])
+            self.assertEqual(tables[1]['context_provenance']['observed_context']['vrf'], 'BLUE')
 
     def test_authoritative_evidence_identity_cannot_be_overridden(self):
         with tempfile.TemporaryDirectory() as output:

@@ -131,7 +131,10 @@ class PreparationIntegrationTests(unittest.IsolatedAsyncioTestCase):
                                  ('session_preparation', 'success', True, 'observations'))
                 self.assertTrue(prep['bounded_pager'])
                 self.assertEqual(prep['attempts'][0]['text'].strip(), '')
-                self.assertEqual(set(report['devices'][0]['facts']), {'arp'})
+                self.assertEqual(set(report['devices'][0]['facts']), {'arp', 'vrf_route_plan'})
+                plan = report['devices'][0]['facts']['vrf_route_plan']
+                self.assertEqual(plan['status'], 'disabled')
+                self.assertEqual(plan['planned_count'], 0)
                 self.assertNotIn('parse_unknown', json.dumps(prep))
                 attempt = prep['attempts'][0]
                 raw = (collector.output / attempt['raw_path']).read_bytes()

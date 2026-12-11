@@ -470,7 +470,9 @@ class EngineTests(unittest.IsolatedAsyncioTestCase):
         with patch('atlas_collector.engine.resolve_plan', return_value=plan):
             report = await self.collector(lambda _: session).run()
         self.assertNotIn('show b', session.commands)
-        self.assertEqual(report['devices'][0]['commands'][-1]['reason'], 'dependency_failed')
+        consumer = next(c for c in report['devices'][0]['commands'] if c['key'] == 'b')
+        self.assertEqual(consumer['reason'], 'dependency_failed')
+        self.assertEqual(consumer['status'], 'skipped')
 
     async def test_invalid_dependency_plan_issues_no_feature_commands(self):
         plan = (CommandSpec('a', ('show a',), ('b',)), CommandSpec('b', ('show b',), ('a',)))
