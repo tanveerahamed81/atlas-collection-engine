@@ -2,12 +2,12 @@
 
 ## Local result
 
-The frozen v0.9 implementation passed **763 unittest methods with zero skips in 36.353 seconds**, with the optional SSH dependencies enabled. This includes **33 new finalization methods**; it does not add them again to the suite total. The separate focused finalization run passed 33 methods in 5.537 seconds.
+The frozen v0.9 implementation passed **763 unittest methods with zero skips in 37.930 seconds**, with the optional SSH dependencies enabled. This includes **33 new finalization methods**; it does not add them again to the suite total. The separate focused finalization run passed 33 methods in 5.144 seconds.
 
 | Evidence | Result |
 |---|---|
 | Full local suite | 763 passed, 0 failed, 0 errors, 0 skipped |
-| Final full log | 125,770 bytes; SHA-256 `471a3fa4cd5003865c1edbde7875b006e458fedd46e34d25f6470a44ccd451d4` |
+| Final full log | 126,203 bytes; SHA-256 `9b052ac3ef97029cca21d1e908c6fcb6ee9c6379f00e5eb1564c9856292f5707` |
 | Package-file identity | `99147ae297e4e8f016f0f05130c0473998e46c5958f5188d2d3012bdbd6c2a43` |
 | Independent actual CLI checks | 8 distinct cases passed; separate from unittest count |
 | Fresh source producers | 3 completed REA analyses, 44 distinct fresh source identities |
@@ -15,7 +15,7 @@ The frozen v0.9 implementation passed **763 unittest methods with zero skips in 
 
 The [machine-readable result](validation-0.9.0-results.json) records exact implementation/test hashes, demo file identities, source totals, review receipt hashes and the hosted matrix status. Complete local logs and private reproductions are retained outside the public repository.
 
-The first local implementation run exposed the initial mode-policy and integration issues. Two intermediate suites overlapped source edits and correctly hit the existing package-continuity guard. Those logs remain nonqualifying. Only the frozen full log above supports this release's complete local-suite claim. [Review and repairs](REVIEW-0.9.0.md)
+The first local implementation run exposed the initial mode-policy and integration issues. Two intermediate suites overlapped source edits and correctly hit the existing package-continuity guard. Those logs remain nonqualifying. The earlier frozen 763-test run passed before the hosted test-harness corrections. The new frozen full log above qualifies the corrected test tree. [Review and repairs](REVIEW-0.9.0.md)
 
 ## Behavior exercised
 
@@ -44,7 +44,20 @@ Both runs contain the new staged report, seal intent and completion receipt. The
 
 ## Hosted Ubuntu and Windows matrix
 
-**Pending publication of the exact candidate.** The existing workflow will test Ubuntu and Windows on Python 3.11, 3.12 and 3.13 with SSH dependencies enabled, then run the intended-file publication guard. This paragraph will be replaced only after exact-commit run/job/log evidence is collected. Prior v0.8 results are retained in [VALIDATION-0.8.0.md](VALIDATION-0.8.0.md) and do not qualify the new implementation.
+The corrected candidate passed **all six jobs** in [GitHub Actions run 48703475635](https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48703475635), at exact tested commit [`374584fcb635e4fafaf836761fc89768c9638419`](https://github.com/tanveerahamed81/atlas-collection-engine/commit/374584fcb635e4fafaf836761fc89768c9638419). Full run/job metadata, checkout identities and complete decoded logs were independently verified.
+
+| Runner | Python | Tests reported | Passed | Skipped | Test duration |
+|---|---|---:|---:|---:|---:|
+| ubuntu-latest | 3.11 | 763 | 763 | 0 | 38.070 s |
+| ubuntu-latest | 3.12 | 763 | 763 | 0 | 60.771 s |
+| ubuntu-latest | 3.13 | 763 | 763 | 0 | 50.310 s |
+| windows-latest | 3.11 | 763 | 762 | 1 | 388.984 s |
+| windows-latest | 3.12 | 763 | 762 | 1 | 397.979 s |
+| windows-latest | 3.13 | 763 | 762 | 1 | 478.250 s |
+
+Every job executed all ten AsyncSSH-gated methods and passed the publication guard: **146 intended Git files, zero findings**. The only Windows skip is `test_no_overwrite_race_in_non_link_atomic_fallback`, which models POSIX rename replacement semantics. No SSH method was skipped. Log byte lengths, SHA-256 hashes, exact runtime versions and named skip details are retained in [validation-0.9.0-results.json](validation-0.9.0-results.json).
+
+The initial failed matrix is preserved below and in the result receipt. The corrected tested commit changes only the finalization test harness relative to the first candidate; the collector package, examples and command plans are identical. Later commits update release documentation, review/result metadata and the protocol guide's test-source hash. Package, tests, fixtures, workflows, tools, launchers and examples must remain byte-identical to the tested commit, and the final checkout is verified against that boundary before packaging. The final metadata commit is not presented as a separately executed test tree.
 
 ## Source-review qualification
 
@@ -57,3 +70,13 @@ The integrity audit is distinct from interpretation review. Independent source r
 The implemented seal records and manifests are unsigned local evidence. They cannot authenticate coordinated replacement or removal of every local authority file. There is no cross-process finalization lock or filesystem/SQLite distributed transaction. Legacy orphan reports without intent and completed seals with missing manifests remain refused.
 
 No production Cisco hardware was used, no recovered vendor code was executed, and no Windows executable was packaged. The actual Platform artifact consumer, final model fold, imported schema bodies and original carrier/source-map provenance remain unclosed. The existing inspector has automated checks; no new real-browser visual, accessibility or layout certification is claimed.
+
+## Initial hosted failure and narrow correction
+
+The [initial run](https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48702152753) is retained as failed evidence. Six new negative-state tests used SQLite transaction context managers without closing their own mutation connections. Windows then refused temporary-directory cleanup while those handles remained open. Production preflight already closes its read-only connection in `finally`; an independent refusal probe confirmed that behavior.
+
+The seventh affected test compared the raw temporary path with the collector's resolved path. Windows short-name aliases could bypass the intended fake-FIFO interception, allowing a mock descriptor to reach `os.fdopen`. An independent path-alias analogue reproduced the miss. The correction resolves the test root before installing the mock, preserves the refusal assertion, and makes any payload-open attempt fail explicitly.
+
+Windows 3.11 also reported a wrong refusal reason in the malformed-event method, which separately had a cleanup error. Its suppressed lower-level exception does not establish the exact operation responsible. The original `seal_state_projection_invalid` assertion remains. Error and failure counts can overlap the same method, so the failed-run receipt does not subtract them blindly to manufacture a passed-method count.
+
+Only [test_finalization.py](../tests/test_finalization.py) changed for this correction. No collector implementation, scenario, example, test count, refusal expectation or skip policy changed. Three independent harness probes and all 33 focused methods passed, followed by the new 763-test local suite. The complete corrected hosted matrix above passed, including the preserved malformed-event diagnostic assertion on Windows 3.11. That passing fixture does not reveal the suppressed lower-level cause of the earlier failure.

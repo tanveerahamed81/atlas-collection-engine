@@ -172,4 +172,4 @@ These hashes identify the source bytes used for this guide. They are documentati
 | [engine.py](../atlas_collector/engine.py) | `76352825022e2cb9f27339630dc62a6a4bdcef797f70410fd23556dc763579b7` |
 | [state.py](../atlas_collector/state.py) | `6fecfc5d68b78ab10b0c023568157f5319e36a63ab780e7effafc7856838a0ec` |
 | [cli.py](../atlas_collector/cli.py) | `50e8680595178825a57a7e37d4c56b6d27b83b2931811590d6578b36e414b071` |
-| [test_finalization.py](../tests/test_finalization.py) | `5cfe40d3c620dae304c4d85a9d49735ab57f2368a0b9cd79da5c341ce450295a` |
+| [test_finalization.py](../tests/test_finalization.py) | `16b85f20e3a008066132ef718739882c28b2d02b01609408e792954e1dc4f2fe` |

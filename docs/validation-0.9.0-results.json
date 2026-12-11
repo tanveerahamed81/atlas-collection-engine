@@ -6,11 +6,11 @@
     "tests": 763,
     "passed": 763,
     "skipped": 0,
-    "duration_seconds": 36.353,
-    "log": "full-v090-frozen.txt",
-    "bytes": 125770,
-    "sha256": "471a3fa4cd5003865c1edbde7875b006e458fedd46e34d25f6470a44ccd451d4",
-    "log_path": "rea-v090/recovery/full-v090-frozen.txt",
+    "duration_seconds": 37.93,
+    "log": "full-v090-windows-corrected-frozen.txt",
+    "bytes": 126203,
+    "sha256": "9b052ac3ef97029cca21d1e908c6fcb6ee9c6379f00e5eb1564c9856292f5707",
+    "log_path": "rea-v090/recovery/full-v090-windows-corrected-frozen.txt",
     "ssh_enabled": true,
     "python": "3.12.16",
     "os": "Linux"
@@ -35,8 +35,8 @@
     },
     {
       "path": "tests/test_finalization.py",
-      "bytes": 14667,
-      "sha256": "5cfe40d3c620dae304c4d85a9d49735ab57f2368a0b9cd79da5c341ce450295a"
+      "bytes": 15072,
+      "sha256": "16b85f20e3a008066132ef718739882c28b2d02b01609408e792954e1dc4f2fe"
     },
     {
       "path": "tests/test_delivery.py",
@@ -186,19 +186,1098 @@
     }
   },
   "ci": {
-    "status": "pending_exact_candidate_publication",
+    "schema": "atlas-ci-verification-v1",
+    "repository": "tanveerahamed81/atlas-collection-engine",
+    "run_id": 48703475635,
+    "run_url": "https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48703475635",
+    "run_number": 18,
+    "run_attempt": 1,
+    "workflow": "Collection engine checks",
+    "workflow_path": ".github/workflows/test.yml",
+    "event": "push",
+    "head_sha": "374584fcb635e4fafaf836761fc89768c9638419",
+    "head_branch": "main",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-11T03:07:51Z",
+    "updated_at": "2026-12-11T03:16:18Z",
+    "matrix_os": [
+      "ubuntu-latest",
+      "windows-latest"
+    ],
+    "matrix_python": [
+      "3.11",
+      "3.12",
+      "3.13"
+    ],
+    "input_log_layout": "text",
+    "matrix_expected": 6,
+    "matrix_verified": 6,
     "expected_tests_per_job": 763,
-    "matrix": {
-      "os": [
-        "ubuntu-latest",
-        "windows-latest"
+    "expected_intended_git_files": 146,
+    "all_job_heads_match": true,
+    "all_jobs_successful": true,
+    "all_logs_verified": true,
+    "all_release_guards_clean": true,
+    "jobs": [
+      {
+        "job_id": 149708601846,
+        "url": "https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48703475635/job/149708601846",
+        "os": "ubuntu-latest",
+        "python": "3.11",
+        "head_sha": "374584fcb635e4fafaf836761fc89768c9638419",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-11T03:07:54Z",
+        "completed_at": "2026-12-11T03:08:44Z",
+        "job_duration_seconds": 50.0,
+        "tests_run": 763,
+        "tests_passed": 763,
+        "tests_skipped": 0,
+        "tests_failed": 0,
+        "test_errors": 0,
+        "test_duration_seconds": 38.07,
+        "test_summary": "OK",
+        "skip_details": [],
+        "release_guard": {
+          "intended_git_files": 146,
+          "findings": 0
+        },
+        "log_file": "job-149708601846.log",
+        "log_sha256": "2c417fe6c8fd23764890cb0b9678ed13a2c7885c1cb03712a002490fddd279ec",
+        "log_bytes": 166865,
+        "ssh_tests": {
+          "expected": 10,
+          "executed": 10,
+          "passed": 10,
+          "skipped": 0,
+          "tests": [
+            {
+              "test_id": "test_engine_integration.SSHCollectorIntegrationTests.test_real_ssh_collection_through_sealed_evidence_and_inspector",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_engine_integration.SSHCollectorIntegrationTests.test_authentication_failure_is_not_retried",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_engine_integration.SSHCollectorIntegrationTests.test_refused_connection_retries_only_to_configured_bound",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_real_handshake_prompt_and_capture",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_unknown_key_rejected_before_command",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_changed_key_rejected_before_command",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_auth_failure_is_explicit",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_timeout_closes_real_channel_and_retains_bytes",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_connect_disables_ambient_config_and_agent",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_xr_collection.XRLoopbackSSHTests.test_full_xr_profile_over_real_trusted_ssh_to_loopback_emulator",
+              "log_entries": 1,
+              "outcome": "ok"
+            }
+          ]
+        },
+        "python_runtime_version": "3.11.18",
+        "checkout_head_literal_verified": true,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-11T03:07:55Z",
+            "completed_at": "2026-12-11T03:07:55Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-11T03:07:55Z",
+            "completed_at": "2026-12-11T03:07:56Z"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-11T03:07:56Z",
+            "completed_at": "2026-12-11T03:07:56Z"
+          },
+          {
+            "name": "Run python -m pip install -e '.[ssh]'",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-11T03:07:56Z",
+            "completed_at": "2026-12-11T03:08:03Z"
+          },
+          {
+            "name": "Run python -m unittest discover -s tests -v",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-11T03:08:03Z",
+            "completed_at": "2026-12-11T03:08:41Z"
+          },
+          {
+            "name": "Run python tools/check_repository.py",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-11T03:08:41Z",
+            "completed_at": "2026-12-11T03:08:41Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-12-11T03:08:41Z",
+            "completed_at": "2026-12-11T03:08:42Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-12-11T03:08:42Z",
+            "completed_at": "2026-12-11T03:08:42Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-12-11T03:08:42Z",
+            "completed_at": "2026-12-11T03:08:42Z"
+          }
+        ]
+      },
+      {
+        "job_id": 149708601896,
+        "url": "https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48703475635/job/149708601896",
+        "os": "ubuntu-latest",
+        "python": "3.12",
+        "head_sha": "374584fcb635e4fafaf836761fc89768c9638419",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-11T03:07:55Z",
+        "completed_at": "2026-12-11T03:09:10Z",
+        "job_duration_seconds": 75.0,
+        "tests_run": 763,
+        "tests_passed": 763,
+        "tests_skipped": 0,
+        "tests_failed": 0,
+        "test_errors": 0,
+        "test_duration_seconds": 60.771,
+        "test_summary": "OK",
+        "skip_details": [],
+        "release_guard": {
+          "intended_git_files": 146,
+          "findings": 0
+        },
+        "log_file": "job-149708601896.log",
+        "log_sha256": "8c033cf5b32bd7514d2555dc531efb018d49cc7725b6b3c3235a4d95c231a2d7",
+        "log_bytes": 177241,
+        "ssh_tests": {
+          "expected": 10,
+          "executed": 10,
+          "passed": 10,
+          "skipped": 0,
+          "tests": [
+            {
+              "test_id": "test_engine_integration.SSHCollectorIntegrationTests.test_real_ssh_collection_through_sealed_evidence_and_inspector",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_engine_integration.SSHCollectorIntegrationTests.test_authentication_failure_is_not_retried",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_engine_integration.SSHCollectorIntegrationTests.test_refused_connection_retries_only_to_configured_bound",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_real_handshake_prompt_and_capture",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_unknown_key_rejected_before_command",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_changed_key_rejected_before_command",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_auth_failure_is_explicit",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_timeout_closes_real_channel_and_retains_bytes",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_connect_disables_ambient_config_and_agent",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_xr_collection.XRLoopbackSSHTests.test_full_xr_profile_over_real_trusted_ssh_to_loopback_emulator",
+              "log_entries": 1,
+              "outcome": "ok"
+            }
+          ]
+        },
+        "python_runtime_version": "3.12.16",
+        "checkout_head_literal_verified": true,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-11T03:07:56Z",
+            "completed_at": "2026-12-11T03:07:56Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-11T03:07:56Z",
+            "completed_at": "2026-12-11T03:07:57Z"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-11T03:07:57Z",
+            "completed_at": "2026-12-11T03:07:58Z"
+          },
+          {
+            "name": "Run python -m pip install -e '.[ssh]'",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-11T03:07:58Z",
+            "completed_at": "2026-12-11T03:08:05Z"
+          },
+          {
+            "name": "Run python -m unittest discover -s tests -v",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-11T03:08:05Z",
+            "completed_at": "2026-12-11T03:09:06Z"
+          },
+          {
+            "name": "Run python tools/check_repository.py",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-11T03:09:06Z",
+            "completed_at": "2026-12-11T03:09:06Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-12-11T03:09:06Z",
+            "completed_at": "2026-12-11T03:09:07Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-12-11T03:09:07Z",
+            "completed_at": "2026-12-11T03:09:07Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-12-11T03:09:07Z",
+            "completed_at": "2026-12-11T03:09:07Z"
+          }
+        ]
+      },
+      {
+        "job_id": 149708601972,
+        "url": "https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48703475635/job/149708601972",
+        "os": "ubuntu-latest",
+        "python": "3.13",
+        "head_sha": "374584fcb635e4fafaf836761fc89768c9638419",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-11T03:07:54Z",
+        "completed_at": "2026-12-11T03:09:01Z",
+        "job_duration_seconds": 67.0,
+        "tests_run": 763,
+        "tests_passed": 763,
+        "tests_skipped": 0,
+        "tests_failed": 0,
+        "test_errors": 0,
+        "test_duration_seconds": 50.31,
+        "test_summary": "OK",
+        "skip_details": [],
+        "release_guard": {
+          "intended_git_files": 146,
+          "findings": 0
+        },
+        "log_file": "job-149708601972.log",
+        "log_sha256": "7277d5ed2fccb66bcbf97d6b493c1042fe0b858787e7da94310e77b6bb2467e8",
+        "log_bytes": 171102,
+        "ssh_tests": {
+          "expected": 10,
+          "executed": 10,
+          "passed": 10,
+          "skipped": 0,
+          "tests": [
+            {
+              "test_id": "test_engine_integration.SSHCollectorIntegrationTests.test_real_ssh_collection_through_sealed_evidence_and_inspector",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_engine_integration.SSHCollectorIntegrationTests.test_authentication_failure_is_not_retried",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_engine_integration.SSHCollectorIntegrationTests.test_refused_connection_retries_only_to_configured_bound",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_real_handshake_prompt_and_capture",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_unknown_key_rejected_before_command",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_changed_key_rejected_before_command",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_auth_failure_is_explicit",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_timeout_closes_real_channel_and_retains_bytes",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_connect_disables_ambient_config_and_agent",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_xr_collection.XRLoopbackSSHTests.test_full_xr_profile_over_real_trusted_ssh_to_loopback_emulator",
+              "log_entries": 1,
+              "outcome": "ok"
+            }
+          ]
+        },
+        "python_runtime_version": "3.13.18",
+        "checkout_head_literal_verified": true,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-11T03:07:55Z",
+            "completed_at": "2026-12-11T03:07:56Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-11T03:07:56Z",
+            "completed_at": "2026-12-11T03:07:57Z"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-11T03:07:57Z",
+            "completed_at": "2026-12-11T03:07:57Z"
+          },
+          {
+            "name": "Run python -m pip install -e '.[ssh]'",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-11T03:07:57Z",
+            "completed_at": "2026-12-11T03:08:06Z"
+          },
+          {
+            "name": "Run python -m unittest discover -s tests -v",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-11T03:08:06Z",
+            "completed_at": "2026-12-11T03:08:58Z"
+          },
+          {
+            "name": "Run python tools/check_repository.py",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-11T03:08:58Z",
+            "completed_at": "2026-12-11T03:08:58Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-12-11T03:08:58Z",
+            "completed_at": "2026-12-11T03:08:58Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-12-11T03:08:58Z",
+            "completed_at": "2026-12-11T03:08:59Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-12-11T03:08:59Z",
+            "completed_at": "2026-12-11T03:08:59Z"
+          }
+        ]
+      },
+      {
+        "job_id": 149708601565,
+        "url": "https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48703475635/job/149708601565",
+        "os": "windows-latest",
+        "python": "3.11",
+        "head_sha": "374584fcb635e4fafaf836761fc89768c9638419",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-11T03:07:54Z",
+        "completed_at": "2026-12-11T03:14:49Z",
+        "job_duration_seconds": 415.0,
+        "tests_run": 763,
+        "tests_passed": 762,
+        "tests_skipped": 1,
+        "tests_failed": 0,
+        "test_errors": 0,
+        "test_duration_seconds": 388.984,
+        "test_summary": "OK (skipped=1)",
+        "skip_details": [
+          {
+            "test": "test_no_overwrite_race_in_non_link_atomic_fallback (test_core_adversarial.EvidenceTests.test_no_overwrite_race_in_non_link_atomic_fallback)",
+            "reason": "models POSIX rename replacement semantics",
+            "log_line": "2026-12-11T03:08:45.8130895Z test_no_overwrite_race_in_non_link_atomic_fallback (test_core_adversarial.EvidenceTests.test_no_overwrite_race_in_non_link_atomic_fallback) ... skipped 'models POSIX rename replacement semantics'"
+          }
+        ],
+        "release_guard": {
+          "intended_git_files": 146,
+          "findings": 0
+        },
+        "log_file": "job-149708601565.log",
+        "log_sha256": "f0b1a271a2fd581ee59c77e006fdd646d972edff3525cadd39b92be7b3c006ff",
+        "log_bytes": 358746,
+        "ssh_tests": {
+          "expected": 10,
+          "executed": 10,
+          "passed": 10,
+          "skipped": 0,
+          "tests": [
+            {
+              "test_id": "test_engine_integration.SSHCollectorIntegrationTests.test_real_ssh_collection_through_sealed_evidence_and_inspector",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_engine_integration.SSHCollectorIntegrationTests.test_authentication_failure_is_not_retried",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_engine_integration.SSHCollectorIntegrationTests.test_refused_connection_retries_only_to_configured_bound",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_real_handshake_prompt_and_capture",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_unknown_key_rejected_before_command",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_changed_key_rejected_before_command",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_auth_failure_is_explicit",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_timeout_closes_real_channel_and_retains_bytes",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_connect_disables_ambient_config_and_agent",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_xr_collection.XRLoopbackSSHTests.test_full_xr_profile_over_real_trusted_ssh_to_loopback_emulator",
+              "log_entries": 1,
+              "outcome": "ok"
+            }
+          ]
+        },
+        "python_runtime_version": "3.11.9",
+        "checkout_head_literal_verified": true,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-11T03:07:55Z",
+            "completed_at": "2026-12-11T03:07:56Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-11T03:07:56Z",
+            "completed_at": "2026-12-11T03:08:01Z"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-11T03:08:01Z",
+            "completed_at": "2026-12-11T03:08:01Z"
+          },
+          {
+            "name": "Run python -m pip install -e '.[ssh]'",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-11T03:08:01Z",
+            "completed_at": "2026-12-11T03:08:14Z"
+          },
+          {
+            "name": "Run python -m unittest discover -s tests -v",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-11T03:08:14Z",
+            "completed_at": "2026-12-11T03:14:44Z"
+          },
+          {
+            "name": "Run python tools/check_repository.py",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-11T03:14:44Z",
+            "completed_at": "2026-12-11T03:14:45Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-12-11T03:14:45Z",
+            "completed_at": "2026-12-11T03:14:45Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-12-11T03:14:45Z",
+            "completed_at": "2026-12-11T03:14:47Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-12-11T03:14:47Z",
+            "completed_at": "2026-12-11T03:14:47Z"
+          }
+        ]
+      },
+      {
+        "job_id": 149708601879,
+        "url": "https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48703475635/job/149708601879",
+        "os": "windows-latest",
+        "python": "3.12",
+        "head_sha": "374584fcb635e4fafaf836761fc89768c9638419",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-11T03:07:55Z",
+        "completed_at": "2026-12-11T03:15:02Z",
+        "job_duration_seconds": 427.0,
+        "tests_run": 763,
+        "tests_passed": 762,
+        "tests_skipped": 1,
+        "tests_failed": 0,
+        "test_errors": 0,
+        "test_duration_seconds": 397.979,
+        "test_summary": "OK (skipped=1)",
+        "skip_details": [
+          {
+            "test": "test_no_overwrite_race_in_non_link_atomic_fallback (test_core_adversarial.EvidenceTests.test_no_overwrite_race_in_non_link_atomic_fallback)",
+            "reason": "models POSIX rename replacement semantics",
+            "log_line": "2026-12-11T03:08:48.9634430Z test_no_overwrite_race_in_non_link_atomic_fallback (test_core_adversarial.EvidenceTests.test_no_overwrite_race_in_non_link_atomic_fallback) ... skipped 'models POSIX rename replacement semantics'"
+          }
+        ],
+        "release_guard": {
+          "intended_git_files": 146,
+          "findings": 0
+        },
+        "log_file": "job-149708601879.log",
+        "log_sha256": "ec77acea6c6482d74a8150226d679bc38eed72ab5f028d02aea6d3ee9d5639da",
+        "log_bytes": 362771,
+        "ssh_tests": {
+          "expected": 10,
+          "executed": 10,
+          "passed": 10,
+          "skipped": 0,
+          "tests": [
+            {
+              "test_id": "test_engine_integration.SSHCollectorIntegrationTests.test_real_ssh_collection_through_sealed_evidence_and_inspector",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_engine_integration.SSHCollectorIntegrationTests.test_authentication_failure_is_not_retried",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_engine_integration.SSHCollectorIntegrationTests.test_refused_connection_retries_only_to_configured_bound",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_real_handshake_prompt_and_capture",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_unknown_key_rejected_before_command",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_changed_key_rejected_before_command",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_auth_failure_is_explicit",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_timeout_closes_real_channel_and_retains_bytes",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_connect_disables_ambient_config_and_agent",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_xr_collection.XRLoopbackSSHTests.test_full_xr_profile_over_real_trusted_ssh_to_loopback_emulator",
+              "log_entries": 1,
+              "outcome": "ok"
+            }
+          ]
+        },
+        "python_runtime_version": "3.12.10",
+        "checkout_head_literal_verified": true,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-11T03:07:55Z",
+            "completed_at": "2026-12-11T03:07:56Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-11T03:07:56Z",
+            "completed_at": "2026-12-11T03:08:03Z"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-11T03:08:03Z",
+            "completed_at": "2026-12-11T03:08:03Z"
+          },
+          {
+            "name": "Run python -m pip install -e '.[ssh]'",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-11T03:08:03Z",
+            "completed_at": "2026-12-11T03:08:17Z"
+          },
+          {
+            "name": "Run python -m unittest discover -s tests -v",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-11T03:08:17Z",
+            "completed_at": "2026-12-11T03:14:56Z"
+          },
+          {
+            "name": "Run python tools/check_repository.py",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-11T03:14:56Z",
+            "completed_at": "2026-12-11T03:14:57Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-12-11T03:14:57Z",
+            "completed_at": "2026-12-11T03:14:57Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-12-11T03:14:57Z",
+            "completed_at": "2026-12-11T03:15:00Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-12-11T03:15:00Z",
+            "completed_at": "2026-12-11T03:15:00Z"
+          }
+        ]
+      },
+      {
+        "job_id": 149708601844,
+        "url": "https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48703475635/job/149708601844",
+        "os": "windows-latest",
+        "python": "3.13",
+        "head_sha": "374584fcb635e4fafaf836761fc89768c9638419",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-11T03:07:55Z",
+        "completed_at": "2026-12-11T03:16:18Z",
+        "job_duration_seconds": 503.0,
+        "tests_run": 763,
+        "tests_passed": 762,
+        "tests_skipped": 1,
+        "tests_failed": 0,
+        "test_errors": 0,
+        "test_duration_seconds": 478.25,
+        "test_summary": "OK (skipped=1)",
+        "skip_details": [
+          {
+            "test": "test_no_overwrite_race_in_non_link_atomic_fallback (test_core_adversarial.EvidenceTests.test_no_overwrite_race_in_non_link_atomic_fallback)",
+            "reason": "models POSIX rename replacement semantics",
+            "log_line": "2026-12-11T03:08:55.9157246Z test_no_overwrite_race_in_non_link_atomic_fallback (test_core_adversarial.EvidenceTests.test_no_overwrite_race_in_non_link_atomic_fallback) ... skipped 'models POSIX rename replacement semantics'"
+          }
+        ],
+        "release_guard": {
+          "intended_git_files": 146,
+          "findings": 0
+        },
+        "log_file": "job-149708601844.log",
+        "log_sha256": "31f6f203ad5baf818796215dd47ce9d18c01f27b617cb02eee5156df5c4431a4",
+        "log_bytes": 263912,
+        "ssh_tests": {
+          "expected": 10,
+          "executed": 10,
+          "passed": 10,
+          "skipped": 0,
+          "tests": [
+            {
+              "test_id": "test_engine_integration.SSHCollectorIntegrationTests.test_real_ssh_collection_through_sealed_evidence_and_inspector",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_engine_integration.SSHCollectorIntegrationTests.test_authentication_failure_is_not_retried",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_engine_integration.SSHCollectorIntegrationTests.test_refused_connection_retries_only_to_configured_bound",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_real_handshake_prompt_and_capture",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_unknown_key_rejected_before_command",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_changed_key_rejected_before_command",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_auth_failure_is_explicit",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_timeout_closes_real_channel_and_retains_bytes",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_transport.LoopbackSSHTests.test_connect_disables_ambient_config_and_agent",
+              "log_entries": 1,
+              "outcome": "ok"
+            },
+            {
+              "test_id": "test_xr_collection.XRLoopbackSSHTests.test_full_xr_profile_over_real_trusted_ssh_to_loopback_emulator",
+              "log_entries": 1,
+              "outcome": "ok"
+            }
+          ]
+        },
+        "python_runtime_version": "3.13.17",
+        "checkout_head_literal_verified": true,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-11T03:07:56Z",
+            "completed_at": "2026-12-11T03:07:57Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-11T03:07:57Z",
+            "completed_at": "2026-12-11T03:08:02Z"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-11T03:08:02Z",
+            "completed_at": "2026-12-11T03:08:02Z"
+          },
+          {
+            "name": "Run python -m pip install -e '.[ssh]'",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-11T03:08:02Z",
+            "completed_at": "2026-12-11T03:08:13Z"
+          },
+          {
+            "name": "Run python -m unittest discover -s tests -v",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-11T03:08:13Z",
+            "completed_at": "2026-12-11T03:16:13Z"
+          },
+          {
+            "name": "Run python tools/check_repository.py",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-11T03:16:13Z",
+            "completed_at": "2026-12-11T03:16:14Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-12-11T03:16:14Z",
+            "completed_at": "2026-12-11T03:16:14Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-12-11T03:16:14Z",
+            "completed_at": "2026-12-11T03:16:16Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-12-11T03:16:16Z",
+            "completed_at": "2026-12-11T03:16:16Z"
+          }
+        ]
+      }
+    ],
+    "run": {
+      "id": 48703475635,
+      "name": "Collection engine checks",
+      "event": "push",
+      "head_sha": "374584fcb635e4fafaf836761fc89768c9638419",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 18,
+      "run_attempt": 1,
+      "created_at": "2026-12-11T03:07:51Z",
+      "run_started_at": "2026-12-11T03:07:51Z",
+      "updated_at": "2026-12-11T03:16:18Z",
+      "html_url": "https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48703475635"
+    },
+    "evidence_inputs": [
+      {
+        "file": "run.json",
+        "bytes": 14672,
+        "sha256": "e842bcbb7fc480fd1d15040b58d8ceceb353d2e46459e2891ea46ba8095cf8b3"
+      },
+      {
+        "file": "jobs.json",
+        "bytes": 15135,
+        "sha256": "0411c0749e4cf96b620dbf6339ceae72840e85c8c613e38a77103a501511e714"
+      },
+      {
+        "file": "verified-results.json",
+        "bytes": 8119,
+        "sha256": "2b048cfd34461e0560adbdcd12cbb37d66095439d96b097059f3843d56516489"
+      },
+      {
+        "file": "ssh-test-inventory.json",
+        "bytes": 3405,
+        "sha256": "20d85693444494202e56f7a5c4a4cda2058740fa8dfad93a0b50a58e387cb024"
+      }
+    ],
+    "reviewer": "rea_storage_090",
+    "initial_failed_run": {
+      "run_id": 48702152753,
+      "head_sha": "629e4fe9aad327cf2937668c8acb8629bad4559a",
+      "conclusion": "failure",
+      "receipt_relative_to_corrected": "../initial-run-results.json",
+      "receipt_bytes": 84342,
+      "receipt_sha256": "190f688808c8cd2d99afc00a1c3f43d13cb6e4bd66d2f4564300178ae4fa7027",
+      "ubuntu_jobs_successful": 3,
+      "windows_jobs_failed": 3
+    },
+    "correction": {
+      "changed_files": [
+        "tests/test_finalization.py"
       ],
-      "python": [
-        "3.11",
-        "3.12",
-        "3.13"
-      ]
-    }
+      "test_source_sha256": "16b85f20e3a008066132ef718739882c28b2d02b01609408e792954e1dc4f2fe",
+      "commit_metadata": {
+        "file": "commit.json",
+        "bytes": 10693,
+        "sha256": "cf94769865c90c898f4f2bf1b5b77a3f4534f93a4913feb77ffd6eb11bbedb99"
+      },
+      "test_source": {
+        "file": "test_finalization.py.txt",
+        "bytes": 15072,
+        "sha256": "16b85f20e3a008066132ef718739882c28b2d02b01609408e792954e1dc4f2fe"
+      },
+      "scope": "GitHub commit metadata lists only the test file changed from the failed candidate."
+    },
+    "transport": "GitHub connector; exact run/jobs REST metadata and decoded job-log responses retained privately",
+    "all_ssh_tests_executed": true,
+    "ssh_methods_per_job": 10,
+    "log_hash_scope": "SHA-256 of exact UTF-8 encoding of connector-returned decoded log content; not a claim about original compressed HTTP archive bytes",
+    "limits": [
+      "Verification applies to this exact head SHA, run and attempt, not later documentation commits.",
+      "Hosted emulators and authored test data do not establish production-device qualification or packaged executable compatibility.",
+      "Windows skips exactly one pre-existing POSIX rename replacement test, identified separately for each job."
+    ]
   },
   "nonqualifying_local_runs": [
     {
@@ -222,5 +1301,36 @@
     "Legacy explanation case does not establish cross-version collection resume.",
     "Hardware compatibility and full proprietary engine equivalence not established.",
     "No new visual browser-layout certification or packaged Windows executable."
-  ]
+  ],
+  "pre_hosted_local_suite": {
+    "tests": 763,
+    "passed": 763,
+    "skipped": 0,
+    "duration_seconds": 36.353,
+    "log": "full-v090-frozen.txt",
+    "bytes": 125770,
+    "sha256": "471a3fa4cd5003865c1edbde7875b006e458fedd46e34d25f6470a44ccd451d4",
+    "log_path": "rea-v090/recovery/full-v090-frozen.txt",
+    "ssh_enabled": true,
+    "python": "3.12.16",
+    "os": "Linux"
+  },
+  "corrected_candidate": "374584fcb635e4fafaf836761fc89768c9638419",
+  "initial_ci_failure": {
+    "run_id": 48702152753,
+    "run_url": "https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48702152753",
+    "head_sha": "629e4fe9aad327cf2937668c8acb8629bad4559a",
+    "conclusion": "failure",
+    "ubuntu_success": 3,
+    "windows_failed": 3,
+    "test_harness_corrections": [
+      "Explicitly close six test mutation connections after committing.",
+      "Canonicalize the test root before nonregular-file mocks; any attempted payload open fails explicitly."
+    ],
+    "package_unchanged": true,
+    "private_full_receipt": {
+      "bytes": 84342,
+      "sha256": "190f688808c8cd2d99afc00a1c3f43d13cb6e4bd66d2f4564300178ae4fa7027"
+    }
+  }
 }
