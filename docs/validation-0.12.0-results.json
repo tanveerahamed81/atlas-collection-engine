@@ -1,0 +1,1329 @@
+{
+  "schema": "atlas-v0120-public-validation-v1",
+  "date": "2026-12-11",
+  "release": "0.12.0",
+  "qualification_state": "LOCAL-QUALIFIED",
+  "delivery_state": "GITHUB-DELIVERY-PENDING",
+  "baseline_sha": "407bd98d739745f0b404fb145406da79d21f0df0",
+  "tested_sha": null,
+  "package_identity": {
+    "scheme": "atlas-package-files-sha256-v1",
+    "scope": "Regular files under atlas_collector, excluding __pycache__ and .pyc/.pyo; exact file bytes and relative paths. Not runtime/dependency attestation.",
+    "files": [
+      {
+        "path": "atlas_collector/__init__.py",
+        "bytes": 96,
+        "sha256": "0ce55663653256098c71f732be1162404e21774c8e6d48fd1d3fcba720fad742"
+      },
+      {
+        "path": "atlas_collector/__main__.py",
+        "bytes": 47,
+        "sha256": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4"
+      },
+      {
+        "path": "atlas_collector/build_identity.py",
+        "bytes": 11639,
+        "sha256": "4feb4568968cf6594da042a1f0694e57fd2c79bdbf3170502c055bed71bb3fd3"
+      },
+      {
+        "path": "atlas_collector/cdp.py",
+        "bytes": 11991,
+        "sha256": "c5a7ea925b5f1433ed3e272d7c30314b675a07fafd5db307db2e16cb28975c5f"
+      },
+      {
+        "path": "atlas_collector/cli.py",
+        "bytes": 7875,
+        "sha256": "50e8680595178825a57a7e37d4c56b6d27b83b2931811590d6578b36e414b071"
+      },
+      {
+        "path": "atlas_collector/config.py",
+        "bytes": 5871,
+        "sha256": "797ebb7f81b91b03b918da6f8291619ff5429ce541957a0f6dfeda39df94440f"
+      },
+      {
+        "path": "atlas_collector/contracts.py",
+        "bytes": 5471,
+        "sha256": "317185672dd0a431ea1dc724b2d93d894644504c89b905c377290cb50abbda38"
+      },
+      {
+        "path": "atlas_collector/demo.py",
+        "bytes": 9311,
+        "sha256": "444c0ddd59c8e2893337e95fa0bb84b9f3a5068c18c23e447c984056f7c48a01"
+      },
+      {
+        "path": "atlas_collector/demo_xr.py",
+        "bytes": 3349,
+        "sha256": "a7fd672575806bfd4b1fb66f9937a167c82620bd9b4a770972f46eb398f7c2e4"
+      },
+      {
+        "path": "atlas_collector/engine.py",
+        "bytes": 23623,
+        "sha256": "76352825022e2cb9f27339630dc62a6a4bdcef797f70410fd23556dc763579b7"
+      },
+      {
+        "path": "atlas_collector/evidence.py",
+        "bytes": 11329,
+        "sha256": "eff5374ec2268608ef651f72092ef45c0d31dd1f18c15d27461b6c35ab66b75c"
+      },
+      {
+        "path": "atlas_collector/explain.py",
+        "bytes": 14043,
+        "sha256": "bb606a378e4ef9d4b6514300ee32783aa499d20a5b7fce431cb3f266032c6e14"
+      },
+      {
+        "path": "atlas_collector/finalization.py",
+        "bytes": 16321,
+        "sha256": "15bac02a176b74e3b4cec099dc01d32dabd2e3ddcd86b87313d8b93b5bce4494"
+      },
+      {
+        "path": "atlas_collector/identity_refinement.py",
+        "bytes": 7696,
+        "sha256": "1fcebdc1afa5d23a62621a6584e45088664c7da1adaaadcc3918d47a3b61a2fc"
+      },
+      {
+        "path": "atlas_collector/inspector.py",
+        "bytes": 91845,
+        "sha256": "ae56e1c0ff8027198bea4e70e73e4e3c3eb5d87d37670e223476f5343ad4c420"
+      },
+      {
+        "path": "atlas_collector/interface_model.py",
+        "bytes": 16211,
+        "sha256": "247b296c2c2877e3123a214b58389b2fba51c2eb65d0536646f7a61b5ec9eb34"
+      },
+      {
+        "path": "atlas_collector/interfaces.py",
+        "bytes": 9541,
+        "sha256": "a584b784a9c3aca72097b27f205a01012fc7ec11ef9b0c0dcba49e9217b7debd"
+      },
+      {
+        "path": "atlas_collector/inventory.py",
+        "bytes": 9676,
+        "sha256": "8e6f9c6fd5d5f2cb153abc11754bd6a26ff1c6e154c8c90b2900560caa5f604e"
+      },
+      {
+        "path": "atlas_collector/ip_interfaces.py",
+        "bytes": 12604,
+        "sha256": "0311eba5951f6da72e3bd6a1af166575bcddad340f7f6018c7b7a66dbac1d44f"
+      },
+      {
+        "path": "atlas_collector/local_addresses.py",
+        "bytes": 15140,
+        "sha256": "bc2c21cdae7c13e49342e43723a6242ab1f24912c12370b20922e7c20edf979e"
+      },
+      {
+        "path": "atlas_collector/models.py",
+        "bytes": 1914,
+        "sha256": "46f26c0e3ce8e76088d512c305b4780259ddcfeb13e072b996cd0f6302505db3"
+      },
+      {
+        "path": "atlas_collector/parsers.py",
+        "bytes": 8759,
+        "sha256": "5b5a9eeaa7d02c96049b96fab1d806ec798da2cd19b17ed6b1eda34fb36ae9a3"
+      },
+      {
+        "path": "atlas_collector/preparation.py",
+        "bytes": 2688,
+        "sha256": "5b927ddef1b088d3da2a210331a4345fe04c65fd474dc23df1d04d8d0a24d879"
+      },
+      {
+        "path": "atlas_collector/profiles.py",
+        "bytes": 11664,
+        "sha256": "58719b7e0ec9306b25aac1376d2c690ebe92b0486e5e2a1a6eba44f2fe5cbe50"
+      },
+      {
+        "path": "atlas_collector/provenance.py",
+        "bytes": 12784,
+        "sha256": "e7c6e315866aad46f50c789cd74440503ac741e77b5ffc81609e786f30480a98"
+      },
+      {
+        "path": "atlas_collector/routes.py",
+        "bytes": 24167,
+        "sha256": "d75b699f9a4f6551bc3595dffd05ce9dfaf003627f49f760a7e15ec0dcacc264"
+      },
+      {
+        "path": "atlas_collector/scope.py",
+        "bytes": 2819,
+        "sha256": "462cf0c1a325d3e772a4d2588c5ce7e480a78cb056c1e34e2446cbe86e0e13ec"
+      },
+      {
+        "path": "atlas_collector/state.py",
+        "bytes": 13073,
+        "sha256": "6fecfc5d68b78ab10b0c023568157f5319e36a63ab780e7effafc7856838a0ec"
+      },
+      {
+        "path": "atlas_collector/switchport.py",
+        "bytes": 17387,
+        "sha256": "fab3d22f652ec2457bae0f6f61278f6df8485d84190712759516f7206c2bb52f"
+      },
+      {
+        "path": "atlas_collector/terminal.py",
+        "bytes": 14249,
+        "sha256": "a6bd3101de826e08eb35560d041da347db3107c64e87016e1a1642b56c305215"
+      },
+      {
+        "path": "atlas_collector/topology.py",
+        "bytes": 23007,
+        "sha256": "c106d9983ce1528b0b062fcb61c848c1d777038178ae3568444071515433f99a"
+      },
+      {
+        "path": "atlas_collector/transport.py",
+        "bytes": 10181,
+        "sha256": "b937b7f92858e04cd206c82293be371e662955b3e9166322381ae222a0526c8c"
+      },
+      {
+        "path": "atlas_collector/vlans.py",
+        "bytes": 11296,
+        "sha256": "a6be3874e4077eac5660a3117e1614be357e94d5830254f8de3675e6264aec78"
+      },
+      {
+        "path": "atlas_collector/vrf_routes.py",
+        "bytes": 6938,
+        "sha256": "b33297d2bbc2ba9d946c2616b027072589bcc9d6b38a3158519e2bd9e5c12ca5"
+      },
+      {
+        "path": "atlas_collector/vrfs.py",
+        "bytes": 18026,
+        "sha256": "5fd3c2f35f435f26a4a62ed48b7693fa345193999786b14d753f106bf2fe7bcf"
+      },
+      {
+        "path": "atlas_collector/xr_interfaces.py",
+        "bytes": 15686,
+        "sha256": "5be941da72db4ff4fcab35980756d8548800563990686c38dea5a31d8d2c19a5"
+      },
+      {
+        "path": "atlas_collector/xr_neighbors.py",
+        "bytes": 20902,
+        "sha256": "34637ab74124acbc816cc572a081bff10122e8cbb77df75ae59ec498ef90971f"
+      },
+      {
+        "path": "atlas_collector/xr_support.py",
+        "bytes": 4465,
+        "sha256": "c10845757a4c463d7b331395f07740a813b2bbca40182be5e489413fa283c100"
+      }
+    ],
+    "sha256": "e8eabdee047d2380e7c6fbafeec5898a37cf5428ae64e9336fd30d0fc099b12c"
+  },
+  "local": {
+    "status": "passed",
+    "command": [
+      "python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "exit_code": 0,
+    "tests_run": 874,
+    "passed": 874,
+    "failures": 0,
+    "errors": 0,
+    "skip_count": 0,
+    "ssh_method_count": 10,
+    "ssh_methods": [
+      "test_engine_integration.SSHCollectorIntegrationTests.test_authentication_failure_is_not_retried",
+      "test_engine_integration.SSHCollectorIntegrationTests.test_real_ssh_collection_through_sealed_evidence_and_inspector",
+      "test_engine_integration.SSHCollectorIntegrationTests.test_refused_connection_retries_only_to_configured_bound",
+      "test_transport.LoopbackSSHTests.test_auth_failure_is_explicit",
+      "test_transport.LoopbackSSHTests.test_changed_key_rejected_before_command",
+      "test_transport.LoopbackSSHTests.test_connect_disables_ambient_config_and_agent",
+      "test_transport.LoopbackSSHTests.test_real_handshake_prompt_and_capture",
+      "test_transport.LoopbackSSHTests.test_timeout_closes_real_channel_and_retains_bytes",
+      "test_transport.LoopbackSSHTests.test_unknown_key_rejected_before_command",
+      "test_xr_collection.XRLoopbackSSHTests.test_full_xr_profile_over_real_trusted_ssh_to_loopback_emulator"
+    ],
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "dependencies": {
+      "asyncssh": "2.24.2",
+      "cryptography": "51.0.1"
+    },
+    "duration_seconds": 86.589,
+    "reported_test_seconds": 86.078,
+    "inputs_unchanged": true,
+    "input_count": 80,
+    "inputs": [
+      {
+        "path": ".github/workflows/test.yml",
+        "bytes": 560,
+        "sha256": "6205a5aef6471baa0c693dd79d62ad58e19c1d1fedb49ac24f44197a3c4028be"
+      },
+      {
+        "path": "atlas_collector/__init__.py",
+        "bytes": 96,
+        "sha256": "0ce55663653256098c71f732be1162404e21774c8e6d48fd1d3fcba720fad742"
+      },
+      {
+        "path": "atlas_collector/__main__.py",
+        "bytes": 47,
+        "sha256": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4"
+      },
+      {
+        "path": "atlas_collector/build_identity.py",
+        "bytes": 11639,
+        "sha256": "4feb4568968cf6594da042a1f0694e57fd2c79bdbf3170502c055bed71bb3fd3"
+      },
+      {
+        "path": "atlas_collector/cdp.py",
+        "bytes": 11991,
+        "sha256": "c5a7ea925b5f1433ed3e272d7c30314b675a07fafd5db307db2e16cb28975c5f"
+      },
+      {
+        "path": "atlas_collector/cli.py",
+        "bytes": 7875,
+        "sha256": "50e8680595178825a57a7e37d4c56b6d27b83b2931811590d6578b36e414b071"
+      },
+      {
+        "path": "atlas_collector/config.py",
+        "bytes": 5871,
+        "sha256": "797ebb7f81b91b03b918da6f8291619ff5429ce541957a0f6dfeda39df94440f"
+      },
+      {
+        "path": "atlas_collector/contracts.py",
+        "bytes": 5471,
+        "sha256": "317185672dd0a431ea1dc724b2d93d894644504c89b905c377290cb50abbda38"
+      },
+      {
+        "path": "atlas_collector/demo.py",
+        "bytes": 9311,
+        "sha256": "444c0ddd59c8e2893337e95fa0bb84b9f3a5068c18c23e447c984056f7c48a01"
+      },
+      {
+        "path": "atlas_collector/demo_xr.py",
+        "bytes": 3349,
+        "sha256": "a7fd672575806bfd4b1fb66f9937a167c82620bd9b4a770972f46eb398f7c2e4"
+      },
+      {
+        "path": "atlas_collector/engine.py",
+        "bytes": 23623,
+        "sha256": "76352825022e2cb9f27339630dc62a6a4bdcef797f70410fd23556dc763579b7"
+      },
+      {
+        "path": "atlas_collector/evidence.py",
+        "bytes": 11329,
+        "sha256": "eff5374ec2268608ef651f72092ef45c0d31dd1f18c15d27461b6c35ab66b75c"
+      },
+      {
+        "path": "atlas_collector/explain.py",
+        "bytes": 14043,
+        "sha256": "bb606a378e4ef9d4b6514300ee32783aa499d20a5b7fce431cb3f266032c6e14"
+      },
+      {
+        "path": "atlas_collector/finalization.py",
+        "bytes": 16321,
+        "sha256": "15bac02a176b74e3b4cec099dc01d32dabd2e3ddcd86b87313d8b93b5bce4494"
+      },
+      {
+        "path": "atlas_collector/identity_refinement.py",
+        "bytes": 7696,
+        "sha256": "1fcebdc1afa5d23a62621a6584e45088664c7da1adaaadcc3918d47a3b61a2fc"
+      },
+      {
+        "path": "atlas_collector/inspector.py",
+        "bytes": 91845,
+        "sha256": "ae56e1c0ff8027198bea4e70e73e4e3c3eb5d87d37670e223476f5343ad4c420"
+      },
+      {
+        "path": "atlas_collector/interface_model.py",
+        "bytes": 16211,
+        "sha256": "247b296c2c2877e3123a214b58389b2fba51c2eb65d0536646f7a61b5ec9eb34"
+      },
+      {
+        "path": "atlas_collector/interfaces.py",
+        "bytes": 9541,
+        "sha256": "a584b784a9c3aca72097b27f205a01012fc7ec11ef9b0c0dcba49e9217b7debd"
+      },
+      {
+        "path": "atlas_collector/inventory.py",
+        "bytes": 9676,
+        "sha256": "8e6f9c6fd5d5f2cb153abc11754bd6a26ff1c6e154c8c90b2900560caa5f604e"
+      },
+      {
+        "path": "atlas_collector/ip_interfaces.py",
+        "bytes": 12604,
+        "sha256": "0311eba5951f6da72e3bd6a1af166575bcddad340f7f6018c7b7a66dbac1d44f"
+      },
+      {
+        "path": "atlas_collector/local_addresses.py",
+        "bytes": 15140,
+        "sha256": "bc2c21cdae7c13e49342e43723a6242ab1f24912c12370b20922e7c20edf979e"
+      },
+      {
+        "path": "atlas_collector/models.py",
+        "bytes": 1914,
+        "sha256": "46f26c0e3ce8e76088d512c305b4780259ddcfeb13e072b996cd0f6302505db3"
+      },
+      {
+        "path": "atlas_collector/parsers.py",
+        "bytes": 8759,
+        "sha256": "5b5a9eeaa7d02c96049b96fab1d806ec798da2cd19b17ed6b1eda34fb36ae9a3"
+      },
+      {
+        "path": "atlas_collector/preparation.py",
+        "bytes": 2688,
+        "sha256": "5b927ddef1b088d3da2a210331a4345fe04c65fd474dc23df1d04d8d0a24d879"
+      },
+      {
+        "path": "atlas_collector/profiles.py",
+        "bytes": 11664,
+        "sha256": "58719b7e0ec9306b25aac1376d2c690ebe92b0486e5e2a1a6eba44f2fe5cbe50"
+      },
+      {
+        "path": "atlas_collector/provenance.py",
+        "bytes": 12784,
+        "sha256": "e7c6e315866aad46f50c789cd74440503ac741e77b5ffc81609e786f30480a98"
+      },
+      {
+        "path": "atlas_collector/routes.py",
+        "bytes": 24167,
+        "sha256": "d75b699f9a4f6551bc3595dffd05ce9dfaf003627f49f760a7e15ec0dcacc264"
+      },
+      {
+        "path": "atlas_collector/scope.py",
+        "bytes": 2819,
+        "sha256": "462cf0c1a325d3e772a4d2588c5ce7e480a78cb056c1e34e2446cbe86e0e13ec"
+      },
+      {
+        "path": "atlas_collector/state.py",
+        "bytes": 13073,
+        "sha256": "6fecfc5d68b78ab10b0c023568157f5319e36a63ab780e7effafc7856838a0ec"
+      },
+      {
+        "path": "atlas_collector/switchport.py",
+        "bytes": 17387,
+        "sha256": "fab3d22f652ec2457bae0f6f61278f6df8485d84190712759516f7206c2bb52f"
+      },
+      {
+        "path": "atlas_collector/terminal.py",
+        "bytes": 14249,
+        "sha256": "a6bd3101de826e08eb35560d041da347db3107c64e87016e1a1642b56c305215"
+      },
+      {
+        "path": "atlas_collector/topology.py",
+        "bytes": 23007,
+        "sha256": "c106d9983ce1528b0b062fcb61c848c1d777038178ae3568444071515433f99a"
+      },
+      {
+        "path": "atlas_collector/transport.py",
+        "bytes": 10181,
+        "sha256": "b937b7f92858e04cd206c82293be371e662955b3e9166322381ae222a0526c8c"
+      },
+      {
+        "path": "atlas_collector/vlans.py",
+        "bytes": 11296,
+        "sha256": "a6be3874e4077eac5660a3117e1614be357e94d5830254f8de3675e6264aec78"
+      },
+      {
+        "path": "atlas_collector/vrf_routes.py",
+        "bytes": 6938,
+        "sha256": "b33297d2bbc2ba9d946c2616b027072589bcc9d6b38a3158519e2bd9e5c12ca5"
+      },
+      {
+        "path": "atlas_collector/vrfs.py",
+        "bytes": 18026,
+        "sha256": "5fd3c2f35f435f26a4a62ed48b7693fa345193999786b14d753f106bf2fe7bcf"
+      },
+      {
+        "path": "atlas_collector/xr_interfaces.py",
+        "bytes": 15686,
+        "sha256": "5be941da72db4ff4fcab35980756d8548800563990686c38dea5a31d8d2c19a5"
+      },
+      {
+        "path": "atlas_collector/xr_neighbors.py",
+        "bytes": 20902,
+        "sha256": "34637ab74124acbc816cc572a081bff10122e8cbb77df75ae59ec498ef90971f"
+      },
+      {
+        "path": "atlas_collector/xr_support.py",
+        "bytes": 4465,
+        "sha256": "c10845757a4c463d7b331395f07740a813b2bbca40182be5e489413fa283c100"
+      },
+      {
+        "path": "pyproject.toml",
+        "bytes": 536,
+        "sha256": "182c2b025fd83cb88ffaff18af8b60e07df4b7af01022a3d95152ad8e1442ca5"
+      },
+      {
+        "path": "requirements-ssh-tested.txt",
+        "bytes": 259,
+        "sha256": "9af7f160065d033989b032b84e4a47f945bd67cf07726e87f8825a3c4a8ba704"
+      },
+      {
+        "path": "tests/derivation_support.py",
+        "bytes": 2769,
+        "sha256": "dd3c10d98a3d77aef684a849b9b9f7bbb9b3df2dee6b9e97b53b7bc77ad415f5"
+      },
+      {
+        "path": "tests/test_cdp.py",
+        "bytes": 17465,
+        "sha256": "855aff7580580823308671a17351939e7d57e16698b08121e93def8e3b0bbc69"
+      },
+      {
+        "path": "tests/test_core_adversarial.py",
+        "bytes": 30508,
+        "sha256": "c6c2c96a6fc842a033fcfca8dfc817f0cec3bfb7cda0f8baf9dbcdef8cbf9fa7"
+      },
+      {
+        "path": "tests/test_delivery.py",
+        "bytes": 5191,
+        "sha256": "ae8d1fa04858f7e6cc1147e42aca57b22ca0b500de944e65f217e97cc6eff596"
+      },
+      {
+        "path": "tests/test_derivation_collection.py",
+        "bytes": 9967,
+        "sha256": "736adba182de2bae363106071b7630c055cff9f70ee4d47cddc6dcf415db02a7"
+      },
+      {
+        "path": "tests/test_derivation_inspector.py",
+        "bytes": 9394,
+        "sha256": "d00feb1ab4b58cbc9dccc030ef6e557f5043b8c606ea1f98e0f9cfadcc04df25"
+      },
+      {
+        "path": "tests/test_engine_integration.py",
+        "bytes": 37494,
+        "sha256": "44dabb512325459dc8a5aedb80b4ab9c73518399d733d9a42e2cf6ff59ac5226"
+      },
+      {
+        "path": "tests/test_explain.py",
+        "bytes": 10418,
+        "sha256": "e4f29757064589e22ecd0beeb0930559efe290c9627272762b2cc3fd04531b81"
+      },
+      {
+        "path": "tests/test_finalization.py",
+        "bytes": 15072,
+        "sha256": "16b85f20e3a008066132ef718739882c28b2d02b01609408e792954e1dc4f2fe"
+      },
+      {
+        "path": "tests/test_identity_refinement.py",
+        "bytes": 18833,
+        "sha256": "e44a7de7e9e4cb5775859a0937f537d8e585dfa0f3c60d2f7d982475f1c83074"
+      },
+      {
+        "path": "tests/test_inspector.py",
+        "bytes": 17030,
+        "sha256": "7f1e2cbb46809c09658fee09dd51568f5459525d95c0844e19f4e6a7d612c03f"
+      },
+      {
+        "path": "tests/test_interface_model.py",
+        "bytes": 19859,
+        "sha256": "b8c29b6a1b37c5908388595b2c90e45e33c0a7b2ebce68d56331efe7535f0e73"
+      },
+      {
+        "path": "tests/test_interfaces.py",
+        "bytes": 9388,
+        "sha256": "ca166505f133ee3492936d9a4f6984caad0cc7c868d530f559bc780d0160e8cb"
+      },
+      {
+        "path": "tests/test_inventory.py",
+        "bytes": 15565,
+        "sha256": "0ec3f8ebabcac0c5b37fa064a82d26bb3e6629c35374d05ba493fdf14f2c4a61"
+      },
+      {
+        "path": "tests/test_ip_interfaces.py",
+        "bytes": 11143,
+        "sha256": "7d329d8fd89246a4874a7cc0cd957c81f144d06120c56d4860e6933319522459"
+      },
+      {
+        "path": "tests/test_local_address_delivery.py",
+        "bytes": 9831,
+        "sha256": "ab28bff68af8aca1921c3ad45a2e5d28bc2d1e1af8828f9657aedeec7f854fde"
+      },
+      {
+        "path": "tests/test_local_addresses.py",
+        "bytes": 17926,
+        "sha256": "1f04e44b6000a90a22516c1be7ffb55ef236de04864e90a1eaf6962bfb51e9b4"
+      },
+      {
+        "path": "tests/test_preparation.py",
+        "bytes": 18508,
+        "sha256": "92567265fcf7bf412e161bb50a1769d3429b6cc0c0d5c8cbbbe9ad427137e33f"
+      },
+      {
+        "path": "tests/test_provenance.py",
+        "bytes": 16061,
+        "sha256": "8d9f5a597eb4973a16603db8b4a401a416a114a9ee11859cf13696e38199a1c3"
+      },
+      {
+        "path": "tests/test_resume_identity.py",
+        "bytes": 20804,
+        "sha256": "0078b6c2fec38562227b48c133eab4fa7b9e0b413d894cc08dd7b2d6d4bb3cdd"
+      },
+      {
+        "path": "tests/test_route_context.py",
+        "bytes": 18729,
+        "sha256": "19bf4747ae2237cda145a17aa850ff7428f8b354e1e489235ca94ea8bc206d82"
+      },
+      {
+        "path": "tests/test_route_group_delivery.py",
+        "bytes": 3722,
+        "sha256": "3ed3edd627886cee305f26dcc8ccc1116068f202f9f47beb2906ce842f228113"
+      },
+      {
+        "path": "tests/test_route_groups.py",
+        "bytes": 9409,
+        "sha256": "117af34476db49d7161c58e8804f6908f72ecb2e86db33d5c86198dc364739f6"
+      },
+      {
+        "path": "tests/test_routes.py",
+        "bytes": 19109,
+        "sha256": "3405e65ef277fd2432c72faef8c10562a1fe31a9260e888dd42574c638233cd8"
+      },
+      {
+        "path": "tests/test_switchport.py",
+        "bytes": 21720,
+        "sha256": "182ee6b775fa069b15d011f4fd95813b0d7d7788651b512f9b9c18e451a00f0a"
+      },
+      {
+        "path": "tests/test_terminal.py",
+        "bytes": 14048,
+        "sha256": "78e5b7e89d57da3e4ec0ede29ca7f83c15846150e1e1785df103fdd562097bdf"
+      },
+      {
+        "path": "tests/test_topology.py",
+        "bytes": 27561,
+        "sha256": "9b199bdcae02e61c4e05ee9889526d7ffe91c1e2d7a4cfa423259a27cd4e6b96"
+      },
+      {
+        "path": "tests/test_topology_delivery.py",
+        "bytes": 10376,
+        "sha256": "02043d76d0af080a9a736042084df1421553ab6fbc8baa4a1bce28317be9c653"
+      },
+      {
+        "path": "tests/test_transport.py",
+        "bytes": 8347,
+        "sha256": "6ab1a10d4aca35ad2e97345a544964d45b0dc53d5b6f6eda1390a8bd7416b092"
+      },
+      {
+        "path": "tests/test_vlans.py",
+        "bytes": 14676,
+        "sha256": "be7ae9a84b18be6d125b76607a07a2c5621d056dc1892b20793e63c62f24ca2f"
+      },
+      {
+        "path": "tests/test_vrf_collection.py",
+        "bytes": 28490,
+        "sha256": "3419fd364f8be174a6e231648ebe98ceff2f31b6691592d94eb644ae2e8a9b98"
+      },
+      {
+        "path": "tests/test_vrf_inspector.py",
+        "bytes": 6637,
+        "sha256": "c869875eea59dc2d63e5deb0372e0b2e79d250d52f5f0fdd9911bf338c7d640c"
+      },
+      {
+        "path": "tests/test_vrf_planning.py",
+        "bytes": 14105,
+        "sha256": "a11c40589fdad3474f0e2b6ed984d0ec912ff74f0ce64ec44fd0b43efc4b7a5e"
+      },
+      {
+        "path": "tests/test_vrfs.py",
+        "bytes": 20718,
+        "sha256": "7339c3a5ca59cf25f1c80059e39a6fceb0afff6a389181f6ac2cf5264b671c1e"
+      },
+      {
+        "path": "tests/test_xr_collection.py",
+        "bytes": 21791,
+        "sha256": "dd4286bb654164df8f49644c60d505ef69ba147ccd435c051a4ef75006afb275"
+      },
+      {
+        "path": "tests/test_xr_inspector.py",
+        "bytes": 2888,
+        "sha256": "641cf7bd4a7a3c01d4bee2dafe8aaf94b2372c63a07e30151fd64620696c195d"
+      },
+      {
+        "path": "tests/test_xr_interfaces.py",
+        "bytes": 28592,
+        "sha256": "2c9f7f48371078353fe7e26ea12466ace05c4d1216b2319019d8ef5596c07f62"
+      },
+      {
+        "path": "tests/test_xr_neighbors.py",
+        "bytes": 25488,
+        "sha256": "1fa94fc25940a2d8f66bb237a715f5d8890eb9bddad170242b2017bf4cc4f38a"
+      },
+      {
+        "path": "tools/check_repository.py",
+        "bytes": 1695,
+        "sha256": "92036feb4ce346bac963ac2b29b72924f0726577af7777a2b6dc3a37b5231478"
+      }
+    ],
+    "receipt": {
+      "path": "rea-v120/qualification/local-results.json",
+      "bytes": 29678,
+      "sha256": "01223da8398c113fd53a5b3b906309c741d918d6b78f8d5fd2466d55bfe6595e"
+    },
+    "log": {
+      "path": "rea-v120/qualification/full-unittest.log",
+      "bytes": 178180,
+      "sha256": "bf306e244f545f85581a6ac5b19e7f4863ff5aba85d80867856552dc7c7c2b4e"
+    },
+    "method_inventory": {
+      "path": "rea-v120/qualification/method-outcomes.json",
+      "bytes": 131703,
+      "sha256": "e4e19b659655cec551895d8a7de4ab369aee05f1b0a392339f70877a0bafc22b"
+    },
+    "all_method_identities_verified": true,
+    "independent_review": {
+      "path": "rea-v120/review/model-reviews-routes-and-local.json",
+      "bytes": 27470,
+      "sha256": "20c169327b55d2251c73837e380d2e26844f6c3785de5f0175af15ffc0b7a115"
+    },
+    "verifier_correction": {
+      "original_receipt": {
+        "path": "rea-v120/qualification/verifier-attempt1/local-results.json",
+        "bytes": 28976,
+        "sha256": "670f91b853da039fc3eb4e762fb15f93b3b7538b51f7378ecb330ed7bb41cd45"
+      },
+      "original_verifier_passed": false,
+      "original_test_process_exit_code": 0,
+      "same_log_and_frozen_inputs_preserved": true,
+      "test_rerun_for_correction": false,
+      "reason": "Initial verifier required SSH outcome on the header line; actual unittest warning/debug output split two successful methods across lines. Full existing log reparsed with exact per-method terminal outcome, no test rerun or product change.",
+      "independent_result": "Every method has exactly one terminal ok before the next header; all 874 IDs agree with saved inventory and independent inert test-source enumeration.",
+      "split_ssh_outcomes": [
+        {
+          "test_id": "test_engine_integration.SSHCollectorIntegrationTests.test_authentication_failure_is_not_retried",
+          "header_line": 163,
+          "terminal_line": 174,
+          "outcome": "ok"
+        },
+        {
+          "test_id": "test_engine_integration.SSHCollectorIntegrationTests.test_real_ssh_collection_through_sealed_evidence_and_inspector",
+          "header_line": 175,
+          "terminal_line": 176,
+          "outcome": "ok"
+        }
+      ]
+    }
+  },
+  "new_tests": {
+    "baseline_methods": 859,
+    "added_methods": 15,
+    "unit_methods": 14,
+    "delivery_methods": 1,
+    "files": [
+      {
+        "path": "tests/test_route_group_delivery.py",
+        "bytes": 3722,
+        "sha256": "3ed3edd627886cee305f26dcc8ccc1116068f202f9f47beb2906ce842f228113"
+      },
+      {
+        "path": "tests/test_route_groups.py",
+        "bytes": 9409,
+        "sha256": "117af34476db49d7161c58e8804f6908f72ecb2e86db33d5c86198dc364739f6"
+      }
+    ]
+  },
+  "behavior_probes": {
+    "evidence_kind": "executed original Atlas code with authored synthetic inputs",
+    "finite_group_cases": {
+      "cases": 648,
+      "before_passed": 252,
+      "before_failed": 396,
+      "after_passed": 648,
+      "after_failed": 0,
+      "scope": "3- and 4-observation groups, metric alphabet 20/30/40, prefix and next-hop groups, default/BLUE/named-default contexts",
+      "before_receipt": {
+        "path": "rea-v120/review/route-groups-before.json",
+        "bytes": 319453,
+        "sha256": "81897891128f916d99f31cae9155849969cdeef32aed90ea0d9a47ccc67761fc"
+      },
+      "after_receipt": {
+        "path": "rea-v120/review/route-groups-after.json",
+        "bytes": 318551,
+        "sha256": "57ad746f2cf68db8fd5a7301c725fcd964c9886d0f31a36d7334570733b061b0"
+      },
+      "probe": {
+        "path": "rea-v120/review/probe_route_groups.py",
+        "bytes": 3360,
+        "sha256": "f8676ac6aa9cef5625fd976b1f306b6fdbe2cc73abaac1b20b0557e09d403037"
+      }
+    },
+    "independent_boundary_cases": {
+      "cases": 8,
+      "before_passed": 4,
+      "after_passed": 8,
+      "case_names": [
+        "prefix-last-retained-contradiction-4096",
+        "prefix-first-omitted-contradiction-4097",
+        "prefix-interleaved-earlier-and-later-equal-members",
+        "normalized-interface-identity",
+        "next-hop-vrf-partitions-identity",
+        "age-only-prefix-difference",
+        "candidate-default-difference",
+        "late-context-fence-does-not-admit-contradiction"
+      ],
+      "display_assertions": 6,
+      "review_receipt": {
+        "path": "rea-v120/review/model-reviews-routes-and-local.json",
+        "bytes": 27470,
+        "sha256": "20c169327b55d2251c73837e380d2e26844f6c3785de5f0175af15ffc0b7a115"
+      },
+      "initial_probe_expectation_correction": {
+        "path": "rea-v120/review/model-route-probe-attempt1.json",
+        "bytes": 936,
+        "sha256": "22ae9e995562e0698bd5fa1947606bbad68a5d74a9d1278281f3abd609fc8970"
+      }
+    },
+    "counts_are_separate_from_unittest_methods": true,
+    "vendor_code_executed": false
+  },
+  "package_validation": {
+    "status": "passed",
+    "receipt": {
+      "path": "rea-v120/packaging/package-verification.json",
+      "bytes": 8394,
+      "sha256": "db918b2a624dc865b02255816b8f690bd6af4abb20b0ebe41a348e4890414c8e"
+    },
+    "source_identity_receipt": {
+      "path": "rea-v120/packaging/source-identity.json",
+      "bytes": 6508,
+      "sha256": "fbc3c075c9d1f8c3a210aea60697a89c5e3629a2a11dd3f4976078837c9580bd"
+    },
+    "wheel_identity": {
+      "path": "rea-v120/packaging/wheels/atlas_collection_engine-0.12.0-py3-none-any.whl",
+      "bytes": 167007,
+      "sha256": "e89a1485f49e9cd44daa606f0c5062f61363c8e2227dde89f23957350b0b48f3"
+    },
+    "package_files_verified": 38,
+    "package_and_config_inputs": [
+      {
+        "path": "atlas_collector/__init__.py",
+        "bytes": 96,
+        "sha256": "0ce55663653256098c71f732be1162404e21774c8e6d48fd1d3fcba720fad742"
+      },
+      {
+        "path": "atlas_collector/__main__.py",
+        "bytes": 47,
+        "sha256": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4"
+      },
+      {
+        "path": "atlas_collector/build_identity.py",
+        "bytes": 11639,
+        "sha256": "4feb4568968cf6594da042a1f0694e57fd2c79bdbf3170502c055bed71bb3fd3"
+      },
+      {
+        "path": "atlas_collector/cdp.py",
+        "bytes": 11991,
+        "sha256": "c5a7ea925b5f1433ed3e272d7c30314b675a07fafd5db307db2e16cb28975c5f"
+      },
+      {
+        "path": "atlas_collector/cli.py",
+        "bytes": 7875,
+        "sha256": "50e8680595178825a57a7e37d4c56b6d27b83b2931811590d6578b36e414b071"
+      },
+      {
+        "path": "atlas_collector/config.py",
+        "bytes": 5871,
+        "sha256": "797ebb7f81b91b03b918da6f8291619ff5429ce541957a0f6dfeda39df94440f"
+      },
+      {
+        "path": "atlas_collector/contracts.py",
+        "bytes": 5471,
+        "sha256": "317185672dd0a431ea1dc724b2d93d894644504c89b905c377290cb50abbda38"
+      },
+      {
+        "path": "atlas_collector/demo.py",
+        "bytes": 9311,
+        "sha256": "444c0ddd59c8e2893337e95fa0bb84b9f3a5068c18c23e447c984056f7c48a01"
+      },
+      {
+        "path": "atlas_collector/demo_xr.py",
+        "bytes": 3349,
+        "sha256": "a7fd672575806bfd4b1fb66f9937a167c82620bd9b4a770972f46eb398f7c2e4"
+      },
+      {
+        "path": "atlas_collector/engine.py",
+        "bytes": 23623,
+        "sha256": "76352825022e2cb9f27339630dc62a6a4bdcef797f70410fd23556dc763579b7"
+      },
+      {
+        "path": "atlas_collector/evidence.py",
+        "bytes": 11329,
+        "sha256": "eff5374ec2268608ef651f72092ef45c0d31dd1f18c15d27461b6c35ab66b75c"
+      },
+      {
+        "path": "atlas_collector/explain.py",
+        "bytes": 14043,
+        "sha256": "bb606a378e4ef9d4b6514300ee32783aa499d20a5b7fce431cb3f266032c6e14"
+      },
+      {
+        "path": "atlas_collector/finalization.py",
+        "bytes": 16321,
+        "sha256": "15bac02a176b74e3b4cec099dc01d32dabd2e3ddcd86b87313d8b93b5bce4494"
+      },
+      {
+        "path": "atlas_collector/identity_refinement.py",
+        "bytes": 7696,
+        "sha256": "1fcebdc1afa5d23a62621a6584e45088664c7da1adaaadcc3918d47a3b61a2fc"
+      },
+      {
+        "path": "atlas_collector/inspector.py",
+        "bytes": 91845,
+        "sha256": "ae56e1c0ff8027198bea4e70e73e4e3c3eb5d87d37670e223476f5343ad4c420"
+      },
+      {
+        "path": "atlas_collector/interface_model.py",
+        "bytes": 16211,
+        "sha256": "247b296c2c2877e3123a214b58389b2fba51c2eb65d0536646f7a61b5ec9eb34"
+      },
+      {
+        "path": "atlas_collector/interfaces.py",
+        "bytes": 9541,
+        "sha256": "a584b784a9c3aca72097b27f205a01012fc7ec11ef9b0c0dcba49e9217b7debd"
+      },
+      {
+        "path": "atlas_collector/inventory.py",
+        "bytes": 9676,
+        "sha256": "8e6f9c6fd5d5f2cb153abc11754bd6a26ff1c6e154c8c90b2900560caa5f604e"
+      },
+      {
+        "path": "atlas_collector/ip_interfaces.py",
+        "bytes": 12604,
+        "sha256": "0311eba5951f6da72e3bd6a1af166575bcddad340f7f6018c7b7a66dbac1d44f"
+      },
+      {
+        "path": "atlas_collector/local_addresses.py",
+        "bytes": 15140,
+        "sha256": "bc2c21cdae7c13e49342e43723a6242ab1f24912c12370b20922e7c20edf979e"
+      },
+      {
+        "path": "atlas_collector/models.py",
+        "bytes": 1914,
+        "sha256": "46f26c0e3ce8e76088d512c305b4780259ddcfeb13e072b996cd0f6302505db3"
+      },
+      {
+        "path": "atlas_collector/parsers.py",
+        "bytes": 8759,
+        "sha256": "5b5a9eeaa7d02c96049b96fab1d806ec798da2cd19b17ed6b1eda34fb36ae9a3"
+      },
+      {
+        "path": "atlas_collector/preparation.py",
+        "bytes": 2688,
+        "sha256": "5b927ddef1b088d3da2a210331a4345fe04c65fd474dc23df1d04d8d0a24d879"
+      },
+      {
+        "path": "atlas_collector/profiles.py",
+        "bytes": 11664,
+        "sha256": "58719b7e0ec9306b25aac1376d2c690ebe92b0486e5e2a1a6eba44f2fe5cbe50"
+      },
+      {
+        "path": "atlas_collector/provenance.py",
+        "bytes": 12784,
+        "sha256": "e7c6e315866aad46f50c789cd74440503ac741e77b5ffc81609e786f30480a98"
+      },
+      {
+        "path": "atlas_collector/routes.py",
+        "bytes": 24167,
+        "sha256": "d75b699f9a4f6551bc3595dffd05ce9dfaf003627f49f760a7e15ec0dcacc264"
+      },
+      {
+        "path": "atlas_collector/scope.py",
+        "bytes": 2819,
+        "sha256": "462cf0c1a325d3e772a4d2588c5ce7e480a78cb056c1e34e2446cbe86e0e13ec"
+      },
+      {
+        "path": "atlas_collector/state.py",
+        "bytes": 13073,
+        "sha256": "6fecfc5d68b78ab10b0c023568157f5319e36a63ab780e7effafc7856838a0ec"
+      },
+      {
+        "path": "atlas_collector/switchport.py",
+        "bytes": 17387,
+        "sha256": "fab3d22f652ec2457bae0f6f61278f6df8485d84190712759516f7206c2bb52f"
+      },
+      {
+        "path": "atlas_collector/terminal.py",
+        "bytes": 14249,
+        "sha256": "a6bd3101de826e08eb35560d041da347db3107c64e87016e1a1642b56c305215"
+      },
+      {
+        "path": "atlas_collector/topology.py",
+        "bytes": 23007,
+        "sha256": "c106d9983ce1528b0b062fcb61c848c1d777038178ae3568444071515433f99a"
+      },
+      {
+        "path": "atlas_collector/transport.py",
+        "bytes": 10181,
+        "sha256": "b937b7f92858e04cd206c82293be371e662955b3e9166322381ae222a0526c8c"
+      },
+      {
+        "path": "atlas_collector/vlans.py",
+        "bytes": 11296,
+        "sha256": "a6be3874e4077eac5660a3117e1614be357e94d5830254f8de3675e6264aec78"
+      },
+      {
+        "path": "atlas_collector/vrf_routes.py",
+        "bytes": 6938,
+        "sha256": "b33297d2bbc2ba9d946c2616b027072589bcc9d6b38a3158519e2bd9e5c12ca5"
+      },
+      {
+        "path": "atlas_collector/vrfs.py",
+        "bytes": 18026,
+        "sha256": "5fd3c2f35f435f26a4a62ed48b7693fa345193999786b14d753f106bf2fe7bcf"
+      },
+      {
+        "path": "atlas_collector/xr_interfaces.py",
+        "bytes": 15686,
+        "sha256": "5be941da72db4ff4fcab35980756d8548800563990686c38dea5a31d8d2c19a5"
+      },
+      {
+        "path": "atlas_collector/xr_neighbors.py",
+        "bytes": 20902,
+        "sha256": "34637ab74124acbc816cc572a081bff10122e8cbb77df75ae59ec498ef90971f"
+      },
+      {
+        "path": "atlas_collector/xr_support.py",
+        "bytes": 4465,
+        "sha256": "c10845757a4c463d7b331395f07740a813b2bbca40182be5e489413fa283c100"
+      },
+      {
+        "path": "pyproject.toml",
+        "bytes": 536,
+        "sha256": "182c2b025fd83cb88ffaff18af8b60e07df4b7af01022a3d95152ad8e1442ca5"
+      }
+    ],
+    "all_wheel_record_hashes_verified": true,
+    "console_entrypoint_verified": true,
+    "metadata_version": "0.12.0",
+    "wheel_members": 43,
+    "installed_smoke_success": true,
+    "installed_demo_expected_exit_code": 2,
+    "installed_verify_exit_code": 0,
+    "dependencies_downloaded": false,
+    "device_connections_opened": 0,
+    "build_readme_snapshot": {
+      "path": "README.md",
+      "bytes": 36871,
+      "sha256": "1927332d31233455058618192c6ff05ed0788340fb09d2b9afa41c82afb89cdb"
+    },
+    "readme_scope_note": "The inspected wheel embeds the README snapshot taken at build time. Later documentation-only edits may differ; the 38 executable package file identities and pyproject input are bound separately.",
+    "logs": [
+      {
+        "path": "rea-v120/packaging/build.log",
+        "bytes": 1111,
+        "sha256": "93a53e89735808b3afb7712feb51cd30ad0c2cf913ede6124fc336d9f83be55f"
+      },
+      {
+        "path": "rea-v120/packaging/inspection.json",
+        "bytes": 1782,
+        "sha256": "d56ccdeb047ee0e6b43e76e564d3ec5597c3e4a5c22fc74c76aca7050fd030aa"
+      },
+      {
+        "path": "rea-v120/packaging/install.log",
+        "bytes": 595,
+        "sha256": "861ef286a6e7092ce1d038c35abc7809abcea1baabd3d953710d004c1eceb635"
+      },
+      {
+        "path": "rea-v120/packaging/installed-demo.log",
+        "bytes": 1062,
+        "sha256": "d9e6e2dc93b37ae72a5af408f2991786657e2e183160be74e8776437f8b3cd81"
+      },
+      {
+        "path": "rea-v120/packaging/installed-verify.log",
+        "bytes": 801,
+        "sha256": "9425af62172a97e7686037b2d19ccb5add892ecdd1f7d7dcf73add57bfafb044"
+      },
+      {
+        "path": "rea-v120/packaging/installed-smoke.log",
+        "bytes": 8959,
+        "sha256": "d9c322e09ff319acbc4b42a4173f28f1ef5bb713fab472dc6593a4cafc5526b7"
+      }
+    ]
+  },
+  "demos": [
+    {
+      "platform": "iosxe",
+      "receipt": {
+        "path": "rea-v120/demos/iosxe-results.json",
+        "bytes": 2992,
+        "sha256": "8fab29b98892fb5866d03163d0ca4f40c771d914bad9e634224fb526e3a85ec7"
+      },
+      "fixture_kind": "authored synthetic",
+      "network_connections_opened": 0,
+      "step_exit_codes": {
+        "run": 2,
+        "verify": 0,
+        "explain": 0
+      },
+      "snapshot_status": "partial",
+      "device_counts": {
+        "cancelled": 0,
+        "complete": 2,
+        "failed": 0,
+        "leased": 0,
+        "partial": 0,
+        "queued": 0,
+        "unsupported": 1
+      },
+      "capture_count": 33,
+      "verification": {
+        "ok": true,
+        "verified_files": 71,
+        "failures": [],
+        "snapshot_id": "d0ce4ea500de4a5ba34823ea0edd0aaf",
+        "manifest_signed": false
+      },
+      "topology_counts": {
+        "conflicting_rows": 0,
+        "devices": 3,
+        "diagnostic_count": 1,
+        "eligible_devices": 2,
+        "input_interface_rows": 6,
+        "input_neighbor_rows": 4,
+        "links": 1,
+        "neighbor_rows": 4,
+        "one_sided_links": 0,
+        "reciprocal_links": 1,
+        "resolved_rows": 4,
+        "unresolved_rows": 0
+      },
+      "local_address_features": [
+        {
+          "status": "complete",
+          "counts": {
+            "addresses": 4,
+            "ambiguous_candidates": 0,
+            "interfaces": 5,
+            "primary": 3,
+            "secondary": 1,
+            "unknown_context": 2,
+            "unnumbered": 1
+          }
+        },
+        {
+          "status": "complete",
+          "counts": {
+            "addresses": 4,
+            "ambiguous_candidates": 0,
+            "interfaces": 5,
+            "primary": 3,
+            "secondary": 1,
+            "unknown_context": 2,
+            "unnumbered": 1
+          }
+        }
+      ],
+      "public_example": {
+        "path": "examples/demo-inspector.html",
+        "bytes": 259189,
+        "sha256": "40a68acafec037e1b367be85aedea67bc790f361ea2b9d55ec0ef7e55c4587f1"
+      },
+      "sealed_files": [
+        {
+          "path": "rea-v120/demos/iosxe/report.json",
+          "bytes": 287392,
+          "sha256": "9344997518b1fa7be16cd113178337496d59597c74a629e3002d99f2a29d0067"
+        },
+        {
+          "path": "rea-v120/demos/iosxe/manifest.json",
+          "bytes": 20327,
+          "sha256": "61088ff33047de2a76b2b37fe20d4596ef78a483a67435d613b5ccb6ff00b0a5"
+        },
+        {
+          "path": "rea-v120/demos/iosxe/index.html",
+          "bytes": 259189,
+          "sha256": "40a68acafec037e1b367be85aedea67bc790f361ea2b9d55ec0ef7e55c4587f1"
+        }
+      ]
+    },
+    {
+      "platform": "iosxr",
+      "receipt": {
+        "path": "rea-v120/demos/iosxr-results.json",
+        "bytes": 2491,
+        "sha256": "b4f13f4500e8edcea69ce53656d2ebdc14f84408b766ed181ba6c7ab5067304d"
+      },
+      "fixture_kind": "authored synthetic",
+      "network_connections_opened": 0,
+      "step_exit_codes": {
+        "run": 2,
+        "verify": 0,
+        "explain": 0
+      },
+      "snapshot_status": "partial",
+      "device_counts": {
+        "cancelled": 0,
+        "complete": 2,
+        "failed": 0,
+        "leased": 0,
+        "partial": 0,
+        "queued": 0,
+        "unsupported": 1
+      },
+      "capture_count": 13,
+      "verification": {
+        "ok": true,
+        "verified_files": 31,
+        "failures": [],
+        "snapshot_id": "d74999c7183b4f1cb09b8d5249003e17",
+        "manifest_signed": false
+      },
+      "topology_counts": {
+        "conflicting_rows": 0,
+        "devices": 3,
+        "diagnostic_count": 1,
+        "eligible_devices": 2,
+        "input_interface_rows": 6,
+        "input_neighbor_rows": 4,
+        "links": 1,
+        "neighbor_rows": 4,
+        "one_sided_links": 0,
+        "reciprocal_links": 1,
+        "resolved_rows": 4,
+        "unresolved_rows": 0
+      },
+      "local_address_features": [],
+      "public_example": {
+        "path": "examples/demo-xr-inspector.html",
+        "bytes": 148951,
+        "sha256": "7f8cc69f040220030bcd22c6fb29fad7361d6bda28f384c7001e5f02d4357b62"
+      },
+      "sealed_files": [
+        {
+          "path": "rea-v120/demos/iosxr/report.json",
+          "bytes": 102692,
+          "sha256": "50958874a08fa23878b7e4d434a22a6238a2bc5c8bd3e41305b62b60737e1a34"
+        },
+        {
+          "path": "rea-v120/demos/iosxr/manifest.json",
+          "bytes": 8970,
+          "sha256": "4bf853c9b7da34ba57356c3b31609e08c8849bbaeb3f486b110f82189c635c70"
+        },
+        {
+          "path": "rea-v120/demos/iosxr/index.html",
+          "bytes": 148951,
+          "sha256": "7f8cc69f040220030bcd22c6fb29fad7361d6bda28f384c7001e5f02d4357b62"
+        }
+      ]
+    }
+  ],
+  "source_audit": {
+    "tracks": [
+      {
+        "name": "route_application",
+        "public_receipt": {
+          "path": "atlas-collection-engine/docs/evidence/rea-route-application-v0.12.0.json",
+          "bytes": 194120,
+          "sha256": "2fdaee935dff4a5bf511e9c183e6936aa7d8c8f5f0dd289dd720a8c6f09c648b"
+        },
+        "fresh_sources": 17,
+        "fresh_bytes": 162032,
+        "reused_sources": 5,
+        "claims": 31,
+        "anchored_claims": 28,
+        "claim_anchors": 69,
+        "static_scenarios": 12,
+        "semantic_unknowns": 5672,
+        "semantic_coverage": "unknown",
+        "application_coverage": "partial",
+        "review_status": "passed_after_corrections",
+        "executed_vendor_cases": 0
+      },
+      {
+        "name": "replay_boundaries",
+        "public_receipt": {
+          "path": "atlas-collection-engine/docs/evidence/rea-replay-boundaries-v0.12.0.json",
+          "bytes": 89872,
+          "sha256": "69129889b95e6967ccd095ad86016fa9ceb6dc1121d41dc32a5e3ab2ac6fb9f9"
+        },
+        "fresh_sources": 9,
+        "fresh_bytes": 23689,
+        "reused_sources": 2,
+        "claims": 27,
+        "anchored_claims": 26,
+        "claim_anchors": 42,
+        "static_scenarios": 12,
+        "semantic_unknowns": 482,
+        "semantic_coverage": "unknown",
+        "application_coverage": "complete for selected sources",
+        "review_status": "passed_after_corrections",
+        "executed_vendor_cases": 0
+      }
+    ],
+    "fresh_sources": 26,
+    "fresh_source_bytes": 185721,
+    "reused_source_memberships": 7,
+    "total_source_memberships": 33,
+    "claims": 58,
+    "anchored_claims": 54,
+    "claim_anchors": 111,
+    "conditional_static_scenarios": 24,
+    "executed_vendor_scenarios": 0,
+    "semantic_unknowns": 6154,
+    "census_receipt": {
+      "path": "atlas-collection-engine/docs/evidence/rea-census-v0.12.0.json",
+      "bytes": 28659,
+      "sha256": "d852c409cc18d7b18d5d646b6443924cef395263d8784a34334b6f93a10dccaa"
+    },
+    "census_kind": "inert syntax inventory, not semantic or runtime qualification",
+    "census_independent_record_review": {
+      "path": "rea-v120/review/root-reviews-census.json",
+      "bytes": 1797,
+      "sha256": "3a9e831e964535f98495c3292d437cc96ec7785d57baca0aaa3f2a6e9aa545f5"
+    },
+    "every_original_function_semantically_audited": false,
+    "all_757_packages_audited": false,
+    "all_appliance_code_paths_executed": false
+  },
+  "hosted": {
+    "status": "not-yet-qualified",
+    "tested_sha": null,
+    "run_id": null,
+    "jobs": [],
+    "required_matrix": {
+      "operating_systems": [
+        "ubuntu-latest",
+        "windows-latest"
+      ],
+      "python": [
+        "3.11",
+        "3.12",
+        "3.13"
+      ]
+    },
+    "required_method_inventory": 874,
+    "required_successful_ssh_methods_per_job": 10,
+    "prior_release_ci_inherited": false
+  },
+  "publication_binding": {
+    "status": "pending",
+    "repository": "https://github.com/tanveerahamed81/atlas-collection-engine",
+    "branch": "main",
+    "note": "The prior public baseline is identified above. No v0.12 published or hosted-tested commit is claimed by this local receipt; local path/byte manifests bind the qualified implementation."
+  },
+  "preserved_failures": {
+    "initial_route_tests": {
+      "path": "rea-v120/review/route-group-tests-before.json",
+      "bytes": 471,
+      "sha256": "75192c1c9679e6fddd2c2db01d52ae7f9c27d94468feecd29329f590eece5627"
+    },
+    "parser_only_display_failure": {
+      "path": "rea-v120/review/route-group-tests-parser-fix.json",
+      "bytes": 445,
+      "sha256": "38b525e32b08c799ba69508c5f58cced860dff456f86df82e44cd2bd704f08f6"
+    },
+    "initial_local_verifier": {
+      "path": "rea-v120/qualification/verifier-attempt1/local-results.json",
+      "bytes": 28976,
+      "sha256": "670f91b853da039fc3eb4e762fb15f93b3b7538b51f7378ecb330ed7bb41cd45"
+    },
+    "independent_probe_expectation": {
+      "path": "rea-v120/review/model-route-probe-attempt1.json",
+      "bytes": 936,
+      "sha256": "22ae9e995562e0698bd5fa1947606bbad68a5d74a9d1278281f3abd609fc8970"
+    }
+  },
+  "links": {
+    "review": "REVIEW-0.12.0.md",
+    "deep_reconstruction": "REA-DEEP-RECONSTRUCTION-0.12.0.md",
+    "route_policy": "route-conflicts-v0.12.0.md",
+    "source_coverage": "REA-COVERAGE-v0.12.0.md"
+  },
+  "limits": [
+    "Local original-engine execution and package/replay qualification; hosted v0.12 jobs remain pending.",
+    "Loopback SSH fixtures are not hardware/device-vendor certification.",
+    "Finite synthetic case counts, unittest method counts and static source scenarios are different denominators.",
+    "Recovered appliance JavaScript, SQL, brokers and device processes were never executed.",
+    "Source review and syntax inventory do not prove appliance equivalence, every-function semantic coverage or all 757 packages.",
+    "The offline display checks exercise generated JavaScript helpers and do not constitute visual browser certification.",
+    "No new legacy-appliance snapshot migration or operational deployment qualification is claimed."
+  ]
+}
