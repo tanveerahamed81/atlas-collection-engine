@@ -2,9 +2,9 @@
 
 The next goal is to turn the tested collection slice into a qualified device collector, then extend its platform and operational coverage. A broader command list alone does not establish compatibility. Each addition needs a grounded command contract, captured output, clear failure behavior and reproducible tests.
 
-Version 0.8.0 provides original executable code, synthetic replay, an optional SSH transport, durable collection state, bounded LLDP/CDP expansion, interface/hardware-inventory/switchport/VLAN/default-IPv4-route/VRF-inventory/opt-in-named-IPv4-route subsets, a separate bounded IOS XR 7.x LLDP/CDP/interface/inventory profile, explicit session preparation, package-file resume guards, evidence artifacts and an offline inspector. It adds attributed interface derivation, conservative XR model refinement and a verified read-only saved-execution explanation. Full proprietary-engine parity and a packaged Windows executable remain open. The current boundary is defined by the [README](../README.md), [architecture](ARCHITECTURE.md), and [capability registry](../atlas_collector/profiles.py).
+Version 0.9.0 provides original executable code, synthetic replay, an optional SSH transport, durable collection state, bounded LLDP/CDP expansion, interface/hardware-inventory/switchport/VLAN/default-IPv4-route/VRF-inventory/opt-in-named-IPv4-route subsets, a separate bounded IOS XR 7.x LLDP/CDP/interface/inventory profile, explicit session preparation, package-file resume guards, evidence artifacts and an offline inspector. It includes attributed interface derivation, conservative XR model refinement, a verified read-only saved-execution explanation and immutable seal-intent recovery for interrupted final publication. Full proprietary-engine parity and a packaged Windows executable remain open. The current boundary is defined by the [README](../README.md), [architecture](ARCHITECTURE.md), and [capability registry](../atlas_collector/profiles.py).
 
-The deeper [v0.8 reconstruction](REA-DEEP-RECONSTRUCTION-0.8.0.md) closes selected-source identity, dependency/cache and publication paths. Its next operational priority is a qualified finalization recovery contract: a durable seal intent with crash-point tests before changing the current refusal of an orphan report without a manifest. Distributed downstream ingestion remains outside the implemented application.
+The deeper [v0.9 reconstruction](REA-DEEP-RECONSTRUCTION-0.9.0.md) adds selected storage-provider, ingestion and validation paths to the preceding identity/execution/publication study. [Local finalization recovery](finalization-recovery-v0.9.0.md) is now implemented and tested at all five durable publication boundaries. Legacy orphan reports still require refusal. Next source priorities are the actual Platform artifact consumer, confirmation timing, expected-topic calculation and final model fold. Distributed downstream ingestion remains outside the implemented application.
 
 ## Priority 1 — Qualify the existing IOS XE path on hardware
 
@@ -21,7 +21,7 @@ Start with an explicitly authorized lab and a small model/release matrix. The pr
 
 Keep lab evidence outside source control unless it is reviewed and sanitized for distribution. Turn retained captures into replay fixtures with documented provenance. Add a model/release/output-form qualification record. A failure must narrow the support declaration or be repaired before the affected case is marked qualified.
 
-The exit gate is a reproducible run for every listed qualified case, with matching raw evidence, reviewed parsed results and passing negative tests. This establishes the listed cases only. Existing regression and local SSH tests remain required; see [VALIDATION-0.8.0.md](VALIDATION-0.8.0.md).
+The exit gate is a reproducible run for every listed qualified case, with matching raw evidence, reviewed parsed results and passing negative tests. This establishes the listed cases only. Existing regression and local SSH tests remain required; see [VALIDATION-0.9.0.md](VALIDATION-0.9.0.md).
 
 ## Priority 2 — Extend IOS XE observations and context safely
 
@@ -58,7 +58,7 @@ The present application uses one configured credential set and one address-based
 - Add device-context identity for supported virtual systems, partitions or VDCs. Keep context scope separate from the IP address and physical chassis.
 - Correlate multiple management addresses to a chassis only when supported identity evidence is sufficient. Preserve conflicting identity claims.
 
-Use adversarial tests for lockout-prone retry sequences, secret leakage, cross-context cache reuse and stale context completion. These capabilities are not implemented in 0.8.0.
+Use adversarial tests for lockout-prone retry sequences, secret leakage, cross-context cache reuse and stale context completion. These capabilities are not implemented in 0.9.0.
 
 ## Priority 5 — Introduce one controller/API adapter
 
@@ -95,10 +95,10 @@ A portable or installable Windows build requires:
 4. Test installation and portable operation without Internet access or a preinstalled Python environment.
 5. Define update, rollback and data-preservation behavior. Validate signing and distribution according to the selected release process.
 
-Windows Python 3.11–3.13 is part of the release test matrix; see [current executed validation](VALIDATION-0.8.0.md). These tests do not qualify a packaged application. Promote a packaged artifact only after its actual installation and offline tests pass. Keep device qualification separate: a working executable does not prove a platform command profile.
+Windows Python 3.11–3.13 is part of the release test matrix; see [current executed validation](VALIDATION-0.9.0.md). These tests do not qualify a packaged application. Promote a packaged artifact only after its actual installation and offline tests pass. Keep device qualification separate: a working executable does not prove a platform command profile.
 
 ## Evidence and release gates
 
-Use [REA-DEEP-RECONSTRUCTION-0.8.0.md](REA-DEEP-RECONSTRUCTION-0.8.0.md) for the deeper identity, dependency/cache and publication reconstruction. Use [REA-IOS-XR.md](REA-IOS-XR.md) and its three metadata-only receipts for the 0.7.0 XR extension. Use [REA-NAMED-VRF-ROUTES.md](REA-NAMED-VRF-ROUTES.md) for the 0.6.0 named-route extension. Use [REA-ROUTES-VRFS.md](REA-ROUTES-VRFS.md) and its metadata-only receipts for the 0.5.0 extension. [REA-SWITCHPORT-VLANS.md](REA-SWITCHPORT-VLANS.md) preserves the 0.4.0 extension. [REA-SESSION-INVENTORY.md](REA-SESSION-INVENTORY.md) preserves 0.3.0; [REA-INTERFACES-CDP.md](REA-INTERFACES-CDP.md) covers 0.2.0. [REA-BEHAVIOR-CONTRACT.md](REA-BEHAVIOR-CONTRACT.md), [rea-run-receipts.json](rea-run-receipts.json), and [source-id-map.json](source-id-map.json) preserve the initial reconstruction. These records document selected source observations and REA runs; they do not establish live device behavior or complete product parity.
+Use [REA-DEEP-RECONSTRUCTION-0.9.0.md](REA-DEEP-RECONSTRUCTION-0.9.0.md) for storage, ingestion and validation with source-review loops. The preceding [v0.8 study](REA-DEEP-RECONSTRUCTION-0.8.0.md) covers identity, dependency/cache and publication. Use [REA-IOS-XR.md](REA-IOS-XR.md) and its three metadata-only receipts for the 0.7.0 XR extension. Use [REA-NAMED-VRF-ROUTES.md](REA-NAMED-VRF-ROUTES.md) for the 0.6.0 named-route extension. Use [REA-ROUTES-VRFS.md](REA-ROUTES-VRFS.md) and its metadata-only receipts for the 0.5.0 extension. [REA-SWITCHPORT-VLANS.md](REA-SWITCHPORT-VLANS.md) preserves the 0.4.0 extension. [REA-SESSION-INVENTORY.md](REA-SESSION-INVENTORY.md) preserves 0.3.0; [REA-INTERFACES-CDP.md](REA-INTERFACES-CDP.md) covers 0.2.0. [REA-BEHAVIOR-CONTRACT.md](REA-BEHAVIOR-CONTRACT.md), [rea-run-receipts.json](rea-run-receipts.json), and [source-id-map.json](source-id-map.json) preserve the initial reconstruction. These records document selected source observations and REA runs; they do not establish live device behavior or complete product parity.
 
 For each release, publish the implemented boundary, executed validation, repaired findings and unresolved gaps. Keep recovered vendor source, appliance packages, full private REA records and customer captures outside the repository. Keep the code and fixtures independently written. Add a capability only when its evidence and tests justify the exact claim being made.

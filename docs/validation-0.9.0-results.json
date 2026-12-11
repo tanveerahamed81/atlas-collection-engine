@@ -1,0 +1,226 @@
+{
+  "schema": "atlas-release-validation-v1",
+  "version": "0.9.0",
+  "date": "2026-12-11",
+  "local_suite": {
+    "tests": 763,
+    "passed": 763,
+    "skipped": 0,
+    "duration_seconds": 36.353,
+    "log": "full-v090-frozen.txt",
+    "bytes": 125770,
+    "sha256": "471a3fa4cd5003865c1edbde7875b006e458fedd46e34d25f6470a44ccd451d4",
+    "log_path": "rea-v090/recovery/full-v090-frozen.txt",
+    "ssh_enabled": true,
+    "python": "3.12.16",
+    "os": "Linux"
+  },
+  "new_test_methods": 33,
+  "implementation_sha256": "99147ae297e4e8f016f0f05130c0473998e46c5958f5188d2d3012bdbd6c2a43",
+  "reviewed_implementation_files": [
+    {
+      "path": "atlas_collector/finalization.py",
+      "bytes": 16321,
+      "sha256": "15bac02a176b74e3b4cec099dc01d32dabd2e3ddcd86b87313d8b93b5bce4494"
+    },
+    {
+      "path": "atlas_collector/evidence.py",
+      "bytes": 11078,
+      "sha256": "db0e31ed614a97d87a90dae2727ffb2b557e32bb8c5da51ddb1f3c1fc30ee474"
+    },
+    {
+      "path": "atlas_collector/build_identity.py",
+      "bytes": 11639,
+      "sha256": "4feb4568968cf6594da042a1f0694e57fd2c79bdbf3170502c055bed71bb3fd3"
+    },
+    {
+      "path": "tests/test_finalization.py",
+      "bytes": 14667,
+      "sha256": "5cfe40d3c620dae304c4d85a9d49735ab57f2368a0b9cd79da5c341ce450295a"
+    },
+    {
+      "path": "tests/test_delivery.py",
+      "bytes": 5191,
+      "sha256": "ae8d1fa04858f7e6cc1147e42aca57b22ca0b500de944e65f217e97cc6eff596"
+    },
+    {
+      "path": "tests/test_engine_integration.py",
+      "bytes": 37403,
+      "sha256": "5ea4f3cd11a2f5a99878f3ee79efaa4a7627c9cdab37f9f0b9df32c458c0845f"
+    }
+  ],
+  "independent_cli_review": {
+    "distinct_cases": 8,
+    "process_exit_cases": 5,
+    "additional_boundary_cases": 3,
+    "all_passed": true,
+    "receipt": "evidence/rea-review-v0.9.0.json"
+  },
+  "demos": {
+    "schema": "atlas-v090-demo-validation-v1",
+    "cases": [
+      {
+        "platform": "iosxe",
+        "commands": [
+          {
+            "command": "demo",
+            "exit": 2,
+            "log": "iosxe-demo.txt",
+            "bytes": 377,
+            "sha256": "4c107cc71befa2aea27dbf90f6a0c8ee0e799623b9b0b358f3a502bf0759eec7"
+          },
+          {
+            "command": "verify",
+            "exit": 0,
+            "log": "iosxe-verify.txt",
+            "bytes": 140,
+            "sha256": "34abe35825a1e8f7be744a3f60f0a9c2169b05111d704e2efb31353b3be70061"
+          },
+          {
+            "command": "explain",
+            "exit": 0,
+            "log": "iosxe-explain.txt",
+            "bytes": 69416,
+            "sha256": "86a7dc3b2b50a09727bbaa175fb4ade0cfe3e7a8a86ab5fe9e7cc438aacc3294"
+          }
+        ],
+        "manifest_entries": 67,
+        "snapshot_status": "partial",
+        "file_identities": {
+          "index.html": {
+            "bytes": 198050,
+            "sha256": "3ec9baddd05b297d4eefadea69df87ab3b87a7d21004e8807244bc9918e852f9"
+          },
+          "report.json": {
+            "bytes": 203436,
+            "sha256": "5e6ca6e7d0efd403561a278a01108954c4cc54175d460a568d38c736c059f1ee"
+          },
+          "manifest.json": {
+            "bytes": 19167,
+            "sha256": "e4510779bcdea47689dace339ff6d99aef4f0bb61f2f539e7eade210d8d5f146"
+          },
+          "seal-intent.json": {
+            "bytes": 20246,
+            "sha256": "8a2c4103d8d4f18a5d64779e25097a9fac6820d3adb2cbd1c05423f7dc7b2708"
+          },
+          "seal-complete.json": {
+            "bytes": 304,
+            "sha256": "2a94be81bec08689cd63d70c35c3099cb37b39e0ed894e28266864d7b0f5a981"
+          }
+        },
+        "raw_capture_files": 31,
+        "example": "examples/demo-inspector.html",
+        "implementation_sha256": "99147ae297e4e8f016f0f05130c0473998e46c5958f5188d2d3012bdbd6c2a43"
+      },
+      {
+        "platform": "iosxr",
+        "commands": [
+          {
+            "command": "demo",
+            "exit": 2,
+            "log": "iosxr-demo.txt",
+            "bytes": 377,
+            "sha256": "b22173e6badfde67c59ef6bd28daf26b745b68391cfe6c254cdf169e6130611c"
+          },
+          {
+            "command": "verify",
+            "exit": 0,
+            "log": "iosxr-verify.txt",
+            "bytes": 140,
+            "sha256": "4c0ac19ba65c4852c5eac8b3efd330bbfe0bbc5b0f9bf36c035314251a7648b2"
+          },
+          {
+            "command": "explain",
+            "exit": 0,
+            "log": "iosxr-explain.txt",
+            "bytes": 30026,
+            "sha256": "1f059414f7701033d656ceb2db51b16b108b346264c74fa3b57cc610cab381f4"
+          }
+        ],
+        "manifest_entries": 31,
+        "snapshot_status": "partial",
+        "file_identities": {
+          "index.html": {
+            "bytes": 122177,
+            "sha256": "a6ba5688b01fc58e8f2f6a1dc19a9202c262a5dd477d7579b96988080eca9555"
+          },
+          "report.json": {
+            "bytes": 79245,
+            "sha256": "e9556ee55a8b300a94259dc514f2b5f4a9c0d4a96074201c9d797fd990850e61"
+          },
+          "manifest.json": {
+            "bytes": 8969,
+            "sha256": "31dc310f4082b15e707f1789c1bc5bc973ca9571637dae86da89633ab94b7480"
+          },
+          "seal-intent.json": {
+            "bytes": 9687,
+            "sha256": "4b20c53de49ea524ad744f9400b7e30db6b0723274e1354d6f4aec3c9b0ef176"
+          },
+          "seal-complete.json": {
+            "bytes": 304,
+            "sha256": "5334ce4798de34c4d358275f282e3ad6447899a739d0aadde1efd22106e717eb"
+          }
+        },
+        "raw_capture_files": 13,
+        "example": "examples/demo-xr-inspector.html",
+        "implementation_sha256": "99147ae297e4e8f016f0f05130c0473998e46c5958f5188d2d3012bdbd6c2a43"
+      }
+    ]
+  },
+  "source_audit": {
+    "fresh_memberships": 45,
+    "fresh_distinct_sources": 44,
+    "fresh_distinct_bytes": 210789,
+    "reused_distinct_sources": 8,
+    "reused_distinct_bytes": 194478,
+    "distinct_sources": 52,
+    "distinct_bytes": 405267,
+    "claims": 71,
+    "claim_anchor_instances": 122,
+    "context_anchor_instances": 3,
+    "total_anchor_instances": 125,
+    "distinct_source_ranges": 110,
+    "aggregate_receipt": {
+      "bytes": 130591,
+      "sha256": "20ae47ff35b82875d3e1465da56a2e468bffb2f4f2fd423e8178705f1b123381"
+    }
+  },
+  "ci": {
+    "status": "pending_exact_candidate_publication",
+    "expected_tests_per_job": 763,
+    "matrix": {
+      "os": [
+        "ubuntu-latest",
+        "windows-latest"
+      ],
+      "python": [
+        "3.11",
+        "3.12",
+        "3.13"
+      ]
+    }
+  },
+  "nonqualifying_local_runs": [
+    {
+      "log": "full-initial.txt",
+      "reason": "Initial mode defect and integration expectation/diagnostic issues; retained failure."
+    },
+    {
+      "log": "full-corrected.txt",
+      "reason": "A final mode-policy edit overlapped the suite; continuity guard rejected active source change."
+    },
+    {
+      "log": "full-stable.txt",
+      "reason": "Root version bump overlapped the suite; continuity guard rejected active source change."
+    }
+  ],
+  "limitations": [
+    "Process exits injected after successful atomic_write returns, not at every instruction inside atomic_write.",
+    "Unexpected staging-directory content including possible abandoned temporary files causes refusal; no automatic cleanup claim.",
+    "Unsigned local records, no cross-process finalization lock or arbitrary-filesystem power-loss certification.",
+    "No recovered vendor code or live production targets executed.",
+    "Legacy explanation case does not establish cross-version collection resume.",
+    "Hardware compatibility and full proprietary engine equivalence not established.",
+    "No new visual browser-layout certification or packaged Windows executable."
+  ]
+}

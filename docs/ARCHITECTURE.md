@@ -1,6 +1,6 @@
 # Architecture and lifecycle
 
-Atlas Collection Engine 0.8.0 implements a working collection path: permitted address → trusted session → device identification → session preparation → command plan → captured evidence → parsed observations → attributed derived models → neighbor candidates → saved snapshot. The offline demo uses this path with synthetic device responses. Live mode substitutes an SSH transport. A read-only explanation projects the saved execution after manifest/report/capture verification.
+Atlas Collection Engine 0.9.0 implements a working collection path: permitted address → trusted session → device identification → session preparation → command plan → captured evidence → parsed observations → attributed derived models → neighbor candidates → saved snapshot. The offline demo uses this path with synthetic device responses. Live mode substitutes an SSH transport. A read-only explanation projects the saved execution after manifest/report/capture verification.
 
 The implemented collection profiles cover a small Cisco IOS XE subset and a separate IOS XR 7.x subset. This is an engineering preview. IOS and NX-OS recognition does not enable collection for those families. The exact operator commands and installation requirements are in the [README](../README.md).
 
@@ -102,8 +102,8 @@ A completed command is persisted before its parser result can contribute to an a
 4. Begin a SQLite transaction. Check that the snapshot is still running, the task is leased, the token matches, and the lease has not expired.
 5. In that same transaction, accept the device artifact, retain its neighbor observations, and enqueue permitted new candidates. A failure rolls back these database changes together.
 6. Continue collection until no queued or leased work remains. Compute the snapshot outcome.
-7. Read accepted artifacts and verify their document identities and raw hashes. Build and write `report.json`.
-8. Write `manifest.json`, including the report and artifact file hashes. Generate `index.html` from the report afterward.
+7. Read accepted artifacts and verify their document identities and raw hashes. Build the exact report and intended manifest. Write an immutable content-addressed staged report, then `seal-intent.json`.
+8. Publish `report.json`, then `manifest.json`, then `seal-complete.json`, accepting only identical incumbent bytes. Generate `index.html` from the report afterward.
 
 The filesystem and SQLite are separate durability boundaries. There is no distributed transaction between them. Writing the artifact first means a crash can leave an unaccepted artifact, but a successful queue commit does not intentionally point to an artifact that has not yet been written.
 
@@ -112,7 +112,9 @@ The filesystem and SQLite are separate durability boundaries. There is no distri
 | Before a device document is accepted | Existing command files can remain. The lease expires and a bounded new attempt may run. |
 | After the device document is written, before queue acceptance | The document remains unaccepted. A stale attempt cannot replace the current result. |
 | After queue acceptance, before report/manifest creation | The accepted result and neighbor insertions remain in SQLite. A restart resumes pending work or rebuilds the final presentation. |
-| After report write but before the first manifest | Resume refuses a report without its frozen manifest. Retained evidence can be inspected; a new collection requires a new output directory. |
+| After staged report, before intent | The stage alone grants no recovery authority. Ordinary terminal finalization may proceed only if it produces matching staged bytes. |
+| After intent, before report/manifest/completion | Read-only preflight verifies the full intent and exact terminal accepted-state projection. Missing publication steps complete without another device command. |
+| Legacy orphan report without intent, or completed seal with deleted manifest | Resume refuses. It does not invent recovery authority or silently recreate a deleted completed manifest. |
 | During cancellation | The snapshot becomes cancelled and active ownership is cleared. Captured evidence may remain; late results cannot become accepted success. |
 
 Writes flush file contents. On POSIX, the implementation also flushes the containing directory. The non-replacement path refuses an unsafe fallback when a POSIX filesystem cannot provide exclusive hard-link publication. Windows behavior still requires its own qualification; this is not a claim of crash durability on every filesystem.
@@ -130,7 +132,7 @@ An existing address is not collected again merely because another neighbor repor
 Run:
 
 ```bash
-python -m atlas_collector demo --output runs/demo-v080
+python -m atlas_collector demo --output runs/demo-v090
 ```
 
 The fixtures are authored examples in [demo.py](../atlas_collector/demo.py). Replay uses the same terminal reader as live SSH, including echo and prompt handling. No device socket opens. The following is the logical journey; concurrent events can interleave.
@@ -236,4 +238,12 @@ XR model refinement is a separate post-collection result. It requires qualified 
 
 The offline inspector displays model dependencies, joined rows and XR candidates. Source navigation resolves exact capture metadata; row excerpts follow the declared LF or Python-splitlines convention and identify decoded-body lines rather than byte offsets. It limits copied model lists to 100 entries, source excerpts to 20 lines/20,000 characters and states omissions. The complete saved report retains the model.
 
-The source reasoning and distinct recovered-versus-Atlas policies are in [REA-DEEP-RECONSTRUCTION-0.8.0.md](REA-DEEP-RECONSTRUCTION-0.8.0.md). The report-before-first-manifest crash boundary remains unchanged; its proposed seal-intent recovery is future work.
+The source reasoning and distinct recovered-versus-Atlas policies are in [REA-DEEP-RECONSTRUCTION-0.8.0.md](REA-DEEP-RECONSTRUCTION-0.8.0.md). The report-before-first-manifest refusal described by that release is superseded for valid v0.9 seal intents as described below. Legacy orphan reports without intent remain refused.
+
+## 0.9.0 finalization recovery and deeper source closure
+
+[Finalization recovery](finalization-recovery-v0.9.0.md) adds an immutable staged report, write-ahead intent and completion receipt around report/manifest publication. Resume validates regular bounded files, exact artifact membership and hashes, run/package/configuration identity, and the existing terminal `StateStore` projection before opening the original SQLite writer. Pending WAL contents are inspected through the established isolated-copy validation path. There must be no queued or leased tasks. Unchanged accepted state yields the exact staged bytes; conflicting state or publication is refused.
+
+The intent is recorded before either public report or manifest. Each durable step can be repeated only with identical bytes. Completion does not change command plans, device collection, task acceptance or queue ownership. The receipt and hashes remain unsigned local records. There is no cross-process finalization lock, filesystem/SQLite distributed transaction, or power-loss certification for an arbitrary filesystem.
+
+The [new reconstruction](REA-DEEP-RECONSTRUCTION-0.9.0.md) separately closes selected reference-provider, applied-artifact and validation paths. Reference direct-to-final-path writes and log-and-continue validation are source observations. Atlas's immutable recovery protocol is an independently designed policy, not a recovered proprietary implementation. The real Platform artifact consumer, expected-topic calculation and final model fold remain open source gaps. [Executed validation](VALIDATION-0.9.0.md) and [review repairs](REVIEW-0.9.0.md) define the tested boundary.
