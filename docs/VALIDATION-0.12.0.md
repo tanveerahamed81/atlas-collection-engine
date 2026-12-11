@@ -1,6 +1,6 @@
 # Validation — v0.12.0
 
-**LOCAL-QUALIFIED / GITHUB-DELIVERY-PENDING.** The frozen local implementation passed **874 unittest methods with zero failures, errors or skips**, including all **10 optional AsyncSSH methods**. The package build, isolated installed-package checks and both authored replay demos passed their stated expectations. This document does not claim a v0.12 GitHub commit or hosted matrix result. The [machine-readable result](validation-0.12.0-results.json) binds the exact local inputs and evidence identities.
+**LOCAL-QUALIFIED / REPAIRED-CANDIDATE-AWAITING-HOSTED-QUALIFICATION.** A fresh full local run after a bounded two-test fixture repair passed **874 unittest methods with zero failures, errors or skips**, including all **10 optional AsyncSSH methods**. The prior complete v0.12 candidate failed its hosted matrix in two Windows/Python 3.12 methods; that run remains preserved and unqualified. Package code, installed-package evidence and authored replay-demo evidence are unchanged. A new complete repaired commit and fresh six-job hosted proof are still required. The [machine-readable result](validation-0.12.0-results.json) binds current local inputs and preserves the original local and failed-hosted histories.
 
 ## Qualification identity
 
@@ -11,17 +11,25 @@
 | Local qualification | 874 methods; 874 passed; zero skips; 10 successful SSH methods |
 | Python | 3.12.16 |
 | AsyncSSH / cryptography | 2.24.2 / 51.0.1 |
-| Test-reported duration | 86.078 seconds |
-| Wrapper duration | 86.589 seconds |
-| Frozen input stability | All 80 implementation, test, configuration and workflow inputs unchanged |
+| Test-reported duration | 78.194 seconds |
+| Wrapper duration | 78.605 seconds |
+| Frozen input stability | All 80 inputs unchanged during the fresh run; only the reviewed test file differs from the initial local qualification |
 | Package identity | `e8eabdee047d2380e7c6fbafeec5898a37cf5428ae64e9336fd30d0fc099b12c` |
 | Package identity scope | Exact relative paths and bytes of 38 regular package files; not dependency or runtime attestation |
-| v0.12 published commit | Pending; local qualification is bound by the path/byte manifest |
-| Hosted matrix | Pending; no v0.12 run or job is qualified here |
+| Prior complete v0.12 candidate | [`dd98e3ae75d14aa1d2edb88737324240b9009ec0`](https://github.com/tanveerahamed81/atlas-collection-engine/commit/dd98e3ae75d14aa1d2edb88737324240b9009ec0); hosted matrix failed |
+| Published test-only repair | [`a9d10659a3881bbe3764bbe16c25c73c9ae38336`](https://github.com/tanveerahamed81/atlas-collection-engine/commit/a9d10659a3881bbe3764bbe16c25c73c9ae38336), with CI skipped; not a qualified complete release |
+| Current repaired hosted matrix | Pending; no successful complete v0.12 matrix is claimed |
 
 The full command was `python -m unittest discover -s tests -v`, with the optional SSH dependencies installed. An independent reviewer matched every terminal outcome to its exact method ID, compared the resulting 874 identities with the saved inventory and an inert enumeration of the test source, and rehashed all 80 recorded inputs. The qualified implementation is a change from the named baseline; the baseline itself is not presented as the v0.12 tested commit.
 
-The intended hosted gate remains the Ubuntu/Windows × Python 3.11/3.12/3.13 matrix. A future hosted claim must identify the exact tested commit and actual run/jobs/logs. Results from the v0.11 matrix do not qualify these changed v0.12 files.
+The intended hosted gate remains the Ubuntu/Windows × Python 3.11/3.12/3.13 matrix. A future hosted claim must identify the exact repaired commit and actual run/jobs/logs. Neither the v0.11 matrix nor the five successful jobs from the failed v0.12 matrix qualify the repaired candidate.
+
+| Current repaired local evidence | Bytes | SHA-256 |
+|---|---:|---|
+| Full unittest log | 168,637 | `ee382c3c74c351a35ce6330502faa6614041d296eca1b0a7065f6003bed59f0f` |
+| Local receipt with all method outcomes | 159,211 | `faf573d530bac16c8d4ad04018cc590e952ae9c7e65566f6be92e2ef366e8886` |
+| Current exact CI method inventory | 221,005 | `d1a0d9f41184de817a7a65971b5dc8b1d7866644f916186b9a4b58d33f531b10` |
+| Independent repaired-log/input review | 5,149 | `1a1ffc4f60df62df1a18067f1c969a3aab6bea65620dc62482f81eefd9aaff33` |
 
 ## What changed and what was exercised
 
@@ -45,22 +53,45 @@ The 648 cases are a finite product of authored choices, not 648 unittest methods
 
 The initial independent boundary wrapper incorrectly expected a late record-limit string to survive the existing 100-message diagnostic cap. Both old and repaired code retained the intended 4,096 rows and zero flags for the omitted contradiction. The reviewer preserved that first wrapper and corrected the expectation to require the full 4,096 diagnostic event count plus exactly 100 retained messages. No product code changed for this review-wrapper correction. [Review](REVIEW-0.12.0.md)
 
-## The local verifier correction preserved the actual test run
+## Failed hosted candidate and bounded fixture repair
 
-The first qualification receipt marked the verification result false even though the test process exited 0 and the complete log ended with `Ran 874 tests` and `OK`. Its SSH classifier expected success on the same line as the method header. Warning/debug output split two successful SSH methods across multiple lines.
+[Run 48810704104, attempt 1](https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48810704104) tested exact candidate `dd98e3ae75d14aa1d2edb88737324240b9009ec0`. Five matrix jobs passed. Windows/Python 3.12 completed with **871 successful methods, two errors and the one permitted POSIX-only skip**. Across all six jobs, the retained full logs reconcile **5,244 named method outcomes: 5,239 `ok`, two `ERROR`, and three permitted Windows skips**. All **60 SSH method executions passed**. The strict six-job success gate refused qualification; no rerun, cancellation or success-metadata promotion occurred for this candidate. The failed job did not reach its repository guard step; the five successful jobs each reported 188 intended files and zero findings.
+
+| Failed Windows/Python 3.12 method | Retained error |
+|---|---|
+| `test_preparation_actual_command_mismatch_invalidates_session` | The expected `session_paging` command was absent; the helper's `next(...)` raised `StopIteration`, surfaced as `RuntimeError: coroutine raised StopIteration` |
+| `test_vrf_ip_like_name_and_route_next_hops_never_expand_discovery` | `KeyError: 'neighbors'` when reading the expected device result |
+
+These tracebacks prove missing expected result fields. They do **not** uniquely establish lease expiry, an earlier identity timeout, or another lifecycle cause. Slow asyncio callback reports are observations, not a causal proof. Controlled fixture probes are separately recorded and are not substituted for the failed hosted log.
+
+Only those two non-timing semantic tests now use an authored deterministic `DeviceSession` boundary and a fixed clock on their own `StateStore`. The real collector, evidence storage, accepted-artifact attribution, identity checks, route planning, parsers, derivations and discovery-scope logic remain exercised. The repair preserves every original semantic assertion and adds explicit prerequisites for accepted state/artifact/identity/route evidence. Its helper refuses unknown commands, unopened sessions, delayed/non-text replies and success fixtures containing failure headers; the existing unsupported MAC-command alternative remains an explicit unsupported result.
+
+Independent review found the other **24 test-method ASTs in that module unchanged**, including dedicated ReplaySession deadline, cancellation and stale-completion tests. The original Replay and collector factories remain unchanged. Nine bounded guard probes passed. No production timeout, lease policy, package source, configuration or workflow changed. A new full local run then passed the same 874 named methods and all ten SSH methods with the exact repaired test input; this later execution is distinct from the initial same-log verifier correction below.
+
+| Failure/repair evidence | Bytes | SHA-256 |
+|---|---:|---|
+| Failed Windows/Python 3.12 full log | 339,693 | `ba4fa8bdec8c7d964dd22344863848d82513b2e50876ed485e5dd713f37fb0a8` |
+| Complete failed-matrix analysis | 11,594 | `fd5cc0e58fdaef1e82f5664a62c21e20644cbfc5afd08faaaf188e7bd7e9c630` |
+| Failed-candidate archive index | 13,796 | `01beb617a1ec42ce6f3fada83f65b24514676624871997e0ff8d5a99ae95f16f` |
+| Repaired test file | 31,978 | `f9d14c06c6c7e77e9751ac30d9b1fe0c8d645f94c20002f3a7938c1d0ac1ab74` |
+| Independent fixture repair review | 11,830 | `0a42fa82a78963aa68fcc1c151e76c6afc92918d694aa9f67c30fb29eb64443c` |
+
+## The initial local verifier correction preserved its actual test run
+
+For the initial 86.078-second local test run, the first qualification receipt marked the verification result false even though the test process exited 0 and the complete log ended with `Ran 874 tests` and `OK`. Its SSH classifier expected success on the same line as the method header. Warning/debug output split two successful SSH methods across multiple lines.
 
 The corrected verifier read the **same retained raw log**. It required an exact method header and one terminal result before the next header, rather than accepting a header or the overall summary as a pass. The independent reviewer reproduced the complete 874-method result and verified all ten SSH outcomes. In particular, the authentication-failure method starts at log line 163 and terminates `ok` at line 174; the full SSH collection method starts at line 175 and terminates at line 176.
 
 The initial false receipt and its verifier remain retained. They bind the same raw log and frozen inputs as the corrected receipt. The test suite was not rerun, product inputs were not changed, and no skip or retry was used to repair the reporting assumption.
 
-| Local evidence | Bytes | SHA-256 |
+| Initial local evidence, preserved unchanged | Bytes | SHA-256 |
 |---|---:|---|
 | Full unittest log | 178,180 | `bf306e244f545f85581a6ac5b19e7f4863ff5aba85d80867856552dc7c7c2b4e` |
 | Exact method inventory | 131,703 | `e4e19b659655cec551895d8a7de4ab369aee05f1b0a392339f70877a0bafc22b` |
 | Corrected local receipt | 29,678 | `01223da8398c113fd53a5b3b906309c741d918d6b78f8d5fd2466d55bfe6595e` |
 | Independent implementation/log review | 27,470 | `20c169327b55d2251c73837e380d2e26844f6c3785de5f0175af15ffc0b7a115` |
 
-The JSON result also retains each of the 80 input paths, byte lengths and hashes, the original verifier receipt identity, and the separate pre-repair/parser-only failure receipts.
+The JSON result preserves the original complete local object unchanged under `qualification_history.initial_local`, including all 80 original input identities, the original verifier receipt and the separate pre-repair/parser-only failure receipts. Its `local` field binds the later repaired run and current inputs. The two runs and their log line references are not conflated.
 
 ## Package qualification
 
@@ -109,4 +140,4 @@ The separate [coverage census](REA-COVERAGE-v0.12.0.md) inventories retained syn
 
 ## Delivery and remaining limits
 
-The current state is local qualification with GitHub delivery pending. Hosted v0.12 jobs, an exact published release commit, authorized hardware output and operational deployment behavior remain separate gates. The [review record](REVIEW-0.12.0.md) records the completed source and implementation review loops; the machine-readable result retains exact evidence identities so a later delivery update can bind actual hosted results without rewriting what was tested locally.
+The current repaired inputs passed local qualification. The previous complete v0.12 candidate was published and failed its hosted matrix; a test-only repair has been published with CI skipped. A fresh complete repaired commit must match all intended Git paths and bytes and pass all six hosted jobs before success metadata is published. Authorized hardware output and operational deployment behavior remain separate gates. The historical [review record](REVIEW-0.12.0.md) describes the source and implementation review checkpoint; this validation record preserves both the initial local proof and subsequent failed-hosted/fresh-local history.
