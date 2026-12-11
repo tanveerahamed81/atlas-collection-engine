@@ -170,9 +170,53 @@ class NamedVrfCollectionTests(unittest.IsolatedAsyncioTestCase):
         self.addCleanup(collector.close)
         return collector
 
-    @staticmethod
-    def command(device, key):
-        return next(record for record in device['commands'] if record['key'] == key)
+    def scripted_factory(self, *names, transform=None):
+        # These two semantic journeys start at the DeviceSession boundary.
+        # Real ReplaySession framing, deadlines and lease expiry remain covered
+        # by the other journeys. Accept only complete authored text fixtures.
+        data = data_for(*names)
+        unsupported = "% Invalid input detected at '^' marker.\n"
+        self.assertEqual(data.pop('show mac-address'), unsupported)
+        replies = {'show mac-address': CommandResult('show mac-address',
+            'unsupported', unsupported.encode(), unsupported, error='command_unsupported')}
+        failure_header = (r'(?im)^\s*(?:%\s*)?(?:authorization failed|command authorization failed|'
+                          r'permission denied|access denied|not authorized|invalid input|unknown command|'
+                          r'unrecognized command|ambiguous command|incomplete command|syntax error)(?:\b|:)')
+        for command, text in data.items():
+            self.assertIsInstance(text, str, f'Scripted fixture must be complete text: {command}')
+            self.assertNotRegex(text, failure_header,
+                                f'Scripted success fixture contains a failure reply: {command}')
+            replies[command] = CommandResult(command, 'success', text.encode(), text)
+        owner = self
+        class Session:
+            def __init__(self):
+                self.executed = []
+                self.opened = False
+            async def open(self):
+                self.opened = True
+            async def execute(self, command):
+                owner.assertTrue(self.opened, 'Scripted session is not open')
+                owner.assertIn(command, replies, f'Unexpected scripted command: {command}')
+                self.executed.append(command)
+                result = replies[command]
+                return transform(command, result) if transform else result
+            async def close(self):
+                self.opened = False
+        def create(address):
+            self.assertEqual(address, '192.0.2.1')
+            session = Session()
+            self.sessions.append(session)
+            return session
+        return create
+
+    def command(self, device, key):
+        records = device.get('commands', [])
+        matches = [record for record in records if record['key'] == key]
+        self.assertEqual(len(matches), 1,
+            f'Expected exactly one command {key!r}; state={device.get("state")!r}, '
+            f'outcome={device.get("outcome")!r}, reasons={device.get("reasons")!r}, '
+            f'commands={[(record.get("key"), record.get("status")) for record in records]!r}')
+        return matches[0]
 
     def named_commands(self):
         return [command for session in self.sessions for command in session.executed
@@ -424,8 +468,15 @@ class NamedVrfCollectionTests(unittest.IsolatedAsyncioTestCase):
     async def test_preparation_actual_command_mismatch_invalidates_session(self):
         def mismatch(command, result):
             return replace(result, command='show version') if command == 'terminal length 0' else result
-        report = await self.collector(factory=self.factory(transform=mismatch)).run()
+        collector = self.collector(factory=self.scripted_factory('BLUE', 'GREEN', transform=mismatch))
+        now = collector.state.clock()
+        collector.state.clock = lambda: now
+        report = await collector.run()
         device, = report['devices']
+        task, = collector.state.tasks(report['snapshot']['id'])
+        self.assertEqual(task['state'], 'partial', task)
+        self.assertTrue(task['artifact'], task)
+        self.assertEqual(self.command(device, 'identity')['status'], 'success')
         self.assertEqual(self.command(device, 'session_paging')['status'], 'command_context_mismatch')
         self.assertFalse(self.command(device, 'session_paging')['applied'])
         self.assertEqual(self.sessions[0].executed, ['show version', 'terminal length 0'])
@@ -441,9 +492,18 @@ class NamedVrfCollectionTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.sessions[0].executed, ['show version', 'terminal length 0', 'show ip arp'])
 
     async def test_vrf_ip_like_name_and_route_next_hops_never_expand_discovery(self):
-        report = await self.collector(data_for('192.0.2.25'),
-                                     config=replace(self.config, expand_neighbors=True)).run()
+        collector = self.collector(config=replace(self.config, expand_neighbors=True),
+                                   factory=self.scripted_factory('192.0.2.25'))
+        now = collector.state.clock()
+        collector.state.clock = lambda: now
+        report = await collector.run()
         device, = report['devices']
+        task, = collector.state.tasks(report['snapshot']['id'])
+        self.assertEqual(report['snapshot']['status'], 'complete')
+        self.assertEqual(task['state'], 'complete', task)
+        self.assertTrue(task['artifact'], task)
+        self.assertEqual(self.command(device, 'routes_vrf_0001')['status'], 'success')
+        self.assertIn('neighbors', device, f'Accepted completed device is missing neighbors: {device}')
         self.assertEqual(device['neighbors'], [])
         self.assertEqual(len(self.sessions), 1)
         self.assertEqual(self.named_commands(), ['show ip route vrf 192.0.2.25'])
