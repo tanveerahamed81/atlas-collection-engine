@@ -1,0 +1,110 @@
+# Validation — v0.12.0
+
+**LOCAL-QUALIFIED / GITHUB-DELIVERY-PENDING.** The frozen local implementation passed **874 unittest methods with zero failures, errors or skips**, including all **10 optional AsyncSSH methods**. The package build, isolated installed-package checks and both authored replay demos passed their stated expectations. This document does not claim a v0.12 GitHub commit or hosted matrix result. The [machine-readable result](validation-0.12.0-results.json) binds the exact local inputs and evidence identities.
+
+## Qualification identity
+
+| Item | Recorded value |
+|---|---|
+| Prior public baseline | [`407bd98d739745f0b404fb145406da79d21f0df0`](https://github.com/tanveerahamed81/atlas-collection-engine/commit/407bd98d739745f0b404fb145406da79d21f0df0) |
+| Release | `0.12.0`, engineering preview |
+| Local qualification | 874 methods; 874 passed; zero skips; 10 successful SSH methods |
+| Python | 3.12.16 |
+| AsyncSSH / cryptography | 2.24.2 / 51.0.1 |
+| Test-reported duration | 86.078 seconds |
+| Wrapper duration | 86.589 seconds |
+| Frozen input stability | All 80 implementation, test, configuration and workflow inputs unchanged |
+| Package identity | `e8eabdee047d2380e7c6fbafeec5898a37cf5428ae64e9336fd30d0fc099b12c` |
+| Package identity scope | Exact relative paths and bytes of 38 regular package files; not dependency or runtime attestation |
+| v0.12 published commit | Pending; local qualification is bound by the path/byte manifest |
+| Hosted matrix | Pending; no v0.12 run or job is qualified here |
+
+The full command was `python -m unittest discover -s tests -v`, with the optional SSH dependencies installed. An independent reviewer matched every terminal outcome to its exact method ID, compared the resulting 874 identities with the saved inventory and an inert enumeration of the test source, and rehashed all 80 recorded inputs. The qualified implementation is a change from the named baseline; the baseline itself is not presented as the v0.12 tested commit.
+
+The intended hosted gate remains the Ubuntu/Windows × Python 3.11/3.12/3.13 matrix. A future hosted claim must identify the exact tested commit and actual run/jobs/logs. Results from the v0.11 matrix do not qualify these changed v0.12 files.
+
+## What changed and what was exercised
+
+The [route contradiction policy](route-conflicts-v0.12.0.md) fixes an order-dependent omission in the original Atlas parser. Repeated observations could belong to a contradictory prefix or next-hop group while some earlier or later equal members lacked the conflict flag. The repair marks every retained member once a contradiction exists, preserves observations and source spans, and keeps separate command contexts isolated. It selects no winning route.
+
+The inspector now displays recorded duplicate and conflict flags, including a row-level summary when a conflicting path is beyond its eight-path preview. Parsing completeness remains a distinct fact. A syntactically complete row can carry contradictory observations; its display must preserve both facts.
+
+Fifteen new unittest methods were added above the 859-method baseline: **14 route-group methods and one saved-result delivery method**. They exercise observation order, equal repetitions, protocol/distance changes, interleaved groups, normalized identity and VRF separation, command isolation, age retention, retained-path limits, preview truncation and JavaScript display projection. The delivery test drives synthetic default and named-VRF contradictions through the real original-Atlas collector, raw capture storage, report sealing, verification, explanation and reopening without another session. [Tests](../tests/test_route_groups.py) · [Delivery test](../tests/test_route_group_delivery.py)
+
+The existing suite continues to exercise transport deadlines, trusted/unknown/changed SSH host keys, command fallback, unsupported identity, malformed input, scope limits, discovery cycles, named-VRF planning, IOS XR collection, provenance, local-address observations, relationships and durable finalization. These are tests of the independent Atlas implementation. The loopback SSH methods use authored emulators and do not establish hardware behavior. JavaScript checks exercise generated display helpers and do not constitute visual browser certification.
+
+## Finite behavior probes have their own denominator
+
+| Executed original-Atlas check | Before repair | After repair | Scope |
+|---|---:|---:|---|
+| Finite group oracle | 252/648 passed; 396 failed | 648/648 passed | Metric tuples of length three or four from `{20, 30, 40}`, prefix/next-hop groups, default/BLUE/literally named `default` contexts |
+| Independent boundary probes | 4/8 passed | 8/8 passed | Final admitted versus first omitted prefix row, interleaved groups, normalized interfaces, next-hop VRFs, age-only differences, candidate-default changes and a late context fence |
+| Independent display assertions | Not used as a before total | 6/6 passed | Strict recorded booleans, duplicate-only paths, complete-but-conflicting rows and a conflict beyond the path preview |
+
+The 648 cases are a finite product of authored choices, not 648 unittest methods or appliance paths. The eight independent cases deliberately add boundary checks, including row 4,096 and omitted row 4,097. These counts are not added to the 874-method inventory, and no universal grammar or forwarding-equivalence claim follows from them.
+
+The initial independent boundary wrapper incorrectly expected a late record-limit string to survive the existing 100-message diagnostic cap. Both old and repaired code retained the intended 4,096 rows and zero flags for the omitted contradiction. The reviewer preserved that first wrapper and corrected the expectation to require the full 4,096 diagnostic event count plus exactly 100 retained messages. No product code changed for this review-wrapper correction. [Review](REVIEW-0.12.0.md)
+
+## The local verifier correction preserved the actual test run
+
+The first qualification receipt marked the verification result false even though the test process exited 0 and the complete log ended with `Ran 874 tests` and `OK`. Its SSH classifier expected success on the same line as the method header. Warning/debug output split two successful SSH methods across multiple lines.
+
+The corrected verifier read the **same retained raw log**. It required an exact method header and one terminal result before the next header, rather than accepting a header or the overall summary as a pass. The independent reviewer reproduced the complete 874-method result and verified all ten SSH outcomes. In particular, the authentication-failure method starts at log line 163 and terminates `ok` at line 174; the full SSH collection method starts at line 175 and terminates at line 176.
+
+The initial false receipt and its verifier remain retained. They bind the same raw log and frozen inputs as the corrected receipt. The test suite was not rerun, product inputs were not changed, and no skip or retry was used to repair the reporting assumption.
+
+| Local evidence | Bytes | SHA-256 |
+|---|---:|---|
+| Full unittest log | 178,180 | `bf306e244f545f85581a6ac5b19e7f4863ff5aba85d80867856552dc7c7c2b4e` |
+| Exact method inventory | 131,703 | `e4e19b659655cec551895d8a7de4ab369aee05f1b0a392339f70877a0bafc22b` |
+| Corrected local receipt | 29,678 | `01223da8398c113fd53a5b3b906309c741d918d6b78f8d5fd2466d55bfe6595e` |
+| Independent implementation/log review | 27,470 | `20c169327b55d2251c73837e380d2e26844f6c3785de5f0175af15ffc0b7a115` |
+
+The JSON result also retains each of the 80 input paths, byte lengths and hashes, the original verifier receipt identity, and the separate pre-repair/parser-only failure receipts.
+
+## Package qualification
+
+A wheel built from an isolated source copy contains **38 package source files** with bytes equal to the frozen inputs. Inspection checked all wheel `RECORD` hashes, the console entry point, metadata version `0.12.0`, and 43 total archive members. The package receipt separately binds the 38 package files and `pyproject.toml`.
+
+The isolated installation ran the authored demo with its expected partial exit code 2 and passed `verify` with exit code 0. The installed smoke check confirmed its module origin, version, route-group fix, IP-interface parser and exact implementation identity. No build dependency was downloaded for this qualification, and the demo opened no device connection.
+
+| Package artifact | Bytes | SHA-256 |
+|---|---:|---|
+| `atlas_collection_engine-0.12.0-py3-none-any.whl` | 167,007 | `e89a1485f49e9cd44daa606f0c5062f61363c8e2227dde89f23957350b0b48f3` |
+| Package qualification receipt | 8,394 | `db918b2a624dc865b02255816b8f690bd6af4abb20b0ebe41a348e4890414c8e` |
+| README snapshot embedded at build time | 36,871 | `1927332d31233455058618192c6ff05ed0788340fb09d2b9afa41c82afb89cdb` |
+
+The wheel contains the README snapshot from build time. Later documentation-only updates may change the repository README; this receipt does not pretend those metadata bytes are identical. The 38 executable package file identities are independently bound and remain the authority for code equality. This is a Python-wheel qualification, not a packaged Windows executable or operational deployment certification.
+
+## Authored replay demos
+
+Both scenarios were generated with `python -m atlas_collector demo`, then checked with the public `verify` and `explain` commands. Each has two complete devices and one deliberately unsupported device. The snapshot is therefore partial and the demo exits **2 by design**; `verify` and `explain` each exit **0**. Both runs opened zero network connections.
+
+| Scenario | Accepted command captures | Files verified by the public command | Relationship observations | Demo / verify / explain exits |
+|---|---:|---:|---|---|
+| IOS XE | 33 | 71 | Four resolved protocol observations; one reciprocal endpoint pair | 2 / 0 / 0 |
+| IOS XR | 13 | 31 | Four resolved protocol observations; one reciprocal endpoint pair | 2 / 0 / 0 |
+
+The XE example retains the existing complete local-address feature on each admitted device: five interface records, four numbered addresses and one borrowed reference. XR does not gain an XE-only local-address feature or command. Fixture addresses are documentation addresses; these examples are not captured hardware output.
+
+| Public example | Bytes | SHA-256 |
+|---|---:|---|
+| [XE inspector](../examples/demo-inspector.html) | 259,189 | `40a68acafec037e1b367be85aedea67bc790f361ea2b9d55ec0ef7e55c4587f1` |
+| [XR inspector](../examples/demo-xr-inspector.html) | 148,951 | `7f8cc69f040220030bcd22c6fb29fad7361d6bda28f384c7001e5f02d4357b62` |
+
+## Source reconstruction is qualified separately
+
+The two new behavioral studies used actual REA retained-parent analysis and independent source review. They add **26 fresh selected sources / 185,721 bytes**, reuse seven previous source memberships, and publish **58 claims with 111 claim-anchor instances**. The 24 conditional source scenarios remain **static, unexecuted appliance scenarios**; they are not added to any Atlas runtime test count. [Deep reconstruction](REA-DEEP-RECONSTRUCTION-0.12.0.md)
+
+| Behavioral study | Fresh sources / bytes | Reused sources | Claims / anchors | Static scenarios | Semantic unknowns |
+|---|---:|---:|---:|---:|---:|
+| [Route application](reconstruction-route-application-v0.12.0.md) | 17 / 162,032 | 5 | 31 / 69 | 12 | 5,672 |
+| [Replay and cleanup boundaries](reconstruction-replay-boundaries-v0.12.0.md) | 9 / 23,689 | 2 | 27 / 42 | 12 | 482 |
+
+All 26 fresh selected bodies parsed, but semantic coverage remains unknown. Route-application coverage is partial; replay application coverage is complete only within its selected input set. Independent reviews passed after recorded corrections, including normalization timing/type precision and the distinction between successful JSON parsing and successful field extraction before deletion. No recovered JavaScript, SQL, broker or appliance process was executed.
+
+The separate [coverage census](REA-COVERAGE-v0.12.0.md) inventories retained syntax and verifies source/function-range records. Its denominator is not a semantic audit, runtime-reachability proof, or execution of every function. It does not establish coverage of all 757 packages. Original carrier/source-map provenance and the missing database/alias/caller boundaries remain qualified in the source ledgers.
+
+## Delivery and remaining limits
+
+The current state is local qualification with GitHub delivery pending. Hosted v0.12 jobs, an exact published release commit, authorized hardware output and operational deployment behavior remain separate gates. The [review record](REVIEW-0.12.0.md) records the completed source and implementation review loops; the machine-readable result retains exact evidence identities so a later delivery update can bind actual hosted results without rewriting what was tested locally.
