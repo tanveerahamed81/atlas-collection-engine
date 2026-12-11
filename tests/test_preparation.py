@@ -125,7 +125,13 @@ class PreparationIntegrationTests(unittest.IsolatedAsyncioTestCase):
             with self.subTest(body=body):
                 collector, session, report = await self.run_case({PAGING: body})
                 self.assertEqual(session.executed, ['show version', PAGING, 'show ip arp', 'show later'])
-                self.assertEqual(report['snapshot']['status'], 'complete')
+                # This deliberately restricted fixture has no interface input.
+                # Setup succeeds; the new required model dependency is blocked.
+                self.assertEqual(report['snapshot']['status'], 'partial')
+                self.assertIn('derived_interface_model_blocked', report['devices'][0]['reasons'])
+                model = next(f for f in report['devices'][0]['derivations']['features']
+                             if f['key'] == 'interface_model')
+                self.assertEqual(model['dependencies'][0]['state'], 'unavailable')
                 prep = self.prep(report)
                 self.assertEqual((prep['phase'], prep['status'], prep['applied'], prep['continuation']),
                                  ('session_preparation', 'success', True, 'observations'))
@@ -297,14 +303,16 @@ class PreparationIntegrationTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_completed_resume_does_not_repeat_session_preparation(self):
         collector, session, report = await self.run_case()
-        self.assertEqual(report['snapshot']['status'], 'complete')
+        self.assertEqual(report['snapshot']['status'], 'partial')
+        self.assertIn('derived_interface_model_blocked', report['devices'][0]['reasons'])
         collector.close()
         def forbidden(_):
             self.fail('completed resume opened a new session')
         resumed = Collector(self.config, collector.output, forbidden)
         self.addCleanup(resumed.close)
         result = await resumed.run()
-        self.assertEqual(result['snapshot']['status'], 'complete')
+        self.assertEqual(result['snapshot']['status'], 'partial')
+        self.assertEqual(result['devices'][0]['derivations'], report['devices'][0]['derivations'])
         self.assertEqual(session.executed.count(PAGING), 1)
         self.assertTrue(resumed.evidence.verify()['ok'])
 
