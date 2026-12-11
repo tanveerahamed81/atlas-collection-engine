@@ -2,24 +2,24 @@
 
 An independent implementation of an evidence-led network collection engine, built for the **IP-FABRIC-DECONSTRUCT** project. It discovers permitted devices, identifies a supported platform, resolves a command plan, collects over a trusted SSH session, preserves raw channel bytes, parses a small feature set, and publishes a durable snapshot with an offline browser inspector.
 
-**Current release: 0.9.0, engineering preview.** Collection profiles cover Cisco IOS XE 16.x/17.x and a separate, bounded Cisco IOS XR 7.x slice within the explicit version syntax and output subsets below. This release adds recovery at durable finalization boundaries with an immutable seal intent and exact accepted-state preflight. Attributed derived models, capture navigation and read-only execution explanation remain available. Tests use authored synthetic inputs and local SSH emulators. Hardware qualification and full proprietary-engine parity are not established.
+**Current release: 0.10.0, engineering preview.** Collection profiles cover Cisco IOS XE 16.x/17.x and a separate, bounded Cisco IOS XR 7.x slice within the explicit version syntax and output subsets below. This release adds an attributed neighbor relationship projection: exact endpoint matching, explicit unresolved/conflicting decisions, distinct one-sided/reciprocal evidence and cross-device source navigation. Durable finalization recovery and read-only execution explanation remain available. Tests use authored synthetic inputs and local SSH emulators. Hardware qualification and full proprietary-engine parity are not established.
 
-Start the deeper source reconstruction at **[REA: storage, ingestion and validation](docs/REA-DEEP-RECONSTRUCTION-0.9.0.md)**. Three new source studies follow the filesystem provider, applied-artifact admission, callable database writers and distinct validation policies. They retain exact source identities, line anchors, actual REA parent/view receipts and independent source-review corrections. The [v0.8 identity/execution/publication study](docs/REA-DEEP-RECONSTRUCTION-0.8.0.md) remains the preceding layer.
+Start the deeper source reconstruction at **[REA: artifact application and relationship resolution](docs/REA-DEEP-RECONSTRUCTION-0.10.0.md)**. Two fresh source studies cover a historical artifact-application routine and indexed SQL for neighbor assignment, link derivation and graph projection. They record 46 claims: 42 have 94 exact byte-range anchors, and four concern provenance, search scope or policy. Retained REA parent/view identities and independent source-review repairs make that boundary reviewable. The historical consumer's registration and alias bridge remain unclosed. The [v0.9 storage/ingestion/validation study](docs/REA-DEEP-RECONSTRUCTION-0.9.0.md) and [v0.8 identity/execution/publication study](docs/REA-DEEP-RECONSTRUCTION-0.8.0.md) remain the preceding layers.
 
 ## Start with the offline demo
 
 Requires **Python 3.11 or newer**. The demo and inspector need no third-party Python package, Internet connection, device credentials, PuTTY, or SecureCRT.
 
 ```bash
-python -m atlas_collector demo --output runs/demo-v090
+python -m atlas_collector demo --output runs/demo-v0100
 ```
 
 The demo intentionally exits **2**: two devices complete, and one deliberately unknown device remains unsupported. The snapshot is correctly `partial`. This is the expected result.
 
-Open `runs/demo-v090/index.html` directly in your browser, or run:
+Open `runs/demo-v0100/index.html` directly in your browser, or run:
 
 ```bash
-python -m atlas_collector inspect --output runs/demo-v090 --port 8765
+python -m atlas_collector inspect --output runs/demo-v0100 --port 8765
 ```
 
 Then open **http://127.0.0.1:8765** on the same computer. The listener serves only the saved inspector. It has no network-action endpoint. On Windows, double-click **Start-Demo.cmd** after installing Python 3.11 or newer. This is a Python application, not yet a packaged Windows executable.
@@ -29,22 +29,24 @@ A saved synthetic example is included at [examples/demo-inspector.html](examples
 ### Run the IOS XR scenario
 
 ```bash
-python -m atlas_collector demo --platform iosxr --output runs/demo-xr-v090
-python -m atlas_collector verify --output runs/demo-xr-v090
+python -m atlas_collector demo --platform iosxr --output runs/demo-xr-v0100
+python -m atlas_collector verify --output runs/demo-xr-v0100
 ```
 
-On Windows, double-click **Start-XR-Demo.cmd**. Open `runs/demo-xr-v090/index.html`, or the saved [XR example](examples/demo-xr-inspector.html). Two synthetic XR devices complete; one deliberately unknown device is unsupported, so exit code **2** is expected. The scenario exercises an XR-shaped prompt, timestamp paging acknowledgement, LLDP/CDP discovery, exact XR interface/inventory commands, and a cycle back to the first device. The selected demo platform is bound to resume metadata. Use a separate output directory for each scenario.
+On Windows, double-click **Start-XR-Demo.cmd**. Open `runs/demo-xr-v0100/index.html`, or the saved [XR example](examples/demo-xr-inspector.html). Two synthetic XR devices complete; one deliberately unknown device is unsupported, so exit code **2** is expected. The scenario exercises an XR-shaped prompt, timestamp paging acknowledgement, LLDP/CDP discovery, exact XR interface/inventory commands, and a cycle back to the first device. The selected demo platform is bound to resume metadata. Use a separate output directory for each scenario.
 
 ### Explain a saved run
 
 ```bash
-python -m atlas_collector explain --output runs/demo-v090 --address 192.0.2.1
-python -m atlas_collector explain --output runs/demo-xr-v090
+python -m atlas_collector explain --output runs/demo-v0100 --address 192.0.2.1
+python -m atlas_collector explain --output runs/demo-xr-v0100
 ```
 
 `explain` verifies the manifest, report identity and reported raw-capture references, then prints the recorded stages, dependencies and model decisions as JSON. It opens no device connection, changes no saved file and does not reparse historical output. A legacy snapshot without derived models reports `not_recorded`. Exit code `0` means the saved evidence verified and the explanation was produced; the snapshot can still be partial. Hash verification is relative to the saved **unsigned** manifest.
 
 ### Attributed derived models
+
+The **Relationships** view matches LLDP/CDP advertisements against unique collected addresses and exact observed interfaces. It distinguishes one-sided and reciprocal endpoint pairs, withholds ambiguous or conflicting counterparts, and keeps unresolved decisions visible. Each row links separately to its neighbor, local interface and remote interface captures. The XE and XR demos each produce four resolved observations and one reciprocal pair. This is an original Atlas policy; reciprocal evidence does not certify a physical cable, live state or forwarding path. Read the [relationship projection guide](docs/relationship-projection-v0.10.0.md) for the exact contract and bounds.
 
 The IOS XE **Derived interface model** panel joins the required interface observation to optional switchport evidence by an exact, unique normalized interface name. A failed optional command leaves the base observations visible with an explicit unavailable dependency. Duplicate names withhold enrichment. Each retained row has separate source references for its interface and switchport capture.
 
@@ -83,13 +85,14 @@ Select an **Interfaces**, **Switchport**, or **Inventory** source button to open
 | Command plan | Dependency validation, stable ordering, shared prerequisite identity, one active command per shell, ordered syntax fallback |
 | Derived interfaces | Attempt-scoped required/optional dependencies; exact unique normalized-name join; ambiguous enrichment withheld; separate row source references |
 | XR model refinement | Qualified XR inventory observation; conservative chassis-record policy; banner identity preserved; conflicts remain partial |
+| Relationship projection | Accepted snapshot evidence; unique collection-address and exact-port matching; incoming/outgoing endpoint conflicts withheld; one-sided/reciprocal evidence with separate capture attribution |
 | SSH | Optional AsyncSSH; mandatory known-host verification; ambient SSH configuration, agent, and key discovery disabled |
 | Terminal | Incremental UTF-8, common ANSI/backspace/carriage-return handling, exact learned prompt plus quiet period, split pager handling |
 | Limits | Connect, idle, command and device deadlines; output and pager limits; bounded retries |
 | Evidence | Byte-first capture; per-command durable writes, immutable attempt paths, content-derived device identity, frozen manifest and verification |
 | Finalization recovery | Immutable staged report and seal intent; exact terminal SQLite projection checked before writer access; missing publication steps complete without recollection; conflicting bytes are refused |
 | Outcomes | `complete`, `partial`, `unsupported`, `failed`, and `cancelled` remain distinct; failure is not an empty table |
-| Inspector | Fully offline HTML; search, status filters, interface/hardware/switchport/VLAN/route/VRF tables with displayed-value filters, raw/decoded/hex views, hashes, facts, neighbors and event history |
+| Inspector | Fully offline HTML; relationships and decision details; cross-device source navigation; search, status filters, interface/hardware/switchport/VLAN/route/VRF tables, raw/decoded/hex views, hashes, facts, neighbors and event history |
 | Saved explanation | Read-only manifest/report/capture verification and projection of recorded stages/derivations; no network or parser rerun |
 
 ## Actual command scope
@@ -171,7 +174,7 @@ python -m atlas_collector verify --output runs/lab-001
 python -m atlas_collector inspect --output runs/lab-001
 ```
 
-On a restart, invoke the same command and output directory with the identical configuration and package files. A changed parser, profile, code file or package asset requires a new output directory. Existing snapshots remain readable with `verify`, `inspect` and `explain`. A new 0.9.0 collection needs a new output directory because earlier releases have different package hashes or lack the required identity. Expired attempts are eligible for bounded retry. A cancelled snapshot is terminal; use a new output directory for a new run. Run one collector process per output directory. The queue's claim transactions are independently tested across multiple database connections, but the entire application is not a distributed service.
+On a restart, invoke the same command and output directory with the identical configuration and package files. A changed parser, profile, code file or package asset requires a new output directory. Existing snapshots remain readable with `verify`, `inspect` and `explain`. A new 0.10.0 collection needs a new output directory because earlier releases have different package hashes or lack the required identity. Expired attempts are eligible for bounded retry. A cancelled snapshot is terminal; use a new output directory for a new run. Run one collector process per output directory. The queue's claim transactions are independently tested across multiple database connections, but the entire application is not a distributed service.
 
 ### Recover interrupted publication
 
@@ -206,11 +209,11 @@ python -m unittest discover -s tests -v
 python tools/check_repository.py
 ```
 
-**v0.9 validation:** 763 tests passed locally with zero skips. [All six hosted Ubuntu/Windows jobs](https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48703475635) passed at commit `374584fcb635` on Python 3.11, 3.12 and 3.13. Ubuntu passed all 763 tests; Windows passed 762 with one documented POSIX-only skip. Every job executed the SSH tests and the clean 146-file publication guard. Eight separate independent CLI review cases cover five abrupt process exits, a real FIFO manifest, conflicting publication, and legacy saved-snapshot explanation. See [docs/VALIDATION-0.9.0.md](docs/VALIDATION-0.9.0.md) for exact results, the initial Windows test-harness failures and their narrow correction. Without AsyncSSH, SSH-dependent tests are explicitly skipped; install `.[ssh]` to run them. Historical v0.8 results remain in [docs/VALIDATION-0.8.0.md](docs/VALIDATION-0.8.0.md).
+**v0.10 validation:** 805 tests passed locally with zero skips and SSH dependencies enabled. This includes 42 new projection and delivery methods. A separate reviewer passed 24 model probes and a saved-snapshot legacy probe. Both generated scenarios verify successfully: the model adds no device commands, keeps four protocol observations distinct, and derives one reciprocal endpoint pair. The new six-job Ubuntu/Windows Python 3.11–3.13 hosted matrix is pending publication and execution; local success is not a hosted result. See [docs/VALIDATION-0.10.0.md](docs/VALIDATION-0.10.0.md) for exact identities, preserved failures and the narrow XR test-harness correction. Without AsyncSSH, SSH-dependent tests are explicitly skipped; install `.[ssh]` to run them. Historical hosted results remain in [docs/VALIDATION-0.9.0.md](docs/VALIDATION-0.9.0.md).
 
 The XR validation includes a complete profile over a trusted loopback SSH emulator, a mixed XE/XR snapshot, scoped neighbor expansion, command-attribution failures, setup rejection, unsupported VRF planning, resume identity and the offline inspector. These are synthetic/emulator tests, not hardware qualification. Earlier hosted results remain in [docs/VALIDATION-0.6.0.md](docs/VALIDATION-0.6.0.md).
 
-The v0.9 REA work adds direct artifact-provider semantics, pending-versus-confirmed admission, ordered writer waves, transaction boundaries, schema dispatch and validation/flag failure policies. Each selected-source study includes complete-parent identities, bounded retained views, hashes and reviewer corrections. Start at [docs/REA-DEEP-RECONSTRUCTION-0.9.0.md](docs/REA-DEEP-RECONSTRUCTION-0.9.0.md) and [docs/REVIEW-0.9.0.md](docs/REVIEW-0.9.0.md). Syntax coverage does not establish semantic certainty or device compatibility. The actual Platform artifact consumer remains unrecovered; the callable older ingestion path is not represented as that consumer. Full analysis outputs stay outside this repository because they can embed recovered source. Earlier analyses remain linked in the roadmap.
+The v0.10 REA work adds a historical callable artifact-application boundary and concrete indexed neighbor-resolution SQL. It distinguishes handler resolution from durable application, device serial cardinality from endpoint uniqueness, and link derivation from graph-query output. The missing historical accessor/registration and indexed relationship callers remain explicit. Start at [docs/REA-DEEP-RECONSTRUCTION-0.10.0.md](docs/REA-DEEP-RECONSTRUCTION-0.10.0.md) and [docs/REVIEW-0.10.0.md](docs/REVIEW-0.10.0.md). Syntax coverage does not establish semantic certainty or device compatibility. Full analysis outputs stay outside this repository because they can embed recovered source. Earlier analyses remain linked in the roadmap.
 
 The recovered archive and index establish the selected source bytes. Original carrier and source-map bytes were absent from this archive, so their index-declared provenance was not independently rederived. These analyses do not establish a complete 8.2.6 appliance audit or proprietary-engine equivalence. Prior passes remain in [docs/REA-INTERFACES-CDP.md](docs/REA-INTERFACES-CDP.md) and [docs/REA-BEHAVIOR-CONTRACT.md](docs/REA-BEHAVIOR-CONTRACT.md).
 
@@ -255,9 +258,11 @@ All implementation and fixtures in this repository are independently written. Re
 - [Architecture and lifecycle](docs/ARCHITECTURE.md)
 - [Behavior contracts and REA limitations](docs/REA-BEHAVIOR-CONTRACT.md)
 - [Deeper identity, execution and publication reconstruction](docs/REA-DEEP-RECONSTRUCTION-0.8.0.md)
-- [Storage, ingestion and validation reconstruction](docs/REA-DEEP-RECONSTRUCTION-0.9.0.md)
+- [Artifact application and relationship reconstruction](docs/REA-DEEP-RECONSTRUCTION-0.10.0.md)
+- [Executable relationship policy and walkthrough](docs/relationship-projection-v0.10.0.md)
+- [Preceding storage, ingestion and validation reconstruction](docs/REA-DEEP-RECONSTRUCTION-0.9.0.md)
 - [Finalization recovery and failure matrix](docs/finalization-recovery-v0.9.0.md)
-- [Current validation](docs/VALIDATION-0.9.0.md) and [independent review](docs/REVIEW-0.9.0.md)
+- [Current validation](docs/VALIDATION-0.10.0.md) and [independent review](docs/REVIEW-0.10.0.md)
 - [Named-VRF command binding and REA evidence](docs/REA-NAMED-VRF-ROUTES.md)
 - [Default-route and VRF evidence contracts](docs/REA-ROUTES-VRFS.md)
 - [Switchport and VLAN evidence contracts](docs/REA-SWITCHPORT-VLANS.md)
