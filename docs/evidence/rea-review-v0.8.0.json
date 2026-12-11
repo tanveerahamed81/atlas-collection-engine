@@ -1,0 +1,601 @@
+{
+  "schema": "atlas.independent-review.metadata.v0.8.0",
+  "date": "2026-12-11",
+  "reviewer_scope": "Independent reviewer for publication reconstruction and v0.8 attribution/derived-model/explanation/inspector integration",
+  "unique_case_count": 63,
+  "all_listed_cases_passed": true,
+  "counting_policy": "Each listed case_id is one authored input/decision or navigation check at a declared boundary. Before/after repetitions and final-source reruns count once. The initially incorrect abbreviation control expectation was corrected and is not an implementation finding. The original non-fan component-name control is counted only as XR-04. Release-wide unittest counts are separate.",
+  "groups": [
+    {
+      "group": "Attribution metadata, spans and budgets",
+      "count": 16,
+      "cases": [
+        {
+          "case_id": "PROV-01",
+          "name": "valid real parser capture",
+          "result": "pass"
+        },
+        {
+          "case_id": "PROV-02",
+          "name": "duplicate same-key final record",
+          "result": "pass"
+        },
+        {
+          "case_id": "PROV-03",
+          "name": "facts retained after permission denial",
+          "result": "pass"
+        },
+        {
+          "case_id": "PROV-04",
+          "name": "facts retained after unrecognized output",
+          "result": "pass"
+        },
+        {
+          "case_id": "PROV-05",
+          "name": "fact recognition integer alias",
+          "result": "pass"
+        },
+        {
+          "case_id": "PROV-06",
+          "name": "final diagnostic ordinal boolean alias",
+          "result": "pass"
+        },
+        {
+          "case_id": "PROV-07",
+          "name": "captured ordinal boolean alias",
+          "result": "pass"
+        },
+        {
+          "case_id": "PROV-08",
+          "name": "same address but different token",
+          "result": "pass"
+        },
+        {
+          "case_id": "PROV-09",
+          "name": "same token but wrong snapshot metadata",
+          "result": "pass"
+        },
+        {
+          "case_id": "PROV-10",
+          "name": "explicit wrong requested command",
+          "result": "pass"
+        },
+        {
+          "case_id": "PROV-11",
+          "name": "alternate returned command identity",
+          "result": "pass"
+        },
+        {
+          "case_id": "PROV-12",
+          "name": "different parser attribution",
+          "result": "pass"
+        },
+        {
+          "case_id": "PROV-13",
+          "name": "forward source span exceeds body",
+          "result": "pass"
+        },
+        {
+          "case_id": "PROV-14",
+          "name": "ambiguous simultaneous span grammars",
+          "result": "pass"
+        },
+        {
+          "case_id": "PROV-15",
+          "name": "row budget refuses 4097 observations",
+          "result": "pass"
+        },
+        {
+          "case_id": "PROV-16",
+          "name": "oversized integer count refuses consistent aliases",
+          "result": "pass"
+        }
+      ],
+      "receipt": {
+        "checkpoint_file": "review/provenance-boundary-results.json",
+        "bytes": 4847,
+        "sha256": "03ce6e7777ee7cbe1c5bce6e33e04d50b741aa19e93196a960b12a3b4294001d"
+      }
+    },
+    {
+      "group": "Actual-parser interface model boundaries",
+      "count": 8,
+      "cases": [
+        {
+          "case_id": "IFACE-01",
+          "name": "normal alias-normalized real parser join",
+          "result": "pass"
+        },
+        {
+          "case_id": "IFACE-02",
+          "name": "missing optional command retains base and partial",
+          "result": "pass"
+        },
+        {
+          "case_id": "IFACE-03",
+          "name": "actual duplicate optional rows no winner",
+          "result": "pass"
+        },
+        {
+          "case_id": "IFACE-04",
+          "name": "actual duplicate base rows keep both without joins",
+          "result": "pass"
+        },
+        {
+          "case_id": "IFACE-05",
+          "name": "unrecognized optional trailing text cannot claim complete",
+          "result": "pass"
+        },
+        {
+          "case_id": "IFACE-06",
+          "name": "denied command with stale real parsed facts",
+          "result": "pass"
+        },
+        {
+          "case_id": "IFACE-07",
+          "name": "out of body optional source cannot join",
+          "result": "pass"
+        },
+        {
+          "case_id": "IFACE-08",
+          "name": "mutating output VLAN list does not change input",
+          "result": "pass"
+        }
+      ],
+      "receipt": {
+        "checkpoint_file": "review/interface-model-after-qualification.json",
+        "bytes": 2249,
+        "sha256": "5dee5692b15fc013b92f16f86d2d32989ca8bd122b1e8655435a60324bf92a60"
+      },
+      "final_source_recheck": {
+        "checkpoint_file": "review/interface-name-conflict-final-results.json",
+        "bytes": 661,
+        "sha256": "66e16d266a4c6039457a8bb1c4bdbdc8d0de0ce969edc2e462a0f24884139ba9"
+      }
+    },
+    {
+      "group": "IOS XE public API identity admission",
+      "count": 3,
+      "cases": [
+        {
+          "case_id": "QUAL-01",
+          "name": "Unsupported major version is not applicable",
+          "result": "pass"
+        },
+        {
+          "case_id": "QUAL-02",
+          "name": "Ambiguous signature confidence is not applicable",
+          "result": "pass"
+        },
+        {
+          "case_id": "QUAL-03",
+          "name": "Missing version is not applicable",
+          "result": "pass"
+        }
+      ],
+      "receipt": {
+        "checkpoint_file": "review/interface-model-after-qualification.json",
+        "bytes": 2249,
+        "sha256": "5dee5692b15fc013b92f16f86d2d32989ca8bd122b1e8655435a60324bf92a60"
+      },
+      "final_source_recheck": {
+        "checkpoint_file": "review/interface-name-conflict-final-results.json",
+        "bytes": 661,
+        "sha256": "66e16d266a4c6039457a8bb1c4bdbdc8d0de0ce969edc2e462a0f24884139ba9"
+      }
+    },
+    {
+      "group": "Explicit interface-name conflict guard",
+      "count": 2,
+      "cases": [
+        {
+          "case_id": "NAME-01",
+          "name": "Conflicting required interface name withholds enrichment",
+          "result": "pass"
+        },
+        {
+          "case_id": "NAME-02",
+          "name": "Conflicting optional interface name withholds enrichment",
+          "result": "pass"
+        }
+      ],
+      "receipt": {
+        "checkpoint_file": "review/interface-name-conflict-final-results.json",
+        "bytes": 661,
+        "sha256": "66e16d266a4c6039457a8bb1c4bdbdc8d0de0ce969edc2e462a0f24884139ba9"
+      }
+    },
+    {
+      "group": "XR wrapper source-line finding",
+      "count": 1,
+      "cases": [
+        {
+          "case_id": "LINE-01",
+          "name": "Unicode control before a surviving XR inventory record preserves LF source navigation",
+          "result": "pass"
+        }
+      ],
+      "receipt": {
+        "checkpoint_file": "review/xr-inventory-lines-after.json",
+        "bytes": 2636,
+        "sha256": "13389d15a95181bfd65030d5c66cb62fdd56271cf9b034727f74594110764688"
+      }
+    },
+    {
+      "group": "XR component model finding",
+      "count": 1,
+      "cases": [
+        {
+          "case_id": "FAN-01",
+          "name": "A fully parsed chassis fan-tray component cannot become the effective device model",
+          "result": "pass"
+        }
+      ],
+      "receipt": {
+        "checkpoint_file": "review/xr-chassis-component-after.json",
+        "bytes": 5295,
+        "sha256": "05f4cb2458a245ada726e37f60c16055487f1649116ed8a5b6dcfd31597594cc"
+      }
+    },
+    {
+      "group": "Actual-parser XR policy controls",
+      "count": 8,
+      "cases": [
+        {
+          "case_id": "XR-01",
+          "name": "supported chassis positive",
+          "result": "pass"
+        },
+        {
+          "case_id": "XR-02",
+          "name": "component term with supported name",
+          "result": "pass"
+        },
+        {
+          "case_id": "XR-03",
+          "name": "component cannot corroborate matching banner",
+          "result": "pass"
+        },
+        {
+          "case_id": "XR-04",
+          "name": "ambiguous component-style name",
+          "result": "pass"
+        },
+        {
+          "case_id": "XR-05",
+          "name": "unsupported padded rack name",
+          "result": "pass"
+        },
+        {
+          "case_id": "XR-06",
+          "name": "banner conflict retains both no merged model",
+          "result": "pass"
+        },
+        {
+          "case_id": "XR-07",
+          "name": "missing PID remains candidate only",
+          "result": "pass"
+        },
+        {
+          "case_id": "XR-08",
+          "name": "partial raw wrapper cannot promote",
+          "result": "pass"
+        }
+      ],
+      "receipt": {
+        "checkpoint_file": "review/xr-refinement-policy-results.json",
+        "bytes": 2038,
+        "sha256": "6de0ec7f3e47e011e56f0bbe04d32cef8bb189b6efc83aa779b8d65b2746154a"
+      }
+    },
+    {
+      "group": "Saved snapshot explanation and CLI",
+      "count": 12,
+      "cases": [
+        {
+          "case_id": "EXPLAIN-01",
+          "name": "verified-preview",
+          "result": "pass"
+        },
+        {
+          "case_id": "EXPLAIN-02",
+          "name": "CLI verified address projection",
+          "result": "pass"
+        },
+        {
+          "case_id": "EXPLAIN-03",
+          "name": "raw-tamper",
+          "result": "pass"
+        },
+        {
+          "case_id": "EXPLAIN-04",
+          "name": "report-tamper",
+          "result": "pass"
+        },
+        {
+          "case_id": "EXPLAIN-05",
+          "name": "unlisted-artifact",
+          "result": "pass"
+        },
+        {
+          "case_id": "EXPLAIN-06",
+          "name": "wrong-status",
+          "result": "pass"
+        },
+        {
+          "case_id": "EXPLAIN-07",
+          "name": "unmanifested-report",
+          "result": "pass"
+        },
+        {
+          "case_id": "EXPLAIN-08",
+          "name": "duplicate-report-entry",
+          "result": "pass"
+        },
+        {
+          "case_id": "EXPLAIN-09",
+          "name": "duplicate-selected-device",
+          "result": "pass"
+        },
+        {
+          "case_id": "EXPLAIN-10",
+          "name": "unrecorded-legacy-model",
+          "result": "pass"
+        },
+        {
+          "case_id": "EXPLAIN-11",
+          "name": "symlink-raw",
+          "result": "pass"
+        },
+        {
+          "case_id": "EXPLAIN-12",
+          "name": "unknown-address",
+          "result": "pass"
+        }
+      ],
+      "receipt": {
+        "checkpoint_file": "review/explain-results.json",
+        "bytes": 2630,
+        "sha256": "7140616cf4545ab66a18b329db00143bd4c176353efcea7c5a543da936fcea91"
+      }
+    },
+    {
+      "group": "Full generated script and event-handler wiring",
+      "count": 12,
+      "cases": [
+        {
+          "case_id": "UI-01",
+          "name": "derived interface panel renders in complete generated script",
+          "result": "pass"
+        },
+        {
+          "case_id": "UI-02",
+          "name": "duplicate ambiguity is visible",
+          "result": "pass"
+        },
+        {
+          "case_id": "UI-03",
+          "name": "both ambiguous candidate buttons render",
+          "result": "pass"
+        },
+        {
+          "case_id": "UI-04",
+          "name": "source navigation opens correct command",
+          "result": "pass"
+        },
+        {
+          "case_id": "UI-05",
+          "name": "source row excerpt renders correct interface",
+          "result": "pass"
+        },
+        {
+          "case_id": "UI-06",
+          "name": "normal command selection resets row focus",
+          "result": "pass"
+        },
+        {
+          "case_id": "UI-07",
+          "name": "second ambiguous source preserves its own raw span",
+          "result": "pass"
+        },
+        {
+          "case_id": "UI-08",
+          "name": "device selection resets row focus",
+          "result": "pass"
+        },
+        {
+          "case_id": "UI-09",
+          "name": "XR refinement renders partial with unobserved effective model",
+          "result": "pass"
+        },
+        {
+          "case_id": "UI-10",
+          "name": "XR LF row excerpt keeps NAME and PID despite prior Unicode line break",
+          "result": "pass"
+        },
+        {
+          "case_id": "UI-11",
+          "name": "dependency capture link does not invent a row excerpt",
+          "result": "pass"
+        },
+        {
+          "case_id": "UI-12",
+          "name": "duplicate command records disable source navigation",
+          "result": "pass"
+        }
+      ],
+      "receipt": {
+        "checkpoint_file": "review/inspector-minidom-results.json",
+        "bytes": 1719,
+        "sha256": "7db13639cb980a0944729aa191ff4e9cbe957b3e047fc4d83851d380b09deab6"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "REVIEW-01",
+      "title": "XR row navigation used the wrong line convention",
+      "classification": "correctness: evidence navigation",
+      "before": "A control character on an earlier raw line made splitlines navigation select a footer and header instead of the inventory header and PID.",
+      "repair": "XR inventory uses the wrapper-preserving LF line convention; the record span selects the actual NAME/PID lines.",
+      "state": "fixed and independently rechecked",
+      "before_receipt": {
+        "checkpoint_file": "review/xr-inventory-lines-before.json",
+        "bytes": 2619,
+        "sha256": "4ba5568dd62cbd76a41aa76b723a7eb21e6edb7727190d638f744919b9aea52b"
+      },
+      "after_receipt": {
+        "checkpoint_file": "review/xr-inventory-lines-after.json",
+        "bytes": 2636,
+        "sha256": "13389d15a95181bfd65030d5c66cb62fdd56271cf9b034727f74594110764688"
+      },
+      "regression_cases": [
+        "LINE-01",
+        "XR-08",
+        "UI-10"
+      ]
+    },
+    {
+      "finding_id": "REVIEW-02",
+      "title": "A chassis-word component became a device model",
+      "classification": "correctness: unsupported identity conclusion",
+      "before": "A single fully parsed chassis fan-tray component could supply an effective device model because its description contained chassis.",
+      "repair": "Retain attributed candidates, require explicit supported record forms, and refuse clear component matches even when a banner model matches. The banner identity remains immutable.",
+      "state": "fixed and independently rechecked",
+      "before_receipt": {
+        "checkpoint_file": "review/xr-chassis-component-before.json",
+        "bytes": 6834,
+        "sha256": "39b40333c5e01d02576c4b1df506fe4b535791769dddec405065e485ee8e1739"
+      },
+      "after_receipt": {
+        "checkpoint_file": "review/xr-chassis-component-after.json",
+        "bytes": 5295,
+        "sha256": "05f4cb2458a245ada726e37f60c16055487f1649116ed8a5b6dcfd31597594cc"
+      },
+      "policy_receipt": {
+        "checkpoint_file": "review/xr-refinement-policy-results.json",
+        "bytes": 2038,
+        "sha256": "6de0ec7f3e47e011e56f0bbe04d32cef8bb189b6efc83aa779b8d65b2746154a"
+      },
+      "regression_cases": [
+        "FAN-01",
+        "XR-01",
+        "XR-02",
+        "XR-03",
+        "XR-04",
+        "XR-05",
+        "XR-06",
+        "XR-07",
+        "XR-08"
+      ]
+    },
+    {
+      "finding_id": "REVIEW-03",
+      "title": "Public interface-model qualification was weaker than its contract",
+      "classification": "correctness: public API admission consistency",
+      "before": "Unsupported or absent IOS XE version and ambiguous confidence could still return complete interface enrichment. Ordinary Collector platform admission already guarded its live collection path.",
+      "repair": "Reuse the existing signature and version admission policy before reading model dependencies; altered identities return not_applicable.",
+      "state": "fixed and independently rechecked",
+      "before_receipt": {
+        "checkpoint_file": "review/interface-model-boundaries-before-qualification.json",
+        "bytes": 2249,
+        "sha256": "29a8852bcb4ead98caecf496bc1ea4e23d8232533db26b89f3659b32e5803635"
+      },
+      "after_receipt": {
+        "checkpoint_file": "review/interface-model-after-qualification.json",
+        "bytes": 2249,
+        "sha256": "5dee5692b15fc013b92f16f86d2d32989ca8bd122b1e8655435a60324bf92a60"
+      },
+      "final_recheck": {
+        "checkpoint_file": "review/interface-name-conflict-final-results.json",
+        "bytes": 661,
+        "sha256": "66e16d266a4c6039457a8bb1c4bdbdc8d0de0ce969edc2e462a0f24884139ba9"
+      },
+      "regression_cases": [
+        "QUAL-01",
+        "QUAL-02",
+        "QUAL-03"
+      ]
+    }
+  ],
+  "reviewed_modules": [
+    {
+      "path": "atlas_collector/provenance.py",
+      "sha256": "db3273e90286da4a5adccd98c1c31977e9da530df7be9a023f87e5310869fe47",
+      "bytes": 12769,
+      "method": "executed public API probes"
+    },
+    {
+      "path": "atlas_collector/interface_model.py",
+      "sha256": "247b296c2c2877e3123a214b58389b2fba51c2eb65d0536646f7a61b5ec9eb34",
+      "bytes": 16211,
+      "method": "executed public API probes and final name-conflict recheck"
+    },
+    {
+      "path": "atlas_collector/identity_refinement.py",
+      "sha256": "1fcebdc1afa5d23a62621a6584e45088664c7da1adaaadcc3918d47a3b61a2fc",
+      "bytes": 7696,
+      "method": "executed public API probes and repaired policy controls"
+    },
+    {
+      "path": "atlas_collector/explain.py",
+      "sha256": "538c21be177147b55fd8f15e1da6f698f6799c18096fc894e298ae3dc06401b0",
+      "bytes": 10651,
+      "method": "executed saved-snapshot public API and CLI probes"
+    },
+    {
+      "path": "atlas_collector/inspector.py",
+      "sha256": "a0040bbeb39aa1aaf2077b614dad35c0a8d510c85ed929e963ad208fa56ca0fc",
+      "bytes": 81125,
+      "method": "executed generated JavaScript in a minimal DOM"
+    },
+    {
+      "path": "atlas_collector/models.py",
+      "sha256": "e81609fde77d05b598b4360fc0e35f2aa046aeef7f2a7d57265544e54c38f21f",
+      "bytes": 1801,
+      "method": "static integration review; this reviewer did not execute Collector"
+    },
+    {
+      "path": "atlas_collector/engine.py",
+      "sha256": "76352825022e2cb9f27339630dc62a6a4bdcef797f70410fd23556dc763579b7",
+      "bytes": 23623,
+      "method": "static integration review; this reviewer did not execute Collector"
+    }
+  ],
+  "additional_guard": {
+    "owner_found": "Explicit conflicting interface-name metadata now withholds joining on either input.",
+    "independent_cases": [
+      "NAME-01",
+      "NAME-02"
+    ],
+    "not_claimed_as_reviewer_discovery": true
+  },
+  "chapter_reviews": [
+    {
+      "path": "docs/reconstruction-identity-v0.8.0.md",
+      "result": "No concrete contradiction found in bounded anchor review",
+      "checked": "19-descriptor catalog/order/flags; 28-parser first-valid reducer; worker bootstrap order; XR first-match PID; credential classifiers; current Atlas admission and source-line policies."
+    },
+    {
+      "path": "docs/reconstruction-execution-v0.8.0.md",
+      "result": "No concrete contradiction found in bounded anchor review",
+      "checked": "Worker feature load and outer default; completed-value cache; unawaited negative-cache write and lock release; required/optional L2 dependencies; timeout propagation; Atlas join policy."
+    },
+    {
+      "path": "docs/REA-DEEP-RECONSTRUCTION-0.8.0.md",
+      "result": "Source/claim account consistent; inline-retention wording precision sent to owner",
+      "checked": "Fresh scopes and semantic-unknown counting, recovered versus Atlas policies, cache prefix helper, selected publication guarantees, implementation/demo claims and unsigned-manifest limits."
+    }
+  ],
+  "limits": {
+    "vendor_code_executed": false,
+    "network_devices_contacted": false,
+    "collector_executed_by_this_reviewer": false,
+    "full_suite_executed_by_this_reviewer": false,
+    "browser_visual_audit": false,
+    "ui_method": "Full generated JavaScript and event handlers ran in a deterministic minimal DOM. Playwright package was present but browser executable was absent; failed browser launch is not a completed browser audit.",
+    "cryptographic_authenticity": "Tests verify against a saved unsigned manifest; wholesale replacement authenticity is not established.",
+    "hardware_qualification": "Authored fixtures and static source inspection do not qualify real devices or establish appliance equivalence."
+  },
+  "public_content_policy": "Metadata, authored summaries and hashes only. No recovered source bodies, full graphs or private fixture captures."
+}

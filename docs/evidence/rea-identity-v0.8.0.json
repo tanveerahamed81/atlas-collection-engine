@@ -1,0 +1,1682 @@
+{
+  "schema": "atlas-rea-identity-receipt-v1",
+  "date": "2026-12-11",
+  "scope": "Selected source-backed identity/bootstrap/session selection and XR post-observation model refinement",
+  "archive": {
+    "name": "IP_Fabric_Appliance_Recovery_v20.zip",
+    "sha256": "ed668874d5463ee158de4c19c810e14faff6ef7a4e1c8ce583ef02d20bbf1763",
+    "members": 19031,
+    "original_sources": 16913,
+    "source_index_sha256": "175473dd40cadb219e683459bed3abcd9e085e6e1df5b511d70e60ec6f7b9a04"
+  },
+  "tool": {
+    "name": "rea-agents",
+    "version": "6.10.1",
+    "entry_sha256": "029dbe9918c9af46f724915f255c94712b53afb8707a829fea35527a4d6a5576",
+    "vendor_code_execution": false
+  },
+  "producer": {
+    "operation": "analyze-javascript-application",
+    "exit_code": 0,
+    "parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+    "artifact_sha256": "3969b57aab669e8a9f32de1c337b44436853d85b82b21be5656b35df5ab2b542",
+    "source_count": 26,
+    "statistics": {
+      "findings": 1081,
+      "invalid_utf8_files": 0,
+      "modules": 0,
+      "nested_asar_containers": 0,
+      "parse_failures": 0,
+      "parsed_javascript_files": 26,
+      "relevant_files": 26,
+      "skipped_javascript_files": 0,
+      "text_bytes_read": 297380,
+      "visited_ast_nodes": 32776
+    }
+  },
+  "coverage": {
+    "application_status": "partial",
+    "semantic_status": "unknown",
+    "semantic_unknown_count": 11639,
+    "semantic_truncated": false,
+    "omitted_nodes": 0,
+    "omitted_relations": 0,
+    "families": [
+      {
+        "family": "boundary",
+        "status": "partial",
+        "unknown_count": 3,
+        "retained_relations": 19,
+        "omitted_relations": 0
+      },
+      {
+        "family": "call-flow",
+        "status": "partial",
+        "unknown_count": 2638,
+        "retained_relations": 252,
+        "omitted_relations": 0
+      },
+      {
+        "family": "child-process",
+        "status": "partial",
+        "unknown_count": 0,
+        "retained_relations": 0,
+        "omitted_relations": 0
+      },
+      {
+        "family": "closure",
+        "status": "partial",
+        "unknown_count": 0,
+        "retained_relations": 1280,
+        "omitted_relations": 0
+      },
+      {
+        "family": "configuration",
+        "status": "partial",
+        "unknown_count": 0,
+        "retained_relations": 5,
+        "omitted_relations": 0
+      },
+      {
+        "family": "data-flow",
+        "status": "partial",
+        "unknown_count": 5553,
+        "retained_relations": 11895,
+        "omitted_relations": 0
+      },
+      {
+        "family": "event",
+        "status": "partial",
+        "unknown_count": 70,
+        "retained_relations": 82,
+        "omitted_relations": 0
+      },
+      {
+        "family": "object-flow",
+        "status": "partial",
+        "unknown_count": 3239,
+        "retained_relations": 2178,
+        "omitted_relations": 0
+      },
+      {
+        "family": "promise-ownership",
+        "status": "partial",
+        "unknown_count": 133,
+        "retained_relations": 227,
+        "omitted_relations": 0
+      },
+      {
+        "family": "request",
+        "status": "partial",
+        "unknown_count": 0,
+        "retained_relations": 0,
+        "omitted_relations": 0
+      },
+      {
+        "family": "resource-lifecycle",
+        "status": "partial",
+        "unknown_count": 0,
+        "retained_relations": 0,
+        "omitted_relations": 0
+      },
+      {
+        "family": "timer",
+        "status": "partial",
+        "unknown_count": 3,
+        "retained_relations": 9,
+        "omitted_relations": 0
+      }
+    ]
+  },
+  "retained_evidence_files": [
+    {
+      "name": "analysis-request.json",
+      "bytes": 766,
+      "sha256": "bb3d88a80e1ae86b483321e23d774dd03e68ae865ad9201dfef06a0d699fda6a"
+    },
+    {
+      "name": "analysis-evidence.json",
+      "bytes": 43392055,
+      "sha256": "954fcba0f1c45021c7a5df89033abd5628967f9ca5afb096ef59753d325df40e"
+    },
+    {
+      "name": "analysis-summary.json",
+      "bytes": 13103,
+      "sha256": "9dabda71a346c40c4258a9c3b14f716c63d53eabac1b6915f2f759020e94fd15"
+    },
+    {
+      "name": "analysis-stderr.log",
+      "bytes": 35549,
+      "sha256": "731fc999bf450bbdd5adc73b3241cb9357e283c0f7e22805d18ac05d01b1cc17"
+    },
+    {
+      "name": "retained-source-modules.json",
+      "bytes": 8322,
+      "sha256": "04267dcb76a607d77db5eb2122b2552d6183bfd69fccda9448dabfdd78108272"
+    },
+    {
+      "name": "retained-view-receipts.json",
+      "bytes": 3872,
+      "sha256": "5d8216867dd4289dd05559a932779ef5b67f07df9f1dfbce9d8e1b50baa7f571"
+    },
+    {
+      "name": "reused-profile-receipt.json",
+      "bytes": 3150,
+      "sha256": "a10292c4955a5bc86df7b6e64f622ace6bd92b7202da7136e5c18a8896157b76"
+    }
+  ],
+  "retained_views": [
+    {
+      "name": "assets",
+      "evidence_id": "ev_9985c5353bd1f4d6496de427b501650089be4cc6f1ab966aa0a79f6ec35ef2eb",
+      "parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+      "bytes": 22513,
+      "sha256": "9e68dec6a7f79b14bb14b5171a8046319d872349ee4501b445d1e9e881bcece6",
+      "coverage": {
+        "status": "page",
+        "examined": 26,
+        "total": 26,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "name": "worker-entry",
+      "evidence_id": "ev_cfd7604be5630ca32c891f9e901be1f7046f27db329dcc86d70aa8c078783b1e",
+      "parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+      "bytes": 10970,
+      "sha256": "9551abb8465717e15a25d75f7f9ac6b022d6eadd431bb94be159845134695b3f",
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "name": "probe-catalog",
+      "evidence_id": "ev_413e0ab27e212cb2f9c9d27b74c281abc941913fa6a6387128e17351fa6e7701",
+      "parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+      "bytes": 11316,
+      "sha256": "c1daf8d61abbd1baeb70695737e94a993be6fa59770ca7288b79f8f35d3677b7",
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "name": "show-version-dispatch",
+      "evidence_id": "ev_7ce3d20669e560ae3749bde52bb095db9411fece17e71714cb0539ab93796a49",
+      "parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+      "bytes": 11404,
+      "sha256": "0a8d6937ebe5f04a143196472f22c322a9d13578d2b7562b23439011bfec96d7",
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "name": "xr-refinement-dependencies",
+      "evidence_id": "ev_b6d5742128384d4e9f799ac49cbbf0bcf916e40412bbe0cb0135a239cc02e3b3",
+      "parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+      "bytes": 11471,
+      "sha256": "84797755ede2a6c6faa8223a3d65dad4562bf58e6b6b02e1c7c4fd823fd25141",
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "name": "xr-refinement-mapping",
+      "evidence_id": "ev_a71bd1a5de599255b86cdde6bd0138c74f0ecf56e5daf0b52b544e8eab6dc2c4",
+      "parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+      "bytes": 11411,
+      "sha256": "e411a354db2527c0b7c6ad980f78d785db8f5f051a91bea05696c0f9f4871d47",
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "name": "credential-selection",
+      "evidence_id": "ev_21608ccdd81da31eb0e468143f7880436813d7b5b2a13d1d57868fd9a1ea5e99",
+      "parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+      "bytes": 11475,
+      "sha256": "dc19ce77659039fca6d21451195c752c37039ae6dfdcd7ed31b98e253df8e0a2",
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      }
+    },
+    {
+      "name": "ssh-state-transition",
+      "evidence_id": "ev_a4ac8d08fd8a6aa33ca7e47d824297a192a1dae208c37e5272988bcfd7e5479b",
+      "parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+      "bytes": 11042,
+      "sha256": "4eddbc9a1d001f9c2af37db0d17c3ea6babf4b6288bec152f14f42abf11a072e",
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 1,
+        "total": 1,
+        "next_offset": null,
+        "exhausted": true
+      }
+    }
+  ],
+  "source_identity_verified": {
+    "fresh_archive_index_local_retained_hash_match_count": 26,
+    "reused_archive_index_local_retained_hash_match_count": 5,
+    "vendor_code_execution": false,
+    "network_device_actions": false,
+    "scope_complete_application_equivalence": false
+  },
+  "sources": [
+    {
+      "source_id": "SRC-ID080-01",
+      "path": "packages/backend-utils/src/lib/protocols.ts",
+      "sha256": "71a7403e7c959a634c3d2f9b26a779c381af4f7bc4674ab691ef7fec055a2798",
+      "bytes": 851,
+      "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+      "rea_module_id": "jag_node_8b832a91e978182abd12a2895bb5c9c105c66e98749ece174471ebfc1e8aed46"
+    },
+    {
+      "source_id": "SRC-ID080-02",
+      "path": "packages/discovery-shared/src/lib/cliCredentialSelection.ts",
+      "sha256": "807004668d43b016eda5d93162f6f216f92e197959fcc7ef0d26660063e71764",
+      "bytes": 6143,
+      "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+      "rea_module_id": "jag_node_e573cbfe3f822561e71f10d0d1216fd14a07b79736a93d3988f94ff01d320dca"
+    },
+    {
+      "source_id": "SRC-ID080-03",
+      "path": "packages/discovery-shared/src/lib/workerConstants.ts",
+      "sha256": "4962835cc089a0f1df75be8883e7749b300375bcf6803071f941a5d5f9a17a02",
+      "bytes": 1884,
+      "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+      "rea_module_id": "jag_node_932b8dffd2fc37aa694742b3b83c857767dc62d94723a82f186453abdd855398"
+    },
+    {
+      "source_id": "SRC-ID080-04",
+      "path": "packages/discovery-shared/src/worker/app.js",
+      "sha256": "e9dbc21821f47c35393e9408d66c735e6f1ba32df24891f4db981a633b0c544f",
+      "bytes": 80325,
+      "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+      "rea_module_id": "jag_node_857b5dbf028a15f455cb68604f061eacbfbfa065a571ab3a0d43b1552bf1c3a6"
+    },
+    {
+      "source_id": "SRC-ID080-05",
+      "path": "packages/discovery-shared/src/worker/configuration/commandProps.js",
+      "sha256": "6f8e3f6631198b47fee595ad107a7ba10cba0440f112f72463f11f05c961ac3e",
+      "bytes": 24379,
+      "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+      "rea_module_id": "jag_node_026808fd67065e4c38d974c26dd179d032a6c7b8b0cd731b2abb5fb4658bcd4f"
+    },
+    {
+      "source_id": "SRC-ID080-06",
+      "path": "packages/discovery-shared/src/worker/configuration/commands/_downloadCmd/showVersion/index.js",
+      "sha256": "d430be2cf82e8abce44dfb866fe4a273f1aa1eba4228957163e0067effe9f9c7",
+      "bytes": 5473,
+      "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+      "rea_module_id": "jag_node_43f2c8d87fab95059f5668bb91df2c5fd7ece204cd2a71bb5313a272b1b98dad"
+    },
+    {
+      "source_id": "SRC-ID080-07",
+      "path": "packages/discovery-shared/src/worker/configuration/commands/_osVersions/showVersion/cisco/ios-xe/parse.js",
+      "sha256": "d670d30584a4bc184154550562174dce287705d31a2bd89dd23e7055dc1e62a1",
+      "bytes": 4670,
+      "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+      "rea_module_id": "jag_node_ac7272a767ea4acf9640d6e393e81152dc191fb52755b2f8b2d751e139bd86e8"
+    },
+    {
+      "source_id": "SRC-ID080-08",
+      "path": "packages/discovery-shared/src/worker/configuration/commands/_osVersions/showVersion/cisco/ios/parse.js",
+      "sha256": "336e2b3e5b9fec2d279b1dc358ac2eed2189c1d9453e8d106a3f02f779ea19d3",
+      "bytes": 2357,
+      "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+      "rea_module_id": "jag_node_09728f5a52e5ec05b069d1f6b17a68b7ae2c5f732f5efa81fff602c7b851f992"
+    },
+    {
+      "source_id": "SRC-ID080-09",
+      "path": "packages/discovery-shared/src/worker/configuration/commands/_osVersions/showVersion/cisco/iosxr/parse.js",
+      "sha256": "f6c5c07f188d792ba581d3860d3f08479894864596711be20072cb675245814a",
+      "bytes": 1655,
+      "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+      "rea_module_id": "jag_node_d6db20aa33102d50e3dfc879080711b4b08daf475beff9bc266a4e9252702b36"
+    },
+    {
+      "source_id": "SRC-ID080-10",
+      "path": "packages/discovery-shared/src/worker/configuration/commands/_osVersions/showVersion/cisco/nxos/parse.ts",
+      "sha256": "43361879dde4a9ce2b99f04932e97d83bebb1ba5a3792b8701fea23da82f988b",
+      "bytes": 5016,
+      "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+      "rea_module_id": "jag_node_98b83f07b89f43e05e8bdc13135f0b2720f09a05be3f148aeac4204fb39e90f5"
+    },
+    {
+      "source_id": "SRC-ID080-11",
+      "path": "packages/discovery-shared/src/worker/configuration/commands/_osVersions/showVersion/index.js",
+      "sha256": "b8fa67363571cc24c00544f628fada256a82bc48173b29f1b2c38c477c28e2fe",
+      "bytes": 4582,
+      "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+      "rea_module_id": "jag_node_1916eb1812b9be61564d73f3af2bf2f8261c3a5baa8e23e02a8503ad974969a0"
+    },
+    {
+      "source_id": "SRC-ID080-12",
+      "path": "packages/discovery-shared/src/worker/configuration/index.js",
+      "sha256": "1b74484ac40e77369d80e2d831c21c46a60e1cb846c3381b88a617153d3a9291",
+      "bytes": 13841,
+      "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+      "rea_module_id": "jag_node_674f52949e999ed998a04c57544a0626f01adfac6082fd284eb77a1d2c388fbb"
+    },
+    {
+      "source_id": "SRC-ID080-13",
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/osVersion/cisco/index.js",
+      "sha256": "805b313ff828efad61f5908072dfc9601bb104003e40036e0434a0b6358333ba",
+      "bytes": 2662,
+      "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+      "rea_module_id": "jag_node_4062866e0e8643e28c682a001e28e068ba5a0fa2d43c24e5864940a1385b2cbc"
+    },
+    {
+      "source_id": "SRC-ID080-14",
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/osVersion/cisco/ios-xe/getDependencies.js",
+      "sha256": "10bbd3be1c6fefe7fc3111e457791504beb44b22a1ff297062cbb021989a4457",
+      "bytes": 1017,
+      "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+      "rea_module_id": "jag_node_6a236b10db178f970e334bfe3029723b4e85ccbf9533ed543c09d07095b69b9f"
+    },
+    {
+      "source_id": "SRC-ID080-15",
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/osVersion/cisco/ios-xe/mapResult.ts",
+      "sha256": "0f371d5f7041e99e706740d4340f94011e98d133248f5ec39beb4017f7bf35db",
+      "bytes": 1878,
+      "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+      "rea_module_id": "jag_node_8416699bad562ef059005f11caf48a239bd37c1b65e04b5e133713d1d2321c00"
+    },
+    {
+      "source_id": "SRC-ID080-16",
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/osVersion/cisco/ios-xr/getDependencies.js",
+      "sha256": "074bb39511328e5344de4acf25356d7d686c07b7543eeec3f5a6d116a3415fcd",
+      "bytes": 768,
+      "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+      "rea_module_id": "jag_node_fdd4389866ff417539e0b03a355b0816f2ed5a1bad79880f99ab2af78d7cd1a9"
+    },
+    {
+      "source_id": "SRC-ID080-17",
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/osVersion/cisco/ios-xr/mapResult.js",
+      "sha256": "bd17907987793ab14a7a4b85f95f2f19ce7eed92db6683912e82c0f9dcbfdf65",
+      "bytes": 437,
+      "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+      "rea_module_id": "jag_node_4234c75d944711d58df1e86106f87d8e00e5bd7fa6326241dbcd2b4708f41e43"
+    },
+    {
+      "source_id": "SRC-ID080-18",
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/osVersion/cisco/nx-os/getDependencies.js",
+      "sha256": "e8e42985a3d80c77dcca705f4861fe9956f1dc2f69039e8ef0096e6d2e15bb78",
+      "bytes": 299,
+      "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+      "rea_module_id": "jag_node_908bcc8ea42faa769b5db32757a456318f4aa91b88a0ca4bc25bcb57c625bfcd"
+    },
+    {
+      "source_id": "SRC-ID080-19",
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/osVersion/cisco/nx-os/mapResult.js",
+      "sha256": "335083f200bc86880498d0cdadd5653f3e39604bf2af77b1503f4d2b541b0d35",
+      "bytes": 393,
+      "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+      "rea_module_id": "jag_node_de8b048f98ddf7a2a293a10a7cc8b6a795346e4ee3275011156b028de764d809"
+    },
+    {
+      "source_id": "SRC-ID080-20",
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/osVersion/index.js",
+      "sha256": "15793f68a2ab914b4fb3f142a21a65cf48fe6cf9a1940fcf4996c73b9797f368",
+      "bytes": 12782,
+      "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+      "rea_module_id": "jag_node_b3e7f12ab2ad50ac87878b59f438aef762bc4ca3873a0f62bcd667e1ea30bb39"
+    },
+    {
+      "source_id": "SRC-ID080-21",
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/osVersion/validation.ts",
+      "sha256": "b54d1b4ac42fb3ac3f3c2a186343a5e73ead1d4077c46779bb58df6d07aca0cd",
+      "bytes": 35526,
+      "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+      "rea_module_id": "jag_node_ca91308ca6f565b1dbbba0bed5943d28ae3c468ae1fd9a66d0b4c1c84898a2c2"
+    },
+    {
+      "source_id": "SRC-ID080-22",
+      "path": "packages/ssh-telnet-clients/src/prompts.ts",
+      "sha256": "754a577915af8d99dd4455cc0aa04e283d550a339c2dfb07c63f634589908e1e",
+      "bytes": 24878,
+      "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+      "rea_module_id": "jag_node_803ff0eb6464ae7309a77f734abfd2c0228ce7b7b9b1a0f2ea5ff619608ef550"
+    },
+    {
+      "source_id": "SRC-ID080-23",
+      "path": "packages/ssh-telnet-clients/src/sshClient/client.ts",
+      "sha256": "05ffb67167d62f85f7f154fbacd2b46cf675f657f0410462b0eaf9eb247f755c",
+      "bytes": 12218,
+      "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+      "rea_module_id": "jag_node_a1aa27bf18d3a09b7a9b6f4dbe5e286847dff1112e3369aaec6b916517315fcd"
+    },
+    {
+      "source_id": "SRC-ID080-24",
+      "path": "packages/ssh-telnet-clients/src/sshClient/states/sshDisconnected.ts",
+      "sha256": "ec38a96d9a9b63a8b6b993f43a1a712a40158988aec45e76a65238d8c6be1f75",
+      "bytes": 14239,
+      "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+      "rea_module_id": "jag_node_344c17b753a522b0759ac4eb2e4b20fcfb032f8379f7425ec744bc382ba485a2"
+    },
+    {
+      "source_id": "SRC-ID080-25",
+      "path": "packages/ssh-telnet-clients/src/sshClient/states/sshShellLogin.ts",
+      "sha256": "87d6d477a3b2106a776a0b405b5bd8128d890653109d548c370b5417e5dde596",
+      "bytes": 10794,
+      "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+      "rea_module_id": "jag_node_552aaf6d608bfdf343d45dfd6020c8041c31ca78cc6a0bc96bdb4a0933a16afa"
+    },
+    {
+      "source_id": "SRC-ID080-26",
+      "path": "packages/ssh-telnet-clients/src/sshClient/states/sshShellOpened.ts",
+      "sha256": "2c7d7c438c6d71cb3a18bcc1c16f1a6b80ef32995122f5d1d010f05ad0987e70",
+      "bytes": 28313,
+      "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+      "rea_module_id": "jag_node_47c4918a33153003e3a6671b0f9bf04cd712c7e0a4cedb0ecb2d9dd0256eb4d1"
+    },
+    {
+      "source_id": "SRC-XRPROF04",
+      "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showInventory/index.js",
+      "sha256": "af6949f089334962836fb09ab75dac5f1ff0e66a2f6de1d27235fd239cf2b170",
+      "bytes": 2448,
+      "rea_parent_evidence_id": "ev_4d34feac838a40b2243b1b67c36a0521a161934ac24a9a05042d373d6131a756",
+      "rea_module_id": "jag_node_0e3dce1e6fd0a13783eccfd0f7b518d7ff5aaafcd9099dc35c08ecb1655c5dcf",
+      "archive_index_local_retained_hash_match": true
+    },
+    {
+      "source_id": "SRC-XRPROF05",
+      "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showInventory/parsing/index.js",
+      "sha256": "780f2ac6411b96ca67143ee02223610515b8d1d79d5f8e97b12e68ba695211ee",
+      "bytes": 4995,
+      "rea_parent_evidence_id": "ev_4d34feac838a40b2243b1b67c36a0521a161934ac24a9a05042d373d6131a756",
+      "rea_module_id": "jag_node_52437dd3abc9f5c394cacc1b6c34b9688216fcaa0b3b793c81f48b0ab56a0325",
+      "archive_index_local_retained_hash_match": true
+    },
+    {
+      "source_id": "SRC-XRPROF06",
+      "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showInventory/validateParsing.js",
+      "sha256": "c20dc03e1f8e817ce8ad1812bcdcb6d3324b21acc701bd69f9886318adfda048",
+      "bytes": 661,
+      "rea_parent_evidence_id": "ev_4d34feac838a40b2243b1b67c36a0521a161934ac24a9a05042d373d6131a756",
+      "rea_module_id": "jag_node_26fb514dba3b3e07890af12e1e929264142a7228eb316aaa030ece6e66fa3e34",
+      "archive_index_local_retained_hash_match": true
+    },
+    {
+      "source_id": "SRC-XRPROF07",
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/disableTerminalPaging/cisco/getCommand.js",
+      "sha256": "17e81f63525809a9b62a5d32e80cdb93aaa01c338016b33cf1a727c0dad1042c",
+      "bytes": 866,
+      "rea_parent_evidence_id": "ev_4d34feac838a40b2243b1b67c36a0521a161934ac24a9a05042d373d6131a756",
+      "rea_module_id": "jag_node_022dec6c104f0ee55cbae0e0cfe85e5cfd2e68fbac15912781ad2cd64b11ffa2",
+      "archive_index_local_retained_hash_match": true
+    },
+    {
+      "source_id": "SRC-XRPROF08",
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/disableTerminalPaging/cisco/parseText.js",
+      "sha256": "02ebf745ca6d86b59e6dbefef07c0699ebf9acc747a5ac774d3655b10f00320e",
+      "bytes": 520,
+      "rea_parent_evidence_id": "ev_4d34feac838a40b2243b1b67c36a0521a161934ac24a9a05042d373d6131a756",
+      "rea_module_id": "jag_node_23f339cb94f3d86f464986f450a11df5bffc703e40bab177dc4ae079a22c3cef",
+      "archive_index_local_retained_hash_match": true
+    }
+  ],
+  "reused_parent": {
+    "schema": "atlas-identity-profile-reuse-v1",
+    "reason": "Existing complete Evidence covers the exact inventory and paging producers used by the newly scoped initialization call site; no fresh producer needed for unchanged source identities.",
+    "parent_evidence_id": "ev_4d34feac838a40b2243b1b67c36a0521a161934ac24a9a05042d373d6131a756",
+    "full_evidence_sha256": "0ee932690a164c59a09d671c41e6805363caea552830fed8b45a1912217fdfc5",
+    "full_evidence_bytes": 4379885,
+    "sources": [
+      {
+        "source_id": "SRC-XRPROF04",
+        "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showInventory/index.js",
+        "sha256": "af6949f089334962836fb09ab75dac5f1ff0e66a2f6de1d27235fd239cf2b170",
+        "bytes": 2448,
+        "rea_parent_evidence_id": "ev_4d34feac838a40b2243b1b67c36a0521a161934ac24a9a05042d373d6131a756",
+        "rea_module_id": "jag_node_0e3dce1e6fd0a13783eccfd0f7b518d7ff5aaafcd9099dc35c08ecb1655c5dcf",
+        "archive_index_local_retained_hash_match": true
+      },
+      {
+        "source_id": "SRC-XRPROF05",
+        "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showInventory/parsing/index.js",
+        "sha256": "780f2ac6411b96ca67143ee02223610515b8d1d79d5f8e97b12e68ba695211ee",
+        "bytes": 4995,
+        "rea_parent_evidence_id": "ev_4d34feac838a40b2243b1b67c36a0521a161934ac24a9a05042d373d6131a756",
+        "rea_module_id": "jag_node_52437dd3abc9f5c394cacc1b6c34b9688216fcaa0b3b793c81f48b0ab56a0325",
+        "archive_index_local_retained_hash_match": true
+      },
+      {
+        "source_id": "SRC-XRPROF06",
+        "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showInventory/validateParsing.js",
+        "sha256": "c20dc03e1f8e817ce8ad1812bcdcb6d3324b21acc701bd69f9886318adfda048",
+        "bytes": 661,
+        "rea_parent_evidence_id": "ev_4d34feac838a40b2243b1b67c36a0521a161934ac24a9a05042d373d6131a756",
+        "rea_module_id": "jag_node_26fb514dba3b3e07890af12e1e929264142a7228eb316aaa030ece6e66fa3e34",
+        "archive_index_local_retained_hash_match": true
+      },
+      {
+        "source_id": "SRC-XRPROF07",
+        "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/disableTerminalPaging/cisco/getCommand.js",
+        "sha256": "17e81f63525809a9b62a5d32e80cdb93aaa01c338016b33cf1a727c0dad1042c",
+        "bytes": 866,
+        "rea_parent_evidence_id": "ev_4d34feac838a40b2243b1b67c36a0521a161934ac24a9a05042d373d6131a756",
+        "rea_module_id": "jag_node_022dec6c104f0ee55cbae0e0cfe85e5cfd2e68fbac15912781ad2cd64b11ffa2",
+        "archive_index_local_retained_hash_match": true
+      },
+      {
+        "source_id": "SRC-XRPROF08",
+        "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/disableTerminalPaging/cisco/parseText.js",
+        "sha256": "02ebf745ca6d86b59e6dbefef07c0699ebf9acc747a5ac774d3655b10f00320e",
+        "bytes": 520,
+        "rea_parent_evidence_id": "ev_4d34feac838a40b2243b1b67c36a0521a161934ac24a9a05042d373d6131a756",
+        "rea_module_id": "jag_node_23f339cb94f3d86f464986f450a11df5bffc703e40bab177dc4ae079a22c3cef",
+        "archive_index_local_retained_hash_match": true
+      }
+    ],
+    "semantic_unknown_count": 912
+  },
+  "claims": [
+    {
+      "id": "ID080-C01",
+      "kind": "static_source_observation",
+      "statement": "A worker creates a new IpfCache for this CLI connection and starts with ver null in basicParams; this is session-scoped caller evidence, not a claim about cache internals.",
+      "sources": [
+        {
+          "source_id": "SRC-ID080-04",
+          "path": "packages/discovery-shared/src/worker/app.js",
+          "sha256": "e9dbc21821f47c35393e9408d66c735e6f1ba32df24891f4db981a633b0c544f",
+          "bytes": 80325,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_857b5dbf028a15f455cb68604f061eacbfbfa065a571ab3a0d43b1552bf1c3a6",
+          "lines": {
+            "start": 1898,
+            "end": 1921
+          }
+        }
+      ],
+      "limitations": [
+        "Cache keying, promise sharing, failures and eviction belong to the separate execution reconstruction."
+      ],
+      "retained_item_evidence_id": "ev_cfd7604be5630ca32c891f9e901be1f7046f27db329dcc86d70aa8c078783b1e"
+    },
+    {
+      "id": "ID080-C02",
+      "kind": "static_source_observation",
+      "statement": "After connection completion the worker marks login successful, loads the osVersion descriptor and unwraps its value. Refined version is emitted as os_version and becomes parameters for initialization.",
+      "sources": [
+        {
+          "source_id": "SRC-ID080-04",
+          "path": "packages/discovery-shared/src/worker/app.js",
+          "sha256": "e9dbc21821f47c35393e9408d66c735e6f1ba32df24891f4db981a633b0c544f",
+          "bytes": 80325,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_857b5dbf028a15f455cb68604f061eacbfbfa065a571ab3a0d43b1552bf1c3a6",
+          "lines": {
+            "start": 1948,
+            "end": 1967
+          }
+        }
+      ],
+      "limitations": [],
+      "retained_item_evidence_id": "ev_cfd7604be5630ca32c891f9e901be1f7046f27db329dcc86d70aa8c078783b1e"
+    },
+    {
+      "id": "ID080-C03",
+      "kind": "static_source_observation",
+      "statement": "Initialization reduction runs before serial extraction and feature configuration selection; serial is requested before getTasksConfig. Feature tasks are then reduced in declaration order while connected and allowed to continue.",
+      "sources": [
+        {
+          "source_id": "SRC-ID080-04",
+          "path": "packages/discovery-shared/src/worker/app.js",
+          "sha256": "e9dbc21821f47c35393e9408d66c735e6f1ba32df24891f4db981a633b0c544f",
+          "bytes": 80325,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_857b5dbf028a15f455cb68604f061eacbfbfa065a571ab3a0d43b1552bf1c3a6",
+          "lines": {
+            "start": 1969,
+            "end": 2031
+          }
+        }
+      ],
+      "limitations": [],
+      "retained_item_evidence_id": "ev_cfd7604be5630ca32c891f9e901be1f7046f27db329dcc86d70aa8c078783b1e"
+    },
+    {
+      "id": "ID080-C04",
+      "kind": "static_source_observation",
+      "statement": "The caller substitutes a cloned default only for a nonfatal task failure that is not ABCommandTimeout. Cleanup clears the cache, removes queued IP and destroys the connection.",
+      "sources": [
+        {
+          "source_id": "SRC-ID080-04",
+          "path": "packages/discovery-shared/src/worker/app.js",
+          "sha256": "e9dbc21821f47c35393e9408d66c735e6f1ba32df24891f4db981a633b0c544f",
+          "bytes": 80325,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_857b5dbf028a15f455cb68604f061eacbfbfa065a571ab3a0d43b1552bf1c3a6",
+          "lines": {
+            "start": 1923,
+            "end": 1935
+          }
+        }
+      ],
+      "limitations": [
+        "This local caller rule does not prove distributed publication/ACK ordering."
+      ],
+      "retained_item_evidence_id": "ev_cfd7604be5630ca32c891f9e901be1f7046f27db329dcc86d70aa8c078783b1e"
+    },
+    {
+      "id": "ID080-C05",
+      "kind": "static_source_observation",
+      "statement": "The version task explicitly awaits initial probe result, vendor dependencies, then mapResult; the exported task is fatal.",
+      "sources": [
+        {
+          "source_id": "SRC-ID080-20",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/osVersion/index.js",
+          "sha256": "15793f68a2ab914b4fb3f142a21a65cf48fe6cf9a1940fcf4996c73b9797f368",
+          "bytes": 12782,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_b3e7f12ab2ad50ac87878b59f438aef762bc4ca3873a0f62bcd667e1ea30bb39",
+          "lines": {
+            "start": 325,
+            "end": 338
+          }
+        }
+      ],
+      "limitations": [],
+      "retained_item_evidence_id": "ev_413e0ab27e212cb2f9c9d27b74c281abc941913fa6a6387128e17351fa6e7701"
+    },
+    {
+      "id": "ID080-C06",
+      "kind": "static_source_observation",
+      "statement": "The initial catalog declares 19 unconditional probe descriptors plus two feature-flag insertions; showVersion is first and an enableShowVersion entry precedes showSysInfo. These are source module identifiers, not a reconstructed literal command list.",
+      "sources": [
+        {
+          "source_id": "SRC-ID080-20",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/osVersion/index.js",
+          "sha256": "15793f68a2ab914b4fb3f142a21a65cf48fe6cf9a1940fcf4996c73b9797f368",
+          "bytes": 12782,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_b3e7f12ab2ad50ac87878b59f438aef762bc4ca3873a0f62bcd667e1ea30bb39",
+          "lines": {
+            "start": 117,
+            "end": 146
+          }
+        }
+      ],
+      "limitations": [],
+      "retained_item_evidence_id": "ev_413e0ab27e212cb2f9c9d27b74c281abc941913fa6a6387128e17351fa6e7701"
+    },
+    {
+      "id": "ID080-C07",
+      "kind": "static_source_observation",
+      "statement": "Syslog-worker discovery appends showSystemDetails and showControlLocalProperties. Ordered probe iteration ceases loading once version is not false.",
+      "sources": [
+        {
+          "source_id": "SRC-ID080-20",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/osVersion/index.js",
+          "sha256": "15793f68a2ab914b4fb3f142a21a65cf48fe6cf9a1940fcf4996c73b9797f368",
+          "bytes": 12782,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_b3e7f12ab2ad50ac87878b59f438aef762bc4ca3873a0f62bcd667e1ea30bb39",
+          "lines": {
+            "start": 147,
+            "end": 162
+          }
+        }
+      ],
+      "limitations": [],
+      "retained_item_evidence_id": "ev_413e0ab27e212cb2f9c9d27b74c281abc941913fa6a6387128e17351fa6e7701"
+    },
+    {
+      "id": "ID080-C08",
+      "kind": "static_source_observation",
+      "statement": "Probe failure policy rethrows ABUnsupportedDevice, ABConnectionError and ABCommandTimeout; other failures permit later probes. Exhaustion with false raises ABNoConfig.",
+      "sources": [
+        {
+          "source_id": "SRC-ID080-20",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/osVersion/index.js",
+          "sha256": "15793f68a2ab914b4fb3f142a21a65cf48fe6cf9a1940fcf4996c73b9797f368",
+          "bytes": 12782,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_b3e7f12ab2ad50ac87878b59f438aef762bc4ca3873a0f62bcd667e1ea30bb39",
+          "lines": {
+            "start": 163,
+            "end": 180
+          }
+        }
+      ],
+      "limitations": [],
+      "retained_item_evidence_id": "ev_413e0ab27e212cb2f9c9d27b74c281abc941913fa6a6387128e17351fa6e7701"
+    },
+    {
+      "id": "ID080-C09",
+      "kind": "static_source_observation",
+      "statement": "The unknown-family show-version downloader emits literal show version using a combined prompt/clear configuration, then validates the downloaded result.",
+      "sources": [
+        {
+          "source_id": "SRC-ID080-06",
+          "path": "packages/discovery-shared/src/worker/configuration/commands/_downloadCmd/showVersion/index.js",
+          "sha256": "d430be2cf82e8abce44dfb866fe4a273f1aa1eba4228957163e0067effe9f9c7",
+          "bytes": 5473,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_43f2c8d87fab95059f5668bb91df2c5fd7ece204cd2a71bb5313a272b1b98dad",
+          "lines": {
+            "start": 62,
+            "end": 118
+          }
+        },
+        {
+          "source_id": "SRC-ID080-06",
+          "path": "packages/discovery-shared/src/worker/configuration/commands/_downloadCmd/showVersion/index.js",
+          "sha256": "d430be2cf82e8abce44dfb866fe4a273f1aa1eba4228957163e0067effe9f9c7",
+          "bytes": 5473,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_43f2c8d87fab95059f5668bb91df2c5fd7ece204cd2a71bb5313a272b1b98dad",
+          "lines": {
+            "start": 121,
+            "end": 144
+          }
+        }
+      ],
+      "limitations": [
+        "Imported prompt and clear implementations are not all in this selected graph."
+      ]
+    },
+    {
+      "id": "ID080-C10",
+      "kind": "static_source_observation",
+      "statement": "The showVersion wrapper rethrows ABCommandTimeout; another dependency failure can trigger uname -a, and a Juniper marker triggers cli before retrying the dependency. This shell recovery is observed source behavior and is not added to Atlas.",
+      "sources": [
+        {
+          "source_id": "SRC-ID080-11",
+          "path": "packages/discovery-shared/src/worker/configuration/commands/_osVersions/showVersion/index.js",
+          "sha256": "b8fa67363571cc24c00544f628fada256a82bc48173b29f1b2c38c477c28e2fe",
+          "bytes": 4582,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_1916eb1812b9be61564d73f3af2bf2f8261c3a5baa8e23e02a8503ad974969a0",
+          "lines": {
+            "start": 46,
+            "end": 70
+          }
+        }
+      ],
+      "limitations": [],
+      "retained_item_evidence_id": "ev_7ce3d20669e560ae3749bde52bb095db9411fece17e71714cb0539ab93796a49"
+    },
+    {
+      "id": "ID080-C11",
+      "kind": "static_source_observation",
+      "statement": "The showVersion dispatcher holds 28 parser functions in priority order, starting IOS XE, IOS, NX and reaching IOS XR sixth; it retains the first result accepted by validation.",
+      "sources": [
+        {
+          "source_id": "SRC-ID080-11",
+          "path": "packages/discovery-shared/src/worker/configuration/commands/_osVersions/showVersion/index.js",
+          "sha256": "b8fa67363571cc24c00544f628fada256a82bc48173b29f1b2c38c477c28e2fe",
+          "bytes": 4582,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_1916eb1812b9be61564d73f3af2bf2f8261c3a5baa8e23e02a8503ad974969a0",
+          "lines": {
+            "start": 73,
+            "end": 129
+          }
+        }
+      ],
+      "limitations": [
+        "Priority is not consensus over conflicting banners. Runtime dynamic function dispatch is not proved by REA semantic closure."
+      ],
+      "retained_item_evidence_id": "ev_7ce3d20669e560ae3749bde52bb095db9411fece17e71714cb0539ab93796a49"
+    },
+    {
+      "id": "ID080-C12",
+      "kind": "static_source_observation",
+      "statement": "A parser result with a vendor property but no version property receives versionNotDetected before validation. Ordinary parser failures are swallowed to continue; ABUnsupportedDevice propagates.",
+      "sources": [
+        {
+          "source_id": "SRC-ID080-11",
+          "path": "packages/discovery-shared/src/worker/configuration/commands/_osVersions/showVersion/index.js",
+          "sha256": "b8fa67363571cc24c00544f628fada256a82bc48173b29f1b2c38c477c28e2fe",
+          "bytes": 4582,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_1916eb1812b9be61564d73f3af2bf2f8261c3a5baa8e23e02a8503ad974969a0",
+          "lines": {
+            "start": 107,
+            "end": 134
+          }
+        }
+      ],
+      "limitations": [],
+      "retained_item_evidence_id": "ev_7ce3d20669e560ae3749bde52bb095db9411fece17e71714cb0539ab93796a49"
+    },
+    {
+      "id": "ID080-C13",
+      "kind": "static_source_observation",
+      "statement": "The XR initial parser captures a Cisco IOS XR dotted three-component version, optional processor platform and optional Chassis model. Model falls back to platform; vendor/family are cisco/ios-xr.",
+      "sources": [
+        {
+          "source_id": "SRC-ID080-09",
+          "path": "packages/discovery-shared/src/worker/configuration/commands/_osVersions/showVersion/cisco/iosxr/parse.js",
+          "sha256": "f6c5c07f188d792ba581d3860d3f08479894864596711be20072cb675245814a",
+          "bytes": 1655,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_d6db20aa33102d50e3dfc879080711b4b08daf475beff9bc266a4e9252702b36",
+          "lines": {
+            "start": 5,
+            "end": 56
+          }
+        }
+      ],
+      "limitations": [
+        "The processRegexConfig helper is imported and not semantically closed here. This source is not evidence for an Atlas XR7-only restriction."
+      ]
+    },
+    {
+      "id": "ID080-C14",
+      "kind": "static_source_observation",
+      "statement": "Vendor dependencies and mapping explicitly dispatch Cisco, then Cisco family switches dispatch IOS XR, NX-OS and IOS XE to separate refiners. Unknown Cisco family gets no dependencies and retains ver.",
+      "sources": [
+        {
+          "source_id": "SRC-ID080-20",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/osVersion/index.js",
+          "sha256": "15793f68a2ab914b4fb3f142a21a65cf48fe6cf9a1940fcf4996c73b9797f368",
+          "bytes": 12782,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_b3e7f12ab2ad50ac87878b59f438aef762bc4ca3873a0f62bcd667e1ea30bb39",
+          "lines": {
+            "start": 183,
+            "end": 239
+          }
+        },
+        {
+          "source_id": "SRC-ID080-20",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/osVersion/index.js",
+          "sha256": "15793f68a2ab914b4fb3f142a21a65cf48fe6cf9a1940fcf4996c73b9797f368",
+          "bytes": 12782,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_b3e7f12ab2ad50ac87878b59f438aef762bc4ca3873a0f62bcd667e1ea30bb39",
+          "lines": {
+            "start": 242,
+            "end": 311
+          }
+        },
+        {
+          "source_id": "SRC-ID080-13",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/osVersion/cisco/index.js",
+          "sha256": "805b313ff828efad61f5908072dfc9601bb104003e40036e0434a0b6358333ba",
+          "bytes": 2662,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_4062866e0e8643e28c682a001e28e068ba5a0fa2d43c24e5864940a1385b2cbc",
+          "lines": {
+            "start": 35,
+            "end": 95
+          }
+        }
+      ],
+      "limitations": [],
+      "retained_item_evidence_id": "ev_413e0ab27e212cb2f9c9d27b74c281abc941913fa6a6387128e17351fa6e7701"
+    },
+    {
+      "id": "ID080-C15",
+      "kind": "static_source_observation",
+      "statement": "XR refinement declares disableTerminalPaging before showInventory and comments that early paging changes execution order and avoids its later repeat. Exact once-only behavior requires the separate loadDependencies/cache evidence.",
+      "sources": [
+        {
+          "source_id": "SRC-ID080-16",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/osVersion/cisco/ios-xr/getDependencies.js",
+          "sha256": "074bb39511328e5344de4acf25356d7d686c07b7543eeec3f5a6d116a3415fcd",
+          "bytes": 768,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_fdd4389866ff417539e0b03a355b0816f2ed5a1bad79880f99ab2af78d7cd1a9",
+          "lines": {
+            "start": 1,
+            "end": 16
+          }
+        }
+      ],
+      "limitations": [
+        "Do not elevate this source comment alone into a verified runtime/cache guarantee."
+      ],
+      "retained_item_evidence_id": "ev_b6d5742128384d4e9f799ac49cbbf0bcf916e40412bbe0cb0135a239cc02e3b3"
+    },
+    {
+      "id": "ID080-C16",
+      "kind": "static_source_observation",
+      "statement": "Cisco XR paging command selection returns terminal length 0. XR response parsing accepts a timestamp-shaped substring; the reference test is not a full response grammar.",
+      "sources": [
+        {
+          "source_id": "SRC-XRPROF07",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/disableTerminalPaging/cisco/getCommand.js",
+          "sha256": "17e81f63525809a9b62a5d32e80cdb93aaa01c338016b33cf1a727c0dad1042c",
+          "bytes": 866,
+          "rea_parent_evidence_id": "ev_4d34feac838a40b2243b1b67c36a0521a161934ac24a9a05042d373d6131a756",
+          "rea_module_id": "jag_node_022dec6c104f0ee55cbae0e0cfe85e5cfd2e68fbac15912781ad2cd64b11ffa2",
+          "archive_index_local_retained_hash_match": true,
+          "lines": {
+            "start": 3,
+            "end": 13
+          }
+        },
+        {
+          "source_id": "SRC-XRPROF08",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/disableTerminalPaging/cisco/parseText.js",
+          "sha256": "02ebf745ca6d86b59e6dbefef07c0699ebf9acc747a5ac774d3655b10f00320e",
+          "bytes": 520,
+          "rea_parent_evidence_id": "ev_4d34feac838a40b2243b1b67c36a0521a161934ac24a9a05042d373d6131a756",
+          "rea_module_id": "jag_node_23f339cb94f3d86f464986f450a11df5bffc703e40bab177dc4ae079a22c3cef",
+          "archive_index_local_retained_hash_match": true,
+          "lines": {
+            "start": 1,
+            "end": 22
+          }
+        }
+      ],
+      "limitations": [
+        "Reuses the unchanged v0.7.0 REA parent; no hardware paging trace."
+      ]
+    },
+    {
+      "id": "ID080-C17",
+      "kind": "static_source_observation",
+      "statement": "XR inventory command selection orders admin show inventory all before show inventory all. The source annotates the first with Cisco Coverage Checker serial compatibility; Atlas implements only the non-admin observation.",
+      "sources": [
+        {
+          "source_id": "SRC-XRPROF04",
+          "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showInventory/index.js",
+          "sha256": "af6949f089334962836fb09ab75dac5f1ff0e66a2f6de1d27235fd239cf2b170",
+          "bytes": 2448,
+          "rea_parent_evidence_id": "ev_4d34feac838a40b2243b1b67c36a0521a161934ac24a9a05042d373d6131a756",
+          "rea_module_id": "jag_node_0e3dce1e6fd0a13783eccfd0f7b518d7ff5aaafcd9099dc35c08ecb1655c5dcf",
+          "archive_index_local_retained_hash_match": true,
+          "lines": {
+            "start": 10,
+            "end": 35
+          }
+        }
+      ],
+      "limitations": [
+        "The compatibility annotation is not independently verified; no serial-equivalence claim."
+      ]
+    },
+    {
+      "id": "ID080-C18",
+      "kind": "static_source_observation",
+      "statement": "Inventory dispatch sends the selected command(s) with family properties, and XR shares the record parser and validator with other enumerated Cisco families.",
+      "sources": [
+        {
+          "source_id": "SRC-XRPROF04",
+          "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showInventory/index.js",
+          "sha256": "af6949f089334962836fb09ab75dac5f1ff0e66a2f6de1d27235fd239cf2b170",
+          "bytes": 2448,
+          "rea_parent_evidence_id": "ev_4d34feac838a40b2243b1b67c36a0521a161934ac24a9a05042d373d6131a756",
+          "rea_module_id": "jag_node_0e3dce1e6fd0a13783eccfd0f7b518d7ff5aaafcd9099dc35c08ecb1655c5dcf",
+          "archive_index_local_retained_hash_match": true,
+          "lines": {
+            "start": 38,
+            "end": 78
+          }
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "id": "ID080-C19",
+      "kind": "static_source_observation",
+      "statement": "The shared non-SG inventory parser tracks NAME/DESCR and PID/VID/SN, emits descr and pid in rows, and has combined and split-serial paths. It suppresses repeated rows based on serial, description and interface-name prefix rather than a full record identity.",
+      "sources": [
+        {
+          "source_id": "SRC-XRPROF05",
+          "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showInventory/parsing/index.js",
+          "sha256": "780f2ac6411b96ca67143ee02223610515b8d1d79d5f8e97b12e68ba695211ee",
+          "bytes": 4995,
+          "rea_parent_evidence_id": "ev_4d34feac838a40b2243b1b67c36a0521a161934ac24a9a05042d373d6131a756",
+          "rea_module_id": "jag_node_52437dd3abc9f5c394cacc1b6c34b9688216fcaa0b3b793c81f48b0ab56a0325",
+          "archive_index_local_retained_hash_match": true,
+          "lines": {
+            "start": 26,
+            "end": 59
+          }
+        },
+        {
+          "source_id": "SRC-XRPROF05",
+          "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showInventory/parsing/index.js",
+          "sha256": "780f2ac6411b96ca67143ee02223610515b8d1d79d5f8e97b12e68ba695211ee",
+          "bytes": 4995,
+          "rea_parent_evidence_id": "ev_4d34feac838a40b2243b1b67c36a0521a161934ac24a9a05042d373d6131a756",
+          "rea_module_id": "jag_node_52437dd3abc9f5c394cacc1b6c34b9688216fcaa0b3b793c81f48b0ab56a0325",
+          "archive_index_local_retained_hash_match": true,
+          "lines": {
+            "start": 61,
+            "end": 113
+          }
+        },
+        {
+          "source_id": "SRC-XRPROF05",
+          "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showInventory/parsing/index.js",
+          "sha256": "780f2ac6411b96ca67143ee02223610515b8d1d79d5f8e97b12e68ba695211ee",
+          "bytes": 4995,
+          "rea_parent_evidence_id": "ev_4d34feac838a40b2243b1b67c36a0521a161934ac24a9a05042d373d6131a756",
+          "rea_module_id": "jag_node_52437dd3abc9f5c394cacc1b6c34b9688216fcaa0b3b793c81f48b0ab56a0325",
+          "archive_index_local_retained_hash_match": true,
+          "lines": {
+            "start": 123,
+            "end": 163
+          }
+        }
+      ],
+      "limitations": [
+        "Atlas preserves duplicate observations and uses a separate bounded parser; no parser-equivalence claim."
+      ]
+    },
+    {
+      "id": "ID080-C20",
+      "kind": "static_source_observation",
+      "statement": "Inventory validation requires the row description, PID and serial properties but permits empty strings; a validated row need not have a useful PID.",
+      "sources": [
+        {
+          "source_id": "SRC-XRPROF06",
+          "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showInventory/validateParsing.js",
+          "sha256": "c20dc03e1f8e817ce8ad1812bcdcb6d3324b21acc701bd69f9886318adfda048",
+          "bytes": 661,
+          "rea_parent_evidence_id": "ev_4d34feac838a40b2243b1b67c36a0521a161934ac24a9a05042d373d6131a756",
+          "rea_module_id": "jag_node_26fb514dba3b3e07890af12e1e929264142a7228eb316aaa030ece6e66fa3e34",
+          "archive_index_local_retained_hash_match": true,
+          "lines": {
+            "start": 4,
+            "end": 17
+          }
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "id": "ID080-C21",
+      "kind": "static_source_observation",
+      "statement": "XR mapResult chooses the first inventory row whose description matches case-insensitive chassis anywhere, reads pid, and replaces version.model only when PID is truthy; otherwise it returns ver unchanged.",
+      "sources": [
+        {
+          "source_id": "SRC-ID080-17",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/osVersion/cisco/ios-xr/mapResult.js",
+          "sha256": "bd17907987793ab14a7a4b85f95f2f19ce7eed92db6683912e82c0f9dcbfdf65",
+          "bytes": 437,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_4234c75d944711d58df1e86106f87d8e00e5bd7fa6326241dbcd2b4708f41e43",
+          "lines": {
+            "start": 3,
+            "end": 18
+          }
+        }
+      ],
+      "limitations": [
+        "No uniqueness check, conflict preservation or physical-chassis disambiguation is visible in this mapper."
+      ],
+      "retained_item_evidence_id": "ev_a71bd1a5de599255b86cdde6bd0138c74f0ecf56e5daf0b52b544e8eab6dc2c4"
+    },
+    {
+      "id": "ID080-C22",
+      "kind": "static_source_observation",
+      "statement": "NX-OS loads inventory and refines from the first row named chassis case-insensitively; missing pid falls back to ver.model. This differs from the XR description match.",
+      "sources": [
+        {
+          "source_id": "SRC-ID080-18",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/osVersion/cisco/nx-os/getDependencies.js",
+          "sha256": "e8e42985a3d80c77dcca705f4861fe9956f1dc2f69039e8ef0096e6d2e15bb78",
+          "bytes": 299,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_908bcc8ea42faa769b5db32757a456318f4aa91b88a0ca4bc25bcb57c625bfcd",
+          "lines": {
+            "start": 1,
+            "end": 11
+          }
+        },
+        {
+          "source_id": "SRC-ID080-19",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/osVersion/cisco/nx-os/mapResult.js",
+          "sha256": "335083f200bc86880498d0cdadd5653f3e39604bf2af77b1503f4d2b541b0d35",
+          "bytes": 393,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_de8b048f98ddf7a2a293a10a7cc8b6a795346e4ee3275011156b028de764d809",
+          "lines": {
+            "start": 3,
+            "end": 12
+          }
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "id": "ID080-C23",
+      "kind": "static_source_observation",
+      "statement": "IOS XE platform names starting cat3 or cat4 select apSummary; other platforms select sdwanControlLocalProperties. Nonempty AP summary calls a WLC role setter.",
+      "sources": [
+        {
+          "source_id": "SRC-ID080-14",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/osVersion/cisco/ios-xe/getDependencies.js",
+          "sha256": "10bbd3be1c6fefe7fc3111e457791504beb44b22a1ff297062cbb021989a4457",
+          "bytes": 1017,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_6a236b10db178f970e334bfe3029723b4e85ccbf9533ed543c09d07095b69b9f",
+          "lines": {
+            "start": 6,
+            "end": 24
+          }
+        },
+        {
+          "source_id": "SRC-ID080-15",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/osVersion/cisco/ios-xe/mapResult.ts",
+          "sha256": "0f371d5f7041e99e706740d4340f94011e98d133248f5ec39beb4017f7bf35db",
+          "bytes": 1878,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_8416699bad562ef059005f11caf48a239bd37c1b65e04b5e133713d1d2321c00",
+          "lines": {
+            "start": 10,
+            "end": 27
+          }
+        }
+      ],
+      "limitations": [
+        "The role setter predicate has unusual existing-list behavior; this ledger does not claim it always appends WLC to all device type lists."
+      ]
+    },
+    {
+      "id": "ID080-C24",
+      "kind": "static_source_observation",
+      "statement": "Nonempty SD-WAN local properties reject ordinary CLI-only discovery with ABUnsupportedDevice, while syslog discovery can return a viptela-family API identity containing cedge properties.",
+      "sources": [
+        {
+          "source_id": "SRC-ID080-15",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/osVersion/cisco/ios-xe/mapResult.ts",
+          "sha256": "0f371d5f7041e99e706740d4340f94011e98d133248f5ec39beb4017f7bf35db",
+          "bytes": 1878,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_8416699bad562ef059005f11caf48a239bd37c1b65e04b5e133713d1d2321c00",
+          "lines": {
+            "start": 28,
+            "end": 59
+          }
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "id": "ID080-C25",
+      "kind": "static_source_observation",
+      "statement": "Mapped identity is passed through final validation. Unsupported errors retain their category with task context; other map/validation errors become ABNoConfig with ver/dependencies.",
+      "sources": [
+        {
+          "source_id": "SRC-ID080-20",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/osVersion/index.js",
+          "sha256": "15793f68a2ab914b4fb3f142a21a65cf48fe6cf9a1940fcf4996c73b9797f368",
+          "bytes": 12782,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_b3e7f12ab2ad50ac87878b59f438aef762bc4ca3873a0f62bcd667e1ea30bb39",
+          "lines": {
+            "start": 309,
+            "end": 323
+          }
+        }
+      ],
+      "limitations": [],
+      "retained_item_evidence_id": "ev_413e0ab27e212cb2f9c9d27b74c281abc941913fa6a6387128e17351fa6e7701"
+    },
+    {
+      "id": "ID080-C26",
+      "kind": "static_source_observation",
+      "statement": "The Cisco identity validation schema allows an absent model while requiring vendor/version and component fields; schema validation is not a physical-device uniqueness proof.",
+      "sources": [
+        {
+          "source_id": "SRC-ID080-21",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/osVersion/validation.ts",
+          "sha256": "b54d1b4ac42fb3ac3f3c2a186343a5e73ead1d4077c46779bb58df6d07aca0cd",
+          "bytes": 35526,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_ca91308ca6f565b1dbbba0bed5943d28ae3c468ae1fd9a66d0b4c1c84898a2c2",
+          "lines": {
+            "start": 208,
+            "end": 242
+          }
+        },
+        {
+          "source_id": "SRC-ID080-21",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/osVersion/validation.ts",
+          "sha256": "b54d1b4ac42fb3ac3f3c2a186343a5e73ead1d4077c46779bb58df6d07aca0cd",
+          "bytes": 35526,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_ca91308ca6f565b1dbbba0bed5943d28ae3c468ae1fd9a66d0b4c1c84898a2c2",
+          "lines": {
+            "start": 1099,
+            "end": 1102
+          }
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "id": "ID080-C27",
+      "kind": "static_source_observation",
+      "statement": "Protocol ordering filters to SSH when Telnet is disabled and places a preferred protocol first. Private-key credentials are filtered out of Telnet attempts.",
+      "sources": [
+        {
+          "source_id": "SRC-ID080-02",
+          "path": "packages/discovery-shared/src/lib/cliCredentialSelection.ts",
+          "sha256": "807004668d43b016eda5d93162f6f216f92e197959fcc7ef0d26660063e71764",
+          "bytes": 6143,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_e573cbfe3f822561e71f10d0d1216fd14a07b79736a93d3988f94ff01d320dca",
+          "lines": {
+            "start": 34,
+            "end": 51
+          }
+        },
+        {
+          "source_id": "SRC-ID080-02",
+          "path": "packages/discovery-shared/src/lib/cliCredentialSelection.ts",
+          "sha256": "807004668d43b016eda5d93162f6f216f92e197959fcc7ef0d26660063e71764",
+          "bytes": 6143,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_e573cbfe3f822561e71f10d0d1216fd14a07b79736a93d3988f94ff01d320dca",
+          "lines": {
+            "start": 116,
+            "end": 145
+          }
+        }
+      ],
+      "limitations": [],
+      "retained_item_evidence_id": "ev_21608ccdd81da31eb0e468143f7880436813d7b5b2a13d1d57868fd9a1ea5e99"
+    },
+    {
+      "id": "ID080-C28",
+      "kind": "static_source_observation",
+      "statement": "Before login, classified connection errors can move to the next protocol and authentication errors to the next credential. For key credentials with Telnet allowed, a connection error can move directly to the next credential. Other failures stop.",
+      "sources": [
+        {
+          "source_id": "SRC-ID080-02",
+          "path": "packages/discovery-shared/src/lib/cliCredentialSelection.ts",
+          "sha256": "807004668d43b016eda5d93162f6f216f92e197959fcc7ef0d26660063e71764",
+          "bytes": 6143,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_e573cbfe3f822561e71f10d0d1216fd14a07b79736a93d3988f94ff01d320dca",
+          "lines": {
+            "start": 53,
+            "end": 92
+          }
+        },
+        {
+          "source_id": "SRC-ID080-02",
+          "path": "packages/discovery-shared/src/lib/cliCredentialSelection.ts",
+          "sha256": "807004668d43b016eda5d93162f6f216f92e197959fcc7ef0d26660063e71764",
+          "bytes": 6143,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_e573cbfe3f822561e71f10d0d1216fd14a07b79736a93d3988f94ff01d320dca",
+          "lines": {
+            "start": 172,
+            "end": 199
+          }
+        }
+      ],
+      "limitations": [],
+      "retained_item_evidence_id": "ev_21608ccdd81da31eb0e468143f7880436813d7b5b2a13d1d57868fd9a1ea5e99"
+    },
+    {
+      "id": "ID080-C29",
+      "kind": "static_source_observation",
+      "statement": "Once isLoggedIn is true, both next-login and next-protocol predicates return false. Selector report must consume the pending attempt before another attempt is yielded; reporting without a pending attempt fails.",
+      "sources": [
+        {
+          "source_id": "SRC-ID080-02",
+          "path": "packages/discovery-shared/src/lib/cliCredentialSelection.ts",
+          "sha256": "807004668d43b016eda5d93162f6f216f92e197959fcc7ef0d26660063e71764",
+          "bytes": 6143,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_e573cbfe3f822561e71f10d0d1216fd14a07b79736a93d3988f94ff01d320dca",
+          "lines": {
+            "start": 79,
+            "end": 92
+          }
+        },
+        {
+          "source_id": "SRC-ID080-02",
+          "path": "packages/discovery-shared/src/lib/cliCredentialSelection.ts",
+          "sha256": "807004668d43b016eda5d93162f6f216f92e197959fcc7ef0d26660063e71764",
+          "bytes": 6143,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_e573cbfe3f822561e71f10d0d1216fd14a07b79736a93d3988f94ff01d320dca",
+          "lines": {
+            "start": 148,
+            "end": 180
+          }
+        }
+      ],
+      "limitations": [],
+      "retained_item_evidence_id": "ev_21608ccdd81da31eb0e468143f7880436813d7b5b2a13d1d57868fd9a1ea5e99"
+    },
+    {
+      "id": "ID080-C30",
+      "kind": "static_source_observation",
+      "statement": "SSH openConnection separates transport connect, shell spawn and interactive login, updating connection state early so failures can disconnect the established transport.",
+      "sources": [
+        {
+          "source_id": "SRC-ID080-23",
+          "path": "packages/ssh-telnet-clients/src/sshClient/client.ts",
+          "sha256": "05ffb67167d62f85f7f154fbacd2b46cf675f657f0410462b0eaf9eb247f755c",
+          "bytes": 12218,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_a1aa27bf18d3a09b7a9b6f4dbe5e286847dff1112e3369aaec6b916517315fcd",
+          "lines": {
+            "start": 208,
+            "end": 243
+          }
+        }
+      ],
+      "limitations": [],
+      "retained_item_evidence_id": "ev_a4ac8d08fd8a6aa33ca7e47d824297a192a1dae208c37e5272988bcfd7e5479b"
+    },
+    {
+      "id": "ID080-C31",
+      "kind": "static_source_observation",
+      "statement": "SSH unauthenticated timeout disconnects and emits a connection error; successful initial connection returns settings that disable session reconnection/expiration.",
+      "sources": [
+        {
+          "source_id": "SRC-ID080-23",
+          "path": "packages/ssh-telnet-clients/src/sshClient/client.ts",
+          "sha256": "05ffb67167d62f85f7f154fbacd2b46cf675f657f0410462b0eaf9eb247f755c",
+          "bytes": 12218,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_a1aa27bf18d3a09b7a9b6f4dbe5e286847dff1112e3369aaec6b916517315fcd",
+          "lines": {
+            "start": 165,
+            "end": 205
+          }
+        }
+      ],
+      "limitations": [],
+      "retained_item_evidence_id": "ev_a4ac8d08fd8a6aa33ca7e47d824297a192a1dae208c37e5272988bcfd7e5479b"
+    },
+    {
+      "id": "ID080-C32",
+      "kind": "static_source_observation",
+      "statement": "The os_version event updates the SSH client stored version and family-specific prompt detection after initial shell login and identification.",
+      "sources": [
+        {
+          "source_id": "SRC-ID080-23",
+          "path": "packages/ssh-telnet-clients/src/sshClient/client.ts",
+          "sha256": "05ffb67167d62f85f7f154fbacd2b46cf675f657f0410462b0eaf9eb247f755c",
+          "bytes": 12218,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_a1aa27bf18d3a09b7a9b6f4dbe5e286847dff1112e3369aaec6b916517315fcd",
+          "lines": {
+            "start": 133,
+            "end": 136
+          }
+        },
+        {
+          "source_id": "SRC-ID080-04",
+          "path": "packages/discovery-shared/src/worker/app.js",
+          "sha256": "e9dbc21821f47c35393e9408d66c735e6f1ba32df24891f4db981a633b0c544f",
+          "bytes": 80325,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_857b5dbf028a15f455cb68604f061eacbfbfa065a571ab3a0d43b1552bf1c3a6",
+          "lines": {
+            "start": 1955,
+            "end": 1967
+          }
+        }
+      ],
+      "limitations": [],
+      "retained_item_evidence_id": "ev_a4ac8d08fd8a6aa33ca7e47d824297a192a1dae208c37e5272988bcfd7e5479b"
+    },
+    {
+      "id": "ID080-C33",
+      "kind": "static_source_observation",
+      "statement": "SSH sendCommand requires an open connected shell, tries command alternatives in order, and returns the first successful output; TimeoutError disconnects, ABCommandTimeout aborts, and other Error objects allow later alternatives with first error retained.",
+      "sources": [
+        {
+          "source_id": "SRC-ID080-23",
+          "path": "packages/ssh-telnet-clients/src/sshClient/client.ts",
+          "sha256": "05ffb67167d62f85f7f154fbacd2b46cf675f657f0410462b0eaf9eb247f755c",
+          "bytes": 12218,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_a1aa27bf18d3a09b7a9b6f4dbe5e286847dff1112e3369aaec6b916517315fcd",
+          "lines": {
+            "start": 267,
+            "end": 338
+          }
+        }
+      ],
+      "limitations": [
+        "This is a source-level alternate-command contract, not a hardware observation. Atlas explicit-unsupported-only fallback is narrower."
+      ],
+      "retained_item_evidence_id": "ev_a4ac8d08fd8a6aa33ca7e47d824297a192a1dae208c37e5272988bcfd7e5479b"
+    },
+    {
+      "id": "ID080-C34",
+      "kind": "cross_source_inference",
+      "statement": "A normal XR path can be reconstructed by composing explicit caller/import/dependency/mapping sites: login, initial probe, XR base parse, paging, inventory, PID refinement, final validation, os_version event, remaining initialization and feature planning.",
+      "sources": [
+        {
+          "source_id": "SRC-ID080-04",
+          "path": "packages/discovery-shared/src/worker/app.js",
+          "sha256": "e9dbc21821f47c35393e9408d66c735e6f1ba32df24891f4db981a633b0c544f",
+          "bytes": 80325,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_857b5dbf028a15f455cb68604f061eacbfbfa065a571ab3a0d43b1552bf1c3a6",
+          "lines": {
+            "start": 1948,
+            "end": 1999
+          }
+        },
+        {
+          "source_id": "SRC-ID080-20",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/osVersion/index.js",
+          "sha256": "15793f68a2ab914b4fb3f142a21a65cf48fe6cf9a1940fcf4996c73b9797f368",
+          "bytes": 12782,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_b3e7f12ab2ad50ac87878b59f438aef762bc4ca3873a0f62bcd667e1ea30bb39",
+          "lines": {
+            "start": 325,
+            "end": 338
+          }
+        },
+        {
+          "source_id": "SRC-ID080-16",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/osVersion/cisco/ios-xr/getDependencies.js",
+          "sha256": "074bb39511328e5344de4acf25356d7d686c07b7543eeec3f5a6d116a3415fcd",
+          "bytes": 768,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_fdd4389866ff417539e0b03a355b0816f2ed5a1bad79880f99ab2af78d7cd1a9",
+          "lines": {
+            "start": 1,
+            "end": 16
+          }
+        },
+        {
+          "source_id": "SRC-ID080-17",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/osVersion/cisco/ios-xr/mapResult.js",
+          "sha256": "bd17907987793ab14a7a4b85f95f2f19ce7eed92db6683912e82c0f9dcbfdf65",
+          "bytes": 437,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_4234c75d944711d58df1e86106f87d8e00e5bd7fa6326241dbcd2b4708f41e43",
+          "lines": {
+            "start": 3,
+            "end": 18
+          }
+        }
+      ],
+      "limitations": [
+        "This is a carefully bounded static composition, not a resolved whole-program trace or production execution recording."
+      ]
+    },
+    {
+      "id": "ID080-C35",
+      "kind": "independent_implementation_policy",
+      "statement": "Atlas preserves immutable base fingerprint and admission, derives only after its already authorized XR7 collection, requires fully consumed attributed non-admin inventory and keeps conflicts/duplicates explicit. It adds no command.",
+      "sources": [
+        {
+          "source_id": "SRC-ID080-17",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/osVersion/cisco/ios-xr/mapResult.js",
+          "sha256": "bd17907987793ab14a7a4b85f95f2f19ce7eed92db6683912e82c0f9dcbfdf65",
+          "bytes": 437,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_4234c75d944711d58df1e86106f87d8e00e5bd7fa6326241dbcd2b4708f41e43",
+          "lines": {
+            "start": 3,
+            "end": 18
+          }
+        },
+        {
+          "source_id": "SRC-XRPROF04",
+          "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showInventory/index.js",
+          "sha256": "af6949f089334962836fb09ab75dac5f1ff0e66a2f6de1d27235fd239cf2b170",
+          "bytes": 2448,
+          "rea_parent_evidence_id": "ev_4d34feac838a40b2243b1b67c36a0521a161934ac24a9a05042d373d6131a756",
+          "rea_module_id": "jag_node_0e3dce1e6fd0a13783eccfd0f7b518d7ff5aaafcd9099dc35c08ecb1655c5dcf",
+          "archive_index_local_retained_hash_match": true,
+          "lines": {
+            "start": 21,
+            "end": 22
+          }
+        }
+      ],
+      "limitations": [
+        "This is deliberately different from the original initialization order, substring first-match and model overwrite. Public implementation/tests are separate evidence."
+      ]
+    },
+    {
+      "id": "ID080-C36",
+      "kind": "independent_implementation_policy",
+      "statement": "Atlas requires a whole-word chassis description and positive ASCII case-insensitive exact name Chassis, Chassis <n> or Rack <n>, canonical index 0..4095, while clear component terms block promotion. Unknown valid forms remain attributed candidates. It bounds displayed candidates at 32 while checking all observations within a 4096-row budget. Source references identify inclusive decoded-body lines, not raw-byte offsets.",
+      "sources": [
+        {
+          "source_id": "SRC-ID080-17",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/_init/osVersion/cisco/ios-xr/mapResult.js",
+          "sha256": "bd17907987793ab14a7a4b85f95f2f19ce7eed92db6683912e82c0f9dcbfdf65",
+          "bytes": 437,
+          "rea_parent_evidence_id": "ev_14f4d9b43db5534c0aebc45c541775afe7ccb8c54fbf168c5390168b418272cf",
+          "rea_module_id": "jag_node_4234c75d944711d58df1e86106f87d8e00e5bd7fa6326241dbcd2b4708f41e43",
+          "lines": {
+            "start": 3,
+            "end": 18
+          }
+        }
+      ],
+      "limitations": [
+        "These positive/negative record rules and bounds are independently selected Atlas policy, not Cisco-wide correctness or recovered behavior. Effective model means a supported inventory-based observation, not hardware qualification.",
+        "The parsed Chassis fan tray counterexample was independently reproduced and fixed; names and component terms cannot prove all possible hardware identities."
+      ]
+    }
+  ],
+  "limitations": [
+    "No recovered vendor code was executed and no vendor device/hardware session was performed.",
+    "Semantic unknowns remain 11639 for the fresh selected parent; syntax completeness does not establish dynamic control flow or cross-module equivalence.",
+    "Original carrier and source-map bytes are absent; only declared carrier/map provenance is retained.",
+    "Deep IpfCache/loadDependencies execution semantics belong to the separate execution evidence parent; this ledger does not independently close them.",
+    "No broadened vendor commands, shell recovery, credential cycling, Telnet or SD-WAN classification are implemented from this pass.",
+    "The original inventory parser deduplication, permissive missing values and model overwrite are not behavioral equivalence targets for the independent conservative reconstruction."
+  ],
+  "publication_boundary": "Metadata and independently written behavioral paraphrases only. Recovered original source and full evidence bundles are retained privately.",
+  "implementation": {
+    "schema": "atlas-identity-refinement-implementation-v1",
+    "date": "2026-12-11",
+    "function": "derive_identity_refinement(identity,index)",
+    "ownership": [
+      "atlas_collector/identity_refinement.py",
+      "tests/test_identity_refinement.py"
+    ],
+    "implementation_files": [
+      {
+        "path": "atlas_collector/identity_refinement.py",
+        "name": "identity_refinement.py",
+        "sha256": "1fcebdc1afa5d23a62621a6584e45088664c7da1adaaadcc3918d47a3b61a2fc",
+        "bytes": 7696
+      },
+      {
+        "path": "tests/test_identity_refinement.py",
+        "name": "test_identity_refinement.py",
+        "sha256": "e44a7de7e9e4cb5775859a0937f537d8e585dfa0f3c60d2f7d982475f1c83074",
+        "bytes": 18833
+      }
+    ],
+    "validation": {
+      "command": "python -m unittest discover -s tests -p test_identity_refinement.py -v",
+      "exit_code": 0,
+      "tests": 32,
+      "log": {
+        "name": "identity-tests.txt",
+        "sha256": "13daaffe4378e04a29bed84f45f96f0a3616501c731d6a3d6a7913f69c274385",
+        "bytes": 5753
+      },
+      "scope": "Focused original-code unit/contract tests including actual Atlas parser on an independently found authored fan tray case; no collector, vendor source, network or hardware execution."
+    },
+    "policy": {
+      "positive_names": [
+        "Chassis",
+        "Chassis <canonical decimal index>",
+        "Rack <canonical decimal index>"
+      ],
+      "index_min": 0,
+      "index_max": 4095,
+      "case": "ASCII case-insensitive",
+      "space": "one ASCII space",
+      "component_terms": [
+        "fan",
+        "fan tray",
+        "power supply",
+        "PSU",
+        "line card",
+        "route processor",
+        "module",
+        "transceiver",
+        "adapter",
+        "sensor",
+        "controller"
+      ],
+      "max_observation_rows": 4096,
+      "max_candidates": 32,
+      "max_reasons": 16,
+      "base_fingerprint_immutable": true,
+      "new_commands": 0,
+      "effective_model_meaning": "Supported inventory-based observation, not hardware qualification."
+    },
+    "evidence_artifacts": [
+      {
+        "name": "claim-ledger.json",
+        "sha256": "e9d4764e2a57f1aadbcf35659df896cb010e019d2befe8c13a0126b51c2a1006",
+        "bytes": 49097
+      },
+      {
+        "name": "reconstruction-contract.md",
+        "sha256": "d6c209b6bafa31722cb0a1c70825025a9d4c9ae68bbe6e53333d11e9caceb4a2",
+        "bytes": 24161
+      },
+      {
+        "name": "execution-receipt.json",
+        "sha256": "e4a3cbe9ab0658b32cb88aabc1a04c80a3a8bd7d17aead918ca7a47365c3c080",
+        "bytes": 8844
+      },
+      {
+        "name": "reused-profile-receipt.json",
+        "sha256": "a10292c4955a5bc86df7b6e64f622ace6bd92b7202da7136e5c18a8896157b76",
+        "bytes": 3150
+      }
+    ]
+  }
+}

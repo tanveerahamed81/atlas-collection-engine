@@ -1,0 +1,1266 @@
+{
+  "schema": "atlas.rea.publication-metadata-receipt.v1",
+  "date": "2026-12-11",
+  "purpose": "Public metadata receipt; source bodies and full graphs remain private",
+  "tool": {
+    "package": "rea-agents",
+    "version": "6.10.1",
+    "skill": "reverse-engineer-anything",
+    "skill_metadata_version": 63,
+    "entry": "supported installed CLI fallback",
+    "fresh_producer_calls": 1,
+    "explicit_inspect_view_calls": 10,
+    "feature_trace_calls": 1
+  },
+  "archive": {
+    "sha256": "ed668874d5463ee158de4c19c810e14faff6ef7a4e1c8ce583ef02d20bbf1763",
+    "index_sha256": "175473dd40cadb219e683459bed3abcd9e085e6e1df5b511d70e60ec6f7b9a04",
+    "archive_index_equal_local": true,
+    "source_index_entries": 16913,
+    "source_bytes_matched_archive_index_local": 22,
+    "original_carrier_maps_reverified": false
+  },
+  "analysis": {
+    "parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+    "summary_evidence_id": "ev_f4f840d2c66f75a93cdd8f51d1320287c5c5a1eb640202100ff095870f61226e",
+    "artifact_sha256": "f1a05e74ae6e50c14cac4432539a6dcf5787b6e660d808f141d5991a90862cef",
+    "statistics": {
+      "relevant_files": 22,
+      "nested_asar_containers": 0,
+      "text_bytes_read": 291958,
+      "invalid_utf8_files": 0,
+      "parsed_javascript_files": 22,
+      "skipped_javascript_files": 0,
+      "visited_ast_nodes": 30969,
+      "findings": 571,
+      "modules": 0,
+      "parse_failures": 0
+    },
+    "coverage": {
+      "static_sources": {
+        "sources": 22,
+        "unmeasured_sources": 0,
+        "syntax": {
+          "complete": 22,
+          "recovered": 0,
+          "failed": 0,
+          "not-examined": 0
+        },
+        "semantics": {
+          "unknown_sources": 3,
+          "unexamined_sources": 0
+        },
+        "examination": {
+          "complete": 22,
+          "limited": 0,
+          "not-examined": 0
+        },
+        "electron_applicability": {
+          "observed": 0,
+          "unknown": 22
+        }
+      },
+      "application": {
+        "status": "partial",
+        "truncated": false,
+        "omitted_count": null,
+        "limits": []
+      },
+      "semantic": {
+        "status": "unknown",
+        "truncated": false,
+        "omitted_nodes": 0,
+        "omitted_relations": 0,
+        "limits": [],
+        "families": [
+          {
+            "family": "boundary",
+            "status": "partial",
+            "retained_relations": 38,
+            "omitted_relations": 0,
+            "unknown_count": 9
+          },
+          {
+            "family": "call-flow",
+            "status": "partial",
+            "retained_relations": 103,
+            "omitted_relations": 0,
+            "unknown_count": 2085
+          },
+          {
+            "family": "child-process",
+            "status": "partial",
+            "retained_relations": 4,
+            "omitted_relations": 0,
+            "unknown_count": 2
+          },
+          {
+            "family": "closure",
+            "status": "partial",
+            "retained_relations": 1229,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "configuration",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "data-flow",
+            "status": "partial",
+            "retained_relations": 11287,
+            "omitted_relations": 0,
+            "unknown_count": 5725
+          },
+          {
+            "family": "event",
+            "status": "partial",
+            "retained_relations": 57,
+            "omitted_relations": 0,
+            "unknown_count": 37
+          },
+          {
+            "family": "object-flow",
+            "status": "partial",
+            "retained_relations": 1438,
+            "omitted_relations": 0,
+            "unknown_count": 3142
+          },
+          {
+            "family": "promise-ownership",
+            "status": "partial",
+            "retained_relations": 536,
+            "omitted_relations": 0,
+            "unknown_count": 405
+          },
+          {
+            "family": "request",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "resource-lifecycle",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "timer",
+            "status": "partial",
+            "retained_relations": 12,
+            "omitted_relations": 0,
+            "unknown_count": 7
+          }
+        ]
+      },
+      "application_unknowns": 0,
+      "semantic_unknowns": 11412
+    },
+    "source_module_identity_count": 22,
+    "reference_view_rows": 415,
+    "reference_rows_are_not_source_file_count": true
+  },
+  "trace": {
+    "evidence_id": "ev_9d35ad145a61ee769c85671396eb4da1f03e29d93cb459a80fb17788c2613b78",
+    "trace_id": "jatr_22765e2715ddc9b81835deb0630e59699dd6bb01096a42fbebdfccaf6c6ea01b",
+    "seed": {
+      "kind": "string",
+      "value": "discovery.tasker.artifacts",
+      "match": "exact",
+      "case_sensitive": true
+    },
+    "direction": "incoming",
+    "result": {
+      "status": "no-match",
+      "source_graph_status": "partial",
+      "total_seed_matches": 0
+    },
+    "metrics": {
+      "matched_seeds": 0,
+      "traced_nodes": 0,
+      "traced_edges": 0,
+      "terminal_paths": 0,
+      "native_handoffs": 0,
+      "observed_facts": 0,
+      "inferred_facts": 0,
+      "unknown_facts": 0,
+      "unavailable_facts": 0
+    },
+    "limitation": "No matching graph entity. Literal is present in recovered sources; no-match does not imply feature absence."
+  },
+  "sources": [
+    {
+      "source_id": "SRC-PUB01",
+      "path": "services/discovery-worker/src/main.ts",
+      "sha256": "ccd18b63d74de8400372e7bddd488848fb20a4cdb7a86315106e0df2158245a0",
+      "bytes": 2144,
+      "lines": 69,
+      "archive_member": "baseline_v9/original-sources/services/discovery-worker/src/main.ts",
+      "rea_source_module_id": "jag_node_83a1e1dd134ed67628de672ce4b193aac19ecde6fdbb23ffbc603537433ba414",
+      "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+      "rea_item_view_evidence_id": null
+    },
+    {
+      "source_id": "SRC-PUB02",
+      "path": "packages/discovery-shared/src/lib/WorkerMsgPool.js",
+      "sha256": "2a7b683c6f2e0e1aae87ec30a11c00ac2e4b0956ce7dc4781f704643862da4b6",
+      "bytes": 6249,
+      "lines": 230,
+      "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/lib/WorkerMsgPool.js",
+      "rea_source_module_id": "jag_node_b78a9efa85a849af6fca032acb7e819878396dc86918bccae72f099db4ba4017",
+      "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+      "rea_item_view_evidence_id": null
+    },
+    {
+      "source_id": "SRC-PUB03",
+      "path": "packages/discovery-shared/src/worker/app.js",
+      "sha256": "e9dbc21821f47c35393e9408d66c735e6f1ba32df24891f4db981a633b0c544f",
+      "bytes": 80325,
+      "lines": 2509,
+      "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/worker/app.js",
+      "rea_source_module_id": "jag_node_ace02f86e0211486479d2fd3ddc79ac9ffaaffd071af7fbf2576dd79e669c15b",
+      "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+      "rea_item_view_evidence_id": "ev_5d607c3836b04a1c9a974c6cb9ed651b9e9906cb07b73c11dcdab48fffd8b9e8"
+    },
+    {
+      "source_id": "SRC-PUB04",
+      "path": "packages/discovery-shared/src/lib/rabbitHelpers.ts",
+      "sha256": "a0a19cbf2626afac530f7e1d8aae1653370f771e5bd91dd33336e8f7100befb3",
+      "bytes": 15746,
+      "lines": 549,
+      "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/lib/rabbitHelpers.ts",
+      "rea_source_module_id": "jag_node_eb418d59829f04ecc9e109ce2791d67cd2ccce7722aee0f8efaad4e8ebf4a513",
+      "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+      "rea_item_view_evidence_id": "ev_06adeb4601213cb40dcb04e9b9ffe380d0c54ceb88c8785b556640d623c30a64"
+    },
+    {
+      "source_id": "SRC-PUB05",
+      "path": "packages/discovery-shared/src/lib/config/rabbit.ts",
+      "sha256": "bf549660365fdae9026f78b8de41a01d8dd44660fbeae7df1a8817b4016b1c13",
+      "bytes": 3544,
+      "lines": 155,
+      "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/lib/config/rabbit.ts",
+      "rea_source_module_id": "jag_node_df12a0370f30bf302388f9b39ec88e713d723588448b133866575120a3ccc986",
+      "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+      "rea_item_view_evidence_id": null
+    },
+    {
+      "source_id": "SRC-PUB06",
+      "path": "packages/discovery-shared/src/lib/workerTaskRecord.ts",
+      "sha256": "80af4c6e4f4ea312597e2d6bf23b2c0830ca854fd1fe33c5b4a733b27bfb0896",
+      "bytes": 1955,
+      "lines": 58,
+      "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/lib/workerTaskRecord.ts",
+      "rea_source_module_id": "jag_node_3172804c1b0a743f4463dda0cee679910a5c2d431bd16b33eb638be2dd9cb441",
+      "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+      "rea_item_view_evidence_id": null
+    },
+    {
+      "source_id": "SRC-PUB07",
+      "path": "packages/discovery-shared/src/lib/infrastructure/storage/saveMsgIntoSnapshot.ts",
+      "sha256": "4812d3cda7ab1082d88e158d29e5e22b79561063c46211164390832561a8ad03",
+      "bytes": 2987,
+      "lines": 91,
+      "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/lib/infrastructure/storage/saveMsgIntoSnapshot.ts",
+      "rea_source_module_id": "jag_node_5669599af50e974fce16f8b1b8988afa74f14ce9215ab65611b7b6513c2fbeb2",
+      "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+      "rea_item_view_evidence_id": "ev_e2c0848a4b3054dd5700220086a0731bf72517b55278cdfda1755d2d66588e3e"
+    },
+    {
+      "source_id": "SRC-PUB08",
+      "path": "services/discovery-tasker/src/main.ts",
+      "sha256": "cf655e669b646f18df99876609e83e36fc1a9f72294b3ef6813d9ede161baae2",
+      "bytes": 902,
+      "lines": 30,
+      "archive_member": "baseline_v9/original-sources/services/discovery-tasker/src/main.ts",
+      "rea_source_module_id": "jag_node_679f2b6bf852c8fcac911fef00f9574b6bd73ac089ac5dd499bfa79671f0e356",
+      "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+      "rea_item_view_evidence_id": null
+    },
+    {
+      "source_id": "SRC-PUB09",
+      "path": "packages/discovery-shared/src/tasker/app.js",
+      "sha256": "b47a9588faac8fa64852820a9a9f7552f7208c75eb9006cad3b92bfd5e0894c2",
+      "bytes": 95457,
+      "lines": 2955,
+      "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/tasker/app.js",
+      "rea_source_module_id": "jag_node_3e1aeccd4a5c7a2a6667fa6aa1dce6bd1f4a1aa06d58e3c743c0c4af66cd00e9",
+      "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+      "rea_item_view_evidence_id": "ev_ebbf9c32bdac8ccb1760c51a53ae2a8972a62ac306d72808744aa8e1c3c748ef"
+    },
+    {
+      "source_id": "SRC-PUB10",
+      "path": "packages/discovery-shared/src/tasker/messages/tasks/confirmTaskDelivery.ts",
+      "sha256": "9b01e11c92d9c2503935347d469f85b3ce9d6df81e488a7475eb5712accb1022",
+      "bytes": 1880,
+      "lines": 70,
+      "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/tasker/messages/tasks/confirmTaskDelivery.ts",
+      "rea_source_module_id": "jag_node_ef7052520b93ebe337e6c3437230f610839a7241a963df7cd3a26cba744a0b71",
+      "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+      "rea_item_view_evidence_id": "ev_549fb9b79296e465ae4f4543d6f28a57292db060f8fd1125cc62003bb5c26817"
+    },
+    {
+      "source_id": "SRC-PUB11",
+      "path": "packages/discovery-shared/src/lib/events/publisher.ts",
+      "sha256": "076f229c9170dd0fab51867506eb8449801116494c307c8ceaa01468e8e7bb4e",
+      "bytes": 6474,
+      "lines": 223,
+      "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/lib/events/publisher.ts",
+      "rea_source_module_id": "jag_node_67a52d51d5b7724cb344fa840061a85c9d102acfaf2816f31933eea08582e0c4",
+      "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+      "rea_item_view_evidence_id": "ev_7a9702ddc527d3fce73c2c04f5682363ec264db0295574e7d462b24a90a27d30"
+    },
+    {
+      "source_id": "SRC-PUB12",
+      "path": "packages/discovery-shared/src/lib/events/events.ts",
+      "sha256": "93256ce4871780b158df7b14e36bec501bcc92ea7a9ab9300810a01518d0a6dd",
+      "bytes": 2219,
+      "lines": 72,
+      "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/lib/events/events.ts",
+      "rea_source_module_id": "jag_node_f42ee5ba026a76e0c83e3ebc3987e0f9cad1fb9dee151c154853004bc27ae1f9",
+      "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+      "rea_item_view_evidence_id": null
+    },
+    {
+      "source_id": "SRC-PUB13",
+      "path": "packages/discovery-shared/src/lib/events/topics.ts",
+      "sha256": "21342f244612bac9cdd7498dd5523c731475b40dbb2628cad16203304fdc37c1",
+      "bytes": 232,
+      "lines": 8,
+      "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/lib/events/topics.ts",
+      "rea_source_module_id": "jag_node_bdf4b1c11ace8d3d6aef2a6222c9210dcb96524d3079f8c8e7a409766863350f",
+      "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+      "rea_item_view_evidence_id": null
+    },
+    {
+      "source_id": "SRC-PUB14",
+      "path": "packages/discovery-shared/src/lib/events/messages.ts",
+      "sha256": "0241f42fc6c582231c6e67c1abaf1f4a25aae7badc5bbe6486ed1b5250a0a2be",
+      "bytes": 2663,
+      "lines": 80,
+      "archive_member": "baseline_v9/original-sources/packages/discovery-shared/src/lib/events/messages.ts",
+      "rea_source_module_id": "jag_node_3c66ad825f1387a04e6a72754e383a6eeb88f17ac782f2b30ca3c349093061cc",
+      "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+      "rea_item_view_evidence_id": null
+    },
+    {
+      "source_id": "SRC-PUB15",
+      "path": "packages/event-log/src/providers/kafka/producer.ts",
+      "sha256": "b6e3ef7533abdea97e817a2b91327cdd6e5430d02073b818f4d82da34faa853d",
+      "bytes": 8246,
+      "lines": 291,
+      "archive_member": "baseline_v9/original-sources/packages/event-log/src/providers/kafka/producer.ts",
+      "rea_source_module_id": "jag_node_15b6746f657fe03e47a64dbdad5cd1054c07c3fdca576b19a7ced429b78e06f2",
+      "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+      "rea_item_view_evidence_id": null
+    },
+    {
+      "source_id": "SRC-PUB16",
+      "path": "packages/postgres/src/lib/dataProviders/updater/postgresUpdaterDataProvider.ts",
+      "sha256": "f9de8b9be2961261d9b61380c97d902b2e050195fe2c204bba0d5eb0bf8f974b",
+      "bytes": 23218,
+      "lines": 765,
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/dataProviders/updater/postgresUpdaterDataProvider.ts",
+      "rea_source_module_id": "jag_node_e76cb494380b0bcdf59829ad3d0997acfa421490b52fde5142d2064e6807472a",
+      "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+      "rea_item_view_evidence_id": "ev_cd7d113d9109878580a881eb1cd6d24ad9b1d10336a2b4db3125a8f6cef3aa59"
+    },
+    {
+      "source_id": "SRC-PUB17",
+      "path": "packages/postgres/src/lib/dataProviders/tasker/postgresTaskerDataProvider.ts",
+      "sha256": "74c0536d9d3750f8ccae015bcf3c8cb25d0729e0c2a11459ceb06a65806468f1",
+      "bytes": 34778,
+      "lines": 1149,
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/dataProviders/tasker/postgresTaskerDataProvider.ts",
+      "rea_source_module_id": "jag_node_2ee892f11cedffc61badea59c1dd8cc68072b2f76bb3dede876cfbbe8b4b5f7d",
+      "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+      "rea_item_view_evidence_id": null
+    },
+    {
+      "source_id": "SRC-PUB18",
+      "path": "services/discovery-afterrestart/src/main.ts",
+      "sha256": "1e195a9ff18a4b4629456877674df06c435fe89445cd8bea4cac990554746dbd",
+      "bytes": 857,
+      "lines": 30,
+      "archive_member": "baseline_v9/original-sources/services/discovery-afterrestart/src/main.ts",
+      "rea_source_module_id": "jag_node_45380427b2ac4106a1ae1fd9fea605ea8d14fe55cf7a2825f1ed4aeaa1625691",
+      "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+      "rea_item_view_evidence_id": null
+    },
+    {
+      "source_id": "SRC-PUB19",
+      "path": "packages/backend-shared/src/lib/modules/snapshots/domain/scenarios/update-snapshot-status/update-unfinished-snapshot-status-scenario.ts",
+      "sha256": "001d3d933c7178d8af9b3c5e8558f043967b49a0d4988113919cf3320d8112e7",
+      "bytes": 308,
+      "lines": 7,
+      "archive_member": "baseline_v9/original-sources/packages/backend-shared/src/lib/modules/snapshots/domain/scenarios/update-snapshot-status/update-unfinished-snapshot-status-scenario.ts",
+      "rea_source_module_id": "jag_node_552c65c68ead5a8aa5d00097c15dce0860097b0a96af6aa04ec4432fdcc95a7c",
+      "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+      "rea_item_view_evidence_id": null
+    },
+    {
+      "source_id": "SRC-PUB20",
+      "path": "packages/backend-shared/src/lib/modules/snapshots/infrastructure/repositories/snapshots-repository.ts",
+      "sha256": "94f5401b9ef342f0b5180e3e72ec7eae5dc1e0beead311fc0f5dcdd3963d063e",
+      "bytes": 563,
+      "lines": 19,
+      "archive_member": "baseline_v9/original-sources/packages/backend-shared/src/lib/modules/snapshots/infrastructure/repositories/snapshots-repository.ts",
+      "rea_source_module_id": "jag_node_9806c52223097d379421c44c786f20dd0de3af9a21a34734e0345fe2ca2e897f",
+      "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+      "rea_item_view_evidence_id": "ev_764ecf48732ab864dbb1f87643d5cdb6b0cf71623d3a368caad2cafca72154d8"
+    },
+    {
+      "source_id": "SRC-PUB21",
+      "path": "packages/postgres/src/lib/models/postgres/vSnapshotArtifactApplied.ts",
+      "sha256": "cd117514a5ed6c39434e859fbe675fd6684a361fdbd9391a5272ca5691cbddb4",
+      "bytes": 678,
+      "lines": 26,
+      "archive_member": "baseline_v9/original-sources/packages/postgres/src/lib/models/postgres/vSnapshotArtifactApplied.ts",
+      "rea_source_module_id": "jag_node_a0bc94c0012332c7136ab4f19e814671f9015170ed8088f604ba1c1cffd34d43",
+      "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+      "rea_item_view_evidence_id": null
+    },
+    {
+      "source_id": "SRC-PUB22",
+      "path": "services/migrations/src/migrations/8_1_0/createSnapshotArtifactAppliedTable.ts",
+      "sha256": "1aad862315034fe9d5deac606b3c99dc871736939b66dc65c1772ce04638bb88",
+      "bytes": 533,
+      "lines": 19,
+      "archive_member": "baseline_v9/original-sources/services/migrations/src/migrations/8_1_0/createSnapshotArtifactAppliedTable.ts",
+      "rea_source_module_id": "jag_node_7701e2c08b2ca38abe4dc7575a75b327749a037f51228db881c02d25229fedfa",
+      "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+      "rea_item_view_evidence_id": null
+    }
+  ],
+  "retained_artifacts": [
+    {
+      "file": "analysis-evidence.json",
+      "bytes": 38697466,
+      "sha256": "5b54679b49e3be93102c93c0262d9304bc7f27e580106f80c505fb816e8e13a9"
+    },
+    {
+      "file": "analysis-summary.json",
+      "bytes": 12387,
+      "sha256": "285f21855fe179f5dd56915a77c0550adb416ff1780ebec61ea0bc5fb626e7af"
+    },
+    {
+      "file": "modules-0.view.json",
+      "bytes": 19009,
+      "sha256": "f82e38f9b813c55a2c7ab217dbbddb1fa453111e9f71a2d287ab332e5ad2b026",
+      "evidence_id": "ev_7d243c9d049d405d45a52b74502efdda8b597842a9e336c9a1994ea8562e9c45"
+    },
+    {
+      "file": "references.view.json",
+      "bytes": 236558,
+      "sha256": "d99c2d32bf5797ca225507d2b9ad5df8e706ddf90f756c6fd5df2c03020d43b2",
+      "evidence_id": "ev_7a69566941209ee52a65fcce16b6260fa407ca1ea24f98b6c97ee614736cb528"
+    },
+    {
+      "file": "SRC-PUB03.view.json",
+      "bytes": 10979,
+      "sha256": "9c49a7c048aa880e9a158044772e58126afcce1526dfee6a3980cac65452d1be",
+      "evidence_id": "ev_5d607c3836b04a1c9a974c6cb9ed651b9e9906cb07b73c11dcdab48fffd8b9e8"
+    },
+    {
+      "file": "SRC-PUB04.view.json",
+      "bytes": 11133,
+      "sha256": "059d2ce3d8daee82ee7692a4e02871a008394ee89ab7cc07c9dd99867487090a",
+      "evidence_id": "ev_06adeb4601213cb40dcb04e9b9ffe380d0c54ceb88c8785b556640d623c30a64"
+    },
+    {
+      "file": "SRC-PUB07.view.json",
+      "bytes": 11354,
+      "sha256": "10b0343e6af6050751a7aea42a3e17ca4c533113b2e4b04e1e98490f35604981",
+      "evidence_id": "ev_e2c0848a4b3054dd5700220086a0731bf72517b55278cdfda1755d2d66588e3e"
+    },
+    {
+      "file": "SRC-PUB09.view.json",
+      "bytes": 10979,
+      "sha256": "011bc93955a8dde74fc6a0b9dc634452d7c567d38184ccd0d78efd08ee80d5db",
+      "evidence_id": "ev_ebbf9c32bdac8ccb1760c51a53ae2a8972a62ac306d72808744aa8e1c3c748ef"
+    },
+    {
+      "file": "SRC-PUB10.view.json",
+      "bytes": 11252,
+      "sha256": "3cf058f0973ec8433367c38c9867f999b58544369612e637d7bd0b05f25d22ef",
+      "evidence_id": "ev_549fb9b79296e465ae4f4543d6f28a57292db060f8fd1125cc62003bb5c26817"
+    },
+    {
+      "file": "SRC-PUB11.view.json",
+      "bytes": 11149,
+      "sha256": "f5e6145610cc250c0a195ac0f9a58328124205b29caa0e3b66c96404f48b490a",
+      "evidence_id": "ev_7a9702ddc527d3fce73c2c04f5682363ec264db0295574e7d462b24a90a27d30"
+    },
+    {
+      "file": "SRC-PUB16.view.json",
+      "bytes": 11303,
+      "sha256": "3a968dd4fe21312ec069106f528c9cdc7cd30b9a7a857ce704616221bc5073ae",
+      "evidence_id": "ev_cd7d113d9109878580a881eb1cd6d24ad9b1d10336a2b4db3125a8f6cef3aa59"
+    },
+    {
+      "file": "SRC-PUB20.view.json",
+      "bytes": 11541,
+      "sha256": "732dbb452693304d705d59ee4ba18773759f977b198f042380a9b35a6cffa40d",
+      "evidence_id": "ev_764ecf48732ab864dbb1f87643d5cdb6b0cf71623d3a368caad2cafca72154d8"
+    },
+    {
+      "file": "artifact-event-trace.view.json",
+      "bytes": 3037,
+      "sha256": "b448e19b4b284119ff21a410b8ade7467df2e585c1f61d2a61ad96f951d94162",
+      "evidence_id": "ev_9d35ad145a61ee769c85671396eb4da1f03e29d93cb459a80fb17788c2613b78"
+    },
+    {
+      "file": "claim-ledger.json",
+      "bytes": 52438,
+      "sha256": "cb4b92f71e78f581d07803d700cb5629f6c86ee464872edfa42c8abba16aac64"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "PUB-01",
+      "title": "Worker startup",
+      "classification": "source-observed",
+      "anchors": [
+        {
+          "source_id": "SRC-PUB01",
+          "source_path": "services/discovery-worker/src/main.ts",
+          "start_line": 26,
+          "end_line": 60,
+          "source_sha256": "ccd18b63d74de8400372e7bddd488848fb20a4cdb7a86315106e0df2158245a0",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_83a1e1dd134ed67628de672ce4b193aac19ecde6fdbb23ffbc603537433ba414",
+          "rea_item_view_evidence_id": null
+        }
+      ]
+    },
+    {
+      "claim_id": "PUB-02",
+      "title": "Pool admission and retirement",
+      "classification": "source-observed",
+      "anchors": [
+        {
+          "source_id": "SRC-PUB02",
+          "source_path": "packages/discovery-shared/src/lib/WorkerMsgPool.js",
+          "start_line": 36,
+          "end_line": 54,
+          "source_sha256": "2a7b683c6f2e0e1aae87ec30a11c00ac2e4b0956ce7dc4781f704643862da4b6",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_b78a9efa85a849af6fca032acb7e819878396dc86918bccae72f099db4ba4017",
+          "rea_item_view_evidence_id": null
+        },
+        {
+          "source_id": "SRC-PUB02",
+          "source_path": "packages/discovery-shared/src/lib/WorkerMsgPool.js",
+          "start_line": 143,
+          "end_line": 205,
+          "source_sha256": "2a7b683c6f2e0e1aae87ec30a11c00ac2e4b0956ce7dc4781f704643862da4b6",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_b78a9efa85a849af6fca032acb7e819878396dc86918bccae72f099db4ba4017",
+          "rea_item_view_evidence_id": null
+        }
+      ]
+    },
+    {
+      "claim_id": "PUB-03",
+      "title": "Attempt-aware redelivery decision",
+      "classification": "source-observed",
+      "anchors": [
+        {
+          "source_id": "SRC-PUB06",
+          "source_path": "packages/discovery-shared/src/lib/workerTaskRecord.ts",
+          "start_line": 10,
+          "end_line": 58,
+          "source_sha256": "80af4c6e4f4ea312597e2d6bf23b2c0830ca854fd1fe33c5b4a733b27bfb0896",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_3172804c1b0a743f4463dda0cee679910a5c2d431bd16b33eb638be2dd9cb441",
+          "rea_item_view_evidence_id": null
+        }
+      ]
+    },
+    {
+      "claim_id": "PUB-04",
+      "title": "Dead-letter and retry timing",
+      "classification": "source-observed",
+      "anchors": [
+        {
+          "source_id": "SRC-PUB03",
+          "source_path": "packages/discovery-shared/src/worker/app.js",
+          "start_line": 311,
+          "end_line": 339,
+          "source_sha256": "e9dbc21821f47c35393e9408d66c735e6f1ba32df24891f4db981a633b0c544f",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_ace02f86e0211486479d2fd3ddc79ac9ffaaffd071af7fbf2576dd79e669c15b",
+          "rea_item_view_evidence_id": "ev_5d607c3836b04a1c9a974c6cb9ed651b9e9906cb07b73c11dcdab48fffd8b9e8"
+        },
+        {
+          "source_id": "SRC-PUB05",
+          "source_path": "packages/discovery-shared/src/lib/config/rabbit.ts",
+          "start_line": 118,
+          "end_line": 134,
+          "source_sha256": "bf549660365fdae9026f78b8de41a01d8dd44660fbeae7df1a8817b4016b1c13",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_df12a0370f30bf302388f9b39ec88e713d723588448b133866575120a3ccc986",
+          "rea_item_view_evidence_id": null
+        }
+      ]
+    },
+    {
+      "claim_id": "PUB-05",
+      "title": "Worker result ordering",
+      "classification": "source-observed",
+      "anchors": [
+        {
+          "source_id": "SRC-PUB03",
+          "source_path": "packages/discovery-shared/src/worker/app.js",
+          "start_line": 343,
+          "end_line": 372,
+          "source_sha256": "e9dbc21821f47c35393e9408d66c735e6f1ba32df24891f4db981a633b0c544f",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_ace02f86e0211486479d2fd3ddc79ac9ffaaffd071af7fbf2576dd79e669c15b",
+          "rea_item_view_evidence_id": "ev_5d607c3836b04a1c9a974c6cb9ed651b9e9906cb07b73c11dcdab48fffd8b9e8"
+        }
+      ]
+    },
+    {
+      "claim_id": "PUB-06",
+      "title": "Artifact validation logs failures",
+      "classification": "source-observed",
+      "anchors": [
+        {
+          "source_id": "SRC-PUB03",
+          "source_path": "packages/discovery-shared/src/worker/app.js",
+          "start_line": 377,
+          "end_line": 404,
+          "source_sha256": "e9dbc21821f47c35393e9408d66c735e6f1ba32df24891f4db981a633b0c544f",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_ace02f86e0211486479d2fd3ddc79ac9ffaaffd071af7fbf2576dd79e669c15b",
+          "rea_item_view_evidence_id": "ev_5d607c3836b04a1c9a974c6cb9ed651b9e9906cb07b73c11dcdab48fffd8b9e8"
+        }
+      ]
+    },
+    {
+      "claim_id": "PUB-07",
+      "title": "Success storage precedes URI notification",
+      "classification": "source-observed",
+      "anchors": [
+        {
+          "source_id": "SRC-PUB03",
+          "source_path": "packages/discovery-shared/src/worker/app.js",
+          "start_line": 407,
+          "end_line": 453,
+          "source_sha256": "e9dbc21821f47c35393e9408d66c735e6f1ba32df24891f4db981a633b0c544f",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_ace02f86e0211486479d2fd3ddc79ac9ffaaffd071af7fbf2576dd79e669c15b",
+          "rea_item_view_evidence_id": "ev_5d607c3836b04a1c9a974c6cb9ed651b9e9906cb07b73c11dcdab48fffd8b9e8"
+        },
+        {
+          "source_id": "SRC-PUB07",
+          "source_path": "packages/discovery-shared/src/lib/infrastructure/storage/saveMsgIntoSnapshot.ts",
+          "start_line": 56,
+          "end_line": 89,
+          "source_sha256": "4812d3cda7ab1082d88e158d29e5e22b79561063c46211164390832561a8ad03",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_5669599af50e974fce16f8b1b8988afa74f14ce9215ab65611b7b6513c2fbeb2",
+          "rea_item_view_evidence_id": "ev_e2c0848a4b3054dd5700220086a0731bf72517b55278cdfda1755d2d66588e3e"
+        }
+      ]
+    },
+    {
+      "claim_id": "PUB-08",
+      "title": "Rabbit confirm and buffering branches",
+      "classification": "source-observed",
+      "anchors": [
+        {
+          "source_id": "SRC-PUB04",
+          "source_path": "packages/discovery-shared/src/lib/rabbitHelpers.ts",
+          "start_line": 431,
+          "end_line": 444,
+          "source_sha256": "a0a19cbf2626afac530f7e1d8aae1653370f771e5bd91dd33336e8f7100befb3",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_eb418d59829f04ecc9e109ce2791d67cd2ccce7722aee0f8efaad4e8ebf4a513",
+          "rea_item_view_evidence_id": "ev_06adeb4601213cb40dcb04e9b9ffe380d0c54ceb88c8785b556640d623c30a64"
+        },
+        {
+          "source_id": "SRC-PUB04",
+          "source_path": "packages/discovery-shared/src/lib/rabbitHelpers.ts",
+          "start_line": 480,
+          "end_line": 533,
+          "source_sha256": "a0a19cbf2626afac530f7e1d8aae1653370f771e5bd91dd33336e8f7100befb3",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_eb418d59829f04ecc9e109ce2791d67cd2ccce7722aee0f8efaad4e8ebf4a513",
+          "rea_item_view_evidence_id": "ev_06adeb4601213cb40dcb04e9b9ffe380d0c54ceb88c8785b556640d623c30a64"
+        }
+      ]
+    },
+    {
+      "claim_id": "PUB-09",
+      "title": "Worker publication can return without confirmed success",
+      "classification": "bounded-inference",
+      "anchors": [
+        {
+          "source_id": "SRC-PUB03",
+          "source_path": "packages/discovery-shared/src/worker/app.js",
+          "start_line": 354,
+          "end_line": 363,
+          "source_sha256": "e9dbc21821f47c35393e9408d66c735e6f1ba32df24891f4db981a633b0c544f",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_ace02f86e0211486479d2fd3ddc79ac9ffaaffd071af7fbf2576dd79e669c15b",
+          "rea_item_view_evidence_id": "ev_5d607c3836b04a1c9a974c6cb9ed651b9e9906cb07b73c11dcdab48fffd8b9e8"
+        },
+        {
+          "source_id": "SRC-PUB03",
+          "source_path": "packages/discovery-shared/src/worker/app.js",
+          "start_line": 449,
+          "end_line": 482,
+          "source_sha256": "e9dbc21821f47c35393e9408d66c735e6f1ba32df24891f4db981a633b0c544f",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_ace02f86e0211486479d2fd3ddc79ac9ffaaffd071af7fbf2576dd79e669c15b",
+          "rea_item_view_evidence_id": "ev_5d607c3836b04a1c9a974c6cb9ed651b9e9906cb07b73c11dcdab48fffd8b9e8"
+        },
+        {
+          "source_id": "SRC-PUB04",
+          "source_path": "packages/discovery-shared/src/lib/rabbitHelpers.ts",
+          "start_line": 480,
+          "end_line": 491,
+          "source_sha256": "a0a19cbf2626afac530f7e1d8aae1653370f771e5bd91dd33336e8f7100befb3",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_eb418d59829f04ecc9e109ce2791d67cd2ccce7722aee0f8efaad4e8ebf4a513",
+          "rea_item_view_evidence_id": "ev_06adeb4601213cb40dcb04e9b9ffe380d0c54ceb88c8785b556640d623c30a64"
+        }
+      ]
+    },
+    {
+      "claim_id": "PUB-10",
+      "title": "Tasker notifies before its later task update",
+      "classification": "source-observed",
+      "anchors": [
+        {
+          "source_id": "SRC-PUB09",
+          "source_path": "packages/discovery-shared/src/tasker/app.js",
+          "start_line": 927,
+          "end_line": 1027,
+          "source_sha256": "b47a9588faac8fa64852820a9a9f7552f7208c75eb9006cad3b92bfd5e0894c2",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_3e1aeccd4a5c7a2a6667fa6aa1dce6bd1f4a1aa06d58e3c743c0c4af66cd00e9",
+          "rea_item_view_evidence_id": "ev_ebbf9c32bdac8ccb1760c51a53ae2a8972a62ac306d72808744aa8e1c3c748ef"
+        }
+      ]
+    },
+    {
+      "claim_id": "PUB-11",
+      "title": "Delivery confirmation is cache bookkeeping",
+      "classification": "source-observed",
+      "anchors": [
+        {
+          "source_id": "SRC-PUB09",
+          "source_path": "packages/discovery-shared/src/tasker/app.js",
+          "start_line": 1028,
+          "end_line": 1058,
+          "source_sha256": "b47a9588faac8fa64852820a9a9f7552f7208c75eb9006cad3b92bfd5e0894c2",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_3e1aeccd4a5c7a2a6667fa6aa1dce6bd1f4a1aa06d58e3c743c0c4af66cd00e9",
+          "rea_item_view_evidence_id": "ev_ebbf9c32bdac8ccb1760c51a53ae2a8972a62ac306d72808744aa8e1c3c748ef"
+        },
+        {
+          "source_id": "SRC-PUB10",
+          "source_path": "packages/discovery-shared/src/tasker/messages/tasks/confirmTaskDelivery.ts",
+          "start_line": 24,
+          "end_line": 50,
+          "source_sha256": "9b01e11c92d9c2503935347d469f85b3ce9d6df81e488a7475eb5712accb1022",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_ef7052520b93ebe337e6c3437230f610839a7241a963df7cd3a26cba744a0b71",
+          "rea_item_view_evidence_id": "ev_549fb9b79296e465ae4f4543d6f28a57292db060f8fd1125cc62003bb5c26817"
+        },
+        {
+          "source_id": "SRC-PUB06",
+          "source_path": "packages/discovery-shared/src/lib/workerTaskRecord.ts",
+          "start_line": 54,
+          "end_line": 58,
+          "source_sha256": "80af4c6e4f4ea312597e2d6bf23b2c0830ca854fd1fe33c5b4a733b27bfb0896",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_3172804c1b0a743f4463dda0cee679910a5c2d431bd16b33eb638be2dd9cb441",
+          "rea_item_view_evidence_id": null
+        }
+      ]
+    },
+    {
+      "claim_id": "PUB-12",
+      "title": "Tasker always attempts input ACK",
+      "classification": "bounded-inference",
+      "anchors": [
+        {
+          "source_id": "SRC-PUB09",
+          "source_path": "packages/discovery-shared/src/tasker/app.js",
+          "start_line": 944,
+          "end_line": 960,
+          "source_sha256": "b47a9588faac8fa64852820a9a9f7552f7208c75eb9006cad3b92bfd5e0894c2",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_3e1aeccd4a5c7a2a6667fa6aa1dce6bd1f4a1aa06d58e3c743c0c4af66cd00e9",
+          "rea_item_view_evidence_id": "ev_ebbf9c32bdac8ccb1760c51a53ae2a8972a62ac306d72808744aa8e1c3c748ef"
+        },
+        {
+          "source_id": "SRC-PUB09",
+          "source_path": "packages/discovery-shared/src/tasker/app.js",
+          "start_line": 1171,
+          "end_line": 1191,
+          "source_sha256": "b47a9588faac8fa64852820a9a9f7552f7208c75eb9006cad3b92bfd5e0894c2",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_3e1aeccd4a5c7a2a6667fa6aa1dce6bd1f4a1aa06d58e3c743c0c4af66cd00e9",
+          "rea_item_view_evidence_id": "ev_ebbf9c32bdac8ccb1760c51a53ae2a8972a62ac306d72808744aa8e1c3c748ef"
+        }
+      ]
+    },
+    {
+      "claim_id": "PUB-13",
+      "title": "Collection and downstream ingestion are separated",
+      "classification": "source-observed",
+      "anchors": [
+        {
+          "source_id": "SRC-PUB09",
+          "source_path": "packages/discovery-shared/src/tasker/app.js",
+          "start_line": 1037,
+          "end_line": 1045,
+          "source_sha256": "b47a9588faac8fa64852820a9a9f7552f7208c75eb9006cad3b92bfd5e0894c2",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_3e1aeccd4a5c7a2a6667fa6aa1dce6bd1f4a1aa06d58e3c743c0c4af66cd00e9",
+          "rea_item_view_evidence_id": "ev_ebbf9c32bdac8ccb1760c51a53ae2a8972a62ac306d72808744aa8e1c3c748ef"
+        }
+      ]
+    },
+    {
+      "claim_id": "PUB-14",
+      "title": "Task database update has no attempt predicate here",
+      "classification": "bounded-negative",
+      "anchors": [
+        {
+          "source_id": "SRC-PUB16",
+          "source_path": "packages/postgres/src/lib/dataProviders/updater/postgresUpdaterDataProvider.ts",
+          "start_line": 31,
+          "end_line": 60,
+          "source_sha256": "f9de8b9be2961261d9b61380c97d902b2e050195fe2c204bba0d5eb0bf8f974b",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_e76cb494380b0bcdf59829ad3d0997acfa421490b52fde5142d2064e6807472a",
+          "rea_item_view_evidence_id": "ev_cd7d113d9109878580a881eb1cd6d24ad9b1d10336a2b4db3125a8f6cef3aa59"
+        },
+        {
+          "source_id": "SRC-PUB10",
+          "source_path": "packages/discovery-shared/src/tasker/messages/tasks/confirmTaskDelivery.ts",
+          "start_line": 24,
+          "end_line": 50,
+          "source_sha256": "9b01e11c92d9c2503935347d469f85b3ce9d6df81e488a7475eb5712accb1022",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_ef7052520b93ebe337e6c3437230f610839a7241a963df7cd3a26cba744a0b71",
+          "rea_item_view_evidence_id": "ev_549fb9b79296e465ae4f4543d6f28a57292db060f8fd1125cc62003bb5c26817"
+        }
+      ]
+    },
+    {
+      "claim_id": "PUB-15",
+      "title": "Completion uses multiple outstanding-work classes",
+      "classification": "source-observed",
+      "anchors": [
+        {
+          "source_id": "SRC-PUB17",
+          "source_path": "packages/postgres/src/lib/dataProviders/tasker/postgresTaskerDataProvider.ts",
+          "start_line": 180,
+          "end_line": 265,
+          "source_sha256": "74c0536d9d3750f8ccae015bcf3c8cb25d0729e0c2a11459ceb06a65806468f1",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_2ee892f11cedffc61badea59c1dd8cc68072b2f76bb3dede876cfbbe8b4b5f7d",
+          "rea_item_view_evidence_id": null
+        },
+        {
+          "source_id": "SRC-PUB09",
+          "source_path": "packages/discovery-shared/src/tasker/app.js",
+          "start_line": 1554,
+          "end_line": 1648,
+          "source_sha256": "b47a9588faac8fa64852820a9a9f7552f7208c75eb9006cad3b92bfd5e0894c2",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_3e1aeccd4a5c7a2a6667fa6aa1dce6bd1f4a1aa06d58e3c743c0c4af66cd00e9",
+          "rea_item_view_evidence_id": "ev_ebbf9c32bdac8ccb1760c51a53ae2a8972a62ac306d72808744aa8e1c3c748ef"
+        }
+      ]
+    },
+    {
+      "claim_id": "PUB-16",
+      "title": "Stop request ACK precedes metadata and barriers",
+      "classification": "source-observed",
+      "anchors": [
+        {
+          "source_id": "SRC-PUB09",
+          "source_path": "packages/discovery-shared/src/tasker/app.js",
+          "start_line": 1672,
+          "end_line": 1737,
+          "source_sha256": "b47a9588faac8fa64852820a9a9f7552f7208c75eb9006cad3b92bfd5e0894c2",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_3e1aeccd4a5c7a2a6667fa6aa1dce6bd1f4a1aa06d58e3c743c0c4af66cd00e9",
+          "rea_item_view_evidence_id": "ev_ebbf9c32bdac8ccb1760c51a53ae2a8972a62ac306d72808744aa8e1c3c748ef"
+        }
+      ]
+    },
+    {
+      "claim_id": "PUB-17",
+      "title": "Canceled producer can emit done barrier",
+      "classification": "bounded-inference",
+      "anchors": [
+        {
+          "source_id": "SRC-PUB09",
+          "source_path": "packages/discovery-shared/src/tasker/app.js",
+          "start_line": 1560,
+          "end_line": 1571,
+          "source_sha256": "b47a9588faac8fa64852820a9a9f7552f7208c75eb9006cad3b92bfd5e0894c2",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_3e1aeccd4a5c7a2a6667fa6aa1dce6bd1f4a1aa06d58e3c743c0c4af66cd00e9",
+          "rea_item_view_evidence_id": "ev_ebbf9c32bdac8ccb1760c51a53ae2a8972a62ac306d72808744aa8e1c3c748ef"
+        },
+        {
+          "source_id": "SRC-PUB09",
+          "source_path": "packages/discovery-shared/src/tasker/app.js",
+          "start_line": 1723,
+          "end_line": 1737,
+          "source_sha256": "b47a9588faac8fa64852820a9a9f7552f7208c75eb9006cad3b92bfd5e0894c2",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_3e1aeccd4a5c7a2a6667fa6aa1dce6bd1f4a1aa06d58e3c743c0c4af66cd00e9",
+          "rea_item_view_evidence_id": "ev_ebbf9c32bdac8ccb1760c51a53ae2a8972a62ac306d72808744aa8e1c3c748ef"
+        }
+      ]
+    },
+    {
+      "claim_id": "PUB-18",
+      "title": "Event sends are tracked before await",
+      "classification": "source-observed",
+      "anchors": [
+        {
+          "source_id": "SRC-PUB11",
+          "source_path": "packages/discovery-shared/src/lib/events/publisher.ts",
+          "start_line": 118,
+          "end_line": 148,
+          "source_sha256": "076f229c9170dd0fab51867506eb8449801116494c307c8ceaa01468e8e7bb4e",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_67a52d51d5b7724cb344fa840061a85c9d102acfaf2816f31933eea08582e0c4",
+          "rea_item_view_evidence_id": "ev_7a9702ddc527d3fce73c2c04f5682363ec264db0295574e7d462b24a90a27d30"
+        }
+      ]
+    },
+    {
+      "claim_id": "PUB-19",
+      "title": "Run barrier closes admission before drain",
+      "classification": "source-observed",
+      "anchors": [
+        {
+          "source_id": "SRC-PUB11",
+          "source_path": "packages/discovery-shared/src/lib/events/publisher.ts",
+          "start_line": 154,
+          "end_line": 193,
+          "source_sha256": "076f229c9170dd0fab51867506eb8449801116494c307c8ceaa01468e8e7bb4e",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_67a52d51d5b7724cb344fa840061a85c9d102acfaf2816f31933eea08582e0c4",
+          "rea_item_view_evidence_id": "ev_7a9702ddc527d3fce73c2c04f5682363ec264db0295574e7d462b24a90a27d30"
+        },
+        {
+          "source_id": "SRC-PUB11",
+          "source_path": "packages/discovery-shared/src/lib/events/publisher.ts",
+          "start_line": 205,
+          "end_line": 221,
+          "source_sha256": "076f229c9170dd0fab51867506eb8449801116494c307c8ceaa01468e8e7bb4e",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_67a52d51d5b7724cb344fa840061a85c9d102acfaf2816f31933eea08582e0c4",
+          "rea_item_view_evidence_id": "ev_7a9702ddc527d3fce73c2c04f5682363ec264db0295574e7d462b24a90a27d30"
+        }
+      ]
+    },
+    {
+      "claim_id": "PUB-20",
+      "title": "Failed barrier is locally closed",
+      "classification": "bounded-inference",
+      "anchors": [
+        {
+          "source_id": "SRC-PUB11",
+          "source_path": "packages/discovery-shared/src/lib/events/publisher.ts",
+          "start_line": 154,
+          "end_line": 190,
+          "source_sha256": "076f229c9170dd0fab51867506eb8449801116494c307c8ceaa01468e8e7bb4e",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_67a52d51d5b7724cb344fa840061a85c9d102acfaf2816f31933eea08582e0c4",
+          "rea_item_view_evidence_id": "ev_7a9702ddc527d3fce73c2c04f5682363ec264db0295574e7d462b24a90a27d30"
+        },
+        {
+          "source_id": "SRC-PUB11",
+          "source_path": "packages/discovery-shared/src/lib/events/publisher.ts",
+          "start_line": 205,
+          "end_line": 221,
+          "source_sha256": "076f229c9170dd0fab51867506eb8449801116494c307c8ceaa01468e8e7bb4e",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_67a52d51d5b7724cb344fa840061a85c9d102acfaf2816f31933eea08582e0c4",
+          "rea_item_view_evidence_id": "ev_7a9702ddc527d3fce73c2c04f5682363ec264db0295574e7d462b24a90a27d30"
+        }
+      ]
+    },
+    {
+      "claim_id": "PUB-21",
+      "title": "Producer configuration is not consumer acceptance",
+      "classification": "bounded-negative",
+      "anchors": [
+        {
+          "source_id": "SRC-PUB09",
+          "source_path": "packages/discovery-shared/src/tasker/app.js",
+          "start_line": 422,
+          "end_line": 440,
+          "source_sha256": "b47a9588faac8fa64852820a9a9f7552f7208c75eb9006cad3b92bfd5e0894c2",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_3e1aeccd4a5c7a2a6667fa6aa1dce6bd1f4a1aa06d58e3c743c0c4af66cd00e9",
+          "rea_item_view_evidence_id": "ev_ebbf9c32bdac8ccb1760c51a53ae2a8972a62ac306d72808744aa8e1c3c748ef"
+        },
+        {
+          "source_id": "SRC-PUB15",
+          "source_path": "packages/event-log/src/providers/kafka/producer.ts",
+          "start_line": 42,
+          "end_line": 49,
+          "source_sha256": "b6e3ef7533abdea97e817a2b91327cdd6e5430d02073b818f4d82da34faa853d",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_15b6746f657fe03e47a64dbdad5cd1054c07c3fdca576b19a7ced429b78e06f2",
+          "rea_item_view_evidence_id": null
+        },
+        {
+          "source_id": "SRC-PUB15",
+          "source_path": "packages/event-log/src/providers/kafka/producer.ts",
+          "start_line": 57,
+          "end_line": 113,
+          "source_sha256": "b6e3ef7533abdea97e817a2b91327cdd6e5430d02073b818f4d82da34faa853d",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_15b6746f657fe03e47a64dbdad5cd1054c07c3fdca576b19a7ced429b78e06f2",
+          "rea_item_view_evidence_id": null
+        },
+        {
+          "source_id": "SRC-PUB15",
+          "source_path": "packages/event-log/src/providers/kafka/producer.ts",
+          "start_line": 161,
+          "end_line": 181,
+          "source_sha256": "b6e3ef7533abdea97e817a2b91327cdd6e5430d02073b818f4d82da34faa853d",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_15b6746f657fe03e47a64dbdad5cd1054c07c3fdca576b19a7ced429b78e06f2",
+          "rea_item_view_evidence_id": null
+        },
+        {
+          "source_id": "SRC-PUB15",
+          "source_path": "packages/event-log/src/providers/kafka/producer.ts",
+          "start_line": 261,
+          "end_line": 276,
+          "source_sha256": "b6e3ef7533abdea97e817a2b91327cdd6e5430d02073b818f4d82da34faa853d",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_15b6746f657fe03e47a64dbdad5cd1054c07c3fdca576b19a7ced429b78e06f2",
+          "rea_item_view_evidence_id": null
+        }
+      ]
+    },
+    {
+      "claim_id": "PUB-22",
+      "title": "Worker teardown waits are specific",
+      "classification": "source-observed",
+      "anchors": [
+        {
+          "source_id": "SRC-PUB03",
+          "source_path": "packages/discovery-shared/src/worker/app.js",
+          "start_line": 935,
+          "end_line": 949,
+          "source_sha256": "e9dbc21821f47c35393e9408d66c735e6f1ba32df24891f4db981a633b0c544f",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_ace02f86e0211486479d2fd3ddc79ac9ffaaffd071af7fbf2576dd79e669c15b",
+          "rea_item_view_evidence_id": "ev_5d607c3836b04a1c9a974c6cb9ed651b9e9906cb07b73c11dcdab48fffd8b9e8"
+        },
+        {
+          "source_id": "SRC-PUB03",
+          "source_path": "packages/discovery-shared/src/worker/app.js",
+          "start_line": 2443,
+          "end_line": 2507,
+          "source_sha256": "e9dbc21821f47c35393e9408d66c735e6f1ba32df24891f4db981a633b0c544f",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_ace02f86e0211486479d2fd3ddc79ac9ffaaffd071af7fbf2576dd79e669c15b",
+          "rea_item_view_evidence_id": "ev_5d607c3836b04a1c9a974c6cb9ed651b9e9906cb07b73c11dcdab48fffd8b9e8"
+        }
+      ]
+    },
+    {
+      "claim_id": "PUB-23",
+      "title": "Pool close purges local state",
+      "classification": "bounded-negative",
+      "anchors": [
+        {
+          "source_id": "SRC-PUB03",
+          "source_path": "packages/discovery-shared/src/worker/app.js",
+          "start_line": 571,
+          "end_line": 578,
+          "source_sha256": "e9dbc21821f47c35393e9408d66c735e6f1ba32df24891f4db981a633b0c544f",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_ace02f86e0211486479d2fd3ddc79ac9ffaaffd071af7fbf2576dd79e669c15b",
+          "rea_item_view_evidence_id": "ev_5d607c3836b04a1c9a974c6cb9ed651b9e9906cb07b73c11dcdab48fffd8b9e8"
+        },
+        {
+          "source_id": "SRC-PUB02",
+          "source_path": "packages/discovery-shared/src/lib/WorkerMsgPool.js",
+          "start_line": 24,
+          "end_line": 34,
+          "source_sha256": "2a7b683c6f2e0e1aae87ec30a11c00ac2e4b0956ce7dc4781f704643862da4b6",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_b78a9efa85a849af6fca032acb7e819878396dc86918bccae72f099db4ba4017",
+          "rea_item_view_evidence_id": null
+        }
+      ]
+    },
+    {
+      "claim_id": "PUB-24",
+      "title": "Restart marks unfinished snapshots",
+      "classification": "bounded-negative",
+      "anchors": [
+        {
+          "source_id": "SRC-PUB18",
+          "source_path": "services/discovery-afterrestart/src/main.ts",
+          "start_line": 11,
+          "end_line": 28,
+          "source_sha256": "1e195a9ff18a4b4629456877674df06c435fe89445cd8bea4cac990554746dbd",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_45380427b2ac4106a1ae1fd9fea605ea8d14fe55cf7a2825f1ed4aeaa1625691",
+          "rea_item_view_evidence_id": null
+        },
+        {
+          "source_id": "SRC-PUB19",
+          "source_path": "packages/backend-shared/src/lib/modules/snapshots/domain/scenarios/update-snapshot-status/update-unfinished-snapshot-status-scenario.ts",
+          "start_line": 3,
+          "end_line": 6,
+          "source_sha256": "001d3d933c7178d8af9b3c5e8558f043967b49a0d4988113919cf3320d8112e7",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_552c65c68ead5a8aa5d00097c15dce0860097b0a96af6aa04ec4432fdcc95a7c",
+          "rea_item_view_evidence_id": null
+        },
+        {
+          "source_id": "SRC-PUB20",
+          "source_path": "packages/backend-shared/src/lib/modules/snapshots/infrastructure/repositories/snapshots-repository.ts",
+          "start_line": 10,
+          "end_line": 14,
+          "source_sha256": "94f5401b9ef342f0b5180e3e72ec7eae5dc1e0beead311fc0f5dcdd3963d063e",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_9806c52223097d379421c44c786f20dd0de3af9a21a34734e0345fe2ca2e897f",
+          "rea_item_view_evidence_id": "ev_764ecf48732ab864dbb1f87643d5cdb6b0cf71623d3a368caad2cafca72154d8"
+        }
+      ]
+    },
+    {
+      "claim_id": "PUB-25",
+      "title": "Applied-artifact vocabulary is not apply proof",
+      "classification": "bounded-negative",
+      "anchors": [
+        {
+          "source_id": "SRC-PUB21",
+          "source_path": "packages/postgres/src/lib/models/postgres/vSnapshotArtifactApplied.ts",
+          "start_line": 5,
+          "end_line": 20,
+          "source_sha256": "cd117514a5ed6c39434e859fbe675fd6684a361fdbd9391a5272ca5691cbddb4",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_a0bc94c0012332c7136ab4f19e814671f9015170ed8088f604ba1c1cffd34d43",
+          "rea_item_view_evidence_id": null
+        },
+        {
+          "source_id": "SRC-PUB22",
+          "source_path": "services/migrations/src/migrations/8_1_0/createSnapshotArtifactAppliedTable.ts",
+          "start_line": 11,
+          "end_line": 18,
+          "source_sha256": "1aad862315034fe9d5deac606b3c99dc871736939b66dc65c1772ce04638bb88",
+          "rea_parent_evidence_id": "ev_4a871adb9c46c0c66aa90d1b4cb97880d7e9b4d0268ee394025a9fcfe4168a75",
+          "rea_source_module_id": "jag_node_7701e2c08b2ca38abe4dc7575a75b327749a037f51228db881c02d25229fedfa",
+          "rea_item_view_evidence_id": null
+        }
+      ]
+    },
+    {
+      "claim_id": "ATLAS-PUB-01",
+      "title": "Atlas accepted-artifact boundary",
+      "classification": "source-observed",
+      "anchors": [
+        {
+          "kind": "atlas-baseline-source",
+          "commit": "287aa642143012d244f599e34c1cb3c8b8f809d3",
+          "source_path": "atlas_collector/engine.py",
+          "start_line": 308,
+          "end_line": 324,
+          "source_sha256": "e75ed1e641c75ba4717d311650c5e843e34d364c681316a9976690d449cd00d5"
+        },
+        {
+          "kind": "atlas-baseline-source",
+          "commit": "287aa642143012d244f599e34c1cb3c8b8f809d3",
+          "source_path": "atlas_collector/state.py",
+          "start_line": 148,
+          "end_line": 177,
+          "source_sha256": "6fecfc5d68b78ab10b0c023568157f5319e36a63ab780e7effafc7856838a0ec"
+        }
+      ]
+    },
+    {
+      "claim_id": "ATLAS-PUB-02",
+      "title": "Atlas terminal state is earlier than presentation seal",
+      "classification": "source-observed",
+      "anchors": [
+        {
+          "kind": "atlas-baseline-source",
+          "commit": "287aa642143012d244f599e34c1cb3c8b8f809d3",
+          "source_path": "atlas_collector/state.py",
+          "start_line": 198,
+          "end_line": 210,
+          "source_sha256": "6fecfc5d68b78ab10b0c023568157f5319e36a63ab780e7effafc7856838a0ec"
+        },
+        {
+          "kind": "atlas-baseline-source",
+          "commit": "287aa642143012d244f599e34c1cb3c8b8f809d3",
+          "source_path": "atlas_collector/engine.py",
+          "start_line": 348,
+          "end_line": 390,
+          "source_sha256": "e75ed1e641c75ba4717d311650c5e843e34d364c681316a9976690d449cd00d5"
+        }
+      ]
+    },
+    {
+      "claim_id": "ATLAS-PUB-03",
+      "title": "Atlas report-before-manifest gap fails closed",
+      "classification": "bounded-inference",
+      "anchors": [
+        {
+          "kind": "atlas-baseline-source",
+          "commit": "287aa642143012d244f599e34c1cb3c8b8f809d3",
+          "source_path": "atlas_collector/evidence.py",
+          "start_line": 183,
+          "end_line": 205,
+          "source_sha256": "427815aa3d1c1d2f9a403b76fa067f0354d2ec149237c5889ea370df57ddfa48"
+        },
+        {
+          "kind": "atlas-baseline-source",
+          "commit": "287aa642143012d244f599e34c1cb3c8b8f809d3",
+          "source_path": "atlas_collector/build_identity.py",
+          "start_line": 177,
+          "end_line": 205,
+          "source_sha256": "1fabe8c48b2390d373c910a18897a1a649f943b6eb5d0fbec47ef28123f97c61"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Recovered source bytes match archive and index, but original source-map/carrier bytes and a running appliance were not supplied in this selected pass. Exact product-version equivalence is not established.",
+    "writeJson is awaited; the underlying FsObjectStorage implementation is not selected, so file atomicity, fsync, crash consistency and remote-object durability remain unknown.",
+    "Platform artifact ingestion consumers, apply-transaction boundaries, deduplication, schema behavior and end-to-end graph completeness are outside the selected scope.",
+    "Configured TTL, ACK options and confirms are source declarations; actual broker topology, replication, policy overrides, reconnect behavior and delivery failure cases were not observed.",
+    "REA semantic coverage is unknown with 11412 semantic unknowns. The event-literal feature trace has no match despite the literal being present in sources. No-match is not absence.",
+    "A local mutex and cache get/set calls do not establish an atomic distributed claim, exactly-once processing, or stale-result protection in all database writes.",
+    "Selected shutdown paths expose specific waits, but superclass exit handling and all active-session drainage are not traced. The source comment attributing a bounded send settlement to producer delivery timeout is not a measured deadline."
+  ],
+  "unexecuted": [
+    "Recovered/vendor application code",
+    "Network devices",
+    "Broker failure injection",
+    "Downstream Platform ingestion",
+    "Proposed Atlas seal recovery"
+  ]
+}

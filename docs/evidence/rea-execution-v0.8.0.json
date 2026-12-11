@@ -1,0 +1,1309 @@
+{
+  "schema": "atlas-rea-execution-receipt-v1",
+  "version": "0.8.0",
+  "tool": {
+    "package": "rea-agents",
+    "version": "6.10.1",
+    "entry_sha256": "029dbe9918c9af46f724915f255c94712b53afb8707a829fea35527a4d6a5576"
+  },
+  "archive_sha256": "ed668874d5463ee158de4c19c810e14faff6ef7a4e1c8ce583ef02d20bbf1763",
+  "source_index_sha256": "175473dd40cadb219e683459bed3abcd9e085e6e1df5b511d70e60ec6f7b9a04",
+  "execution_policy": "Recovered JS/TS treated as inert text; no vendor code, device command or Redis operation executed.",
+  "source_identity_check": "Exact source index, archive member, extracted bytes and retained REA source node hash equality for all26 selected source files.",
+  "source_count": 26,
+  "source_bytes": 214924,
+  "producers": [
+    {
+      "label": "ordered task and cache dependency slice",
+      "parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+      "summary_evidence_id": "ev_40adb170f0207c7cb905a17991cbc117463ac6202951e7a101f72760bc839099",
+      "artifact_sha256": "f6a6a820ca152127340f5b399b0d52b84687f3da2f12d0239b240ffbcd7a17ae",
+      "statistics": {
+        "relevant_files": 22,
+        "nested_asar_containers": 0,
+        "text_bytes_read": 197981,
+        "invalid_utf8_files": 0,
+        "parsed_javascript_files": 22,
+        "skipped_javascript_files": 0,
+        "visited_ast_nodes": 21530,
+        "findings": 862,
+        "modules": 0,
+        "parse_failures": 0
+      },
+      "coverage": {
+        "static_sources": {
+          "sources": 22,
+          "unmeasured_sources": 0,
+          "syntax": {
+            "complete": 22,
+            "recovered": 0,
+            "failed": 0,
+            "not-examined": 0
+          },
+          "semantics": {
+            "unknown_sources": 1,
+            "unexamined_sources": 0
+          },
+          "examination": {
+            "complete": 22,
+            "limited": 0,
+            "not-examined": 0
+          },
+          "electron_applicability": {
+            "observed": 0,
+            "unknown": 22
+          }
+        },
+        "application": {
+          "status": "partial",
+          "truncated": false,
+          "omitted_count": null,
+          "limits": []
+        },
+        "semantic": {
+          "status": "unknown",
+          "truncated": false,
+          "omitted_nodes": 0,
+          "omitted_relations": 0,
+          "limits": [],
+          "families": [
+            {
+              "family": "boundary",
+              "status": "partial",
+              "retained_relations": 21,
+              "omitted_relations": 0,
+              "unknown_count": 2
+            },
+            {
+              "family": "call-flow",
+              "status": "partial",
+              "retained_relations": 101,
+              "omitted_relations": 0,
+              "unknown_count": 1198
+            },
+            {
+              "family": "child-process",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "closure",
+              "status": "partial",
+              "retained_relations": 1047,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "configuration",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "data-flow",
+              "status": "partial",
+              "retained_relations": 8575,
+              "omitted_relations": 0,
+              "unknown_count": 4126
+            },
+            {
+              "family": "event",
+              "status": "partial",
+              "retained_relations": 26,
+              "omitted_relations": 0,
+              "unknown_count": 14
+            },
+            {
+              "family": "object-flow",
+              "status": "partial",
+              "retained_relations": 1282,
+              "omitted_relations": 0,
+              "unknown_count": 1696
+            },
+            {
+              "family": "promise-ownership",
+              "status": "partial",
+              "retained_relations": 261,
+              "omitted_relations": 0,
+              "unknown_count": 165
+            },
+            {
+              "family": "request",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "resource-lifecycle",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "timer",
+              "status": "partial",
+              "retained_relations": 6,
+              "omitted_relations": 0,
+              "unknown_count": 6
+            }
+          ]
+        },
+        "application_unknowns": 0,
+        "semantic_unknowns": 7207
+      },
+      "full_retained_evidence": {
+        "sha256": "8a29d0c34e7f381fb0ad30d21a1007b171bf2d7138d4dfda00e68a54abfc7aae",
+        "bytes": 29567607
+      },
+      "execution": {
+        "exit_code": 0,
+        "duration_seconds": 9.363,
+        "outputs": [
+          {
+            "path": "analysis-summary.json",
+            "bytes": 10894,
+            "sha256": "cf615797feb833f9d9459c7b274cfdbfc03f80094889614326c286341601b7df"
+          },
+          {
+            "path": "analysis-stderr.log",
+            "bytes": 27622,
+            "sha256": "f14b4b495dfdadc94e771ac4cdbd47aba7b2e58760bc7f6396ae0467fa8c43d3"
+          }
+        ]
+      }
+    },
+    {
+      "label": "descriptor and L2 result schema closure",
+      "parent_evidence_id": "ev_4d26e7a39e82ced01dbc0951b2126392902e0a855c00319b866b1bd048920c59",
+      "summary_evidence_id": "ev_28a4fce0621e2ba1ef4ad491b76a1147a0e2f1338b09a40fd583616dcdefc3c8",
+      "artifact_sha256": "01a2fe6b6266b8985cb133140aa6aa4dba133d490bbe00735f1c31d1a3f6c41a",
+      "statistics": {
+        "relevant_files": 4,
+        "nested_asar_containers": 0,
+        "text_bytes_read": 16943,
+        "invalid_utf8_files": 0,
+        "parsed_javascript_files": 4,
+        "skipped_javascript_files": 0,
+        "visited_ast_nodes": 2289,
+        "findings": 93,
+        "modules": 0,
+        "parse_failures": 0
+      },
+      "coverage": {
+        "static_sources": {
+          "sources": 4,
+          "unmeasured_sources": 0,
+          "syntax": {
+            "complete": 4,
+            "recovered": 0,
+            "failed": 0,
+            "not-examined": 0
+          },
+          "semantics": {
+            "unknown_sources": 0,
+            "unexamined_sources": 0
+          },
+          "examination": {
+            "complete": 4,
+            "limited": 0,
+            "not-examined": 0
+          },
+          "electron_applicability": {
+            "observed": 0,
+            "unknown": 4
+          }
+        },
+        "application": {
+          "status": "complete",
+          "truncated": false,
+          "omitted_count": 0,
+          "limits": []
+        },
+        "semantic": {
+          "status": "unknown",
+          "truncated": false,
+          "omitted_nodes": 0,
+          "omitted_relations": 0,
+          "limits": [],
+          "families": [
+            {
+              "family": "boundary",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "call-flow",
+              "status": "partial",
+              "retained_relations": 111,
+              "omitted_relations": 0,
+              "unknown_count": 243
+            },
+            {
+              "family": "child-process",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "closure",
+              "status": "partial",
+              "retained_relations": 175,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "configuration",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "data-flow",
+              "status": "partial",
+              "retained_relations": 1225,
+              "omitted_relations": 0,
+              "unknown_count": 478
+            },
+            {
+              "family": "event",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "object-flow",
+              "status": "partial",
+              "retained_relations": 165,
+              "omitted_relations": 0,
+              "unknown_count": 237
+            },
+            {
+              "family": "promise-ownership",
+              "status": "partial",
+              "retained_relations": 12,
+              "omitted_relations": 0,
+              "unknown_count": 8
+            },
+            {
+              "family": "request",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "resource-lifecycle",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            },
+            {
+              "family": "timer",
+              "status": "partial",
+              "retained_relations": 0,
+              "omitted_relations": 0,
+              "unknown_count": 0
+            }
+          ]
+        },
+        "application_unknowns": 0,
+        "semantic_unknowns": 966
+      },
+      "full_retained_evidence": {
+        "sha256": "45737a19a52cc3bba11bac7458a06443461c8fa08c4d857943bb3e4d5c09673f",
+        "bytes": 4049454
+      },
+      "execution": {
+        "exit_code": 0,
+        "duration_seconds": 4.361
+      }
+    }
+  ],
+  "retained_exact_module_views": [
+    {
+      "source_id": "SRC-EXEC01",
+      "exit_code": 0,
+      "view_evidence_id": "ev_65fea1849e1586b64dcb5f46f33283ab25a22dffc148887a298a8535cfcda822",
+      "parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+      "bytes": 10972,
+      "sha256": "a1988a1e0cb01cf9488b1d40efe34f4794a00f197aa7f55f38f156b0408af9b6"
+    },
+    {
+      "source_id": "SRC-EXEC02",
+      "exit_code": 0,
+      "view_evidence_id": "ev_3a20f13b186de6980680384345e2bea70299144fefbe8d5360307fc2df2b9ee0",
+      "parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+      "bytes": 10994,
+      "sha256": "8254572869f7ac06f21eabdfb4ac6d3079816a6a64a790e08b606087515574a6"
+    },
+    {
+      "source_id": "SRC-EXEC03",
+      "exit_code": 0,
+      "view_evidence_id": "ev_989c8712308ba4602b35143b003d2329ce17a29d6fb1897b6cf8f15a2357b037",
+      "parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+      "bytes": 11264,
+      "sha256": "98a4c0ff23afd8bd070d77071936c9c5212741fd474714b3713249f046ecdc9e"
+    },
+    {
+      "source_id": "SRC-EXEC09",
+      "exit_code": 0,
+      "view_evidence_id": "ev_d945be3edfa73be4c9aaa3efc581b15d12e21fc57515923483d83ec3f17235ef",
+      "parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+      "bytes": 11156,
+      "sha256": "81ddcf9a64c06be78a0d29ae29e5f7ebcbf1d1639f51f002daa5d217d23b8f03"
+    },
+    {
+      "source_id": "SRC-EXEC13",
+      "exit_code": 0,
+      "view_evidence_id": "ev_97ff798c48ef0d784c8076172b470536e27c74413d562c0d41d9a5751248ed61",
+      "parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+      "bytes": 10879,
+      "sha256": "0fca5192f3995ea0f7289c91103fbff24da509f1451b14916f3f07a0f8f9bae2"
+    },
+    {
+      "source_id": "SRC-EXEC18",
+      "exit_code": 0,
+      "view_evidence_id": "ev_22ab9b6de9ff6cd898640faeb2afa9f1692c7ae0c7256ea6e1338e535deb1ec1",
+      "parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+      "bytes": 11328,
+      "sha256": "85162ebe8eacbe942a2a7be809b0ae8659569802d98e9932953af4923699300b"
+    },
+    {
+      "source_id": "SRC-EXEC21",
+      "exit_code": 0,
+      "view_evidence_id": "ev_07ce33f8eb008f13ce35f667daf1ae2494209c50cb458a23047274602ca20790",
+      "parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+      "bytes": 11365,
+      "sha256": "7952c8e4b1b499ae8edf20979c1881848632f0e316f1eb3ca3b00ff2d61b629f"
+    },
+    {
+      "source_id": "SRC-EXEC23",
+      "exit_code": 0,
+      "view_evidence_id": "ev_59239a801ea387e9a864641fec2571ba859697ed758de82adbcded1e330aee8a",
+      "parent_evidence_id": "ev_4d26e7a39e82ced01dbc0951b2126392902e0a855c00319b866b1bd048920c59",
+      "bytes": 11161,
+      "sha256": "5ab022a68e0c22a9ab41151a6fb5555f1d808101c13ee3c08c88136199c2e917"
+    },
+    {
+      "source_id": "SRC-EXEC24",
+      "exit_code": 0,
+      "view_evidence_id": "ev_1a8fc52f44b13a121770c236a6c3855bb2c8b86dc8d68607949edacc46e77e87",
+      "parent_evidence_id": "ev_4d26e7a39e82ced01dbc0951b2126392902e0a855c00319b866b1bd048920c59",
+      "bytes": 11089,
+      "sha256": "8db34d9fee10608c2e7bfe2bef57ef461f0989668cd1026260f3a020c5bee553"
+    },
+    {
+      "source_id": "SRC-EXEC25",
+      "exit_code": 0,
+      "view_evidence_id": "ev_f9ff2f15a372aa0bd78813eaf7103ec8d0c0e0e48a22d6dce252c883faf41927",
+      "parent_evidence_id": "ev_4d26e7a39e82ced01dbc0951b2126392902e0a855c00319b866b1bd048920c59",
+      "bytes": 11289,
+      "sha256": "90072887004f806abab5bde11e2b2ae506f06c2edd82fe28f0dd5fffb9deb9eb"
+    },
+    {
+      "source_id": "SRC-EXEC26",
+      "exit_code": 0,
+      "view_evidence_id": "ev_24a11980787eb39ca6961076ba020a3516b7d0c025bc9e55af105b29ece5150c",
+      "parent_evidence_id": "ev_4d26e7a39e82ced01dbc0951b2126392902e0a855c00319b866b1bd048920c59",
+      "bytes": 11014,
+      "sha256": "69535082488debf6d78c567e95422049060e744b31bb2197ee8cf86ceb5695bb"
+    }
+  ],
+  "sources": [
+    {
+      "id": "SRC-EXEC01",
+      "path": "packages/discovery-shared/src/worker/app.js",
+      "sha256": "e9dbc21821f47c35393e9408d66c735e6f1ba32df24891f4db981a633b0c544f",
+      "bytes": 80325,
+      "source_node_id": "jag_node_2d200449e7ced8bb0270dbb7f2bbfb45a5d3190fb2ada06a85bd6bf2c77205a0"
+    },
+    {
+      "id": "SRC-EXEC02",
+      "path": "packages/discovery-shared/src/lib/IpfCache.ts",
+      "sha256": "9c21e46ba99cb3cd5d46e52858ee8e7b2df9417cb7e4bee10461db90a33f4b59",
+      "bytes": 8209,
+      "source_node_id": "jag_node_0c861136968c3040f46947bec2b54c8a2648ad09a91bce052b42224020693991"
+    },
+    {
+      "id": "SRC-EXEC03",
+      "path": "packages/discovery-shared/src/worker/configuration/commands/loadDependencies.ts",
+      "sha256": "80e4814e5b125ef74c368194431ba8201aaa0f07eef0559eb06e7cf8fb631c2f",
+      "bytes": 4453,
+      "source_node_id": "jag_node_cdb0dae76013d52ec7fa1da67c4a227562cc147533d995cd3f5756b2819da2db"
+    },
+    {
+      "id": "SRC-EXEC04",
+      "path": "packages/discovery-shared/src/worker/configuration/commands/loadDependencyHelpers.ts",
+      "sha256": "f0179fedefa6fb91d1bb8230f762927c7122c0fa700d747b251840dfd0f61c26",
+      "bytes": 4063,
+      "source_node_id": "jag_node_535c66b0f61dd7fae43d3025ae7378a2e625f7fa4bccdb7ef55b5a7cf0a29524"
+    },
+    {
+      "id": "SRC-EXEC05",
+      "path": "packages/discovery-shared/src/worker/configuration/commands/commandMessages.ts",
+      "sha256": "8092a63245278c50cf3b363552a5d43fa3d60bc49bd0bdba8f37ac0bc347260f",
+      "bytes": 2886,
+      "source_node_id": "jag_node_a705f7091db34dcf3db6cfbc3046be788642b7dc54b1e04339cffbae4713c16a"
+    },
+    {
+      "id": "SRC-EXEC06",
+      "path": "packages/discovery-shared/src/worker/configuration/commandProps.js",
+      "sha256": "6f8e3f6631198b47fee595ad107a7ba10cba0440f112f72463f11f05c961ac3e",
+      "bytes": 24379,
+      "source_node_id": "jag_node_3acf3d350a2e946f2bd9d3223d42cd812ecff1be7c52546bee353fa1d206af9f"
+    },
+    {
+      "id": "SRC-EXEC07",
+      "path": "packages/discovery-shared/src/worker/configuration/index.js",
+      "sha256": "1b74484ac40e77369d80e2d831c21c46a60e1cb846c3381b88a617153d3a9291",
+      "bytes": 13841,
+      "source_node_id": "jag_node_97bf94e3e39b6777f00397f55e362e09a38f4c2cc3a25b92a81df1f884e01a25"
+    },
+    {
+      "id": "SRC-EXEC08",
+      "path": "packages/discovery-shared/src/lib/storage/Cache.ts",
+      "sha256": "684a91948fe1b14e45c117a25f8530c088fb868e62578b3be462f387ccc76975",
+      "bytes": 910,
+      "source_node_id": "jag_node_1552bcb7261348ee9e24db7ae0597def5dc1e1ce05276fc60b62e4b8d9fb7c22"
+    },
+    {
+      "id": "SRC-EXEC09",
+      "path": "packages/backend-utils/src/lib/promise.ts",
+      "sha256": "86d821632dbf8ce2a8dc29a071f5bc611577f532859597fc05e40f7718dd7a12",
+      "bytes": 4239,
+      "source_node_id": "jag_node_92567c1908317b85ad4762e2fa14727f7f85701f4b0b94796646852cf3ee5c76"
+    },
+    {
+      "id": "SRC-EXEC10",
+      "path": "packages/backend-utils/src/lib/errors/exceptions.ts",
+      "sha256": "45b88ea626b31b2c5dd8beca8fbf910002f4639d0f89e1c5d9eb46c6bf55d0ac",
+      "bytes": 3534,
+      "source_node_id": "jag_node_071d235614e2bcbdb5cc15d5a37b34153cc8ca75d13bd55ce0e5534513b66217"
+    },
+    {
+      "id": "SRC-EXEC11",
+      "path": "packages/locks/src/adapters/AsyncLock.ts",
+      "sha256": "95904b368801aa5632ff78ccd492d30743d3a0fa90685ff6d9e2746d8db7ea90",
+      "bytes": 1112,
+      "source_node_id": "jag_node_0851a8a512f307916b622930099df90470548ad11527914279a3c27d571e274b"
+    },
+    {
+      "id": "SRC-EXEC12",
+      "path": "packages/locks/src/adapters/RedisLock.ts",
+      "sha256": "119a135d7d2f64f6eda0d0a0f75051c87f8e266bc0983e4c785b0e22f1885df2",
+      "bytes": 2698,
+      "source_node_id": "jag_node_d648c6a938920d969529eb98717bf795ef72039a2fe50eb5d8e9d2af048823e9"
+    },
+    {
+      "id": "SRC-EXEC13",
+      "path": "packages/locks/src/types/Lock.ts",
+      "sha256": "5ca819dc32ab6144376bf9536e5490ee06d96d3f52842f4ca9a15047d9cbfaef",
+      "bytes": 1088,
+      "source_node_id": "jag_node_27da0e131ae3dc466d17e361e9493b28caebddd8adca8cae9bc1fc0a67d2557e"
+    },
+    {
+      "id": "SRC-EXEC14",
+      "path": "packages/cache/src/index.ts",
+      "sha256": "e136d1ac5eeb69cd5ebfb7c61f878accb220117290cde0d23b059c1e1f851b35",
+      "bytes": 1419,
+      "source_node_id": "jag_node_acac5b54d0dd9e37f669454a5d9dc700c60832ab064aec40c4f78e92085ce0d9"
+    },
+    {
+      "id": "SRC-EXEC15",
+      "path": "packages/cache/src/providers/Local.ts",
+      "sha256": "a747075264486ae349560b317e2cd55454f9f0201ba71d7cee790c88d4cb8f4a",
+      "bytes": 4339,
+      "source_node_id": "jag_node_4948a9d626c2025b19a3c6a35e8c1b5d41059965585bb2faf144ebe02ab0a9ce"
+    },
+    {
+      "id": "SRC-EXEC16",
+      "path": "packages/cache/src/providers/Redis.ts",
+      "sha256": "eac39b7bacb407cc325d45293c84b7e79d047c647ab1b2ab63af4b91354e74f1",
+      "bytes": 4250,
+      "source_node_id": "jag_node_de185fba90338897017b9461a7e9bb4da740c9bb11a4e37ed48414881916a722"
+    },
+    {
+      "id": "SRC-EXEC17",
+      "path": "packages/discovery-shared/src/lib/workerHelpers.ts",
+      "sha256": "e2b827074fa7358e85d892f97aa4f7f50345bffb9b91f4b64776930d296c8461",
+      "bytes": 13339,
+      "source_node_id": "jag_node_c3c84dac6d9219017a9e02853438e3ca7e3f8dec3073b5bbb0f9d2c854e07781"
+    },
+    {
+      "id": "SRC-EXEC18",
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/l2Interfaces/index.js",
+      "sha256": "ccacccd0d5c37e371277a10c0e30ebca9bd135ab54981dcaa34434b7f34739b3",
+      "bytes": 17861,
+      "source_node_id": "jag_node_4fec6044fc2d4c03f5c8678378513150924ca2e9fe3cbcc883deb9c8521d01c2"
+    },
+    {
+      "id": "SRC-EXEC19",
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/l2Interfaces/cisco/index.js",
+      "sha256": "ebe78ccc7ac57e623efd98ff435c81f17564eadc8e915272eb4f67f1d370ea07",
+      "bytes": 3288,
+      "source_node_id": "jag_node_002e26df41eda86d5ca2bd031d2ce1cda6a5d9852b9b096d75d8d7bf19fa28bf"
+    },
+    {
+      "id": "SRC-EXEC20",
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/l2Interfaces/cisco/ios/getDependencies.js",
+      "sha256": "dff1c68ec3dbb17ff32388d699063069a457507e6752dbee7a503c5d9c39fcf8",
+      "bytes": 437,
+      "source_node_id": "jag_node_23e10753f69c1b6631cda93168be49ce6548bb09649aa546efee8f0d1f67d716"
+    },
+    {
+      "id": "SRC-EXEC21",
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/l2Interfaces/cisco/ios/mapResult.js",
+      "sha256": "42770942ed03d1d60ff982f95afb6f2b8e72f1a100f7da2c8e9ba83f6f372f91",
+      "bytes": 884,
+      "source_node_id": "jag_node_7789f28a35177a8eaf204f77d5dc6dc6f4a7ca769c0690f95730f65873ba5e6d"
+    },
+    {
+      "id": "SRC-EXEC22",
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/l2Interfaces/cisco/helpers.js",
+      "sha256": "c5dec74ebef42b40d3f2ef3b2a0f7fe5127cd50a5e88714a07f84b668968014c",
+      "bytes": 427,
+      "source_node_id": "jag_node_56b8672c3f5a67597c305ffe2cda13657616d9253fc726efe011513f0f0626b0"
+    },
+    {
+      "id": "SRC-EXEC23",
+      "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showInterfaces/index.js",
+      "sha256": "6be7144d41276920224d1a961a0e83cf715b72883b866686c1cd45f85c7cac33",
+      "bytes": 4412,
+      "source_node_id": "jag_node_fd906aad4c56cb39208e26696ca0a4ec67e109665eb256bea254e6b3f31d0816"
+    },
+    {
+      "id": "SRC-EXEC24",
+      "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/switchport/index.js",
+      "sha256": "124833f39451e262b353efdfe3d8f3fd722077b8b58bb56fc1bf6e79fd0d6226",
+      "bytes": 4427,
+      "source_node_id": "jag_node_eb987edcde8e52f078e837ede93093541a25153b690803cd4ac3f5cc4ee5534b"
+    },
+    {
+      "id": "SRC-EXEC25",
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/l2Interfaces/validate.js",
+      "sha256": "de4e1b31fc9a38c2ab5a17eea62638db55115fd0b7bcadc275fbf7f6330890e7",
+      "bytes": 8040,
+      "source_node_id": "jag_node_e0522f2698898a9c56ee2e38e89e448eacaa82ee3e77dd096e0cbbf6bd1aec77"
+    },
+    {
+      "id": "SRC-EXEC26",
+      "path": "packages/discovery-shared/src/worker/configuration/tasks/l2Interfaces/cisco/ios/index.js",
+      "sha256": "993efc215cb4f65720354156c95963f628fa8ddd4af2fbf66fd825e2af967eb2",
+      "bytes": 64,
+      "source_node_id": "jag_node_4a0eb69e9ddaa9656e3e09b10b87c91e892a94362a16f7006e7e3f5b82bf698f"
+    }
+  ],
+  "claims": [
+    {
+      "id": "EXEC-ENTRY",
+      "classification": "source-observed",
+      "statement": "CLI connection creates a session IpfCache, loads identity, reduces ordered initialization descriptors, calls serial-number discovery, then reduces ordered feature descriptors. Disconnected state or duplicate serial decisions can stop further feature loading.",
+      "references": [
+        {
+          "source_id": "SRC-EXEC01",
+          "path": "packages/discovery-shared/src/worker/app.js",
+          "source_sha256": "e9dbc21821f47c35393e9408d66c735e6f1ba32df24891f4db981a633b0c544f",
+          "lines": [
+            1898,
+            2031
+          ],
+          "rea_parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+          "rea_source_node_id": "jag_node_2d200449e7ced8bb0270dbb7f2bbfb45a5d3190fb2ada06a85bd6bf2c77205a0",
+          "rea_view_evidence_id": "ev_65fea1849e1586b64dcb5f46f33283ab25a22dffc148887a298a8535cfcda822"
+        }
+      ],
+      "limit": "Static recovered-source reading; no appliance or vendor-code execution."
+    },
+    {
+      "id": "EXEC-TASK-DEFAULT",
+      "classification": "source-observed",
+      "statement": "Worker-level nonfatal descriptor failure clones defaultReturn; isFatal and ABCommandTimeout rethrow. A normal chain can receive status ok even when a nonfatal task substituted a default.",
+      "references": [
+        {
+          "source_id": "SRC-EXEC01",
+          "path": "packages/discovery-shared/src/worker/app.js",
+          "source_sha256": "e9dbc21821f47c35393e9408d66c735e6f1ba32df24891f4db981a633b0c544f",
+          "lines": [
+            1923,
+            1929
+          ],
+          "rea_parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+          "rea_source_node_id": "jag_node_2d200449e7ced8bb0270dbb7f2bbfb45a5d3190fb2ada06a85bd6bf2c77205a0",
+          "rea_view_evidence_id": "ev_65fea1849e1586b64dcb5f46f33283ab25a22dffc148887a298a8535cfcda822"
+        },
+        {
+          "source_id": "SRC-EXEC01",
+          "path": "packages/discovery-shared/src/worker/app.js",
+          "source_sha256": "e9dbc21821f47c35393e9408d66c735e6f1ba32df24891f4db981a633b0c544f",
+          "lines": [
+            2026,
+            2057
+          ],
+          "rea_parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+          "rea_source_node_id": "jag_node_2d200449e7ced8bb0270dbb7f2bbfb45a5d3190fb2ada06a85bd6bf2c77205a0",
+          "rea_view_evidence_id": "ev_65fea1849e1586b64dcb5f46f33283ab25a22dffc148887a298a8535cfcda822"
+        }
+      ],
+      "limit": "Static recovered-source reading; no appliance or vendor-code execution."
+    },
+    {
+      "id": "EXEC-DEPENDENCY-ORDER",
+      "classification": "source-observed",
+      "statement": "Dependency objects run in key order using promiseMapSeries for CLI. Parallel processing requires both the explicit flag and API task mode; that branch waits for all settlements and selects the first rejection in input order.",
+      "references": [
+        {
+          "source_id": "SRC-EXEC03",
+          "path": "packages/discovery-shared/src/worker/configuration/commands/loadDependencies.ts",
+          "source_sha256": "80e4814e5b125ef74c368194431ba8201aaa0f07eef0559eb06e7cf8fb631c2f",
+          "lines": [
+            36,
+            51
+          ],
+          "rea_parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+          "rea_source_node_id": "jag_node_cdb0dae76013d52ec7fa1da67c4a227562cc147533d995cd3f5756b2819da2db",
+          "rea_view_evidence_id": "ev_989c8712308ba4602b35143b003d2329ce17a29d6fb1897b6cf8f15a2357b037"
+        },
+        {
+          "source_id": "SRC-EXEC09",
+          "path": "packages/backend-utils/src/lib/promise.ts",
+          "source_sha256": "86d821632dbf8ce2a8dc29a071f5bc611577f532859597fc05e40f7718dd7a12",
+          "lines": [
+            35,
+            45
+          ],
+          "rea_parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+          "rea_source_node_id": "jag_node_92567c1908317b85ad4762e2fa14727f7f85701f4b0b94796646852cf3ee5c76",
+          "rea_view_evidence_id": "ev_d945be3edfa73be4c9aaa3efc581b15d12e21fc57515923483d83ec3f17235ef"
+        },
+        {
+          "source_id": "SRC-EXEC09",
+          "path": "packages/backend-utils/src/lib/promise.ts",
+          "source_sha256": "86d821632dbf8ce2a8dc29a071f5bc611577f532859597fc05e40f7718dd7a12",
+          "lines": [
+            94,
+            110
+          ],
+          "rea_parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+          "rea_source_node_id": "jag_node_92567c1908317b85ad4762e2fa14727f7f85701f4b0b94796646852cf3ee5c76",
+          "rea_view_evidence_id": "ev_d945be3edfa73be4c9aaa3efc581b15d12e21fc57515923483d83ec3f17235ef"
+        }
+      ],
+      "limit": "Static recovered-source reading; no appliance or vendor-code execution."
+    },
+    {
+      "id": "EXEC-DEPENDENCY-DEFAULT",
+      "classification": "source-observed",
+      "statement": "A descriptor requires a nonblank key, function promise, boolean fatal flag and defined default. Exclusion returns the default by reference. Nonfatal rejection clones it, while fatal rejection or ABCommandTimeout propagates. New dependency command keys overwrite earlier keys in the merged structure.",
+      "references": [
+        {
+          "source_id": "SRC-EXEC03",
+          "path": "packages/discovery-shared/src/worker/configuration/commands/loadDependencies.ts",
+          "source_sha256": "80e4814e5b125ef74c368194431ba8201aaa0f07eef0559eb06e7cf8fb631c2f",
+          "lines": [
+            50,
+            117
+          ],
+          "rea_parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+          "rea_source_node_id": "jag_node_cdb0dae76013d52ec7fa1da67c4a227562cc147533d995cd3f5756b2819da2db",
+          "rea_view_evidence_id": "ev_989c8712308ba4602b35143b003d2329ce17a29d6fb1897b6cf8f15a2357b037"
+        }
+      ],
+      "limit": "Static recovered-source reading; no appliance or vendor-code execution."
+    },
+    {
+      "id": "EXEC-CACHE-KEY",
+      "classification": "source-observed",
+      "statement": "Session cache uses descriptor.key directly. Global cache selection requires a dependency global key and API-setting prefix; optional key update runs before selection. Global dependency suffix is URI-encoded. preventCaching bypasses lock/cache execution.",
+      "references": [
+        {
+          "source_id": "SRC-EXEC02",
+          "path": "packages/discovery-shared/src/lib/IpfCache.ts",
+          "source_sha256": "9c21e46ba99cb3cd5d46e52858ee8e7b2df9417cb7e4bee10461db90a33f4b59",
+          "lines": [
+            116,
+            163
+          ],
+          "rea_parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+          "rea_source_node_id": "jag_node_0c861136968c3040f46947bec2b54c8a2648ad09a91bce052b42224020693991",
+          "rea_view_evidence_id": "ev_3a20f13b186de6980680384345e2bea70299144fefbe8d5360307fc2df2b9ee0"
+        }
+      ],
+      "limit": "This loader does not add arguments, interface, VRF or version to the local key. Caller-owned descriptors may do so; no collision is asserted without a concrete caller."
+    },
+    {
+      "id": "EXEC-CACHE-COMPLETED",
+      "classification": "source-observed",
+      "statement": "A keyed lock encloses lookup, awaiting the command/task producer and storing its completed value. The retained value is not an in-flight promise. Lock release is awaited in a finally block.",
+      "references": [
+        {
+          "source_id": "SRC-EXEC02",
+          "path": "packages/discovery-shared/src/lib/IpfCache.ts",
+          "source_sha256": "9c21e46ba99cb3cd5d46e52858ee8e7b2df9417cb7e4bee10461db90a33f4b59",
+          "lines": [
+            199,
+            253
+          ],
+          "rea_parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+          "rea_source_node_id": "jag_node_0c861136968c3040f46947bec2b54c8a2648ad09a91bce052b42224020693991",
+          "rea_view_evidence_id": "ev_3a20f13b186de6980680384345e2bea70299144fefbe8d5360307fc2df2b9ee0"
+        },
+        {
+          "source_id": "SRC-EXEC13",
+          "path": "packages/locks/src/types/Lock.ts",
+          "source_sha256": "5ca819dc32ab6144376bf9536e5490ee06d96d3f52842f4ca9a15047d9cbfaef",
+          "lines": [
+            18,
+            36
+          ],
+          "rea_parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+          "rea_source_node_id": "jag_node_27da0e131ae3dc466d17e361e9493b28caebddd8adca8cae9bc1fc0a67d2557e",
+          "rea_view_evidence_id": "ev_97ff798c48ef0d784c8076172b470536e27c74413d562c0d41d9a5751248ed61"
+        }
+      ],
+      "limit": "Static recovered-source reading; no appliance or vendor-code execution."
+    },
+    {
+      "id": "EXEC-CACHE-NEGATIVE",
+      "classification": "source-observed",
+      "statement": "On an uncached error with useCache, the loader stores an exception record and rethrows; later hits reconstruct selected parse/map/request classes. Those classes inherit the cache flag. ABCommandTimeout and ABCommandFailed do not inherit it. This is persistent TTL negative caching, not automatic rejection eviction.",
+      "references": [
+        {
+          "source_id": "SRC-EXEC02",
+          "path": "packages/discovery-shared/src/lib/IpfCache.ts",
+          "source_sha256": "9c21e46ba99cb3cd5d46e52858ee8e7b2df9417cb7e4bee10461db90a33f4b59",
+          "lines": [
+            63,
+            98
+          ],
+          "rea_parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+          "rea_source_node_id": "jag_node_0c861136968c3040f46947bec2b54c8a2648ad09a91bce052b42224020693991",
+          "rea_view_evidence_id": "ev_3a20f13b186de6980680384345e2bea70299144fefbe8d5360307fc2df2b9ee0"
+        },
+        {
+          "source_id": "SRC-EXEC02",
+          "path": "packages/discovery-shared/src/lib/IpfCache.ts",
+          "source_sha256": "9c21e46ba99cb3cd5d46e52858ee8e7b2df9417cb7e4bee10461db90a33f4b59",
+          "lines": [
+            254,
+            275
+          ],
+          "rea_parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+          "rea_source_node_id": "jag_node_0c861136968c3040f46947bec2b54c8a2648ad09a91bce052b42224020693991",
+          "rea_view_evidence_id": "ev_3a20f13b186de6980680384345e2bea70299144fefbe8d5360307fc2df2b9ee0"
+        },
+        {
+          "source_id": "SRC-EXEC10",
+          "path": "packages/backend-utils/src/lib/errors/exceptions.ts",
+          "source_sha256": "45b88ea626b31b2c5dd8beca8fbf910002f4639d0f89e1c5d9eb46c6bf55d0ac",
+          "lines": [
+            19,
+            79
+          ],
+          "rea_parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+          "rea_source_node_id": "jag_node_071d235614e2bcbdb5cc15d5a37b34153cc8ca75d13bd55ce0e5534513b66217",
+          "rea_view_evidence_id": null
+        }
+      ],
+      "limit": "Static recovered-source reading; no appliance or vendor-code execution."
+    },
+    {
+      "id": "EXEC-CACHE-FAILURE-WINDOW",
+      "classification": "bounded-static-inference",
+      "statement": "The negative-cache write occurs after the lock wrapper has released and is not awaited. Concurrent callers may enter before that failure becomes visible. Local set mutates its map synchronously; Redis set awaits an external client call, so timing differs.",
+      "references": [
+        {
+          "source_id": "SRC-EXEC02",
+          "path": "packages/discovery-shared/src/lib/IpfCache.ts",
+          "source_sha256": "9c21e46ba99cb3cd5d46e52858ee8e7b2df9417cb7e4bee10461db90a33f4b59",
+          "lines": [
+            254,
+            275
+          ],
+          "rea_parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+          "rea_source_node_id": "jag_node_0c861136968c3040f46947bec2b54c8a2648ad09a91bce052b42224020693991",
+          "rea_view_evidence_id": "ev_3a20f13b186de6980680384345e2bea70299144fefbe8d5360307fc2df2b9ee0"
+        },
+        {
+          "source_id": "SRC-EXEC13",
+          "path": "packages/locks/src/types/Lock.ts",
+          "source_sha256": "5ca819dc32ab6144376bf9536e5490ee06d96d3f52842f4ca9a15047d9cbfaef",
+          "lines": [
+            30,
+            36
+          ],
+          "rea_parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+          "rea_source_node_id": "jag_node_27da0e131ae3dc466d17e361e9493b28caebddd8adca8cae9bc1fc0a67d2557e",
+          "rea_view_evidence_id": "ev_97ff798c48ef0d784c8076172b470536e27c74413d562c0d41d9a5751248ed61"
+        },
+        {
+          "source_id": "SRC-EXEC15",
+          "path": "packages/cache/src/providers/Local.ts",
+          "source_sha256": "a747075264486ae349560b317e2cd55454f9f0201ba71d7cee790c88d4cb8f4a",
+          "lines": [
+            98,
+            120
+          ],
+          "rea_parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+          "rea_source_node_id": "jag_node_4948a9d626c2025b19a3c6a35e8c1b5d41059965585bb2faf144ebe02ab0a9ce",
+          "rea_view_evidence_id": null
+        },
+        {
+          "source_id": "SRC-EXEC16",
+          "path": "packages/cache/src/providers/Redis.ts",
+          "source_sha256": "eac39b7bacb407cc325d45293c84b7e79d047c647ab1b2ab63af4b91354e74f1",
+          "lines": [
+            83,
+            102
+          ],
+          "rea_parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+          "rea_source_node_id": "jag_node_de185fba90338897017b9461a7e9bb4da740c9bb11a4e37ed48414881916a722",
+          "rea_view_evidence_id": null
+        }
+      ],
+      "limit": "Potential scheduling window only; no reproduced race, Redis deployment assertion, or device experiment."
+    },
+    {
+      "id": "EXEC-CACHE-STATUS-LOSS",
+      "classification": "source-observed",
+      "statement": "Cache load reports FromPromise, FromLocalCache or FromGlobalCache. Dependency loading destructures only value, so its returned dependency payload omits that cache-origin status. Command-start logging here occurs after load resolves.",
+      "references": [
+        {
+          "source_id": "SRC-EXEC02",
+          "path": "packages/discovery-shared/src/lib/IpfCache.ts",
+          "source_sha256": "9c21e46ba99cb3cd5d46e52858ee8e7b2df9417cb7e4bee10461db90a33f4b59",
+          "lines": [
+            142,
+            162
+          ],
+          "rea_parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+          "rea_source_node_id": "jag_node_0c861136968c3040f46947bec2b54c8a2648ad09a91bce052b42224020693991",
+          "rea_view_evidence_id": "ev_3a20f13b186de6980680384345e2bea70299144fefbe8d5360307fc2df2b9ee0"
+        },
+        {
+          "source_id": "SRC-EXEC03",
+          "path": "packages/discovery-shared/src/worker/configuration/commands/loadDependencies.ts",
+          "source_sha256": "80e4814e5b125ef74c368194431ba8201aaa0f07eef0559eb06e7cf8fb631c2f",
+          "lines": [
+            82,
+            96
+          ],
+          "rea_parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+          "rea_source_node_id": "jag_node_cdb0dae76013d52ec7fa1da67c4a227562cc147533d995cd3f5756b2819da2db",
+          "rea_view_evidence_id": "ev_989c8712308ba4602b35143b003d2329ce17a29d6fb1897b6cf8f15a2357b037"
+        }
+      ],
+      "limit": "Static recovered-source reading; no appliance or vendor-code execution."
+    },
+    {
+      "id": "EXEC-CACHE-LIFETIME",
+      "classification": "source-observed",
+      "statement": "The CLI session constructs its cache instance and clears the local namespace during finishTasks before deleting the in-flight address and destroying the connection. Both finally and connection-ended paths call finishTasks.",
+      "references": [
+        {
+          "source_id": "SRC-EXEC01",
+          "path": "packages/discovery-shared/src/worker/app.js",
+          "source_sha256": "e9dbc21821f47c35393e9408d66c735e6f1ba32df24891f4db981a633b0c544f",
+          "lines": [
+            1898,
+            1898
+          ],
+          "rea_parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+          "rea_source_node_id": "jag_node_2d200449e7ced8bb0270dbb7f2bbfb45a5d3190fb2ada06a85bd6bf2c77205a0",
+          "rea_view_evidence_id": "ev_65fea1849e1586b64dcb5f46f33283ab25a22dffc148887a298a8535cfcda822"
+        },
+        {
+          "source_id": "SRC-EXEC01",
+          "path": "packages/discovery-shared/src/worker/app.js",
+          "source_sha256": "e9dbc21821f47c35393e9408d66c735e6f1ba32df24891f4db981a633b0c544f",
+          "lines": [
+            1931,
+            1946
+          ],
+          "rea_parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+          "rea_source_node_id": "jag_node_2d200449e7ced8bb0270dbb7f2bbfb45a5d3190fb2ada06a85bd6bf2c77205a0",
+          "rea_view_evidence_id": "ev_65fea1849e1586b64dcb5f46f33283ab25a22dffc148887a298a8535cfcda822"
+        },
+        {
+          "source_id": "SRC-EXEC01",
+          "path": "packages/discovery-shared/src/worker/app.js",
+          "source_sha256": "e9dbc21821f47c35393e9408d66c735e6f1ba32df24891f4db981a633b0c544f",
+          "lines": [
+            2057,
+            2057
+          ],
+          "rea_parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+          "rea_source_node_id": "jag_node_2d200449e7ced8bb0270dbb7f2bbfb45a5d3190fb2ada06a85bd6bf2c77205a0",
+          "rea_view_evidence_id": "ev_65fea1849e1586b64dcb5f46f33283ab25a22dffc148887a298a8535cfcda822"
+        },
+        {
+          "source_id": "SRC-EXEC02",
+          "path": "packages/discovery-shared/src/lib/IpfCache.ts",
+          "source_sha256": "9c21e46ba99cb3cd5d46e52858ee8e7b2df9417cb7e4bee10461db90a33f4b59",
+          "lines": [
+            165,
+            178
+          ],
+          "rea_parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+          "rea_source_node_id": "jag_node_0c861136968c3040f46947bec2b54c8a2648ad09a91bce052b42224020693991",
+          "rea_view_evidence_id": "ev_3a20f13b186de6980680384345e2bea70299144fefbe8d5360307fc2df2b9ee0"
+        }
+      ],
+      "limit": "Static cleanup ownership, not proof of exactly-once cleanup or global-cache expiry behavior."
+    },
+    {
+      "id": "EXEC-L2-DEPS",
+      "classification": "source-observed",
+      "statement": "The Cisco IOS/IOS XE L2 task requires showInterfaces at its nested dependency boundary and also requests optional switchport. The shared dependency loader defaults the latter fatal flag to false. A required-command failure can prevent the L2 mapper without making the enclosing task fatal.",
+      "references": [
+        {
+          "source_id": "SRC-EXEC20",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/l2Interfaces/cisco/ios/getDependencies.js",
+          "source_sha256": "dff1c68ec3dbb17ff32388d699063069a457507e6752dbee7a503c5d9c39fcf8",
+          "lines": [
+            1,
+            13
+          ],
+          "rea_parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+          "rea_source_node_id": "jag_node_23e10753f69c1b6631cda93168be49ce6548bb09649aa546efee8f0d1f67d716",
+          "rea_view_evidence_id": null
+        },
+        {
+          "source_id": "SRC-EXEC19",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/l2Interfaces/cisco/index.js",
+          "source_sha256": "ebe78ccc7ac57e623efd98ff435c81f17564eadc8e915272eb4f67f1d370ea07",
+          "lines": [
+            82,
+            96
+          ],
+          "rea_parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+          "rea_source_node_id": "jag_node_002e26df41eda86d5ca2bd031d2ce1cda6a5d9852b9b096d75d8d7bf19fa28bf",
+          "rea_view_evidence_id": null
+        },
+        {
+          "source_id": "SRC-EXEC03",
+          "path": "packages/discovery-shared/src/worker/configuration/commands/loadDependencies.ts",
+          "source_sha256": "80e4814e5b125ef74c368194431ba8201aaa0f07eef0559eb06e7cf8fb631c2f",
+          "lines": [
+            50,
+            51
+          ],
+          "rea_parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+          "rea_source_node_id": "jag_node_cdb0dae76013d52ec7fa1da67c4a227562cc147533d995cd3f5756b2819da2db",
+          "rea_view_evidence_id": "ev_989c8712308ba4602b35143b003d2329ce17a29d6fb1897b6cf8f15a2357b037"
+        },
+        {
+          "source_id": "SRC-EXEC18",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/l2Interfaces/index.js",
+          "source_sha256": "ccacccd0d5c37e371277a10c0e30ebca9bd135ab54981dcaa34434b7f34739b3",
+          "lines": [
+            350,
+            362
+          ],
+          "rea_parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+          "rea_source_node_id": "jag_node_4fec6044fc2d4c03f5c8678378513150924ca2e9fe3cbcc883deb9c8521d01c2",
+          "rea_view_evidence_id": "ev_22ab9b6de9ff6cd898640faeb2afa9f1692c7ae0c7256ea6e1338e535deb1ec1"
+        }
+      ],
+      "limit": "Static recovered-source reading; no appliance or vendor-code execution."
+    },
+    {
+      "id": "EXEC-L2-JOIN",
+      "classification": "source-observed",
+      "statement": "The IOS L2 mapper iterates showInterfaces, filters selected wireless CAPWAP interfaces, then chooses the first switchport record whose normalized name equals the base interface name. Matched switchport values are stringified. Unmatched interfaces can acquire a VLAN ID from a Vl-name prefix.",
+      "references": [
+        {
+          "source_id": "SRC-EXEC21",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/l2Interfaces/cisco/ios/mapResult.js",
+          "source_sha256": "42770942ed03d1d60ff982f95afb6f2b8e72f1a100f7da2c8e9ba83f6f372f91",
+          "lines": [
+            1,
+            25
+          ],
+          "rea_parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+          "rea_source_node_id": "jag_node_7789f28a35177a8eaf204f77d5dc6dc6f4a7ca769c0690f95730f65873ba5e6d",
+          "rea_view_evidence_id": "ev_07ce33f8eb008f13ce35f667daf1ae2494209c50cb458a23047274602ca20790"
+        },
+        {
+          "source_id": "SRC-EXEC22",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/l2Interfaces/cisco/helpers.js",
+          "source_sha256": "c5dec74ebef42b40d3f2ef3b2a0f7fe5127cd50a5e88714a07f84b668968014c",
+          "lines": [
+            3,
+            18
+          ],
+          "rea_parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+          "rea_source_node_id": "jag_node_56b8672c3f5a67597c305ffe2cda13657616d9253fc726efe011513f0f0626b0",
+          "rea_view_evidence_id": null
+        }
+      ],
+      "limit": "Static recovered-source reading; no appliance or vendor-code execution."
+    },
+    {
+      "id": "EXEC-L2-DUPLICATES",
+      "classification": "source-observed",
+      "statement": "The parent mapper emits duplicate original-name diagnostics with named vendor exceptions, then uniqBy(name) selects a single mapped row before task validation. Mapping/validation failure is wrapped as ABTaskMapResultError.",
+      "references": [
+        {
+          "source_id": "SRC-EXEC18",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/l2Interfaces/index.js",
+          "source_sha256": "ccacccd0d5c37e371277a10c0e30ebca9bd135ab54981dcaa34434b7f34739b3",
+          "lines": [
+            233,
+            267
+          ],
+          "rea_parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+          "rea_source_node_id": "jag_node_4fec6044fc2d4c03f5c8678378513150924ca2e9fe3cbcc883deb9c8521d01c2",
+          "rea_view_evidence_id": "ev_22ab9b6de9ff6cd898640faeb2afa9f1692c7ae0c7256ea6e1338e535deb1ec1"
+        }
+      ],
+      "limit": "Static recovered-source reading; no appliance or vendor-code execution."
+    },
+    {
+      "id": "EXEC-L2-VALIDATION",
+      "classification": "source-observed",
+      "statement": "The visible Joi branch requires name, original name and L1/L2 state strings; validates Cisco switchport standard-mode values, treats VLAN lists as strings, expands literal all to 1-4095, allows VLAN ID zero through 4095 and validates an array unique by name. A feature flag instead selects imported JSON schemas.",
+      "references": [
+        {
+          "source_id": "SRC-EXEC25",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/l2Interfaces/validate.js",
+          "source_sha256": "de4e1b31fc9a38c2ab5a17eea62638db55115fd0b7bcadc275fbf7f6330890e7",
+          "lines": [
+            52,
+            112
+          ],
+          "rea_parent_evidence_id": "ev_4d26e7a39e82ced01dbc0951b2126392902e0a855c00319b866b1bd048920c59",
+          "rea_source_node_id": "jag_node_e0522f2698898a9c56ee2e38e89e448eacaa82ee3e77dd096e0cbbf6bd1aec77",
+          "rea_view_evidence_id": "ev_f9ff2f15a372aa0bd78813eaf7103ec8d0c0e0e48a22d6dce252c883faf41927"
+        },
+        {
+          "source_id": "SRC-EXEC25",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/l2Interfaces/validate.js",
+          "source_sha256": "de4e1b31fc9a38c2ab5a17eea62638db55115fd0b7bcadc275fbf7f6330890e7",
+          "lines": [
+            156,
+            224
+          ],
+          "rea_parent_evidence_id": "ev_4d26e7a39e82ced01dbc0951b2126392902e0a855c00319b866b1bd048920c59",
+          "rea_source_node_id": "jag_node_e0522f2698898a9c56ee2e38e89e448eacaa82ee3e77dd096e0cbbf6bd1aec77",
+          "rea_view_evidence_id": "ev_f9ff2f15a372aa0bd78813eaf7103ec8d0c0e0e48a22d6dce252c883faf41927"
+        }
+      ],
+      "limit": "Imported JSON-schema bodies, shared validation wrapper and actual feature-flag state are not closed in this slice. No universal runtime schema claim."
+    },
+    {
+      "id": "EXEC-L2-OUTER-FAILURE",
+      "classification": "cross-source-static-inference",
+      "statement": "An IOS interfaces parse rejection is fatal to the nested L2 dependency load but the L2 task descriptor itself is nonfatal with [] default. The worker can therefore substitute a whole-feature empty list and continue. Optional switchport rejection can independently become [] and allow base interfaces to map.",
+      "references": [
+        {
+          "source_id": "SRC-EXEC20",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/l2Interfaces/cisco/ios/getDependencies.js",
+          "source_sha256": "dff1c68ec3dbb17ff32388d699063069a457507e6752dbee7a503c5d9c39fcf8",
+          "lines": [
+            5,
+            13
+          ],
+          "rea_parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+          "rea_source_node_id": "jag_node_23e10753f69c1b6631cda93168be49ce6548bb09649aa546efee8f0d1f67d716",
+          "rea_view_evidence_id": null
+        },
+        {
+          "source_id": "SRC-EXEC03",
+          "path": "packages/discovery-shared/src/worker/configuration/commands/loadDependencies.ts",
+          "source_sha256": "80e4814e5b125ef74c368194431ba8201aaa0f07eef0559eb06e7cf8fb631c2f",
+          "lines": [
+            97,
+            108
+          ],
+          "rea_parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+          "rea_source_node_id": "jag_node_cdb0dae76013d52ec7fa1da67c4a227562cc147533d995cd3f5756b2819da2db",
+          "rea_view_evidence_id": "ev_989c8712308ba4602b35143b003d2329ce17a29d6fb1897b6cf8f15a2357b037"
+        },
+        {
+          "source_id": "SRC-EXEC18",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/l2Interfaces/index.js",
+          "source_sha256": "ccacccd0d5c37e371277a10c0e30ebca9bd135ab54981dcaa34434b7f34739b3",
+          "lines": [
+            350,
+            362
+          ],
+          "rea_parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+          "rea_source_node_id": "jag_node_4fec6044fc2d4c03f5c8678378513150924ca2e9fe3cbcc883deb9c8521d01c2",
+          "rea_view_evidence_id": "ev_22ab9b6de9ff6cd898640faeb2afa9f1692c7ae0c7256ea6e1338e535deb1ec1"
+        },
+        {
+          "source_id": "SRC-EXEC01",
+          "path": "packages/discovery-shared/src/worker/app.js",
+          "source_sha256": "e9dbc21821f47c35393e9408d66c735e6f1ba32df24891f4db981a633b0c544f",
+          "lines": [
+            1923,
+            1929
+          ],
+          "rea_parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+          "rea_source_node_id": "jag_node_2d200449e7ced8bb0270dbb7f2bbfb45a5d3190fb2ada06a85bd6bf2c77205a0",
+          "rea_view_evidence_id": "ev_65fea1849e1586b64dcb5f46f33283ab25a22dffc148887a298a8535cfcda822"
+        }
+      ],
+      "limit": "Specific control-flow implication from selected declarations. It does not show that any real collection produced this loss."
+    },
+    {
+      "id": "EXEC-L2-TIMEOUT",
+      "classification": "cross-source-static-inference",
+      "statement": "ABCommandTimeout bypasses nonfatal default substitution at both nested-command and worker-task boundaries. The L2 dependency dispatch returns child promises without awaiting them inside its try, so its synchronous catch does not itself wrap later child rejection.",
+      "references": [
+        {
+          "source_id": "SRC-EXEC03",
+          "path": "packages/discovery-shared/src/worker/configuration/commands/loadDependencies.ts",
+          "source_sha256": "80e4814e5b125ef74c368194431ba8201aaa0f07eef0559eb06e7cf8fb631c2f",
+          "lines": [
+            97,
+            108
+          ],
+          "rea_parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+          "rea_source_node_id": "jag_node_cdb0dae76013d52ec7fa1da67c4a227562cc147533d995cd3f5756b2819da2db",
+          "rea_view_evidence_id": "ev_989c8712308ba4602b35143b003d2329ce17a29d6fb1897b6cf8f15a2357b037"
+        },
+        {
+          "source_id": "SRC-EXEC18",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/l2Interfaces/index.js",
+          "source_sha256": "ccacccd0d5c37e371277a10c0e30ebca9bd135ab54981dcaa34434b7f34739b3",
+          "lines": [
+            271,
+            281
+          ],
+          "rea_parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+          "rea_source_node_id": "jag_node_4fec6044fc2d4c03f5c8678378513150924ca2e9fe3cbcc883deb9c8521d01c2",
+          "rea_view_evidence_id": "ev_22ab9b6de9ff6cd898640faeb2afa9f1692c7ae0c7256ea6e1338e535deb1ec1"
+        },
+        {
+          "source_id": "SRC-EXEC18",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/l2Interfaces/index.js",
+          "source_sha256": "ccacccd0d5c37e371277a10c0e30ebca9bd135ab54981dcaa34434b7f34739b3",
+          "lines": [
+            340,
+            354
+          ],
+          "rea_parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+          "rea_source_node_id": "jag_node_4fec6044fc2d4c03f5c8678378513150924ca2e9fe3cbcc883deb9c8521d01c2",
+          "rea_view_evidence_id": "ev_22ab9b6de9ff6cd898640faeb2afa9f1692c7ae0c7256ea6e1338e535deb1ec1"
+        },
+        {
+          "source_id": "SRC-EXEC19",
+          "path": "packages/discovery-shared/src/worker/configuration/tasks/l2Interfaces/cisco/index.js",
+          "source_sha256": "ebe78ccc7ac57e623efd98ff435c81f17564eadc8e915272eb4f67f1d370ea07",
+          "lines": [
+            82,
+            96
+          ],
+          "rea_parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+          "rea_source_node_id": "jag_node_002e26df41eda86d5ca2bd031d2ce1cda6a5d9852b9b096d75d8d7bf19fa28bf",
+          "rea_view_evidence_id": null
+        },
+        {
+          "source_id": "SRC-EXEC01",
+          "path": "packages/discovery-shared/src/worker/app.js",
+          "source_sha256": "e9dbc21821f47c35393e9408d66c735e6f1ba32df24891f4db981a633b0c544f",
+          "lines": [
+            1923,
+            1929
+          ],
+          "rea_parent_evidence_id": "ev_f373ab88983a53ec66863796d02e544aac71e13f6ad4567beec99af32b41dc2c",
+          "rea_source_node_id": "jag_node_2d200449e7ced8bb0270dbb7f2bbfb45a5d3190fb2ada06a85bd6bf2c77205a0",
+          "rea_view_evidence_id": "ev_65fea1849e1586b64dcb5f46f33283ab25a22dffc148887a298a8535cfcda822"
+        }
+      ],
+      "limit": "Static recovered-source reading; no appliance or vendor-code execution."
+    },
+    {
+      "id": "EXEC-INTERFACE-COMMAND",
+      "classification": "source-observed",
+      "statement": "The showInterfaces descriptor dispatches IOS/IOS XE to show interfaces plus a helper-provided pipe suffix. ASA/FTD fallback from detail to singular happens only on ABCommandFailed. Parsing is selected by vendor/family, wrapped in ABParseError, and follows conditional egress-drop prerequisites.",
+      "references": [
+        {
+          "source_id": "SRC-EXEC23",
+          "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showInterfaces/index.js",
+          "source_sha256": "6be7144d41276920224d1a961a0e83cf715b72883b866686c1cd45f85c7cac33",
+          "lines": [
+            18,
+            97
+          ],
+          "rea_parent_evidence_id": "ev_4d26e7a39e82ced01dbc0951b2126392902e0a855c00319b866b1bd048920c59",
+          "rea_source_node_id": "jag_node_fd906aad4c56cb39208e26696ca0a4ec67e109665eb256bea254e6b3f31d0816",
+          "rea_view_evidence_id": "ev_59239a801ea387e9a864641fec2571ba859697ed758de82adbcded1e330aee8a"
+        },
+        {
+          "source_id": "SRC-EXEC23",
+          "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/showInterfaces/index.js",
+          "source_sha256": "6be7144d41276920224d1a961a0e83cf715b72883b866686c1cd45f85c7cac33",
+          "lines": [
+            99,
+            138
+          ],
+          "rea_parent_evidence_id": "ev_4d26e7a39e82ced01dbc0951b2126392902e0a855c00319b866b1bd048920c59",
+          "rea_source_node_id": "jag_node_fd906aad4c56cb39208e26696ca0a4ec67e109665eb256bea254e6b3f31d0816",
+          "rea_view_evidence_id": "ev_59239a801ea387e9a864641fec2571ba859697ed758de82adbcded1e330aee8a"
+        }
+      ],
+      "limit": "Pipe helper, platform regex and parser implementations are not independently analyzed here. Prior parser reconstruction remains separate evidence."
+    },
+    {
+      "id": "EXEC-SWITCHPORT-COMMAND",
+      "classification": "source-observed",
+      "statement": "The switchport descriptor has [] default and no fatal override; IOS/IOS XE dispatches to show interface switchport plus a pipe helper. Normal execution awaits dependencies, sends the command and parses/validates its text; SG per-interface behavior is a separate branch.",
+      "references": [
+        {
+          "source_id": "SRC-EXEC24",
+          "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/switchport/index.js",
+          "source_sha256": "124833f39451e262b353efdfe3d8f3fd722077b8b58bb56fc1bf6e79fd0d6226",
+          "lines": [
+            14,
+            83
+          ],
+          "rea_parent_evidence_id": "ev_4d26e7a39e82ced01dbc0951b2126392902e0a855c00319b866b1bd048920c59",
+          "rea_source_node_id": "jag_node_eb987edcde8e52f078e837ede93093541a25153b690803cd4ac3f5cc4ee5534b",
+          "rea_view_evidence_id": "ev_1a8fc52f44b13a121770c236a6c3855bb2c8b86dc8d68607949edacc46e77e87"
+        },
+        {
+          "source_id": "SRC-EXEC24",
+          "path": "packages/discovery-shared/src/worker/configuration/commands/cisco/switchport/index.js",
+          "source_sha256": "124833f39451e262b353efdfe3d8f3fd722077b8b58bb56fc1bf6e79fd0d6226",
+          "lines": [
+            119,
+            150
+          ],
+          "rea_parent_evidence_id": "ev_4d26e7a39e82ced01dbc0951b2126392902e0a855c00319b866b1bd048920c59",
+          "rea_source_node_id": "jag_node_eb987edcde8e52f078e837ede93093541a25153b690803cd4ac3f5cc4ee5534b",
+          "rea_view_evidence_id": "ev_1a8fc52f44b13a121770c236a6c3855bb2c8b86dc8d68607949edacc46e77e87"
+        }
+      ],
+      "limit": "Static recovered-source reading; no appliance or vendor-code execution."
+    }
+  ],
+  "unknowns": [
+    "Recovered source identity is verified against the uploaded archive and source-index metadata, not against running appliance binaries or a complete original build.",
+    "Original carrier and source-map digests are index declarations; their unavailable bytes were not independently rehashed.",
+    "Core REA application graph is partial; semantic coverage remains unknown. Selected syntax is completely parsed, which is not complete behavioral coverage.",
+    "Alias imports such as ~/src and external package imports may remain unresolved in the selected containers. Authored cross-source links use matching logical files and exact symbols, not an asserted complete REA call graph.",
+    "No runtime flags, task-cache TTL value, Redis lock expiry, dynamic vendor dispatch or real device behavior were measured.",
+    "Feature JSON schemas, common validation wrapper, CAPWAP/WLC helpers and pipe construction are explicit unresolved edges in this pass.",
+    "A local cache key does not inherently bind arguments. Caller-specific safety or actual collisions need independent descriptor evidence."
+  ],
+  "deliberate_implementation_differences": [
+    "Atlas adds explicit attempt-bound dependency states instead of successful empty defaults after failure.",
+    "Atlas rejects ambiguous joins instead of first-match switchport enrichment and first-name deduplication.",
+    "Atlas preserves typed fields, exact unsigned counters, symbolic all VLAN domain1..4094 and explicit unknown drop units.",
+    "Atlas does not infer VLAN membership from an interface name and does not add a generic scheduler/cache abstraction.",
+    "Only accepted IOS XE observations receive this derived model; no wider vendor parity or new network command is claimed."
+  ]
+}
