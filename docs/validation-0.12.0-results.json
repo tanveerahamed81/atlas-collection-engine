@@ -1103,8 +1103,8 @@
       ],
       "public_example": {
         "path": "examples/demo-inspector.html",
-        "bytes": 259189,
-        "sha256": "40a68acafec037e1b367be85aedea67bc790f361ea2b9d55ec0ef7e55c4587f1"
+        "bytes": 259190,
+        "sha256": "6c23e1fad3b354d0600ec9d3ea16a18f387d6c9e4e6abb172dc3542250f8d755"
       },
       "sealed_files": [
         {
@@ -1122,7 +1122,23 @@
           "bytes": 259189,
           "sha256": "40a68acafec037e1b367be85aedea67bc790f361ea2b9d55ec0ef7e55c4587f1"
         }
-      ]
+      ],
+      "generated_example": {
+        "path": "examples/demo-inspector.html",
+        "bytes": 259189,
+        "sha256": "40a68acafec037e1b367be85aedea67bc790f361ea2b9d55ec0ef7e55c4587f1"
+      },
+      "publication_normalization": {
+        "operation": "append-one-terminal-LF",
+        "added_bytes_hex": "0a",
+        "observed_commit": "3bb6e108a4dc4c0d601eb038cad01a7037150c28",
+        "generated_bytes_unchanged": true,
+        "receipt": {
+          "path": "rea-v120/delivery/demo-publication-normalization.json",
+          "bytes": 3164,
+          "sha256": "5a1ebf993f66bd15fbeaf90da3b272efd4d3aa2f5bfc68972282dae54ebb00e7"
+        }
+      }
     },
     {
       "platform": "iosxr",
@@ -1173,8 +1189,8 @@
       "local_address_features": [],
       "public_example": {
         "path": "examples/demo-xr-inspector.html",
-        "bytes": 148951,
-        "sha256": "7f8cc69f040220030bcd22c6fb29fad7361d6bda28f384c7001e5f02d4357b62"
+        "bytes": 148952,
+        "sha256": "4d013434274b86c7390c07b4cb8fb81b4772c86234471ed367c4eeaf33e6f920"
       },
       "sealed_files": [
         {
@@ -1192,7 +1208,23 @@
           "bytes": 148951,
           "sha256": "7f8cc69f040220030bcd22c6fb29fad7361d6bda28f384c7001e5f02d4357b62"
         }
-      ]
+      ],
+      "generated_example": {
+        "path": "examples/demo-xr-inspector.html",
+        "bytes": 148951,
+        "sha256": "7f8cc69f040220030bcd22c6fb29fad7361d6bda28f384c7001e5f02d4357b62"
+      },
+      "publication_normalization": {
+        "operation": "append-one-terminal-LF",
+        "added_bytes_hex": "0a",
+        "observed_commit": "3bb6e108a4dc4c0d601eb038cad01a7037150c28",
+        "generated_bytes_unchanged": true,
+        "receipt": {
+          "path": "rea-v120/delivery/demo-publication-normalization.json",
+          "bytes": 3164,
+          "sha256": "5a1ebf993f66bd15fbeaf90da3b272efd4d3aa2f5bfc68972282dae54ebb00e7"
+        }
+      }
     }
   ],
   "source_audit": {
