@@ -75,6 +75,8 @@ def main(argv=None):
     commands = parser.add_subparsers(dest='command', required=True)
     demo = commands.add_parser('demo', help='Run authored synthetic devices through the real collection pipeline; no network')
     demo.add_argument('--output', type=Path, default=Path('runs/demo'))
+    demo.add_argument('--platform', choices=('iosxe', 'iosxr'), default='iosxe',
+                      help='Choose the authored platform scenario (default: iosxe)')
     plan = commands.add_parser('plan', help='Validate scope and settings without any connection')
     plan.add_argument('--config', type=Path, required=True)
     collect = commands.add_parser('collect', help='Collect configured literal IP addresses over trusted SSH')
@@ -90,9 +92,17 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         if args.command == 'demo':
-            from .demo import demo_config, session_factory
             # Expected demo outcome is partial: one deliberately unsupported device.
-            return asyncio.run(run_collector(demo_config(collect_vrf_routes=True), args.output, session_factory, 'synthetic-replay'))
+            if args.platform == 'iosxr':
+                from .demo_xr import demo_config, session_factory
+                config = demo_config()
+            else:
+                from .demo import demo_config, session_factory
+                config = demo_config(collect_vrf_routes=True)
+            # Bind the chosen fixture family to resume metadata, independently
+            # of configuration equality and package identity.
+            return asyncio.run(run_collector(config, args.output, session_factory,
+                                             'synthetic-replay-' + args.platform))
         if args.command == 'capabilities':
             print(json.dumps(capabilities(), indent=2))
             return 0

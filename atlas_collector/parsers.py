@@ -1,4 +1,4 @@
-"""Original, bounded parsers for the implemented IOS XE output subset.
+"""Original parsers with explicit IOS XE and IOS XR dispatch.
 
 Rows retain provenance at the calling command record. Unparsed lines are
 reported, and unknown output is never silently reported as an empty table.
@@ -164,6 +164,9 @@ def parse(kind: str, text: str, *, context: RouteContext | None = None) -> dict:
     from .vlans import parse_vlans
     from .vrfs import parse_vrfs
     from .routes import parse_routes
+    from .xr_neighbors import parse_xr_lldp, parse_xr_cdp
+    from .xr_interfaces import parse_xr_interfaces
+    from .xr_support import parse_xr_inventory
     if kind == 'routes':
         return parse_routes(text, context=context)
     if context is not None:
@@ -171,7 +174,9 @@ def parse(kind: str, text: str, *, context: RouteContext | None = None) -> dict:
     return {'arp': parse_arp, 'mac': parse_mac, 'lldp': parse_lldp,
             'interfaces': parse_interfaces, 'cdp': parse_cdp,
             'inventory': parse_inventory, 'switchport': parse_switchport,
-            'vlans': parse_vlans, 'vrfs': parse_vrfs}[kind](text)
+            'vlans': parse_vlans, 'vrfs': parse_vrfs,
+            'xr_lldp': parse_xr_lldp, 'xr_cdp': parse_xr_cdp,
+            'xr_interfaces': parse_xr_interfaces, 'xr_inventory': parse_xr_inventory}[kind](text)
 
 
 def neighbors_from_lldp(parsed: dict, *, limit=1000) -> list[Neighbor]:

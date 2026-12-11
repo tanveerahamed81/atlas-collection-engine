@@ -13,7 +13,7 @@ from .evidence import EvidenceStore, atomic_write, json_bytes
 from .parsers import parse, neighbors_from_lldp
 from .cdp import neighbors_from_cdp
 from .profiles import fingerprint, resolve_plan, order_plan
-from .preparation import resolve_preparation, validate_preparation
+from .preparation import resolve_preparation, validate_preparation, preparation_response
 from .scope import canonical_address
 from .state import StateStore
 from .vrf_routes import plan_vrf_routes, VRF_ROUTE_EVIDENCE
@@ -111,13 +111,22 @@ class Collector:
             nonlocal planning_done
             if planning_done:
                 raise CollectionError('duplicate_vrf_route_plan')
+            xr = identity.vendor == 'cisco' and identity.os == 'iosxr'
+            if xr:
+                # This profile has no VRF observation or route-command contract.
+                # Never feed an XR response into the IOS XE dynamic planner.
+                inventory_status, parsed, attempt, attempt_index = 'not_collected', None, None, None
+                reason = 'platform_not_supported'
             generated, summary = plan_vrf_routes(enabled=self.config.collect_vrf_routes,
                 max_vrf_routes=self.config.max_vrf_routes, inventory_status=inventory_status,
                 inventory=parsed, inventory_attempt=attempt, inventory_attempt_index=attempt_index,
                 unavailable_reason=reason)
+            if xr:
+                summary.update(platform='iosxr', platform_supported=False)
             commands.append({'key': 'vrf_route_plan', 'phase': 'planning',
-                'status': summary['status'], 'attempts': [], 'requires': ['identity', 'vrfs'],
-                'evidence': list(VRF_ROUTE_EVIDENCE), 'planning': summary})
+                'status': summary['status'], 'attempts': [],
+                'requires': ['identity'] if xr else ['identity', 'vrfs'],
+                'evidence': ['ATLAS-XR-ROUTE-POLICY'] if xr else list(VRF_ROUTE_EVIDENCE), 'planning': summary})
             facts['vrf_route_plan'] = summary
             planning_done = True
             if summary['enabled'] and summary['status'] != 'planned':
@@ -161,6 +170,8 @@ class Collector:
                 return {'fingerprint': asdict(identity), 'outcome': 'unsupported', 'commands': commands,
                         'facts': facts, 'neighbors': [], 'reasons': reasons}
             succeeded, session_valid = {'identity'}, True
+            if identity.os == 'iosxr':
+                add_vrf_plan('not_collected', reason='platform_not_supported')
             for spec in preparation:
                 if self.cancelled.is_set():
                     reasons.append('cancelled')
@@ -179,11 +190,14 @@ class Collector:
                 result = await session.execute(spec.command)
                 record['attempts'].append(self.evidence.command(lease, spec.key, 0, result,
                     requested_command=spec.command if result.command != spec.command else None))
-                # Capture bytes before applying the source-derived empty-response rule.
+                # Capture bytes before the platform-specific acknowledgement rule.
                 self._check_run_continuity(metadata=False)
                 status = result.status if result.command == spec.command else 'command_context_mismatch'
-                if status == 'success' and result.text.strip():
-                    status = 'preparation_unexpected_output'
+                if status == 'success':
+                    acknowledgement = preparation_response(identity, result.text)
+                    record['acknowledgement'] = acknowledgement
+                    if not acknowledgement['accepted']:
+                        status = 'preparation_unexpected_output'
                 if status in UNSAFE:
                     session_valid = False
                 record.update(status=status, applied=status == 'success',
@@ -261,9 +275,9 @@ class Collector:
                             for row in parsed['rows']:
                                 row['inventory_source'] = asdict(spec.inventory_source)
                         facts[spec.key] = parsed
-                    if spec.parser == 'lldp' and parsed and self.config.expand_neighbors:
+                    if spec.parser in ('lldp', 'xr_lldp') and parsed and self.config.expand_neighbors:
                         neighbors.extend(asdict(n) for n in neighbors_from_lldp(parsed))
-                    if spec.parser == 'cdp' and parsed and self.config.expand_neighbors:
+                    if spec.parser in ('cdp', 'xr_cdp') and parsed and self.config.expand_neighbors:
                         neighbors.extend(asdict(n) for n in neighbors_from_cdp(parsed))
                 if status != 'success':
                     reasons.append(spec.key + '_' + status)

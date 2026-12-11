@@ -19,9 +19,13 @@ def fingerprint(text: str) -> Fingerprint:
     ]
     detected = []
     for os_name, pattern in signatures:
-        match = re.search(pattern, text, re.I)
-        if match:
-            detected.append((os_name, match.group(1)))
+        # Repeated identical banners add no independent identity. Conflicting
+        # versions of one family are ambiguous, just like conflicting families.
+        # Never let the first banner authorize a profile while hiding a later one.
+        for match in re.finditer(pattern, text, re.I):
+            candidate = (os_name, match.group(1))
+            if candidate not in detected:
+                detected.append(candidate)
     # IOS XE output often includes a secondary IOSd version banner.
     if any(v[0] == 'iosxe' for v in detected):
         detected = [v for v in detected if v[0] != 'ios']
@@ -49,10 +53,31 @@ IOSXE = (
     CommandSpec('routes', ('show ip route',), ('identity',), 'routes', evidence=('SRC-RTE01', 'SRC-RTE02', 'SRC-RTE03')),
 )
 
+# Separate dispatch and grammars. The non-admin inventory alternative is a
+# deliberate bounded subset of SRC-XRPROF04; it does not assert serial equivalence
+# to the recovered administrative command.
+IOSXR = (
+    CommandSpec('lldp', ('show lldp neighbors detail',), ('identity',), 'xr_lldp',
+                evidence=('SRC-XRPROF10', 'SRC-XRN01')),
+    CommandSpec('cdp', ('show cdp neighbors detail',), ('identity',), 'xr_cdp',
+                evidence=('SRC-XRPROF09', 'SRC-XRN02')),
+    CommandSpec('interfaces', ('show interface',), ('identity',), 'xr_interfaces',
+                evidence=('SRC-XRIF01', 'SRC-XRIF02', 'SRC-XRIF03', 'SRC-XRIF04')),
+    CommandSpec('inventory', ('show inventory all',), ('identity',), 'xr_inventory',
+                evidence=('SRC-XRPROF04', 'SRC-XRPROF05', 'SRC-XRPROF06')),
+)
+XR_PARSER_COMMANDS = {spec.parser: spec.alternatives for spec in IOSXR}
+
 
 def resolve_plan(identity: Fingerprint) -> tuple[CommandSpec, ...]:
-    if identity.vendor != 'cisco' or identity.os != 'iosxe' or not identity.version:
+    if identity.vendor != 'cisco' or identity.os not in ('iosxe', 'iosxr') or not identity.version:
         raise CollectionError('platform_not_qualified')
+    if identity.os == 'iosxr':
+        # Major 7 and this explicit version syntax are Atlas admission policy.
+        # They are not a statement that every XR7 model/release is qualified.
+        if not re.fullmatch(r'7\.[0-9]+\.[0-9]+(?:[._+-][A-Za-z0-9]+)*', identity.version):
+            raise CollectionError('version_not_qualified')
+        return IOSXR
     # Intentional conservative implementation boundary, not inferred vendor support.
     major = re.fullmatch(r'(\d+)\.\d+\.\d+(?:[a-z]\d*)?(?:[._+-][A-Za-z0-9]+)*', identity.version)
     if not major or int(major.group(1)) not in (16, 17):
@@ -92,6 +117,8 @@ def order_plan(specs: tuple[CommandSpec, ...], *, satisfied=('identity',)) -> tu
                 # A context-free route parser is bound solely to the default
                 # literal. A profile cannot label a named response as default.
                 raise CollectionError('route_command_context_required')
+            if spec.parser in XR_PARSER_COMMANDS and spec.alternatives != XR_PARSER_COMMANDS[spec.parser]:
+                raise CollectionError('xr_command_parser_mismatch')
             for command in spec.alternatives:
                 # Profiles are code-reviewed literals; forbid interactive/control input.
                 if not command.startswith('show ') or any(ord(c) < 32 for c in command) or any(c in command for c in ';|&`'):
@@ -117,7 +144,16 @@ def capabilities() -> dict:
                                        'inventory_policy': 'successful fully supported inventory required; duplicate/casefold-colliding names withheld'},
                   'commands': ['show version'] + [c for s in IOSXE for c in s.alternatives]},
         'ios': {'qualification': 'fingerprint only; no collection profile'},
-        'iosxr': {'qualification': 'fingerprint only; no collection profile'},
+        'iosxr': {'vendor': 'cisco', 'versions': '7.x with documented version syntax (Atlas policy)',
+                  'qualification': 'authored replay and local SSH emulator; device lab pending',
+                  'session_preparation': ['terminal length 0'],
+                  'preparation_policy': 'qualified identity first; single supported timestamp acknowledgement',
+                  'commands': ['show version'] + [c for s in IOSXR for c in s.alternatives],
+                  'observations': ['lldp', 'cdp', 'interfaces', 'inventory'],
+                  'inventory_policy': 'non-admin show inventory all; preserve observed serials without coverage-checker equivalence',
+                  'neighbor_policy': 'XR-specific framing; only admitted LLDP management and CDP entry addresses can expand discovery',
+                  'named_vrf_routes': {'supported': False, 'enabled_request': 'blocked; device remains partial'},
+                  'not_implemented': ['arp', 'mac', 'vlans', 'switchport', 'vrfs', 'routes', 'admin mode']},
         'nxos': {'qualification': 'fingerprint only; no collection profile'},
         'aci': {'qualification': 'not implemented'},
         'ftd': {'qualification': 'not implemented'},

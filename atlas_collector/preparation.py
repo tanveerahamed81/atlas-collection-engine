@@ -1,10 +1,9 @@
 """Exact session preparation commands, separate from observation command DAGs.
 
-Fresh source behavior is linked by the SRC-PREP evidence IDs: IOS XE uses one
-pagination command, and its parser accepts only a response empty after trimming.
-Requiring an already qualified IOS XE 16/17 collection profile is Atlas policy;
-the recovered dispatch itself has no version predicate. Width changes and
-privilege escalation are outside this contract.
+IOS XE accepts an empty response. IOS XR has a separate timestamp acknowledgement
+branch (SRC-XRPROF07/08), narrowed here to one supported timestamp and no other
+text. Profile version restrictions are Atlas policy. Width changes and privilege
+escalation are outside this contract.
 """
 from __future__ import annotations
 
@@ -16,13 +15,27 @@ IOSXE_PREPARATION = (
     SessionPreparationSpec('session_paging', 'terminal length 0',
                            ('SRC-PREP01', 'SRC-PREP02', 'SRC-PREP03')),
 )
+IOSXR_PREPARATION = (
+    SessionPreparationSpec('session_paging', 'terminal length 0',
+                           ('SRC-XRPROF07', 'SRC-XRPROF08')),
+)
 _ALLOWED_COMMANDS = {'session_paging': 'terminal length 0'}
 
 
 def resolve_preparation(identity: Fingerprint) -> tuple[SessionPreparationSpec, ...]:
     """Use the same conservative qualification boundary as observations."""
     resolve_plan(identity)
-    return IOSXE_PREPARATION
+    return IOSXR_PREPARATION if identity.os == 'iosxr' else IOSXE_PREPARATION
+
+
+def preparation_response(identity: Fingerprint, text: str) -> dict:
+    """Separate transport framing from platform-specific acknowledgement."""
+    if identity.os == 'iosxr':
+        from .xr_support import paging_timestamp
+        timestamp = paging_timestamp(text)
+        return {'policy': 'xr_single_timestamp', 'accepted': timestamp is not None,
+                'timestamp': timestamp}
+    return {'policy': 'xe_empty_body', 'accepted': not text.strip()}
 
 
 def validate_preparation(specs: tuple[SessionPreparationSpec, ...], *,
