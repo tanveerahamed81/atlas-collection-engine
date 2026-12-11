@@ -379,10 +379,10 @@
     "python_ast_parse": "passed",
     "focused_parser_sha256": "5ac67a8f0570cb7c7d1af91316dee7741660472320f0d9d137c46fabb9943033",
     "final_root_suite": {
-      "tests": 502,
+      "tests": 503,
       "failures": 0,
       "skipped": 0,
-      "duration_seconds": 20.792,
+      "duration_seconds": 21.361,
       "receipt": "validation-0.6.0-results.json"
     }
   },

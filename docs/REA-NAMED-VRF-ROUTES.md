@@ -119,6 +119,8 @@ A frozen `InventorySource` links each named command to its authorizing inventory
 
 The source digest describes raw decrypted SSH application-channel bytes, not a packet capture or decoded-text digest. Line spans describe the decoded body, not offsets into encrypted packets.
 
+Persisted artifact paths are POSIX-formatted on every host. Inventory-source validation interprets them with `PurePosixPath` and compares them with the attempt directory in the same representation. This avoids rejecting valid Windows captures while preserving cross-attempt rejection.
+
 Named attempt metadata is assembled once in the existing byte-first immutable write path. It contains the command context and inventory source before parser admission. Each accepted named envelope and row retains the inventory binding. Optional fields are absent from ordinary default captures, preserving their existing shape. The new planning stage is an explicit addition to device command/fact collections.
 
 Cancellation, whole-device deadlines and stale leases cannot publish an old attempt as accepted facts. Interrupted or rejected capture files remain inspectable. Configuration and implementation identity prevent changed settings or package bytes from silently resuming the same snapshot. This remains a local collection engine, not a distributed scheduler or an authenticity-attestation service.

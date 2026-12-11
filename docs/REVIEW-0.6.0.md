@@ -9,18 +9,19 @@ device was contacted. The reviewer changed no package or public test file.
 
 ## Outcome
 
-The review passes **176 distinct independent checks**: 74 parser adversaries,
-59 planning/admission checks, 19 collection and evidence journeys, and 24 offline
-inspector checks. The final 19-journey replay was repeated after a documentation-only
-package edit; it passed in **4.027 seconds**, with the same package-file identity
-before and after. Repeated runs are not counted as additional distinct checks.
+The review passes **191 distinct independent checks**: 74 parser adversaries,
+59 planning/admission checks, 19 collection and evidence journeys, 24 offline
+inspector checks, and 15 cross-platform path-model checks. The final 19-journey
+replay was repeated after the Windows portability repair; it passed in
+**4.461 seconds**, with the same package-file identity before and after. Repeated
+runs are not counted as additional distinct checks.
 
-The release owner's final full regression suite also passed **502 tests in
-20.792 seconds, with zero skips**, including the optional SSH dependency and
+The release owner's repaired full regression suite also passed **503 tests in
+21.361 seconds, with zero skips**, including the optional SSH dependency and
 isolated loopback SSH journeys. The reviewer checked the final result log. Those
 tests do not qualify production equipment.
 
-Three correctness issues were closed during the review:
+Four correctness issues were closed during the review:
 
 1. **Blank-line handling bypassed the route safety guard.** In the archived 0.5.0
    parser, 4,097 spaces, a vertical tab, or a form feed before a supported route
@@ -41,6 +42,31 @@ Three correctness issues were closed during the review:
    records the requested command separately, rejects facts, and stops further
    execution on that session. Independent post-fix replays cover identity,
    preparation, inventory, default routes, and named routes.
+4. **Windows path separators rejected valid inventory provenance.** After the
+   first publication, the release owner found that the guard compared a native
+   path string with a stored POSIX relative path. Windows converted the left
+   side to backslashes, so valid named captures were rejected with
+   `vrf_inventory_attempt_mismatch`. The repaired guard interprets the persisted
+   source path as `PurePosixPath` and compares POSIX forms on both sides.
+   Independent evaluation of the exact published predicate reproduced two
+   failures for valid Windows drive/UNC cases. The same 15-case set now passes,
+   including rejection of different lease, attempt, device, and snapshot parents.
+   The final collection replay also passes on the repaired package identity.
+
+The portability finding was not hidden by the earlier POSIX success. The first
+published revision, `80d907b7ed87128e728b54c0ba0542c2f5479b0c`, and CI run
+`48678178653` remain part of the evidence. Independent reading of all six retained
+jobs confirms that all three Ubuntu jobs passed and all three Windows jobs failed.
+Each Windows job ran 502 tests and reported five failures, ten errors, and one
+intentional POSIX-only skip; Python 3.11 took 81.324 seconds, 3.12 took 94.129
+seconds, and 3.13 took 79.295 seconds. The independent path-model check evaluates the exact
+Atlas comparison with `PureWindowsPath` drive/UNC roots; it does not claim to run
+Windows or its filesystem. Actual Windows CI is separate evidence. Earlier
+review and receipt versions are retained as superseded records.
+
+The corrected runtime matrix had not yet been run when this review was finalized.
+The release's subsequent CI receipt records that result separately; the repaired
+local suite and path-model checks do not stand in for a Windows runtime result.
 
 One initial reviewer expectation used raw `Gi` spelling where the existing
 normalization contract returns `GigabitEthernet`. The harness was corrected to
@@ -148,13 +174,16 @@ accessibility audit.
 ## Final identity and limitations
 
 Final package-file identity is
-`81c6bf149cc45ca3effcf7fef38cf01c698337fdc6b052a7d4e84fa3504db6c5`.
+`aa72e680fa54f61983f57aee00761c291cf5e421ba7b845ef9d4c9e9e62cb594`.
 Final route-parser SHA-256 is
 `afeca80ce899b7937b559cd8bf0f37103cc84f5690d7a43642dcf1d0f396143e`.
+Final evidence-module SHA-256 is
+`427815aa3d1c1d2f9a403b76fa067f0354d2ec149237c5889ea370df57ddfa48`.
 The parser/planner adversaries ran before a final route docstring clarification;
 the release owner recorded executable-AST equality excluding docstrings, and the
-independent 19-journey replay then passed on the final identity. No executable
-behavior was changed by that clarification.
+independent 19-journey replay passed again after that clarification and after the
+separate executable portability repair. No executable behavior was changed by
+the docstring clarification.
 
 No unresolved correctness blocker remains within this reviewed subset. Live IOS
 XE hardware qualification, all platform/output variants, named IPv6 routes,

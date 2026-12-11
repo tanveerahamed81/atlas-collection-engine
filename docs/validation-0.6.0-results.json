@@ -2,27 +2,28 @@
   "schema": "atlas.validation.v1",
   "release": "0.6.0",
   "date": "2026-12-11",
-  "implementation_sha256": "81c6bf149cc45ca3effcf7fef38cf01c698337fdc6b052a7d4e84fa3504db6c5",
+  "implementation_sha256": "aa72e680fa54f61983f57aee00761c291cf5e421ba7b845ef9d4c9e9e62cb594",
   "local_suite": {
     "result": "passed",
-    "tests_run": 502,
+    "tests_run": 503,
     "failures": 0,
     "errors": 0,
     "skipped": 0,
-    "duration_seconds": 20.792,
+    "duration_seconds": 21.361,
     "python": "3.12.16",
     "platform": "linux",
     "ssh_dependency": "asyncssh==2.24.2",
-    "log_sha256": "c618987441065834afe53c026238b483a3db91526ce36b04c22d5817c7e816a6"
+    "log_sha256": "fd99f66f8b0964c01ff035c95cd7bb67396bcb0f313f1085c463f9d338a93d20"
   },
   "independent_review": {
-    "distinct_checks": 176,
+    "distinct_checks": 191,
     "parser": 74,
     "planner": 59,
     "replay_journeys": 19,
     "inspector": 24,
     "result": "passed",
-    "repeated_runs_counted": false
+    "repeated_runs_counted": false,
+    "path_model": 15
   },
   "demo": {
     "snapshot_status": "partial",
@@ -35,13 +36,13 @@
       "queued": 0,
       "unsupported": 1
     },
-    "implementation_sha256": "81c6bf149cc45ca3effcf7fef38cf01c698337fdc6b052a7d4e84fa3504db6c5",
+    "implementation_sha256": "aa72e680fa54f61983f57aee00761c291cf5e421ba7b845ef9d4c9e9e62cb594",
     "devices": 3,
     "stage_records": 32,
     "command_attempts": 31,
     "manifest_files": 67,
-    "html_bytes": 168488,
-    "html_sha256": "4ee3623b3df27f23e502f2e89190c9198eceb7e9badb3958a40c9f39325ceb5c",
+    "html_bytes": 168487,
+    "html_sha256": "d6d4e1e7004ab81f5e2396f87cf5110a7ebe61356b27adb9d09e8cefac5ff26f",
     "inspector_javascript_syntax": "passed",
     "route_observations": [
       {
@@ -113,7 +114,7 @@
     ]
   },
   "hosted_ci": {
-    "status": "pending_publication",
+    "status": "pending_portable_fix_publication",
     "tested_commit": null,
     "run_id": null,
     "jobs": []
@@ -122,5 +123,17 @@
     "status": "passed",
     "intended_git_files": 91,
     "findings": 0
-  }
+  },
+  "prior_ci_attempts": [
+    {
+      "run_id": 48678178653,
+      "run_url": "https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48678178653",
+      "head_sha": "80d907b7ed87128e728b54c0ba0542c2f5479b0c",
+      "conclusion": "failure",
+      "finding": "Windows path separator mismatch in inventory-source validation",
+      "ubuntu_jobs_passed": 3,
+      "windows_jobs_failed": 3,
+      "repaired": true
+    }
+  ]
 }

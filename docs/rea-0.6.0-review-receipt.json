@@ -61,8 +61,8 @@
       },
       {
         "path": "atlas_collector/evidence.py",
-        "bytes": 11729,
-        "sha256": "53cb648c25d9b4cfeb85b454e1d9e99c2aa7941f938d125758dcbd49f489aae4"
+        "bytes": 11934,
+        "sha256": "427815aa3d1c1d2f9a403b76fa067f0354d2ec149237c5889ea370df57ddfa48"
       },
       {
         "path": "atlas_collector/inspector.py",
@@ -140,16 +140,17 @@
         "sha256": "5fd3c2f35f435f26a4a62ed48b7693fa345193999786b14d753f106bf2fe7bcf"
       }
     ],
-    "sha256": "81c6bf149cc45ca3effcf7fef38cf01c698337fdc6b052a7d4e84fa3504db6c5"
+    "sha256": "aa72e680fa54f61983f57aee00761c291cf5e421ba7b845ef9d4c9e9e62cb594"
   },
   "final_replay": {
     "cases": 19,
     "passed": 19,
-    "elapsed_seconds": 4.027,
+    "elapsed_seconds": 4.461,
     "package_identity_unchanged": true,
-    "repeated_after_docstring_only_correction": true
+    "repeated_after_windows_portability_fix": true,
+    "evidence_sha256": "53bcb0cd9fe427db888566ccdbbda6209924bd4c1b7f5c60cb3303f620d6348f"
   },
-  "distinct_independent_checks": 176,
+  "distinct_independent_checks": 191,
   "checks": [
     {
       "category": "parser",
@@ -706,7 +707,7 @@
       "count": 19,
       "passed": 19,
       "failed": 0,
-      "evidence_sha256": "1a3e7f217d31958841a6827ae353c7e414b6461d234eb01822dd8ad7d2e0cfab",
+      "evidence_sha256": "53bcb0cd9fe427db888566ccdbbda6209924bd4c1b7f5c60cb3303f620d6348f",
       "cases": [
         {
           "case": "combined-context-budget-provenance-resume",
@@ -890,15 +891,85 @@
           "passed": true
         }
       ]
+    },
+    {
+      "category": "cross_platform_path_model",
+      "count": 15,
+      "passed": 15,
+      "failed": 0,
+      "evidence_sha256": "ba7d3abd4efb51bab50a00f2d014857e026c9513e030764e7973bd5a178ac3cb",
+      "cases": [
+        {
+          "case": "posix-same-attempt",
+          "passed": true
+        },
+        {
+          "case": "posix-other-lease",
+          "passed": true
+        },
+        {
+          "case": "posix-other-device-attempt",
+          "passed": true
+        },
+        {
+          "case": "posix-other-device",
+          "passed": true
+        },
+        {
+          "case": "posix-other-snapshot",
+          "passed": true
+        },
+        {
+          "case": "windows-drive-same-attempt",
+          "passed": true
+        },
+        {
+          "case": "windows-drive-other-lease",
+          "passed": true
+        },
+        {
+          "case": "windows-drive-other-device-attempt",
+          "passed": true
+        },
+        {
+          "case": "windows-drive-other-device",
+          "passed": true
+        },
+        {
+          "case": "windows-drive-other-snapshot",
+          "passed": true
+        },
+        {
+          "case": "windows-unc-same-attempt",
+          "passed": true
+        },
+        {
+          "case": "windows-unc-other-lease",
+          "passed": true
+        },
+        {
+          "case": "windows-unc-other-device-attempt",
+          "passed": true
+        },
+        {
+          "case": "windows-unc-other-device",
+          "passed": true
+        },
+        {
+          "case": "windows-unc-other-snapshot",
+          "passed": true
+        }
+      ],
+      "qualification": "Pure path-model evaluation of exact Atlas AST predicate. No Windows OS/filesystem execution; CI matrix is separate evidence."
     }
   ],
   "root_full_suite": {
-    "tests": 502,
-    "passed": 502,
+    "tests": 503,
+    "passed": 503,
     "skips": 0,
-    "elapsed_seconds": 20.792,
+    "elapsed_seconds": 21.361,
     "optional_ssh_dependency_active": true,
-    "log_sha256": "c618987441065834afe53c026238b483a3db91526ce36b04c22d5817c7e816a6",
+    "log_sha256": "fd99f66f8b0964c01ff035c95cd7bb67396bcb0f313f1085c463f9d338a93d20",
     "result_log_read_by_reviewer": true,
     "not_hardware_qualification": true
   },
@@ -932,6 +1003,28 @@
         "command-mismatch-named",
         "command-mismatch-inventory"
       ]
+    },
+    {
+      "id": "REV060-04",
+      "kind": "reproduced_cross_platform_path_identity_defect",
+      "reported_by": "release_owner",
+      "title": "Native Windows source path string compared with persisted POSIX relative parent",
+      "status": "repaired",
+      "initial_published_commit": "80d907b7ed87128e728b54c0ba0542c2f5479b0c",
+      "before_evidence_module_sha256": "53cb648c25d9b4cfeb85b454e1d9e99c2aa7941f938d125758dcbd49f489aae4",
+      "after_evidence_module_sha256": "427815aa3d1c1d2f9a403b76fa067f0354d2ec149237c5889ea370df57ddfa48",
+      "before_path_checks": {
+        "count": 15,
+        "passed": 13,
+        "false_rejections": [
+          "windows-drive-same-attempt",
+          "windows-unc-same-attempt"
+        ]
+      },
+      "before_evidence_sha256": "43a9995cb61547326c1f2b5b92b5f33ed104803b01ef7fb2f6fadc7acf1d1c7a",
+      "after_evidence_sha256": "ba7d3abd4efb51bab50a00f2d014857e026c9513e030764e7973bd5a178ac3cb",
+      "repair": "Interpret validated persisted inventory raw_path with PurePosixPath and compare POSIX parent spelling; snapshot/address/device-attempt/lease directory fences remain enforced.",
+      "qualification": "Pure path-model evaluation of exact Atlas AST predicate. No Windows OS/filesystem execution; CI matrix is separate evidence."
     }
   ],
   "harness_correction": {
@@ -1450,7 +1543,7 @@
       "producer_summary_sha256": "cf2e35fb19a07f28e3ad48f53227834fd01c54b8a7ba57be06322c62db78f216"
     }
   ],
-  "review_markdown_sha256": "86ae49fb43f2d32be2c644b8af33686f5b1486adacff2d6c47055888c9f3e4ef",
+  "review_markdown_sha256": "818bcd6cb3469518a89bdb3b2973714eba1155642d549e6abd50e9ef105ce3cc",
   "known_limits": [
     "Source identity, retained-view exhaustion and selected syntax analysis do not prove runtime equivalence or complete semantic coverage.",
     "Original carrier/source-map identities remain archive declarations; their bytes were not independently rederived.",
@@ -1458,7 +1551,8 @@
     "Command cap is per device attempt; aggregate retry bound is max_attempts multiplied by max_vrf_routes.",
     "Named otherwise-unclassified text fences context; recognized malformed legend/gateway/subnet forms retain diagnostic partial behavior.",
     "Offline helper and HTML/compaction checks do not constitute a visual browser or accessibility audit.",
-    "Hardware qualification, all platform/output variants, named IPv6, forwarding/path resolution and full proprietary-product parity remain unqualified."
+    "Hardware qualification, all platform/output variants, named IPv6, forwarding/path resolution and full proprietary-product parity remain unqualified.",
+    "The exact source comparison was evaluated with PureWindowsPath drive/UNC path models; these checks are not Windows OS/filesystem execution. Initial Windows failures are retained; corrected matrix result is separate later evidence."
   ],
   "source_anchors": [
     {
@@ -1470,5 +1564,131 @@
       ],
       "claim": "IOS/IOS-XE/IOS-XR original dependency branch marks vrfDetail, ipRouteSummaryVrf and sn fatal; all three independently verified in inert source."
     }
-  ]
+  ],
+  "recorded_utc_date": "2026-12-11",
+  "root_full_suite_history": [
+    {
+      "tests": 502,
+      "passed": 502,
+      "skips": 0,
+      "elapsed_seconds": 20.792,
+      "optional_ssh_dependency_active": true,
+      "log_sha256": "c618987441065834afe53c026238b483a3db91526ce36b04c22d5817c7e816a6",
+      "result_log_read_by_reviewer": true,
+      "not_hardware_qualification": true
+    }
+  ],
+  "initial_failed_ci_matrix": {
+    "run_id": 48678178653,
+    "head_sha": "80d907b7ed87128e728b54c0ba0542c2f5479b0c",
+    "status": "completed",
+    "conclusion": "failure",
+    "html_url": "https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48678178653",
+    "run_metadata_sha256": "a62ee8840dde6da40f545a54e4484f6fd3f035d6ad172dbfae4a1144c54edf3f",
+    "jobs_metadata_sha256": "66d353920ecf3ed05a14df45b808fff8b21b25ef84f73e49eb0eb376dc1feae5",
+    "jobs": [
+      {
+        "id": 149621651157,
+        "name": "tests (ubuntu-latest, 3.13)",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48678178653/job/149621651157",
+        "raw_response_sha256": "cfa94a275004fadbe5313d6dba3240c442fdafa809e9168f2d0a24d5c9c072a2",
+        "decoded_log_sha256": "665c63b817166e1bae17ae1697906508f2bf7672fba9e1618118a8df81f0a2bd",
+        "decoded_log_bytes": 113901,
+        "result_lines": [
+          "2026-12-11T00:04:38.8795893Z Ran 502 tests in 27.542s",
+          "2026-12-11T00:04:38.8796278Z OK"
+        ],
+        "inventory_mismatch_occurrences": 0
+      },
+      {
+        "id": 149621651547,
+        "name": "tests (windows-latest, 3.13)",
+        "status": "completed",
+        "conclusion": "failure",
+        "html_url": "https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48678178653/job/149621651547",
+        "raw_response_sha256": "269e4f39bc7e41077368a1b54ad2a047ff5236d1d88e236851a91794f16b3f54",
+        "decoded_log_sha256": "2454cfe5edbe2530a088d2a66b402f3c9b007dccc7e408f13f13e3f8bc1f0b07",
+        "decoded_log_bytes": 161288,
+        "result_lines": [
+          "2026-12-11T00:05:41.4722153Z Ran 502 tests in 79.295s",
+          "2026-12-11T00:05:41.4722395Z FAILED (failures=5, errors=10, skipped=1)"
+        ],
+        "inventory_mismatch_occurrences": 2
+      },
+      {
+        "id": 149621651566,
+        "name": "tests (windows-latest, 3.11)",
+        "status": "completed",
+        "conclusion": "failure",
+        "html_url": "https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48678178653/job/149621651566",
+        "raw_response_sha256": "fd40248970916ad1a9118a6508a26d0c67a5bc383b3ade5f2542a7bdbe3da14f",
+        "decoded_log_sha256": "bc8020aec1f274d28b969b750640dd65f939d3611a97be9bf86a2ff0b92b75b3",
+        "decoded_log_bytes": 171467,
+        "result_lines": [
+          "2026-12-11T00:05:43.3071359Z Ran 502 tests in 81.324s",
+          "2026-12-11T00:05:43.3071606Z FAILED (failures=5, errors=10, skipped=1)"
+        ],
+        "inventory_mismatch_occurrences": 2
+      },
+      {
+        "id": 149621651580,
+        "name": "tests (ubuntu-latest, 3.11)",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48678178653/job/149621651580",
+        "raw_response_sha256": "a24b4476a62d62647d21a91d6ccd48b02563d054c5c4eccfae1013d90e57d881",
+        "decoded_log_sha256": "495bbbdff7b2679901953630e472f134a783f586da7dcd4bc1ceacb0aa501302",
+        "decoded_log_bytes": 127070,
+        "result_lines": [
+          "2026-12-11T00:04:42.8027533Z Ran 502 tests in 32.726s",
+          "2026-12-11T00:04:42.8027796Z OK"
+        ],
+        "inventory_mismatch_occurrences": 0
+      },
+      {
+        "id": 149621651692,
+        "name": "tests (windows-latest, 3.12)",
+        "status": "completed",
+        "conclusion": "failure",
+        "html_url": "https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48678178653/job/149621651692",
+        "raw_response_sha256": "06bb85f3ef3b51770b6266bdf03ff0006ab7045d711d2e6f791608f7b25efd42",
+        "decoded_log_sha256": "42af068dd7b37c02808806e2938437bace494fbff111c2d6cb00d00656493abe",
+        "decoded_log_bytes": 194287,
+        "result_lines": [
+          "2026-12-11T00:06:01.8021512Z Ran 502 tests in 94.129s",
+          "2026-12-11T00:06:01.8021745Z FAILED (failures=5, errors=10, skipped=1)"
+        ],
+        "inventory_mismatch_occurrences": 2
+      },
+      {
+        "id": 149621651739,
+        "name": "tests (ubuntu-latest, 3.12)",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48678178653/job/149621651739",
+        "raw_response_sha256": "3961a4ec1cc2b756d4470b81a4c27d2a5bf53f909152d316f3d6c0791ba23e54",
+        "decoded_log_sha256": "0a161121290162336be1fb72d3b9818c6e9d8041f058d27abdce5ea263bfc82e",
+        "decoded_log_bytes": 116285,
+        "result_lines": [
+          "2026-12-11T00:04:40.0846735Z Ran 502 tests in 29.217s",
+          "2026-12-11T00:04:40.0846932Z OK"
+        ],
+        "inventory_mismatch_occurrences": 0
+      }
+    ],
+    "qualification": "Independently read retained CI metadata and exact decoded logs; no replacement of initial failed run with repaired results."
+  },
+  "initial_failed_ci_matrix_review_sha256": "3b87d476a23b213d584a7e3ef624a1420ff34585b718eb211c184d12e1d24c4a",
+  "corrected_ci_matrix": {
+    "status": "not_yet_available_at_review_finalization",
+    "owner": "release_owner",
+    "qualification": "Subsequent corrected-head CI receipt is separate evidence; no actual Windows runtime success is claimed by path-model or POSIX replay checks."
+  },
+  "superseded_review": {
+    "markdown_sha256": "86ae49fb43f2d32be2c644b8af33686f5b1486adacff2d6c47055888c9f3e4ef",
+    "receipt_sha256": "42bc7908d3d194226a2b850aa8a35d98a9d18229af9d25189dfee3d2cea5f61f",
+    "reason": "Preserve initial POSIX validation and review before discovered Windows path defect."
+  }
 }

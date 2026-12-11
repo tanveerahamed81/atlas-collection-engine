@@ -4,19 +4,19 @@ Recorded on **11 December 2026** (Asia/Qatar). This release extends the working 
 
 ## Final local result
 
-The full suite passed **502 tests, zero failures, zero errors and zero skips**, in **20.792 seconds**, with optional AsyncSSH installed. The command was `python -m unittest discover -s tests -v`. Tests cover the core, durable queue, scope, terminal, parser subsets, local SSH emulators, evidence integrity, cancellation, device deadlines, stale leases, resume identity, inspector and CLI entry points.
+The full suite passed **503 tests, zero failures, zero errors and zero skips**, in **21.361 seconds**, with optional AsyncSSH installed. The command was `python -m unittest discover -s tests -v`. Tests cover the core, durable queue, scope, terminal, parser subsets, local SSH emulators, evidence integrity, cancellation, device deadlines, stale leases, resume identity, inspector and CLI entry points.
 
-Final package-file identity: `81c6bf149cc45ca3effcf7fef38cf01c698337fdc6b052a7d4e84fa3504db6c5`.
+Final package-file identity: `aa72e680fa54f61983f57aee00761c291cf5e421ba7b845ef9d4c9e9e62cb594`.
 
 The machine-readable [validation receipt](validation-0.6.0-results.json) records the local Python version and exact log digest. The SSH dependency set remains in [requirements-ssh-tested.txt](../requirements-ssh-tested.txt).
 
 ## Hosted matrix
 
-The six Ubuntu/Windows Python 3.11–3.13 jobs are pending publication of this exact release. This paragraph will be replaced with observed job outcomes, the tested commit and run URL after those jobs complete. The successful 0.5.0 matrix is historical evidence only and does not qualify 0.6.0.
+The corrected build is awaiting a fresh six-job Ubuntu/Windows Python 3.11–3.13 matrix. The initial [run 48678178653](https://github.com/tanveerahamed81/atlas-collection-engine/actions/runs/48678178653) at commit `80d907b7ed87128e728b54c0ba0542c2f5479b0c` passed its three Ubuntu jobs but failed all three Windows jobs. Each Windows job ran 502 tests with five failures, ten errors and one POSIX-only skip. The path-separator repair described below is included in the current source. Initial failures and full logs remain retained; they are not reported as successful validation.
 
 ## Independent review
 
-The reviewer passed **176 distinct checks**:
+The reviewer passed **191 distinct checks**:
 
 | Boundary | Distinct checks | Evidence |
 |---|---:|---|
@@ -24,8 +24,9 @@ The reviewer passed **176 distinct checks**:
 | Planner | 59 | Safe names, collisions, deterministic budgets, typed command/context bindings and provenance |
 | Collection and evidence | 19 | Full synthetic journeys, fallback attribution, command mismatch, cancellation/failure, retry/resume and stale fencing |
 | Inspector | 24 | Context separation, exact inventory navigation, per-path values, compaction and injection handling |
+| Path semantics | 15 | Exact old/new comparison under POSIX, Windows drive and UNC models; same-attempt acceptance and stale identity rejection |
 
-The final 19-journey replay ran on the final package identity and passed in 4.027 seconds. Repeated runs are not counted as additional distinct checks. The parser/planner checks preceded a final docstring clarification; executable AST equality excluding docstrings was verified, and the final whole suite and independent replay ran afterward. This preserves the distinction between tested behavior and exact package-file identity.
+The final 19-journey replay ran on the final package identity and passed in 4.461 seconds. Repeated runs are not counted as additional distinct checks. The parser/planner checks preceded a final docstring clarification; executable AST equality excluding docstrings was verified, and the final whole suite and independent replay ran afterward. This preserves the distinction between tested behavior and exact package-file identity.
 
 ## Findings and repairs
 
@@ -34,6 +35,8 @@ The final 19-journey replay ran on the final package identity and passed in 4.02
 3. Returned-command attribution initially covered only named routes and inventory. The engine now checks the issued/returned pair at identity, preparation and every observation. It retains raw evidence and mismatch metadata before withholding facts and invalidating the shell.
 4. The first whole-suite run exposed two legacy tests that assumed the last command was a consumer and that device facts had no planning stage. The tests now select their target by key and assert the new disabled planning record. Collection behavior did not need a change for these failures.
 5. A final wording review narrowed the unclassified-text fence description. Recognized malformed legend/gateway/subnet forms retain their diagnostic behavior; they are not all unconditional scope fences. This changed documentation only.
+
+6. The first hosted matrix exposed Windows path separators in inventory-source validation. A native `Path` string was compared with a persisted POSIX path. The repair interprets the stored path as `PurePosixPath` and compares POSIX representations on both sides. The added real evidence-assembly regression and 15 independent path-model cases accept a valid attempt and continue to reject a different lease. The corrected hosted matrix is still required; path models alone are not a Windows runtime result.
 
 The retained review also records one corrected reviewer expectation about interface canonicalization and one corrected isolated test fixture. Neither is counted as a product defect.
 
@@ -49,9 +52,9 @@ The retained review also records one corrected reviewer expectation about interf
 | Manifest verification | 67 files verified, zero failures |
 | Routes on each supported device | 5 default observations, 2 BLUE observations, 2 GREEN observations |
 | Same-prefix namespace check | `198.51.100.0/24` remains distinct in all three contexts |
-| Saved inspector | 168,488 bytes; JavaScript syntax check passed |
+| Saved inspector | 168,487 bytes; JavaScript syntax check passed |
 
-The [saved inspector](../examples/demo-inspector.html) SHA-256 is `4ee3623b3df27f23e502f2e89190c9198eceb7e9badb3958a40c9f39325ceb5c`. It is generated from the final implementation identity. Its byte, source and context records come from the actual collector run.
+The [saved inspector](../examples/demo-inspector.html) SHA-256 is `d6d4e1e7004ab81f5e2396f87cf5110a7ebe61356b27adb9d09e8cefac5ff26f`. It is generated from the final implementation identity. Its byte, source and context records come from the actual collector run.
 
 The release guard checked **91 intended Git files with zero findings**. It is a targeted repository-publication check, not a universal secret scanner or a hardware certification.
 

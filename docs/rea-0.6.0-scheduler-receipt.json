@@ -2,7 +2,7 @@
   "schema": "atlas-rea-vrf-scheduler-receipt-v1",
   "date": "2026-12-10",
   "release": "0.6.0",
-  "status": "implementation_frozen_awaiting_independent_review",
+  "status": "implementation_refrozen_after_windows_path_repair_awaiting_ci",
   "scope": "Explicitly enabled bounded named-VRF IPv4 route scheduling with exact context and inventory-source provenance",
   "archive": {
     "name": "IP_Fabric_Appliance_Recovery_v20.zip",
@@ -683,18 +683,28 @@
   },
   "verification": {
     "focused_command": "PYTHONPATH=<optional-test-deps>:tests python -m unittest test_vrf_collection test_vrf_planning -v",
-    "focused_tests": 48,
+    "focused_tests": 49,
     "planner_tests": 23,
-    "capture_tests": 3,
+    "capture_tests": 4,
     "engine_journeys": 22,
     "result": "passed",
-    "duration_seconds": 5.376,
-    "log_sha256": "9db956f7a703317229f9f3aa334057b7e13acaa8fb2d597e9a0743563663f850",
+    "duration_seconds": 5.61,
+    "log_sha256": "5f5f6fe2b68136c0e84ba860c950e51ab3c58d8aec0ccebffd2fcda2419219a7",
     "initial_test_fixture_correction": "First47-test run failed only because an isolated implementation-identity fixture omitted __init__.py; test fixture corrected before final passing run.",
     "independent_review": {
       "status": "passed",
       "receipt": "rea-0.6.0-review-receipt.json",
-      "distinct_checks": 176
+      "distinct_checks": 191
+    },
+    "focused_log": "focused-tests-windows-fix.log",
+    "windows_path_repair": {
+      "finding": "Persisted POSIX inventory path was interpreted through native Path then stringified, producing backslashes on Windows and rejecting a legitimate named-route capture.",
+      "repair": "Use PurePosixPath for persisted inventory parent and .as_posix() on both comparator operands.",
+      "regression": "Actual EvidenceStore.command is exercised with PureWindowsPath root/folder/native Path flavor, accepting identical inventory-attempt identity and rejecting a different lease token.",
+      "before_repair_result": "New regression failed with vrf_inventory_attempt_mismatch against original comparator.",
+      "before_repair_log_sha256": "ef11d25a09c2b19e0bdf067111d23a67af34b2b1092c0f4532f49a2036073ec6",
+      "after_repair_focused_tests": 49,
+      "after_repair_result": "passed"
     }
   },
   "implementation_files": [
@@ -715,8 +725,8 @@
     },
     {
       "path": "atlas_collector/evidence.py",
-      "bytes": 11729,
-      "sha256": "53cb648c25d9b4cfeb85b454e1d9e99c2aa7941f938d125758dcbd49f489aae4"
+      "bytes": 11934,
+      "sha256": "427815aa3d1c1d2f9a403b76fa067f0354d2ec149237c5889ea370df57ddfa48"
     },
     {
       "path": "atlas_collector/profiles.py",
@@ -735,8 +745,8 @@
     },
     {
       "path": "tests/test_vrf_collection.py",
-      "bytes": 25531,
-      "sha256": "da957fea2f2adf015edbbc10437df977207c590153d161fa09a10a6b98165557"
+      "bytes": 27896,
+      "sha256": "bca580167dffb2ecb7bdd0fdfcfcbd52ef3846ea35824fef5c46473386375da5"
     }
   ],
   "publication_boundary": "Publish only this metadata receipt and independently authored Atlas code/tests. Recovered source bodies, source-index payloads and complete REA graphs remain outside the repository."
